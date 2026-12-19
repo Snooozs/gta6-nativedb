@@ -1,0 +1,90 @@
+name: Auto-Sync Upstream NativeDB
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sync CC BY 4.0 NativeDB from 0x000NULL/vicehook
+        run: python scripts/import_vicehook.py
+
+      - name: Validate database
+        run: python scripts/validate.py
+
+      - name: Build outputs
+        run: python scripts/build.py
+
+      - name: Commit and push if upstream changed
+        id: commit
+        run: |
+          if git diff --quiet data/ docs/; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No upstream changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ docs/
+          git commit -m "chore(sync): update CC BY 4.0 NativeDB from ViceHook"
+          git push origin main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+  deploy-pages:
+    needs: sync
+    if: needs.sync.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Build database artifacts
+        run: python scripts/build.py
+
+      - name: Build Next.js static export
+        working-directory: web
+        env:
+          NEXT_PUBLIC_BASE_PATH: /gta6-nativedb
+        run: |
+          npm ci
+          npm run typecheck
+          npm run build
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/out/
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

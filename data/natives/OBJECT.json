@@ -34,9 +34,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "Upstream flag: third-party name contradicts binary layout ordering.",
+      "notes": "Upstream flag: third-party name contradicts binary layout ordering. x64 ABI `h,b->`; evidence: BLOCK_PICKUP_FROM_PLAYER_COLLECTION Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:634 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xC22A05A7045F73AF",
@@ -108,9 +112,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32,v3,i32,i32,b,u64,i32,f32,v3,i32->h`; evidence: Embedded hash 0xC22A05A7045F73AF at 0x144C12D60; unpacks u32 pickupHash [rax] + v3 pos [rax+8] + i32 [rax+18h] + i32 [rax+20h] + bool [rax+28h] + u64 modelHash [rax+30h] + i32 [rax+38h] + f32 [rax+40h] + v3 [rax+48h] + i32 [rax+58h] -> calls impl 0x144C204A0, stores 16-byte handle via vmovups at... Source: VISE/docs/natives-verified-1.0.2.1.md:174 (commit 1aba18c). Upstream note: \"No CREATE_PICKUP*, _CREATE_PICKUP_OBJECT_ASYNC or _SET_LOOT_CASH_AMOUNT call appears anywhere in the recording.\" Source: VISE/docs/re-deep/blips-and-cash-1.0.2.1.md:58 (commit 1aba18c). Upstream note: \"Scarlett Native 表没有确认的 CREATE_PICKUP / REMOVE_PICKUP 路由。唯一物件创建候选 0x5E25DF8A99A4AFA9 仍是 guess、void 返回；其异步 registry slot 由完成 callback 清理，没有证明返回 pickup/object handle 或登记至可遍历池。DOES_OBJECT_OF_TYPE_EXIST_AT_COORDS 只提供位置/半径/模型的存在查询，不能代替创建或归属追踪。\" Source: gta6master/analysis/pc-modifier-review.md:131 (commit c003f0b). Upstream note: \"2026-12-04 复查 PC pickup Drop 子系统的静态证据并写入单独分析段落。PC strings 确认独立创建/删除路由交叉检查、pickup list 验证、附近自建数量限制、地面/方向检查及“只清本工具生成且仍存在的 pickup”语义；Scarlett handler 表没有 CREATE_PICKUP 或 REMOVE_PICKUP 项，现有 OBJECT guess 也未证明返回句柄，因此未迁入。之后发现并修正 pending Ped 模型加载被清理时状态栏报告不明确的问题，新增取消提示。Windows x64 Release 全量构建和 CTest 2/2 通过，安装检查通过。DLL SHA-256 为...\" Source: gta6master/analysis/pc-modifier-review.md:234 (commit c003f0b). Upstream note: \"CREATE_PICKUP（0xC22A05A7045F73AF）也查自己的拾取物定义目录。它能创建符合定义的拾取实体，拾取物 key 到武器的对应关系仍待确认。\" Source: gta6master/analysis/weapon-acquisition-scarlett.md:55 (commit c003f0b). Code comment: \"B20, pickups: one made the way a game script makes its own (program e991e78d calls CREATE_PICKUP with pickup type\" Source: vicehook/tests/vhtest.cpp:796 (commit 805f710).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x78DD3D9C6CE6EBD9",
@@ -135,11 +143,15 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "OBJECT::DELETE_OBJECT (0x78DD3D9C6CE6EBD9) takes a pointer to a 16-byte entity handle and zeroes all 16 bytes via vmovups [rcx], xmm0.",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u64->`; evidence: Embedded hash 0x78DD3D9C6CE6EBD9 at 0x144C12E1A; loads qword [rax] (pointer-to-handle) -> calls impl 0x1419BAF90, void. Source: VISE/docs/natives-verified-1.0.2.1.md:176 (commit 1aba18c). VISE signature `(+0x00 Entity_16B* objectHandlePtr) -> void`; evidence: OBJECT::DELETE_OBJECT Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:303 (commit 1aba18c). Upstream note: \"OBJECT::DELETE_OBJECT (0x78DD3D9C6CE6EBD9) takes a pointer to a 16-byte entity handle and zeroes all 16 bytes via vmovups [rcx], xmm0.\" Source: VISE/docs/modding-guide.md:463 (commit 1aba18c). Upstream note: \"Return Value vs DELETE_OBJECT Handle Size: CREATE_OBJECT* writes an 8-byte async handle (u64) to [ctx+8], whereas OBJECT::DELETE_OBJECT (0x04C12DE0 -> 0x019BAF90) takes a pointer to a 16-byte entity handle and zeroes all 16 bytes via vmovups [rcx], xmm0.\" Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:264 (commit 1aba18c). Upstream note: \"OBJECT::DELETE_OBJECT 16-BYTE ZERO WRITE:\" Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:34 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x0BE8DEC0405B71D0",
@@ -181,9 +193,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `v3,f32,u64,b->b`; evidence: Embedded hash 0x0BE8DEC0405B71D0 at 0x144C12F0F; unpacks v3 coords [rax] + f32 radius [rax+10h] + u64 modelHash [rax+18h] + bool [rax+20h] -> calls impl 0x144C203C0, stores movzx bool at [rsi+8]. Source: VISE/docs/natives-verified-1.0.2.1.md:177 (commit 1aba18c). Upstream note: \"Scarlett Native 表没有确认的 CREATE_PICKUP / REMOVE_PICKUP 路由。唯一物件创建候选 0x5E25DF8A99A4AFA9 仍是 guess、void 返回；其异步 registry slot 由完成 callback 清理，没有证明返回 pickup/object handle 或登记至可遍历池。DOES_OBJECT_OF_TYPE_EXIST_AT_COORDS 只提供位置/半径/模型的存在查询，不能代替创建或归属追踪。\" Source: gta6master/analysis/pc-modifier-review.md:131 (commit c003f0b). Upstream note: \"2026-12-04 再从 PC IDA 汇编核对 pickup 初始化和运行时 gate：sub_180040D50 注册 item/weapon/equipment Drop 与清理行，sub_180045F80 对创建/移除调用点和预期代码签名作交叉验证，失败时禁用放置功能。目标 Scarlett Native 表没有 pickup create/remove 的 confirmed/likely route；只有 DOES_OBJECT_OF_TYPE_EXIST_AT_COORDS 存在查询，不能替代创建及归属句柄。Ped 创建方面，目标 IS_ENTITY_A_PED handler RVA 0x03C0D880 反汇编结果被接入为返回 GUID 的类型读回；非 Ped 返回对象会对该 GUID 请求删除并读回。当前隔离构建...\" Source: gta6master/analysis/pc-modifier-review.md:236 (commit c003f0b).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x52BF8B2E503E358A",
@@ -210,9 +226,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h->b`; evidence: Embedded hash 0x52BF8B2E503E358A at 0x144C12F6E; unpacks [rax+0x0]:16B(h) -> impl 0x144C20390, ret b (movzx eax,al) -> [rsi+8]. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:400 (commit 1aba18c). Code comment: \"pickup_resolve: what DOES_PICKUP_EXIST asks, CPickup*(const handle16*): calls the registry's owner (+0x08), looks\" Source: vicehook/src/patterns.cpp:104 (commit 805f710). Code comment: \"The pickups: the registry DOES_PICKUP_EXIST looks a handle up in is a list (node +0x08 the entry, +0x10 the next);\" Source: vicehook/src/spawn.cpp:737 (commit 805f710).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x0825515C26104924",
@@ -239,9 +259,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h->b`; evidence: DOES_PICKUP_OBJECT_EXIST Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:635 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x03F702CB2068322B",
@@ -268,9 +292,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Any p0) -> BOOL`; x64 ABI `u64->b`; evidence: p0 (p0)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:204 (commit 1aba18c). x64 ABI `u64->b`; evidence: DOOR_SYSTEM_GET_IS_PHYSICS_LOADED Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:636 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xB83742EA063E97EC",
@@ -297,9 +325,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h->`; evidence: FIX_OBJECT_FRAGMENT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:637 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xB6C9BC961EBC05DD",
@@ -351,9 +383,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `v3,f32,u64,b,b->h`; evidence: Embedded hash 0xB6C9BC961EBC05DD at 0x144C1335D; unpacks v3 coords [rax] + f32 radius [rax+10h] + u64 modelHash [rax+18h] + unused [rax+20h] + bool [rax+28h] -> calls impl 0x144C20020, stores 16-byte handle via vmovups at [rsi+8]. Source: VISE/docs/natives-verified-1.0.2.1.md:178 (commit 1aba18c). evidence: +0x00..+0x0F Vec3_16B pos, +0x10 f32 radius, +0x18 u64 modelHash64, +0x20 UNUSED(0), +0x28 BOOL bIsMission Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:131 (commit 1aba18c). Upstream note: \"OBJECT::GET_CLOSEST_OBJECT_OF_TYPE (0xB6C9BC961EBC05DD): cell 4 (+0x20) UNREAD — pass 0.\" Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:25 (commit 1aba18c). Upstream note: \"Recommended Object Spawner Discovery: Walk CModelInfo (0x076D5C98..0x076D5CD4, section 1.2) at runtime to enumerate all currently loaded object/prop u64 hashes ((CBaseModelInfo+0x52 & 2) != 0 or secondary bucket +0x48), spawn via OBJECT::CREATE_OBJECT_NO_OFFSET (remembering +0x28 = 0, scriptResId = 0), and capture the spawned 16-byte Object handle via...\" Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:149 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x6472FA69490402F8",
@@ -390,9 +426,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,b,b->f32`; evidence: GET_OBJECT_FRAGMENT_DAMAGE_HEALTH Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:638 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x04745BDC452B1AF1",
@@ -419,9 +459,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h->i32`; evidence: rage.tools model-verified Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:639 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x1FCA5ECCE9C1DAD2",
@@ -458,9 +502,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `v3,f32,v3->v3`; evidence: GET_OFFSET_FROM_COORD_AND_HEADING_IN_WORLD_COORDS Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:640 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x9CF4DA51AF6643AA",
@@ -487,9 +535,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h->h`; evidence: Embedded hash 0x9CF4DA51AF6643AA at 0x144C13B7A; unpacks [rax+0x0]:16B(h) -> impl 0x144C1F130, ret 16B h (vmovups) -> [rsi+8]. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:401 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xB633BC1D754048F3",
@@ -521,9 +573,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,b->b`; evidence: HAS_OBJECT_BEEN_BROKEN Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:641 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x832176EF02C98921",
@@ -555,9 +611,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,b->`; evidence: _HIDE_OBJECT_WHEN_DETACHED Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:705 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xEEBA5EB63ACE1175",
@@ -584,9 +644,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: Read the flag / ratio fields of section 3 (read from code; IS_DOOR_CLOSED is abs(+0xEA) < 0.005). Not called in game. Source: VISE/docs/re-deep/world-doors-1.0.2.1.md:29 (commit 1aba18c). x64 ABI `u64->b`; evidence: Embedded hash 0xEEBA5EB63ACE1175 at 0x143CD4024; unpacks [rax+0x0]:u64 -> impl 0x143CE1310, ret b (movzx eax,al) -> [rsi+8]. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:402 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x77C1B37ED58F4517",
@@ -638,9 +702,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,v3,v3,f32,b,b->b`; evidence: IS_POINT_IN_ANGLED_AREA Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:644 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x0E606D855241B7F6",
@@ -667,9 +735,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h->`; evidence: ONLY_CLEAN_UP_OBJECT_WHEN_OUT_OF_RANGE Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:645 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x11DF055CA757AF15",
@@ -706,9 +778,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00..+0x0F Entity_16B object, +0x10 BOOL p1, +0x18 BOOL p2) -> BOOL`; evidence: OBJECT::PLACE_OBJECT_ON_GROUND_PROPERLY Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:304 (commit 1aba18c). evidence: +0x00..+0x0F Entity_16B object, +0x10 BOOL p1, +0x18 BOOL p2 Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:130 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x91D6BFDC6D5104A0",
@@ -745,9 +821,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,b,b->`; evidence: PREVENT_COLLECTION_OF_PORTABLE_PICKUP Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:646 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x9C50EA5369F459D8",
@@ -774,9 +854,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Player player) -> void`; x64 ABI `i32->`; evidence: [noop_stub] Pure NOOP stub in 1.0.2.1 (no implementation callee; profiler enter/exit only). Upstream vi-natives confidence: rage.tools exe-ghidra-consensus. Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:186 (commit 1aba18c). x64 ABI `i32->`; evidence: PLAYER::_REMOVE_LOCAL_PLAYER_CONTROL_OVERRIDE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:217 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x5132D54DCD772753",
@@ -803,9 +887,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h->`; evidence: Embedded hash 0x5132D54DCD772753 at 0x144C16354; unpacks [rax+0x0]:16B(h) -> impl 0x144C1CC90, void. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:404 (commit 1aba18c). Upstream note: \"Scarlett Native 表没有确认的 CREATE_PICKUP / REMOVE_PICKUP 路由。唯一物件创建候选 0x5E25DF8A99A4AFA9 仍是 guess、void 返回；其异步 registry slot 由完成 callback 清理，没有证明返回 pickup/object handle 或登记至可遍历池。DOES_OBJECT_OF_TYPE_EXIST_AT_COORDS 只提供位置/半径/模型的存在查询，不能代替创建或归属追踪。\" Source: gta6master/analysis/pc-modifier-review.md:131 (commit c003f0b). Upstream note: \"2026-12-04 复查 PC pickup Drop 子系统的静态证据并写入单独分析段落。PC strings 确认独立创建/删除路由交叉检查、pickup list 验证、附近自建数量限制、地面/方向检查及“只清本工具生成且仍存在的 pickup”语义；Scarlett handler 表没有 CREATE_PICKUP 或 REMOVE_PICKUP 项，现有 OBJECT guess 也未证明返回句柄，因此未迁入。之后发现并修正 pending Ped 模型加载被清理时状态栏报告不明确的问题，新增取消提示。Windows x64 Release 全量构建和 CTest 2/2 通过，安装检查通过。DLL SHA-256 为...\" Source: gta6master/analysis/pc-modifier-review.md:234 (commit c003f0b). Code comment: \"DOES_PICKUP_EXIST knows, and after REMOVE_PICKUP it is gone. B23: the plugin makes it itself. A dropped weapon or a\" Source: vicehook/tests/vhtest.cpp:798 (commit 805f710).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x106F150ABF9EC807",
@@ -837,9 +925,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,b->`; evidence: Embedded hash 0x106F150ABF9EC807 at 0x144C16A6B; unpacks [rax+0x0]:16B(h), [rax+0x10]:b -> impl 0x144C1A670, void. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:406 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xE5A04550431A6AC8",
@@ -871,9 +963,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "Upstream flag: third-party name contradicts binary layout ordering.",
+      "notes": "Upstream flag: third-party name contradicts binary layout ordering. x64 ABI `h,b->`; evidence: SET_CUTSCENES_WEAPON_FLASHLIGHT_ON_THIS_FRAME Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:647 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x791B61620AC7F7E6",
@@ -905,9 +1001,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `v3,f32->`; evidence: SET_FORCE_OBJECT_THIS_FRAME Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:649 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x34C22E2DB27629F8",
@@ -939,9 +1039,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,b->`; evidence: SET_OBJECT_ALLOW_LOW_LOD_BUOYANCY Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:650 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x309B4C55880CC0D3",
@@ -973,9 +1077,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,b->`; evidence: SET_OBJECT_FORCE_VEHICLES_TO_AVOID Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:651 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x9CD391093154AB0B",
@@ -1007,9 +1115,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,f32->`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:768 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x218206F00920916F",
@@ -1071,9 +1183,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,f32,f32,v3,v3,f32,f32,f32->`; evidence: Embedded hash 0x218206F00920916F at 0x144C174E1; unpacks [rax+0x0]:16B(h), [rax+0x10]:f32, [rax+0x18]:f32, [rax+0x20]:16B(v3), [rax+0x30]:16B(v3), [rax+0x40]:f32, [rax+0x48]:f32, [rax+0x50]:f32 -> impl 0x144C19780, void. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:407 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x59989637210610E8",
@@ -1105,9 +1221,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,b->`; evidence: _SET_OBJECT_TARGETTABLE_OPTION_6 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:773 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xAAEF5A2D1490E564",
@@ -1139,9 +1259,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,b->`; evidence: SET_OBJECT_TAKES_DAMAGE_FROM_COLLIDING_WITH_BUILDINGS Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:652 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xF0A5027E758C6E96",
@@ -1173,9 +1297,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,b->`; evidence: SET_OBJECT_TARGETTABLE Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:653 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xACDB2FCC68E25FFA",
@@ -1207,9 +1335,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,i32->`; evidence: SET_OBJECT_TINT_INDEX Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:654 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x0DE5F3C56D17809F",
@@ -1241,9 +1373,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,b->`; evidence: SET_PICKUP_NOT_LOOTABLE Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:656 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xB5D931480F975EE7",
@@ -1315,9 +1451,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u64,v3,b,b,i32,b,b,i32,u64,i32->u64`; evidence: Embedded hash 0xB5D931480F975EE7 at 0x144C12A5A; unpacks u64 modelHash [rax] + v3 pos [rax+8] + bool isNetwork [rax+18h] + bool bScriptHostObj [rax+20h] + unused [rax+28h] + bool dynamic [rax+30h] + bool [rax+38h] + i32 [rax+40h] + u64 [rax+48h] + i32 [rax+50h] -> calls 0x144C22070 -> same core... Source: VISE/docs/natives-verified-1.0.2.1.md:173 (commit 1aba18c). evidence: (+0x00 u64 modelHash64, +0x08..+0x17 Vector3_packed_16B pos, +0x18 BOOL bRegisterAsNetworkObject, +0x20 BOOL bScriptHostObject, +0x28 UNUSED_PADDING_CELL unusedSlot5, +0x30 BOOL bDynamic, +0x38 BOOL bForceToBeObject, +0x40 u32 flagsOrP7, +0x48 u64 ownerOrCallbackHandle, +0x50 ... Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:302 (commit 1aba18c). Upstream note: \"Its flames are hard to see, so the torch effect (ent_amb_fire_torch) is put on the ped too, for a few seconds. - Money Gun: cash props (Cash Roll, Cash Clip, Cash Envelope, Marked Bills) made with VI_CREATE_OBJECT_ASYNC, the same call as ViceHook's spawnObject (vspawn::object, identical to the Spooner's in #106), with ViceHook's spawnObject as the fallback.\" Source: Kerosene/research/sandbox/NOTES.md:49-53 (commit 3b33474). Upstream note: \"OBJECT::CREATE_OBJECT_NO_OFFSET (0xB5D931480F975EE7): cell 5 (+0x28) UNREAD — pass 0.\" Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:24 (commit 1aba18c). Upstream note: \"The game build looks the same as yours: our handler addresses for VI_CREATE_PED_ASYNC (0x4BC8CF0) and VI_CREATE_OBJECT_ASYNC (0x4C129C0) match SPAWNING.md.\" Source: vicehook/docs/MONEY-LOOKS-MOVEMENT.md:14-18 (commit 805f710). Upstream note: \"VI_CREATE_OBJECT_ASYNC <key> here false false 0 false false 0 0 <token>.\" Source:...",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x022B466821EE9130",
@@ -1349,9 +1489,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,b->`; evidence: SET_ENTITY_FLAG_SUPPRESS_SHADOW Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:648 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x025CAFF2ACF09065",
@@ -1378,9 +1522,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h->b`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:703 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x0BEF5D03B6EBC651",
@@ -1407,9 +1555,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h->b`; evidence: Embedded hash 0x0BEF5D03B6EBC651 at 0x144C1600E; unpacks [rax+0x0]:16B(h) -> impl 0x145E90780, ret b (movzx eax,al) -> [rsi+8]. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:423 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x0C0E746EFC703F7D",
@@ -1436,9 +1588,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Hash p0) -> BOOL (rage.tools iter2-medium)`; x64 ABI `u32->u32`; evidence: return_type_mismatch: Return is 32-bit integer u32 (no movzx al / vmovss), whereas vi-natives declares BOOL. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:142 (commit 1aba18c). x64 ABI `u32->u32`; evidence: SOCIALCLUB::_SC_INBOX_GET_MESSAGES_MARKED Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:363 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x0FF370C83441E757",
@@ -1470,9 +1626,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,b->`; evidence: Embedded hash 0x0FF370C83441E757 at 0x144C171DB; unpacks [rax+0x0]:16B(h), [rax+0x10]:b -> impl 0x144C19D60, void. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:428 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x19A0C5033BDC7EBE",
@@ -1533,9 +1693,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,b->`; evidence: _SET_ENTITY_FLAG_PICKUP_PLACED Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:750 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x214E627E7B9B21F8",
@@ -1562,9 +1726,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `b->`; evidence: _REMOVE_STORED_PROPS_FROM_ALL_ENTITIES Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:725 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x24F3F576C9731D15",
@@ -1591,9 +1759,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u64->u32`; evidence: rage.tools exe-ghidra-consensus Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:695 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x263424AFBCBFBE12",
@@ -1625,9 +1797,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,b->`; evidence: _SET_OBJECT_ENABLE_DAMAGE Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:766 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x26EA3D1B72750F90",
@@ -1669,9 +1845,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Entity p0, int p1, int p2, BOOL p3) -> void`; x64 ABI `h,i32,i32,b->`; evidence: [noop_stub] Pure NOOP stub in 1.0.2.1 (no implementation callee; profiler enter/exit only). Upstream vi-natives confidence: rage.tools iter2-stub. Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:145 (commit 1aba18c). x64 ABI `h,i32,i32,b->`; evidence: ENTITY::_SET_ENTITY_GHOSTED_FOR_TEAM Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1249 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x296D6A052E6AD739",
@@ -1732,9 +1912,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,b->`; evidence: _SET_OBJECT_TARGETTABLE_OPTION_8 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:774 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x2C0B666F97C78603",
@@ -1795,9 +1979,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,b->`; evidence: _SET_ENTITY_PICKUP_REGISTERED Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:751 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x30B517F0D9A361B2",
@@ -1829,9 +2017,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `h,b->b (3->1)`; evidence: Cracked JOAAT32: d2@0x05C07AA0:0x68155C83=\"mode\", d2@0x02930070:0xA2976DEC=\"Current\" Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.md:338 (commit 1aba18c). x64 ABI `h,b->b`; evidence: Cracked JOAAT32: d2@0x05C07AA0:0x68155C83=\"mode\", d2@0x02930070:0xA2976DEC=\"Current\" Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:725 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x37FAB8C8CE7F39E4",
@@ -1858,9 +2050,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h->`; evidence: _REQUEST_OBJECT_HIGH_DETAIL_MODEL Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:726 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x3A5FF20611E0852E",
@@ -1892,9 +2088,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Hash* p0, int p1, int p2) -> void`; x64 ABI `xmm16,u8->`; evidence: p0 (Hash* p0 @ +0x0) is loaded as 16-byte xmmword, not Hash*. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:306 (commit 1aba18c). VISE signature `(Hash* p0, int p1, int p2) -> void`; x64 ABI `xmm16,u8->`; evidence: p2 (int p2 @ +0x10) is loaded as single low byte u8, not int. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:307 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x3A790A69AA5B1055",
@@ -1926,9 +2126,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `u32,u64-> (2->0)`; evidence: SOCIALCLUB::_SC_INBOX_ADD_CATEGORY_HASHES_TO_LIST Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.md:337 (commit 1aba18c). x64 ABI `u32,u64->`; evidence: SOCIALCLUB::_SC_INBOX_ADD_CATEGORY_HASHES_TO_LIST Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:724 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x3C83482294263CEA",
@@ -1960,9 +2164,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,u32->`; evidence: Embedded hash 0x3C83482294263CEA at 0x144C13157; unpacks [rax+0x0]:16B(h), [rax+0x10]:u32 -> impl 0x144C20260, void. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:412 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x424FA48F4E6D5D82",
@@ -1999,9 +2207,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `i32,h,u64-> (4->0)`; evidence: Cracked JOAAT32: d0@0x04C1A6D0:0x72AAD81D=\"Title\", d0@0x04C1A6D0:0x134A257D=\"button\" Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.md:340 (commit 1aba18c). x64 ABI `i32,h,u64->`; evidence: Cracked JOAAT32: d0@0x04C1A6D0:0x72AAD81D=\"Title\", d0@0x04C1A6D0:0x134A257D=\"button\" Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:727 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x47A38E27535068A9",
@@ -2028,9 +2240,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h->b`; evidence: Embedded hash 0x47A38E27535068A9 at 0x144C1411E; unpacks [rax+0x0]:16B(h) -> impl 0x145E907E0, ret b (movzx eax,al) -> [rsi+8]. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:419 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x48F4E68CB83A49BF",
@@ -2111,9 +2327,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `i32,i32,u64,b->b (4->1)`; evidence: Cracked JOAAT32: d1@0x04C1BF80:0x72AAD81D=\"Title\", d1@0x04C1BF80:0x134A257D=\"button\" Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.md:339 (commit 1aba18c). x64 ABI `i32,i32,u64,b->b`; evidence: Cracked JOAAT32: d1@0x04C1BF80:0x72AAD81D=\"Title\", d1@0x04C1BF80:0x134A257D=\"button\" Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:726 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x5E4DAB1B523144E7",
@@ -2145,9 +2365,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,f32->`; evidence: rage.tools iter2-medium Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:762 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x62A9BE8131B3751D",
@@ -2254,9 +2478,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,b->`; evidence: ENTITY::_SET_ENTITY_CARRIABLE_FLAG Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1236 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x6EDBDCC629CCFFFE",
@@ -2317,9 +2545,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,b->`; evidence: HIDE_PORTABLE_PICKUP_WHEN_DETACHED Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:642 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x73F81ED2B2C0D074",
@@ -2390,9 +2622,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,u32,u32,i32->`; evidence: _SET_OBJECT_EFFECT_PARAM_INT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:765 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x78CF3C612952D30F",
@@ -2434,9 +2670,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,b,b,b->`; evidence: ENTITY::_REQUEST_ENTITY_PROP_STATE_UPDATE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1218 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x7ACB8F8EAA69A1D7",
@@ -2457,9 +2697,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `() -> void`; x64 ABI `->`; evidence: Pure void NOOP in 1.0.2.1: stub acquires/releases profiler lock (0x140004B40 -> 0x144D9DAB0) and calls NO implementation (scripts pass 0 arg cell(s)). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:135 (commit 1aba18c). x64 ABI `->`; evidence: _FORCE_PICKUP_ROTATE_FACE_UP Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:671 (commit 1aba18c). Upstream note: \"5 Pure Void NOOP Stubs (all dumpbin-verified): INVENTORY::_APPLY_INVENTORY_UPDATES (0x1CBAF3CD83359F0E @ 0x03E82AB0), OBJECT::_FORCE_PICKUP_ROTATE_FACE_UP (0x7ACB8F8EAA69A1D7 @ 0x04C130D0), OBJECT::_ADD_OBJECT_CLEANUP_HANDLE (0xE37599FCCF24AC1C @ 0x04A7E3F0), STATS::_STAT_SET_GOAL_CONTEXT_ACTIVE (0x22844F89B113115E @ 0x04464980), and STATS::_FENCE_STOLEN_VEHICLES_METRIC...\" Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:81 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x82ED7FBC8826B3C3",
@@ -2520,9 +2764,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,b->`; evidence: rage.tools exe-ghidra-consensus Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:761 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x8E1A2837A38068D9",
@@ -2554,9 +2802,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Hash p0, int p1) -> BOOL`; x64 ABI `u32,u8->b`; evidence: p1 (int p1 @ +0x8) is loaded as single low byte u8, not int. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:289 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x90BBF18029130F9D",
@@ -2593,9 +2845,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `h,b,b-> (4->0)`; evidence: Exclusive shared callee 0x00D93A80 (fan-in=3, sz=465B) shared with MOBILE::_CREATE_MOBILE_PHONE_FOR_PED_WITH_PARAMS Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.md:268 (commit 1aba18c). x64 ABI `h,b,b->`; evidence: Exclusive shared callee 0x00D93A80 (fan-in=3, sz=465B) shared with MOBILE::_CREATE_MOBILE_PHONE_FOR_PED_WITH_PARAMS Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:436 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x942DD628601D9452",
@@ -2679,9 +2935,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Hash* p0, int p1, int p2) -> void`; x64 ABI `xmm16,u8->`; evidence: p0 (Hash* p0 @ +0x0) is loaded as 16-byte xmmword, not Hash*. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:308 (commit 1aba18c). VISE signature `(Hash* p0, int p1, int p2) -> void`; x64 ABI `xmm16,u8->`; evidence: p2 (int p2 @ +0x10) is loaded as single low byte u8, not int. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:309 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x95D8CC32BFAFCE0B",
@@ -2723,9 +2983,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,u32,u32,f32->`; evidence: _SET_OBJECT_EFFECT_PARAM_FLOAT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:764 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x99AA091336E23A77",
@@ -2752,9 +3016,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h->b`; evidence: rage.tools iter1-medium Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:704 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x9EA506425251CEF5",
@@ -2786,9 +3054,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,b->`; evidence: rage.tools exe-ghidra-medium-official Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:655 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x9F27FDEB59666A81",
@@ -2912,9 +3184,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,h->`; evidence: rage.tools exe-ghidra-medium Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:770 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xC3144654613674A9",
@@ -2980,9 +3256,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Call site: \"| 0xC324BB1B5ACEEFBB | 0x04C16730 | SOCIALCLUB::_SC_INBOX_MARK_MESSAGES | (Hash feed, int count, Any messageGuids) -> void | u32,i32,u64-> | 0x144C1C3B0 |\" Source: VISE/docs/ragetools-prs/phase3-medium-cleanup.md:852 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xCC3E4B57B7CE42AB",
@@ -3014,9 +3294,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,f32->`; evidence: rage.tools exe-behaviour-medium Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:771 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xD6344483D0CD661B",
@@ -3058,9 +3342,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,f32,f32,b->b`; evidence: Embedded hash 0xD6344483D0CD661B at 0x144C164F0; unpacks [rax+0x0]:16B(h), [rax+0x10]:f32, [rax+0x18]:f32, [rax+0x20]:b -> impl 0x144C1C990, ret b (movzx eax,al) -> [rsi+8]. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:405 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xE2EB7E2EB1B8BA6C",
@@ -3189,9 +3477,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,u32,u32,b->`; evidence: _SET_OBJECT_EFFECT_PARAM_BOOL Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:763 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xFB2F78A04FC0C8EE",
@@ -3252,9 +3544,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h->b`; evidence: rage.tools model-verified-medium Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:643 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xFD99EB6F2171EFEA",
@@ -3291,9 +3587,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `v3,v3,v3->v3`; evidence: Embedded hash 0xFD99EB6F2171EFEA at 0x144C13AA8; unpacks [rax+0x0]:16B(v3), [rax+0x10]:16B(v3), [rax+0x20]:16B(v3) -> impl 0x144C1F1E0, ret 16B v3 (vmovups) -> [rsi+8]. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:418 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x406466F555530CC3",
@@ -3325,9 +3625,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,i32->`; evidence: _DAMAGE_OBJECT_FRAGMENT_BY_INDEX Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:667 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x4F3FC8D791D557F4",
@@ -3359,9 +3663,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Hash p0, int p1) -> BOOL`; x64 ABI `u64,i32->b`; evidence: p0 (Hash p0)@+0x0: vi-natives declares 32-bit Hash, x64 loads full 64-bit u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:167 (commit 1aba18c). x64 ABI `u64,i32->b`; evidence: rage.tools exe-behaviour-medium Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:676 (commit 1aba18c). Upstream note: \"64-bit OBJECT Door System (5 natives): _GET_DOOR_ENTITY_FLAG (0x4F3FC8D791D557F4), _GET_SUB_ENTITY_OF_DOOR (0xCE5A199ACE0F5739), _OVERRIDE_DOOR_SPEED (0xBF05E2EF908F9B47), _REGISTER_ON_DOOR_EVENT (0x8D486C72956C89A0), and _REGISTER_ON_DOOR_ENTITY_CHANGED (0xF0959BCF3DE80019) all load p0 via 64-bit mov r64, qword ptr [rax] (vi-natives lists 32-bit Hash/int).\" Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:86 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x14F139BAADCF40CB",
@@ -3388,9 +3696,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u64->`; evidence: _CLEAR_PLAYER_FORCED_OPEN_DOOR Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:664 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xE809A77600466002",
@@ -3422,9 +3734,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,f32->`; evidence: Embedded hash 0xE809A77600466002 at 0x144C172F9; unpacks [rax+0x0]:16B(h), [rax+0x10]:f32 -> impl 0x144C19C70, void. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:429 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x2324453AD86839CC",
@@ -3461,9 +3777,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,f32,b->`; evidence: rage.tools exe-ghidra-medium Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:749 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x010C80883550D433",
@@ -3495,9 +3815,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,i32->`; evidence: rage.tools exe-ghidra-adjudicated Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:767 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x2B67D96048FE825B",
@@ -3529,9 +3853,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,b->`; evidence: rage.tools listing-guess Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:769 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xB8E55F715DD8ED17",
@@ -3568,9 +3896,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,b,b->`; evidence: _SET_OBJECT_TARGETTABLE_FOCUS Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:772 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "object",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     }
   ]
 }

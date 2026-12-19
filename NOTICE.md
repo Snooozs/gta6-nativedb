@@ -17,3 +17,16 @@ is imported and transformed by `scripts/import_vicehook.py` from:
 - [ragetools/vi-natives](https://github.com/ragetools/vi-natives) — referenced for comparison only; no prose or files are redistributed here.
 - [OnlyMoisties/gta6-native-db](https://github.com/OnlyMoisties/gta6-native-db) — referenced for PS5 build context only; no files are redistributed here.
 - [ACDevkit/Kerosene](https://github.com/ACDevkit/Kerosene) & [0x000NULL/vicehook](https://github.com/0x000NULL/vicehook) — MIT-licensed modding ecosystem referencing `ViceHook` C++/Lua plugin conventions.
+
+## Behavioral Notes & Examples (MIT Sources, Not Vendored)
+
+Enriched `description`, `return_description`, `notes`, parameter names/descriptions, and code examples in `data/natives/*.json` are summarized from hand-written documentation, source comments, test logs, and disassembly reports in:
+
+- **0x000NULL/vicehook** (MIT), commit `805f710ec88268bcfafa006b5843202b76df142a`
+- **ACDevkit/Kerosene** (MIT), commit `3b33474023b797f431e094f29b78ae6e6cb7239c`
+- **letilav0/VISE** (MIT), commit `1aba18c143e96b9eda6b8170456d1e0fcbd5ec4c`
+- **oakboat/gta6master** (MIT), commit `c003f0b8ef4bc71f987f0e8abea27a083e6603df`
+- **KillianG/gta6-mod-sdk** (MIT), commit `f2386b29371d018e0b5a1eb479a899b830a5a404`
+- **KillianG/gta6-cheat-menu** (MIT), commit `d2a34454860794560922e46b10cd19ef25a64946`
+
+Each enriched entry cites the exact upstream file and line range in its `notes` field (`Source: <repo>/<path>:<line> (commit <short-sha>).`). Short code excerpts remain under their upstream MIT license and are attributed by those citations. No upstream repository files are vendored here, and no confidence rating or `verified_in_game` flag was changed by this enrichment.

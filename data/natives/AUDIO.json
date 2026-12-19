@@ -68,9 +68,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Call site: \"| MEDIUM | 0x40EFC0472B82B810 | 0x04BF9010 | 0x04C02EF0 | AUDIO::SET_PLAYER_ANGRY | h,i32-> (3->0) | EXCLUSIVE_CALLEE | Exclusive shared callee 0x04FB28C0 (fan-in=2, sz=63B) shared with AUDIO::ADD_ENTITY_TO_AUDIO_MIX_GROUP |\" Source: VISE/docs/re-deep/discovered-unnamed-natives.md:483 (commit 1aba18c). Call site: \"| T3-MED | P1 | 0x40EFC0472B82B810 | 0x04BF9010 | AUDIO::SET_PLAYER_ANGRY | h,i32-> | - | EXCLUSIVE_CALLEE | Exclusive shared callee 0x04FB28C0 (fan-in=2, sz=63B) shared with AUDIO::ADD_ENTITY_TO_AUDIO_MIX_GROUP |\" Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:129 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xBBC6A9186A260B43",
@@ -107,9 +111,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,h,i32->`; evidence: Embedded hash 0xBBC6A9186A260B43 at 0x144BF0B9B; unpacks [rax+0x0]:i32, [rax+0x8]:16B(h), [rax+0x18]:i32 -> impl 0x144C10590, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:936 (commit 1aba18c). Upstream note: \"Hooked during normal play but never called by the scripts that ran (0 calls seen): CREATE_NEW_SCRIPTED_CONVERSATION, ADD_PED_TO_CONVERSATION, GET_CURRENT_SCRIPTED_CONVERSATION_LINE, IS_SCRIPTED_SPEECH_PLAYING, PLAY_AMBIENT_SPEECH_FROM_POSITION.\" Source: VISE/docs/re-deep/ambient-speech-1.0.2.1.md:22 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xB01105C17BA003C5",
@@ -130,9 +138,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->b`; evidence: Embedded hash 0xB01105C17BA003C5 at 0x144BF58BE; 0 args -> impl 0x144C07780, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1021 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x898F4E904B06F050",
@@ -153,9 +165,12 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Upstream note: \"CANCEL_ALL_POLICE_REPORTS, RESET_WANTED_LEVEL_DIFFICULTY): nothing changed. #34's heat clear doesn't work on 1.0.2.1.\" Source: Kerosene/research/heat/NOTES.md:47 (commit 3b33474).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence"
+      ]
     },
     {
       "hash": "0xE34E91B0CC2AE07F",
@@ -176,9 +191,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->`; evidence: Embedded hash 0xE34E91B0CC2AE07F at 0x144BF292F; 0 args -> impl 0x141A76160, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:957 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xA8D551A92D36E5F4",
@@ -205,9 +224,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "Upstream flag: third-party name contradicts binary layout ordering.",
+      "notes": "Upstream flag: third-party name contradicts binary layout ordering. x64 ABI `i32->b`; evidence: Embedded hash 0xA8D551A92D36E5F4 at 0x144BF33A3; unpacks [rax+0x0]:i32 -> impl 0x144C0C4A0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:970 (commit 1aba18c). Upstream note: \"Hooked during normal play but never called by the scripts that ran (0 calls seen): CREATE_NEW_SCRIPTED_CONVERSATION, ADD_PED_TO_CONVERSATION, GET_CURRENT_SCRIPTED_CONVERSATION_LINE, IS_SCRIPTED_SPEECH_PLAYING, PLAY_AMBIENT_SPEECH_FROM_POSITION.\" Source: VISE/docs/re-deep/ambient-speech-1.0.2.1.md:22 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x4CD9D3A92239CA2A",
@@ -330,9 +353,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: Returns true if player's current vehicle has a radio. Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:175 (commit 1aba18c). x64 ABI `->b`; evidence: Embedded hash 0x0045375EEF69681D at 0x144BF364E; 0 args -> impl 0x144C0C360, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:972 (commit 1aba18c). Upstream note: \"Vehicle Radio Note: Radio station index and emitter flags live in the AUDIO:: namespace (0x33D8038EC5429B60, 0x3EFE26EE3DC28856, 0x0045375EEF69681D), audited separately in the ped/audio/world shard.\" Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:21 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x9808304D3EA6F829",
@@ -393,9 +420,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: Returns a pointer to a runtime voice object (objects 0x18 apart across peds), not a hash. The player reads 0 until a voice is set. [called] 2026-12-07/08 Source: VISE/docs/re-deep/ambient-speech-1.0.2.1.md:16 (commit 1aba18c). x64 ABI `h->u64`; evidence: Embedded hash 0xAB0564C417F0A05F at 0x144BF3BCB; unpacks [rax+0x0]:16B(h) -> impl 0x145B6A230, ret u64 (q64_raw) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:978 (commit 1aba18c). Upstream note: \"Reading: GET_AMBIENT_VOICE_NAME_HASH gives an object pointer (section 1); the voice hash is the joaat of the voice file name and appears in the speaker id of each line.\" Source: VISE/docs/re-deep/ambient-speech-1.0.2.1.md:71 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x76F3D6A5B7FCA811",
@@ -422,9 +453,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "Upstream flag: third-party name contradicts binary layout ordering.",
+      "notes": "Upstream flag: third-party name contradicts binary layout ordering. x64 ABI `i32->i32`; evidence: Embedded hash 0x76F3D6A5B7FCA811 at 0x144BF4AF2; unpacks [rax+0x0]:i32 -> impl 0x144C07D80, ret i32 (cdqe_i32) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:999 (commit 1aba18c). Upstream note: \"Hooked during normal play but never called by the scripts that ran (0 calls seen): CREATE_NEW_SCRIPTED_CONVERSATION, ADD_PED_TO_CONVERSATION, GET_CURRENT_SCRIPTED_CONVERSATION_LINE, IS_SCRIPTED_SPEECH_PLAYING, PLAY_AMBIENT_SPEECH_FROM_POSITION.\" Source: VISE/docs/re-deep/ambient-speech-1.0.2.1.md:22 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x3BEBAF84185F2DC2",
@@ -445,9 +480,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->i32`; evidence: Embedded hash 0x3BEBAF84185F2DC2 at 0x144BF461D; 0 args -> impl 0x144C083A0, ret i32 (cdqe_i32) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:990 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xAF1FE2180E9DF134",
@@ -468,9 +507,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: Returns count of currently unlocked stations in audRadioAudioEntity. Use with GET_RADIO_STATION_NAME(0..N-1) at runtime to enumerate every live station hash! Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:160 (commit 1aba18c). x64 ABI `->i32`; evidence: Embedded hash 0xAF1FE2180E9DF134 at 0x144BF466D; 0 args -> impl 0x144C08390, ret i32 (cdqe_i32) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:991 (commit 1aba18c). Upstream note: \"Call N = AUDIO::GET_NUM_UNLOCKED_RADIO_STATIONS() (0xAF1FE2180E9DF134).\" Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:143 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x0329D4DB2FC4C2D5",
@@ -491,9 +534,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `->u32 (0->1)`; evidence: Exclusive terminal callee 0x04FD4560 (fan-in=4, sz=64B) shared with AUDIO::_GET_PLAYER_RADIO_STATION_HAS_STARTED, AUDIO::IS_RADIO_RETUNING Source: VISE/docs/re-deep/discovered-unnamed-natives.md:467 (commit 1aba18c). evidence: Replaces GTA V GET_PLAYER_RADIO_STATION_NAME. Reads [playerEmitter+0x1C0]->[+0x360]->+0x08. Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:158 (commit 1aba18c). Upstream note: \"All radio natives take/return 32-bit lowercase JOAAT hashes (u32) and operate on audRadioAudioEntity (0x0AB5CDF8) or entity radio emitters (AUDIO::_CHANGE_ENTITY_RADIO_STATION 0xBB4785FF35F169D8, AUDIO::_GET_PLAYER_RADIO_STATION_HASH 0x0329D4DB2FC4C2D5).\" Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:17 (commit 1aba18c). Upstream note: \"Returned directly by AUDIO::GET_PLAYER_RADIO_STATION_GENRE (0x94CF96E6CE45C1FD) and AUDIO::_GET_ENTITY_RADIO_GENRE (0x4566140E698983A5).\" Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:196 (commit 1aba18c). Upstream note: \"AUDIO::_GET_PLAYER_RADIO_STATION_HASH (0x0329D4DB2FC4C2D5 @ 0x04BF48C0, ->u32), AUDIO::_GET_ENTITY_RADIO_STATION (0x383462BD52AD0E50, h->u32), AUDIO::GET_CURRENT_TRACK_SOUND_NAME (i32->u32): All return zero-extended 32-bit unsigned hashes (mov qword [rcx], 0; mov dword [rcx], eax).\" Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:44 (commit 1aba18c). Upstream note: \"GameUI.radio.station() -> u32?, err? -- AUDIO::_GET_PLAYER_RADIO_STATION_HASH GameUI.radio.genre() -> i32?, err? -- AUDIO::GET_PLAYER_RADIO_STATION_GENRE GameUI.radio.add_station(opts) -> id?, err?\" Source: VISE/docs/game-ui-framework.md:367-371 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x3F95236C1750883B",
@@ -514,9 +561,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: Queries active player radio station via 0x00127200 / 0x017F1FF0; returns 0xFF when no station active. Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:157 (commit 1aba18c). x64 ABI `->i32`; evidence: Embedded hash 0x3F95236C1750883B at 0x144BF495D; 0 args -> impl 0x144C07EA0, ret i32 (cdqe_i32) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:995 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xFB9357464D7135EA",
@@ -543,9 +594,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: CRITICAL ABI CHANGE vs GTA V: returns u32 JOAAT32 hash (NOT const char*!). Reads [audRadioStation+0x360]->+0x08; returns joaat32('OFF') (0x077E9145 from .rdata:0x0678790E) if index invalid. Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:155 (commit 1aba18c). VISE signature `(int p0) -> int`; x64 ABI `i32->u32`; evidence: vi-natives declares signed int return, but x64 stub zero-extends 32-bit JOAAT/unsigned hash via mov qword [rcx], 0; mov dword [rcx], eax (impl 0x144C07DD0). Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:221 (commit 1aba18c). Upstream note: \"N-1, call stationHash = AUDIO::GET_RADIO_STATION_NAME(i) (0xFB9357464D7135EA, returns u32 JOAAT32 hash!).\" Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:144 (commit 1aba18c). Upstream note: \"AUDIO::GET_RADIO_STATION_NAME (0xFB9357464D7135EA @ 0x04BF4A40, i32->u32): Reads [station->+0x360 + 0x08] (32-bit station hash) or falls back to JOAAT(\"OFF\") (0x144FC2180(0, 0x14678790E)), writing zero-extended u32 (mov qword [rcx], 0; mov dword [rcx], eax) instead of GTA V's const char*.\" Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:42 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x95D3C0006CD3D2F6",
@@ -572,9 +627,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "Upstream flag: third-party name contradicts binary layout ordering.",
+      "notes": "Upstream flag: third-party name contradicts binary layout ordering. x64 ABI `h->b`; evidence: Embedded hash 0x95D3C0006CD3D2F6 at 0x144BF4327; unpacks [rax+0x0]:16B(h) via CPed*(0x14526E340) -> impl 0x145E8FF80, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:985 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x66F840526F8D374B",
@@ -601,9 +660,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h->b`; evidence: Embedded hash 0x66F840526F8D374B at 0x144BF52D7; unpacks [rax+0x0]:16B(h) via CPed*(0x14526E340) -> impl 0x144C079B0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1011 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xA05C61368D6F8DCA",
@@ -630,9 +693,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h->b`; evidence: Embedded hash 0xA05C61368D6F8DCA at 0x144BF55E7; unpacks [rax+0x0]:16B(h) via CPed*(0x14526E340) -> impl 0x1421467B0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1018 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x5BFCB7262F8CF3E0",
@@ -659,9 +726,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->b`; evidence: Embedded hash 0x5BFCB7262F8CF3E0 at 0x144BF68F3; unpacks [rax+0x0]:i32 -> impl 0x144C063D0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1030 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xA4B4E78B991B640A",
@@ -727,9 +798,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,u64,u64,b->b`; evidence: Embedded hash 0xE70BFDF3FB616C80 at 0x144BF5F88; unpacks [rax+0x0]:i32, [rax+0x8]:u64, [rax+0x10]:u64, [rax+0x18]:b via CPed*(0x14526E340) -> impl 0x144C068F0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1024 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xB5DEB19A5EAE58C6",
@@ -750,9 +825,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: Returns true while radio is retuning. Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:176 (commit 1aba18c). x64 ABI `->b`; evidence: Embedded hash 0xB5DEB19A5EAE58C6 at 0x144BF66DE; 0 args -> impl 0x144C064C0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1025 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x858898C820F2AB41",
@@ -779,9 +858,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->b`; evidence: Embedded hash 0x858898C820F2AB41 at 0x144BF6953; unpacks [rax+0x0]:i32 -> impl 0x144C063A0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1031 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xD099E30AE1338986",
@@ -806,11 +889,15 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "IS_SCRIPTED_CONVERSATION_PLAYING is polled about 60 times a second and is not tied to the interaction prompt.",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->b`; evidence: Embedded hash 0xD099E30AE1338986 at 0x144BF6A13; unpacks [rax+0x0]:i32 -> impl 0x144C06320, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1033 (commit 1aba18c). Upstream note: \"IS_SCRIPTED_CONVERSATION_PLAYING is polled about 60 times a second and is not tied to the interaction prompt.\" Source: VISE/docs/re-deep/ambient-speech-1.0.2.1.md:22 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x338F7B0B33655E72",
@@ -837,9 +924,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h->b`; evidence: Embedded hash 0x338F7B0B33655E72 at 0x144BF6A97; unpacks [rax+0x0]:16B(h) via CPed*(0x14526E340) -> impl 0x1421463D0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1034 (commit 1aba18c). Upstream note: \"Hooked during normal play but never called by the scripts that ran (0 calls seen): CREATE_NEW_SCRIPTED_CONVERSATION, ADD_PED_TO_CONVERSATION, GET_CURRENT_SCRIPTED_CONVERSATION_LINE, IS_SCRIPTED_SPEECH_PLAYING, PLAY_AMBIENT_SPEECH_FROM_POSITION.\" Source: VISE/docs/re-deep/ambient-speech-1.0.2.1.md:22 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x9328D4ED7ACF5288",
@@ -886,9 +977,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,b,b,b,b->`; evidence: Embedded hash 0x9328D4ED7ACF5288 at 0x144BF7129; unpacks [rax+0x0]:i32, [rax+0x8]:b, [rax+0x10]:b, [rax+0x18]:b, [rax+0x20]:b -> impl 0x144C05B00, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1040 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x12CC81BA129BFFE8",
@@ -920,9 +1015,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "Upstream flag: third-party name contradicts binary layout ordering.",
+      "notes": "Upstream flag: third-party name contradicts binary layout ordering. x64 ABI `v3,u64->b`; evidence: Embedded hash 0x12CC81BA129BFFE8 at 0x144BF3037; unpacks [rax+0x0]:16B(v3), [rax+0x10]:u64 [stack-guard shr,9] -> impl 0x144C0D8C0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:966 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xFC75A31343651E99",
@@ -969,9 +1068,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "Upstream flag: third-party name contradicts binary layout ordering.",
+      "notes": "Upstream flag: third-party name contradicts binary layout ordering. VISE signature `(Ped p0, int p1, float p2, BOOL p3, BOOL p4) -> void`; x64 ABI `h,i32,f32,b->`; evidence: Stub ignores trailing cell(s) (reads 5/6 script cells) -> calls impl 0x144C0DA60. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:216 (commit 1aba18c). x64 ABI `h,i32,f32,b->`; evidence: Embedded hash 0xFC75A31343651E99 at 0x144BF2E94; unpacks [rax+0x0]:16B(h), [rax+0x10]:i32, [rax+0x18]:f32, [rax+0x20]:b (ignores trailing 1 cell(s)) -> impl 0x144C0DA60, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:964 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xD72BDB9D71FB0122",
@@ -1003,9 +1106,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "Upstream flag: third-party name contradicts binary layout ordering.",
+      "notes": "Upstream flag: third-party name contradicts binary layout ordering. evidence: (ped, request*) -> bool. A request with only the context set returns 1 and says nothing. The scripts' template (section 2) speaks. Refuses contexts that are not \"default level\" ones (result 0x16); conversation line ids are refused. [called, hook] 2026-12-07/08 Source: VISE/docs/re-deep/ambient-speech-1.0.2.1.md:13 (commit 1aba18c). x64 ABI `h,u64->b`; evidence: Embedded hash 0xD72BDB9D71FB0122 at 0x144BF3107; unpacks [rax+0x0]:16B(h), [rax+0x10]:u64 [stack-guard shr,9] -> impl 0x144C0D280, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:967 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x1AED1E50F066E3A8",
@@ -1026,9 +1133,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(*(none)*) -> void`; evidence: Resolves audio slot in g_audioNorthController (.data:0x0AAEC160) and calls 0x04865380. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:350 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x3BE0D15FE714B730",
@@ -1089,9 +1200,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "Upstream flag: third-party name contradicts binary layout ordering.",
+      "notes": "Upstream flag: third-party name contradicts binary layout ordering. x64 ABI `i32->`; evidence: Embedded hash 0xE7E736536514D7A2 at 0x144BFA8A9; unpacks [rax+0x0]:i32 -> impl 0x144BFAF80, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1103 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xAFF7A1B9425F81A6",
@@ -1128,9 +1243,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 u32 ambientZoneHash (JOAAT32 — NOT string!), +0x08 BOOL bEnabled, +0x10 BOOL bForceUpdate) -> void`; evidence: Takes u32 JOAAT32 ambientZoneHash (NOT string!). Operates on g_audioNorthController (.data:0x0AAEC160 + 0x210 + slot*0x1D0) via 0x04861E40. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:342 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x0CC9F90A76D49547",
@@ -1235,9 +1354,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,b->`; evidence: Embedded hash 0x1CEEAF1D4D21C514 at 0x144BF8CF5; unpacks [rax+0x0]:16B(h), [rax+0x10]:b via CPed*(0x14526E340) -> impl 0x144C03950, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1074 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x0D0F4AF9CC1C3939",
@@ -1308,9 +1431,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: CONTRADICTS model-verified-medium guess SET_SIREN_BYPASS_MP_DRIVER_CHECK: calls ResolveVehicle + audio flag 0x18 + 0x0183B510 embedding joaat32('Radio') Source: VISE/docs/re-deep/discovered-unnamed-natives.md:54 (commit 1aba18c). VISE signature `h,b-> (3->0)`; evidence: CONTRADICTS model-verified-medium guess SET_SIREN_BYPASS_MP_DRIVER_CHECK: calls ResolveVehicle + audio flag 0x18 + 0x0183B510 embedding joaat32('Radio') Source: VISE/docs/re-deep/discovered-unnamed-natives.md:478 (commit 1aba18c). Upstream note: \"siren natives left are IS_VEHICLE_SIREN_ON, IS_VEHICLE_SIREN_AUDIO_ON, SET_VEHICLE_ACT_AS_IF_HAS_SIREN_ON (did nothing for the siren), SET_SIREN_WITH_NO_DRIVER, SET_VEHICLE_HAS_MUTED_SIRENS, SET_SIREN_BYPASS_MP_DRIVER_CHECK.\" Source: Kerosene/research/vehicles/NOTES.md:213-214 (commit 3b33474).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x4691430DE010F97C",
@@ -1342,9 +1469,12 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Upstream note: \"siren natives left are IS_VEHICLE_SIREN_ON, IS_VEHICLE_SIREN_AUDIO_ON, SET_VEHICLE_ACT_AS_IF_HAS_SIREN_ON (did nothing for the siren), SET_SIREN_WITH_NO_DRIVER, SET_VEHICLE_HAS_MUTED_SIRENS, SET_SIREN_BYPASS_MP_DRIVER_CHECK.\" Source: Kerosene/research/vehicles/NOTES.md:213-214 (commit 3b33474).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence"
+      ]
     },
     {
       "hash": "0x13832A0BA744C884",
@@ -1381,9 +1511,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `b,b,b->`; evidence: Embedded hash 0x13832A0BA744C884 at 0x144BF374C; unpacks [rax+0x0]:b, [rax+0x8]:b, [rax+0x10]:b -> impl 0x144C0C2D0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:973 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xF407B85AD006F6F0",
@@ -1410,9 +1544,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: _SET_VEHICLE_HAS_OVERRIDDEN_LIGHTS Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:230 (commit 1aba18c). x64 ABI `h->`; evidence: Embedded hash 0xF407B85AD006F6F0 at 0x144A936A4; unpacks [rax+0x0]:16B(h) -> impl 0x144A9D4E0 (CVehicle* resolve (0x140D35050)), void. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:337 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x71D163DA92244226",
@@ -1433,9 +1571,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: Loads double 300.0s from .rdata:0x06184B70 and tail-calls 0x0243D270(audRadioAudioEntity @ 0x0AB5CDF8, 300.0). Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:152 (commit 1aba18c). x64 ABI `->`; evidence: Embedded hash 0x71D163DA92244226 at 0x144BF983F; 0 args -> impl 0x144C02A40, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1082 (commit 1aba18c). Upstream note: \"Extracted the complete RadioGenre parEnumData table at .data:0x06D9E440 -> .rdata:0x061D8A10 (79 entries, 51 / 79 dual-hash verified including Radio_Genre_All, Radio_Genre_Off 0x14AEB456, Radio_Genre_Unspecified 0x52286504, Radio_Genre_Haitian, Radio_Genre_Latin_Hip_Hop, Radio_Genre_Club_Edm, etc.) and verified AUDIO::SKIP_RADIO_FORWARD (0x71D163DA92244226) skips exactly...\" Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:19 (commit 1aba18c). Upstream note: \"Skip forward by 300.0 seconds via AUDIO::SKIP_RADIO_FORWARD() (0x71D163DA92244226) or custom seconds via AUDIO::_SKIP_RADIO_STATION_FORWARD(stationHash, seconds) (0x26B0B99597630CA0).\" Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:146 (commit 1aba18c). Upstream note: \"Live radio station hash status (0x0329D4DB2FC4C2D5), Skip Radio Forward (+5 min) (0x71D163DA92244226), Turn Vehicle Radio Off (0xBB4785FF35F169D8 with 0x077E9145), and runtime unlocked station cycling.\" Source: VISE/docs/releases/v0.2.0.md:27 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x859E14FF699C0194",
@@ -1462,9 +1604,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->`; evidence: Embedded hash 0x859E14FF699C0194 at 0x144BF98E9; unpacks [rax+0x0]:i32 -> impl 0x144C029C0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1084 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x90F124F047413F35",
@@ -1496,9 +1642,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "Upstream flag: third-party name contradicts binary layout ordering.",
+      "notes": "Upstream flag: third-party name contradicts binary layout ordering. x64 ABI `h,i32->`; evidence: Embedded hash 0x90F124F047413F35 at 0x144BF9AD7; unpacks [rax+0x0]:16B(h), [rax+0x10]:i32 -> impl 0x145E8F940, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1087 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x907E26F2862D0F19",
@@ -1530,9 +1680,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,i32->`; evidence: Embedded hash 0x907E26F2862D0F19 at 0x144BF9B37; unpacks [rax+0x0]:16B(h), [rax+0x10]:i32 -> impl 0x145B17250, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1088 (commit 1aba18c). Call site: \"the line it's saying is cut (STOP_CURRENT_PLAYING_SPEECH), as is any line it starts while muted; a living one may\" Source: Kerosene/src/restricted.cpp:37 (commit 3b33474). Call site: \"this build: it mutes the ped) keeps new lines away, and STOP_CURRENT_PLAYING_SPEECH with 0 cuts the one already\" Source: Kerosene/src/restricted.cpp:1061 (commit 3b33474).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xAADF1C2C629B28BF",
@@ -1564,9 +1718,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "Upstream flag: third-party name contradicts binary layout ordering.",
+      "notes": "Upstream flag: third-party name contradicts binary layout ordering. evidence: (ped, true) mutes the ped. [called] 2026-12-07 Source: VISE/docs/re-deep/ambient-speech-1.0.2.1.md:17 (commit 1aba18c). Call site: \"- Those peds' lines are written for a friendly scene: once one is hurt or dead it is muted (STOP_PED_SPEAKING) and\" Source: Kerosene/src/restricted.cpp:36 (commit 3b33474). Call site: \"lines are written for a friendly scene, so once hurt or dead they're muted: STOP_PED_SPEAKING (which VISE called in\" Source: Kerosene/src/restricted.cpp:1060 (commit 3b33474).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xACBAA14528621104",
@@ -1603,9 +1761,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,b,b->i32`; evidence: Embedded hash 0xACBAA14528621104 at 0x144BF0721; unpacks [rax+0x0]:i32, [rax+0x8]:b, [rax+0x10]:b -> impl 0x144C10C50, ret i32 (cdqe_i32) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:932 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xDB74D23E4E9A5483",
@@ -1671,9 +1833,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,i32,i32->`; evidence: ENTITY::_UPDATE_RENDER_FLAGS_ON_ENTITY Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1306 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x0207ADBAA8BE3B91",
@@ -1705,9 +1871,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u64,u32->`; evidence: Embedded hash 0x0207ADBAA8BE3B91 at 0x144BF7B85; unpacks [rax+0x0]:u64, [rax+0x8]:u32 -> impl 0x144C049E0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1053 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x05E7E4A941827EB3",
@@ -1728,9 +1898,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->`; evidence: Embedded hash 0x05E7E4A941827EB3 at 0x144BF257F; unpacks 0 args -> impl 0x144C0E6A0, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:864 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x06400395719392FD",
@@ -1757,9 +1931,12 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Upstream note: \"0x06400395719392FD(slot) followed for slots 0..4 (collect).\" Source: Kerosene/research/cash/NOTES.md:33-41 (commit 3b33474).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence"
+      ]
     },
     {
       "hash": "0x07A9CA3BC0D587C8",
@@ -1786,9 +1963,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->b`; evidence: Embedded hash 0x07A9CA3BC0D587C8 at 0x144BF2743; unpacks [rax+0x0]:i32 -> impl 0x144C0E600, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:954 (commit 1aba18c). x64 ABI `u32->b`; evidence: Embedded hash 0x07A9CA3BC0D587C8 at 0x144BF2743; unpacks [rax+0x0]:u32 -> impl 0x144C0E600, ret b (movzx eax,al) -> [rsi+8]. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:435 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x091882DE52B6EA54",
@@ -1815,9 +1996,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u64->i32`; evidence: Embedded hash 0x091882DE52B6EA54 at 0x144BF0EBD; unpacks [rax+0x0]:u64 [stack-guard shr,9] -> impl 0x144C10420, ret i32 (cdqe_i32) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:940 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x09AEDBC5D4EFE526",
@@ -1838,9 +2023,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->b`; evidence: Embedded hash 0x09AEDBC5D4EFE526 at 0x144BF538E; 0 args -> impl 0x144C07970, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1012 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x0D4C773BA6E9C6E8",
@@ -1872,9 +2061,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `u32,u64->b (2->1)`; evidence: 2-hop exclusive callee 0x0246FB50 via 0x04C05810 (2hop_fanin=4, sz=271B) shared with AUDIO::_CHANGE_ENTITY_RADIO_STATION \\ Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:298 (commit 1aba18c). x64 ABI `u32,u64->b`; evidence: 2-hop exclusive callee 0x0246FB50 via 0x04C05810 (2hop_fanin=4, sz=271B) shared with AUDIO::_CHANGE_ENTITY_RADIO_STATION \\ Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:132 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x0E476E913B7E5DC2",
@@ -1945,9 +2138,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,u64->i32`; evidence: Embedded hash 0x0EBE4BD680AD8903 at 0x144BF0E06; unpacks [rax+0x0]:16B(h), [rax+0x10]:u64 [stack-guard shr,9] -> impl 0x14591AD50, ret i32 (cdqe_i32) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:939 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x114F718A70422197",
@@ -1974,9 +2171,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h->`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:439 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x11D6D35159CBF789",
@@ -2008,9 +2209,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,u64->i32`; evidence: Embedded hash 0x11D6D35159CBF789 at 0x144BF0C66; unpacks [rax+0x0]:16B(h), [rax+0x10]:u64 [stack-guard shr,9] -> impl 0x144C10510, ret i32 (cdqe_i32) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:937 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x162F83ECA6218A46",
@@ -2042,9 +2247,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,u64->i32`; evidence: Embedded hash 0x162F83ECA6218A46 at 0x144BF0D36; unpacks [rax+0x0]:16B(h), [rax+0x10]:u64 [stack-guard shr,9] -> impl 0x145E90170, ret i32 (cdqe_i32) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:938 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x16DB948F087643BE",
@@ -2065,9 +2274,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->i32`; evidence: PLAYER::_GET_PLAYER_DEATH_TYPE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1441 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x16F651EFEC6190D0",
@@ -2094,9 +2307,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32->b`; evidence: Embedded hash 0x16F651EFEC6190D0 at 0x144BF5813; unpacks [rax+0x0]:u32 -> impl 0x144C077B0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1019 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x18FA57490F9BD54C",
@@ -2186,9 +2403,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->`; evidence: Embedded hash 0x1D7887320A03644B at 0x144BF1949; unpacks [rax+0x0]:i32 -> impl 0x144C0F850, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:951 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x214EBCB20C3E758F",
@@ -2249,9 +2470,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: Resolves station by 32-bit JOAAT hash via 0x009C9040(audRadioAudioEntity, stationHash), converts f32->f64, calls 0x0243D2D0. Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:153 (commit 1aba18c). x64 ABI `i32,f32->b`; evidence: Embedded hash 0x26B0B99597630CA0 at 0x144BF9898; unpacks [rax+0x0]:i32, [rax+0x8]:f32 -> impl 0x144C029F0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1083 (commit 1aba18c). Upstream note: \"Skip forward by 300.0 seconds via AUDIO::SKIP_RADIO_FORWARD() (0x71D163DA92244226) or custom seconds via AUDIO::_SKIP_RADIO_STATION_FORWARD(stationHash, seconds) (0x26B0B99597630CA0).\" Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:146 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x28BB7619BA205458",
@@ -2351,9 +2576,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `i32,i32->i32 (2->1)`; evidence: 2-hop exclusive callee 0x050E54A0 via 0x02AA4630 (2hop_fanin=4, sz=79B) shared with AUDIO::IS_SCRIPTED_CONVERSATION_PLAYING, AUDIO::_IS_ANY_SPEECH_OR_CONVERSATION_PLAYING Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:297 (commit 1aba18c). x64 ABI `i32,i32->i32`; evidence: 2-hop exclusive callee 0x050E54A0 via 0x02AA4630 (2hop_fanin=4, sz=79B) shared with AUDIO::IS_SCRIPTED_CONVERSATION_PLAYING, AUDIO::_IS_ANY_SPEECH_OR_CONVERSATION_PLAYING Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:131 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x2CD66CE71C0564AB",
@@ -2380,9 +2609,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->i32`; evidence: Embedded hash 0x2CD66CE71C0564AB at 0x144BF72A2; unpacks [rax+0x0]:i32 -> impl 0x144C05A00, ret i32 (cdqe_i32) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1043 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x3020D780C1CFFDD7",
@@ -2414,9 +2647,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `h,u64,u64->b (4->1)`; evidence: Binary strings: d1@0x0037E810:\"SVCL_%08X\" Source: VISE/docs/re-deep/discovered-unnamed-natives.md:472 (commit 1aba18c). x64 ABI `h,u64,u64->b`; evidence: Binary strings: d1@0x0037E810:\"SVCL_%08X\" Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:110 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x30378601D0006082",
@@ -2448,9 +2685,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `h,b->b (3->1)`; evidence: 2-hop exclusive callee 0x05CAB660 via 0x01E3C730 (2hop_fanin=2, sz=446B) shared with AUDIO::_QUEUE_LAW_REPORT_INCIDENT_AT_COORDS Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:293 (commit 1aba18c). x64 ABI `h,b->b`; evidence: 2-hop exclusive callee 0x05CAB660 via 0x01E3C730 (2hop_fanin=2, sz=446B) shared with AUDIO::_QUEUE_LAW_REPORT_INCIDENT_AT_COORDS Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:123 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x313C58355FADCAEA",
@@ -2477,9 +2718,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->`; evidence: Embedded hash 0x313C58355FADCAEA at 0x144BF1BA9; unpacks [rax+0x0]:i32 -> impl 0x144C0F5C0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:952 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x3228AB1245B77A2D",
@@ -2500,9 +2745,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->b`; evidence: Embedded hash 0x3228AB1245B77A2D at 0x144BF67EE; 0 args -> impl 0x144C06460, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1027 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x334FA1E99A0A0520",
@@ -2534,9 +2783,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `h,u64->b (3->1)`; evidence: 2-hop exclusive callee 0x0246FB50 via 0x04C05810 (2hop_fanin=4, sz=271B) shared with AUDIO::_CHANGE_ENTITY_RADIO_STATION \\ Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:299 (commit 1aba18c). evidence: 3 cells (0x18B): +0x00 Entity entity (16B handle), +0x10 void* overrideStructPtr Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:189 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x363CA2A4A1B8B6E3",
@@ -2563,9 +2816,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `b->`; evidence: Embedded hash 0x363CA2A4A1B8B6E3 at 0x144BF8C7D; unpacks [rax+0x0]:b -> impl 0x144C03980, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1073 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x363FB0C93D3B5E5D",
@@ -2597,9 +2854,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `i32,u64->i32 (2->1)`; evidence: Exclusive shared callee 0x04C10210 (fan-in=4, sz=99B) shared with AUDIO::_ADD_RADIO_STATION_CALLBACK Source: VISE/docs/re-deep/discovered-unnamed-natives.md:481 (commit 1aba18c). x64 ABI `i32,u64->i32`; evidence: Exclusive shared callee 0x04C10210 (fan-in=4, sz=99B) shared with AUDIO::_ADD_RADIO_STATION_CALLBACK Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:127 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x39C7B1995522E6E6",
@@ -2654,9 +2915,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(*(none)*) -> BOOL`; evidence: Returns dword [activeGtaThread + 0x3A8] == 1. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:303 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x3ABE57D595F9AD3F",
@@ -2693,9 +2958,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `h,f32,b->b (4->1)`; evidence: Cracked JOAAT32: d2@0x0183B510:0x6E24E5B7=\"Radio\" Source: VISE/docs/re-deep/discovered-unnamed-natives.md:476 (commit 1aba18c). evidence: 4 cells (0x20B): +0x00 Entity entity (16B handle), +0x10 f32 volume, +0x18 BOOL flag Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:174 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x3E1B167E817C02B3",
@@ -2771,9 +3040,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,i32,b->`; evidence: Embedded hash 0x3EFE26EE3DC28856 at 0x144BF92CF; unpacks [rax+0x0]:16B(h), [rax+0x10]:i32, [rax+0x18]:b -> impl 0x144C02D50, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1076 (commit 1aba18c). Upstream note: \"Vehicle Radio Note: Radio station index and emitter flags live in the AUDIO:: namespace (0x33D8038EC5429B60, 0x3EFE26EE3DC28856, 0x0045375EEF69681D), audited separately in the ped/audio/world shard.\" Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:21 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x424921CA61574C02",
@@ -2805,9 +3078,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,i32->b`; evidence: Embedded hash 0x424921CA61574C02 at 0x144BF3346; unpacks [rax+0x0]:i32, [rax+0x8]:i32 -> impl 0x144C0C4B0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:969 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x44B99A791D87CAFE",
@@ -2839,9 +3116,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `i32,u64->i32 (2->1)`; evidence: Exclusive shared callee 0x04C10210 (fan-in=4, sz=99B) shared with AUDIO::_ADD_RADIO_STATION_CALLBACK Source: VISE/docs/re-deep/discovered-unnamed-natives.md:480 (commit 1aba18c). x64 ABI `i32,u64->i32`; evidence: Exclusive shared callee 0x04C10210 (fan-in=4, sz=99B) shared with AUDIO::_ADD_RADIO_STATION_CALLBACK Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:126 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x454D276746C6CF29",
@@ -2907,9 +3188,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `h,h,u32->b (5->1)`; evidence: AUDIO::_QUEUE_LAW_REPORT_VEHICLE_ON_STREET Source: VISE/docs/re-deep/discovered-unnamed-natives.md:473 (commit 1aba18c). x64 ABI `h,h,u32->b`; evidence: AUDIO::_QUEUE_LAW_REPORT_VEHICLE_ON_STREET Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:111 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x49243ABE3D72C715",
@@ -2970,9 +3255,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: CONTRADICTS estimate low guess _SET_HORN_AUDIO_TYPE: resolves CPhysical + shares 0x01977810 with _GET_ENTITY_TUNED_RADIO_STATION + calls 0x0183B510 ('Radio') Source: VISE/docs/re-deep/discovered-unnamed-natives.md:53 (commit 1aba18c). VISE signature `h,i32->b (3->1)`; evidence: CONTRADICTS estimate low guess _SET_HORN_AUDIO_TYPE: resolves CPhysical + shares 0x01977810 with _GET_ENTITY_TUNED_RADIO_STATION + calls 0x0183B510 ('Radio') Source: VISE/docs/re-deep/discovered-unnamed-natives.md:477 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x4ADBA08B32C26691",
@@ -3009,9 +3298,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `h,i32,h-> (5->0)`; evidence: Shared .rdata vtable 0x06248880 (fan-in=6) with PED::_REMOVE_MEMBER_FROM_AI_GROUPS Source: VISE/docs/re-deep/discovered-unnamed-natives.md:126 (commit 1aba18c). x64 ABI `h,i32,h->`; evidence: Shared .rdata vtable 0x06248880 (fan-in=6) with PED::_REMOVE_MEMBER_FROM_AI_GROUPS Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:508 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x4AE59B3EDA5FC337",
@@ -3032,9 +3325,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->`; evidence: Embedded hash 0x4AE59B3EDA5FC337 at 0x144BF11DF; 0 args -> impl 0x144C0FEC0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:945 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x4B41572D497CC750",
@@ -3061,9 +3358,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->i32`; evidence: Embedded hash 0x4B41572D497CC750 at 0x144BF1A52; unpacks [rax+0x0]:i32 -> impl 0x144C0F6E0, ret i32 (cdqe) -> [rsi+8]. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:446 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x4FFB01E04EA762C6",
@@ -3148,9 +3449,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `b->b`; evidence: Embedded hash 0x52E7C592801CC7D8 at 0x144BF5507; unpacks [rax+0x0]:b -> impl 0x144C078B0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1016 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x53342055DCF38688",
@@ -3177,9 +3482,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `b->b`; evidence: Embedded hash 0x53342055DCF38688 at 0x144BF48A7; unpacks [rax+0x0]:b -> impl 0x144C07F20, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:993 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x536AF9217F976D97",
@@ -3206,9 +3515,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->`; evidence: Embedded hash 0x536AF9217F976D97 at 0x144BF1D99; unpacks [rax+0x0]:i32 -> impl 0x144C0F430, void. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:449 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x53B5B8096C181FAB",
@@ -3264,9 +3577,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(ped) -> hash: context playing now, 0 when silent. Changes per line on the player and on AI peds, including mission dialogue. [called] 2026-12-07`; evidence: _GET_PLAYING_SPEECH_CONTEXT Source: VISE/docs/re-deep/ambient-speech-1.0.2.1.md:14 (commit 1aba18c). VISE signature `h->u32 (2->1)`; evidence: Exclusive terminal callee 0x051DC3C0 (fan-in=2, sz=895B) shared with AUDIO::PLAY_PED_AMBIENT_SPEECH_NATIVE Source: VISE/docs/re-deep/discovered-unnamed-natives.md:468 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x572591FA22E2583C",
@@ -3293,9 +3610,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->b`; evidence: Embedded hash 0x572591FA22E2583C at 0x144BF7303; unpacks [rax+0x0]:i32 -> impl 0x144C059B0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1044 (commit 1aba18c). x64 ABI `u32->b`; evidence: Embedded hash 0x572591FA22E2583C at 0x144BF7303; unpacks [rax+0x0]:u32 -> impl 0x144C059B0, ret b (movzx eax,al) -> [rsi+8]. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:441 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x5729033625EDA6F2",
@@ -3316,9 +3637,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(*(none)*) -> BOOL`; evidence: Checks g_animSceneScriptBridge (.data:0x0A9ECAE0 via 0x01D7B380), reads g_activeCutsceneId (.data:0x08002EDC via 0x04DA3590), resolves via 0x000050A0, and tests non-zero at 0x04DA3560. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:333 (commit 1aba18c). x64 ABI `->b`; evidence: Embedded hash 0x5729033625EDA6F2 at 0x144BF56FE; 0 args -> impl 0x141D7B350, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1115 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x584C4944E94361AA",
@@ -3350,9 +3675,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,i32->b`; evidence: Embedded hash 0x584C4944E94361AA at 0x144BF32E6; unpacks [rax+0x0]:i32, [rax+0x8]:i32 -> impl 0x144C0C580, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:968 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x5856A33AB305C4EB",
@@ -3384,9 +3713,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `i32,u64-> (2->0)`; evidence: Exclusive shared callee 0x03158F80 (fan-in=2, sz=411B) shared with ANIMSCENE::_IS_ANIM_SCENE_REGISTERED Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.md:285 (commit 1aba18c). x64 ABI `i32,u64->`; evidence: Exclusive shared callee 0x03158F80 (fan-in=2, sz=411B) shared with ANIMSCENE::_IS_ANIM_SCENE_REGISTERED Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:74 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x58F42912BE725C5A",
@@ -3418,9 +3751,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,i32->b`; evidence: PED::_IS_EXECUTING_AI_GROUP_SECTION Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:692 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x5B7B50A4B51DBB0F",
@@ -3481,9 +3818,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32->`; evidence: Embedded hash 0x5BAB380BB336F715 at 0x144BF7C89; unpacks [rax+0x0]:u32 -> impl 0x144C04840, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1055 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x5BCDDC748EB011D2",
@@ -3538,9 +3879,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->`; evidence: Embedded hash 0x5DCA2E8855A8FBAB at 0x144BF129F; 0 args -> impl 0x144C0FEC0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:948 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x621221D12B11A7C3",
@@ -3561,9 +3906,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(*(none)*) -> BOOL`; evidence: Reads byte [[.data:0x0AB5CDF8] + 0x1000] (g_audioRadioMgr->m_bScriptedCarRadioOverrideActive) at 0x0451E3C0. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:351 (commit 1aba18c). x64 ABI `->b`; evidence: Embedded hash 0x621221D12B11A7C3 at 0x144BF683E; 0 args -> impl 0x144C06450, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1028 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x63864FBF4E83982E",
@@ -3595,9 +3944,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,i32->b`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:501 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x677FF584DDFB6EF5",
@@ -3629,9 +3982,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: Populates station metadata struct via 0x02462970 from audRadioAudioEntity->stations[+0x08], count [+0x10]. Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:156 (commit 1aba18c). VISE signature `(int p0, Any p1) -> void`; x64 ABI `i32,u64->`; evidence: Upgrades vi-natives Any slot(s) to concrete x64 types: p1@+0x8: Any -> u64 (mov rdx, qword ptr [rax + 8]). Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:220 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x67CFF02EF5DC43A0",
@@ -3746,9 +4103,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,i32,b->b`; evidence: Embedded hash 0x6AF65AE9540919BE at 0x144BF0989; unpacks [rax+0x0]:16B(h), [rax+0x10]:i32, [rax+0x18]:b -> impl 0x144C107E0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:935 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x6BB578E4FC89D874",
@@ -3775,9 +4136,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `v3->b (2->1)`; evidence: 2-hop exclusive callee 0x01CC4C10 via 0x0246BF40 (2hop_fanin=3, sz=156B) shared with AUDIO::_QUEUE_LAW_REPORT_INCIDENT_AT_COORDS, AUDIO::_QUEUE_LAW_REPORT_WITNESS_AT_COORDS Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:292 (commit 1aba18c). x64 ABI `v3->b`; evidence: 2-hop exclusive callee 0x01CC4C10 via 0x0246BF40 (2hop_fanin=3, sz=156B) shared with AUDIO::_QUEUE_LAW_REPORT_INCIDENT_AT_COORDS, AUDIO::_QUEUE_LAW_REPORT_WITNESS_AT_COORDS Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:122 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x6BB86CE0A5ECA795",
@@ -3804,9 +4169,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 BOOL bCurrentThreadOnly) -> BOOL`; evidence: Queries g_scriptedSpeechMgr (.data:0x0AB739C0) via 0x02AA6D00, passing active scrThreadId when arg0!=0. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:348 (commit 1aba18c). x64 ABI `b->b`; evidence: Embedded hash 0x6BB86CE0A5ECA795 at 0x144BF54A7; unpacks [rax+0x0]:b -> impl 0x144C078E0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1015 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x6D452DECAA3BF48A",
@@ -3926,9 +4295,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: (+0x00 u32 animSceneHash (JOAAT32), +0x08 u64 p1 (flags/playbackList), +0x10 u32 p2, +0x18 BOOL bHoldLastFrame, +0x20 BOOL bLooped) -> u64 managedAnimSceneHandle (8B) Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:334 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x6ECB2086C9366752",
@@ -3949,9 +4322,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->`; evidence: Embedded hash 0x6ECB2086C9366752 at 0x144BF264F; 0 args -> impl 0x144C0E650, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:953 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x6EDC1C472F721353",
@@ -3978,9 +4355,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32->`; evidence: Embedded hash 0x6EDC1C472F721353 at 0x144BF2BA9; unpacks [rax+0x0]:u32 -> impl 0x144C0E150, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:960 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x74C4241B2912BA19",
@@ -4046,9 +4427,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,u64->b`; evidence: Embedded hash 0x752A35F2866CD4A8 at 0x144BF2F67; unpacks [rax+0x0]:16B(h), [rax+0x10]:u64 [stack-guard shr,9] -> impl 0x144C0D940, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:965 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x753E0E179AB2FF0F",
@@ -4171,9 +4556,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->`; evidence: Embedded hash 0x783FA32D64D39358 at 0x144BF121F; 0 args -> impl 0x144C0FEC0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:946 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x79D1FF578D38C62B",
@@ -4286,9 +4675,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->b`; evidence: Embedded hash 0x89839F28C39A7645 at 0x144BF586E; 0 args -> impl 0x144C07790, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1020 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x89AAC13D88289B4E",
@@ -4349,9 +4742,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,i32->i32`; evidence: Embedded hash 0x89D2DB8B713E6164 at 0x144BF1B55; unpacks [rax+0x0]:i32, [rax+0x8]:i32 -> impl 0x144C0F600, ret i32 (cdqe) -> [rsi+8]. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:447 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x8B8397A4EF56FD70",
@@ -4378,9 +4775,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->u32`; evidence: Embedded hash 0x8B8397A4EF56FD70 at 0x144BF7182; unpacks [rax+0x0]:i32 -> impl 0x144C05AA0, ret u32 (zext32_u32) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1041 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x8CA0A2F245D5AFB7",
@@ -4412,9 +4813,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,i32->b`; evidence: Embedded hash 0x8CA0A2F245D5AFB7 at 0x144BF7D36; unpacks [rax+0x0]:i32, [rax+0x8]:i32 -> impl 0x144C047F0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1056 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x8CEF1452C8BFAFA2",
@@ -4495,9 +4900,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Ped p0, Hash p1, Vehicle p2, int p3, int p4, Any p5) -> BOOL`; x64 ABI `h,u32,h,i32,i32,i32->b`; evidence: [any_concrete_type_upgrade] p5@+0x38: Any -> i32/u32 Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:87 (commit 1aba18c). x64 ABI `h,u32,h,i32,i32,i32->b`; evidence: PED::_ADD_STREAMED_VEHICLE_ENTRY_REQUEST_FOR_PED Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:476 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x8EC3AB43B3C128B2",
@@ -4558,9 +4967,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 u32 animSceneNameHash (JOAAT32)) -> BOOL`; evidence: Checks 0x01D7B380 and tail-calls 0x03158F80. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:339 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x9204CFC4E4C4BC4B",
@@ -4587,9 +5000,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `u64->b (1->1)`; evidence: 2-hop exclusive callee 0x01704FA0 via 0x014E4FC0 (2hop_fanin=2, sz=413B) shared with AUDIO::_PUSH_PLAYER_RADIO_OVERRIDE \\ Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:290 (commit 1aba18c). evidence: 1 cell (0x08B): +0x00 void* overrideStructPtr Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:192 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x920E2B0799F57078",
@@ -4616,9 +5033,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->`; evidence: Embedded hash 0x920E2B0799F57078 at 0x144BF9999; unpacks [rax+0x0]:i32 -> impl 0x141985900, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1086 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x9272C400555EBD7D",
@@ -4645,9 +5066,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `h->h (2->2)`; evidence: Exclusive terminal callee 0x05453850 (fan-in=2, sz=142B) shared with PED::_IS_PED_PART_OF_AI_GROUP Source: VISE/docs/re-deep/discovered-unnamed-natives.md:130 (commit 1aba18c). x64 ABI `h->h`; evidence: Exclusive terminal callee 0x05453850 (fan-in=2, sz=142B) shared with PED::_IS_PED_PART_OF_AI_GROUP Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:512 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x94CF96E6CE45C1FD",
@@ -4668,9 +5093,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `->i32 (0->1)`; evidence: Exclusive shared callee 0x04FD4560 (fan-in=4, sz=64B) shared with AUDIO::_GET_PLAYER_RADIO_STATION_HAS_STARTED, AUDIO::IS_RADIO_RETUNING Source: VISE/docs/re-deep/discovered-unnamed-natives.md:466 (commit 1aba18c). evidence: Returns RadioGenre lowercase JOAAT32 hash from 0x0245C070; defaults to 0x52286504 (Radio_Genre_Unspecified) when no active station. Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:159 (commit 1aba18c). Upstream note: \"Returned directly by AUDIO::GET_PLAYER_RADIO_STATION_GENRE (0x94CF96E6CE45C1FD) and AUDIO::_GET_ENTITY_RADIO_GENRE (0x4566140E698983A5).\" Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:196 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x9A1EC039FD93F37D",
@@ -4736,9 +5165,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 u32 modeHash) -> void`; evidence: Resolves audio slot in g_audioNorthController (.data:0x0AAEC160) via 0x01977150/0x01977120 and calls 0x04865370 -> 0x0246CAA0. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:346 (commit 1aba18c). x64 ABI `i32->`; evidence: Embedded hash 0x9AAB62BB8D2F5ADE at 0x144BF9369; unpacks [rax+0x0]:i32 -> impl 0x144C02CF0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1078 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x9D27516D9F8BE4F7",
@@ -4765,9 +5198,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `u64->b (1->1)`; evidence: Exclusive shared callee 0x00643DB0 (fan-in=3, sz=78B) shared with AUDIO::_TURN_PLAYER_RADIO_OFF, AUDIO::_TURN_PLAYER_RADIO_ON Source: VISE/docs/re-deep/discovered-unnamed-natives.md:470 (commit 1aba18c). evidence: Pushes a player radio override struct (replaces mobile/scripted radio override patterns). Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:191 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x9E922CE01563A2C8",
@@ -4788,9 +5225,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `->h (0->2)`; evidence: Shared .rdata vtable 0x066FE0D0 (fan-in=4) with OBJECT::CREATE_PICKUP, OBJECT::CREATE_PICKUP_ROTATE Source: VISE/docs/re-deep/discovered-unnamed-natives.md:128 (commit 1aba18c). x64 ABI `->h`; evidence: Shared .rdata vtable 0x066FE0D0 (fan-in=4) with OBJECT::CREATE_PICKUP, OBJECT::CREATE_PICKUP_ROTATE Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:510 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xA029C510F280295A",
@@ -4827,9 +5268,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,i32,b->`; evidence: Embedded hash 0xA029C510F280295A at 0x144BF9944; unpacks [rax+0x0]:i32, [rax+0x8]:i32, [rax+0x10]:b -> impl 0x144C02970, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1085 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xA284EF8E7B88B751",
@@ -4856,9 +5301,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `b->b`; evidence: Embedded hash 0xA284EF8E7B88B751 at 0x144BF5447; unpacks [rax+0x0]:b -> impl 0x144C07910, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1014 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xA620727E5E485B16",
@@ -4885,9 +5334,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32->`; evidence: Embedded hash 0xA620727E5E485B16 at 0x144BF93B9; unpacks [rax+0x0]:u32 -> impl 0x144C02CE0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:461 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xA8423A60990371F0",
@@ -4914,9 +5367,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `i32-> (1->0)`; evidence: 2-hop exclusive callee 0x04E665B0 via 0x00A7DF00 (2hop_fanin=2, sz=1288B) shared with AUDIO::_PLAY_VEHICLE_AUDIO_EVENT Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:286 (commit 1aba18c). x64 ABI `i32->`; evidence: 2-hop exclusive callee 0x04E665B0 via 0x00A7DF00 (2hop_fanin=2, sz=1288B) shared with AUDIO::_PLAY_VEHICLE_AUDIO_EVENT Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:116 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xAC83B9026F5A7956",
@@ -5006,9 +5463,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 u32 contextHash (JOAAT32)) -> void`; evidence: Tail-calls 0x02F59860(g_bgScriptMgr [.data:0x0AAE3B18], contextHash). Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:304 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xB48309D0B2155BB0",
@@ -5050,9 +5511,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32,u32,b,b->`; evidence: Embedded hash 0xB48309D0B2155BB0 at 0x144BF0F1C; unpacks [rax+0x0]:u32, [rax+0x8]:u32, [rax+0x10]:b, [rax+0x18]:b -> impl 0x144C10370, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:941 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xBB4785FF35F169D8",
@@ -5094,9 +5559,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `h,u32,b,b->b (5->1)`; evidence: Cracked JOAAT32: d2@0x0183B510:0x6E24E5B7=\"Radio\" Source: VISE/docs/re-deep/discovered-unnamed-natives.md:458 (commit 1aba18c). evidence: Replaces GTA V SET_VEH_RADIO_STATION. Resolves CPhysical (0x00350170), looks up RadioStationSettings (GameObjects type 0x36 via 0x04E7E0F0), tunes either Radio emitter (0x01977810) or vehicle audio ... Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:161 (commit 1aba18c). Upstream note: \"All radio natives take/return 32-bit lowercase JOAAT hashes (u32) and operate on audRadioAudioEntity (0x0AB5CDF8) or entity radio emitters (AUDIO::_CHANGE_ENTITY_RADIO_STATION 0xBB4785FF35F169D8, AUDIO::_GET_PLAYER_RADIO_STATION_HASH 0x0329D4DB2FC4C2D5).\" Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:17 (commit 1aba18c). Upstream note: \"Tune any vehicle/entity with AUDIO::_CHANGE_ENTITY_RADIO_STATION(entity, stationHash, true, false) (0xBB4785FF35F169D8).\" Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:145 (commit 1aba18c). Upstream note: \"Live radio station hash status (0x0329D4DB2FC4C2D5), Skip Radio Forward (+5 min) (0x71D163DA92244226), Turn Vehicle Radio Off (0xBB4785FF35F169D8 with 0x077E9145), and runtime unlocked station cycling.\" Source: VISE/docs/releases/v0.2.0.md:27 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xBB80969118514B90",
@@ -5128,9 +5597,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `h,b-> (3->0)`; evidence: Shared .rdata vtable 0x06248880 (fan-in=6) with PED::_REMOVE_MEMBER_FROM_AI_GROUPS Source: VISE/docs/re-deep/discovered-unnamed-natives.md:127 (commit 1aba18c). x64 ABI `h,b->`; evidence: Shared .rdata vtable 0x06248880 (fan-in=6) with PED::_REMOVE_MEMBER_FROM_AI_GROUPS Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:509 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xBC148C5D06C16D55",
@@ -5167,9 +5640,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32,u32,i32->`; evidence: Embedded hash 0xBC148C5D06C16D55 at 0x144BF07C0; unpacks [rax+0x0]:u32, [rax+0x8]:u32, [rax+0x10]:i32 -> impl 0x144C10C10, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:933 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xBD6EFF58FEBCBE8E",
@@ -5201,9 +5678,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `h,i32-> (3->0)`; evidence: 2-hop exclusive callee 0x01A97BF0 via 0x01A978C0 (2hop_fanin=2, sz=1015B) shared with PED::_EMPTY_AI_GROUP \\ Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:120 (commit 1aba18c). x64 ABI `h,i32->`; evidence: 2-hop exclusive callee 0x01A97BF0 via 0x01A978C0 (2hop_fanin=2, sz=1015B) shared with PED::_EMPTY_AI_GROUP \\ Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:528 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xBE5C23272279A9D1",
@@ -5259,9 +5740,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 u32 contextHash (JOAAT32)) -> void`; evidence: Tail-calls 0x02F5AA30(g_bgScriptMgr [.data:0x0AAE3B18], contextHash). Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:305 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xBEFA10375C914966",
@@ -5288,9 +5773,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `h->b (2->1)`; evidence: Cracked JOAAT32: d2@0x0183B510:0x6E24E5B7=\"Radio\" Source: VISE/docs/re-deep/discovered-unnamed-natives.md:459 (commit 1aba18c). x64 ABI `h->b`; evidence: Cracked JOAAT32: d2@0x0183B510:0x6E24E5B7=\"Radio\" Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:97 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xBF04DDD5E14CFA08",
@@ -5390,9 +5879,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 u32 contextHash (JOAAT32)) -> BOOL`; evidence: MISNAMED UPSTREAM: Calls 0x02F5AB40 on g_bgScriptMgr (.data:0x0AAE3B18 — identical singleton to SCRIPT::BG_*), scanning [mgr+0x38 + i*8]->+0x18 == contextHash across [mgr+0x138] active BG script contexts! Effectively SCRIPT::BG_IS_CONTEXT_HASH_ACTIVE. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:345 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xC4758A2FB7A7EB71",
@@ -5477,9 +5970,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: +0x00 Veh(16B), +0x10 u32 archHash32, +0x18 i32 seat(-1=drv), +0x20/+0x28/+0x30 BOOLs, +0x38 u64 cb, +0x40 i32 resId(0) Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:116 (commit 1aba18c). VISE signature `(Vehicle p0, int p1, int p2, BOOL p3, BOOL p4, BOOL p5, Any p6, int p7) -> Any`; x64 ABI `h,i32,i32,b,b,b,u64,i32->u64`; evidence: [any_concrete_type_upgrade] p6@+0x38: Any -> u64; return: Any -> u64 (u64 (raw 64-bit mov [ret], rax)) Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:95 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xC76DC72F6AB0DF3F",
@@ -5647,9 +6144,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(int item_interaction, int flag) -> BOOL (rage.tools exe-ghidra-consensus-3)`; x64 ABI `i32,u64->b`; evidence: param_width_64bit_mismatch: p1 (int flag @ +0x8) is loaded as full 64-bit qword (u64 pointer/64-bit hash/ID), not 32-bit int. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:133 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xD248BA70D9C37382",
@@ -5676,9 +6177,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->`; evidence: Embedded hash 0xD248BA70D9C37382 at 0x144BF1479; unpacks [rax+0x0]:i32 -> impl 0x1458C4430, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:949 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xD3DCFAF693C353C9",
@@ -5710,9 +6215,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u64,u32->`; evidence: Embedded hash 0xD3DCFAF693C353C9 at 0x144BF7BE5; unpacks [rax+0x0]:u64, [rax+0x8]:u32 -> impl 0x144C04860, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1054 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xD7E6EB2F7F2ABEB3",
@@ -5744,9 +6253,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,b->`; evidence: PED::_ENABLE_PED_COMBAT_STANCE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:564 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xD98399CEB2DD4D4B",
@@ -5822,9 +6335,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `h,v3,u32,i32->b (6->1)`; evidence: Binary strings: d2@0x02465850:\"disturbance\", d2@0x02465850:\"a disturbance\" Source: VISE/docs/re-deep/discovered-unnamed-natives.md:471 (commit 1aba18c). x64 ABI `h,v3,u32,i32->b`; evidence: Binary strings: d2@0x02465850:\"disturbance\", d2@0x02465850:\"a disturbance\" Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:109 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xDD2C81B69A33AB27",
@@ -5909,9 +6426,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->i32`; evidence: Embedded hash 0xE70B727DD6A7A614 at 0x144BF2D02; unpacks [rax+0x0]:i32 -> impl 0x144C0E010, ret i32 (cdqe_i32) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:961 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xE7DBA8155338C1E0",
@@ -5932,9 +6453,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->`; evidence: Embedded hash 0xE7DBA8155338C1E0 at 0x144BF125F; 0 args -> impl 0x144C0FEC0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:947 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xE97A422A2EF46064",
@@ -5966,9 +6491,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `u32,h->b (3->1)`; evidence: 2-hop exclusive callee 0x05B3BA70 via 0x05B3B830 (2hop_fanin=3, sz=119B) shared with AUDIO::_QUEUE_LAW_REPORT_SUSPECT_VEHICLE Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:291 (commit 1aba18c). x64 ABI `u32,h->b`; evidence: 2-hop exclusive callee 0x05B3BA70 via 0x05B3B830 (2hop_fanin=3, sz=119B) shared with AUDIO::_QUEUE_LAW_REPORT_SUSPECT_VEHICLE Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:121 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xE986E78B94B9F40F",
@@ -5995,9 +6524,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h->b`; evidence: PED::_DOES_PED_HAVE_COMBAT_STANCE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:558 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xEA1371159A8FA03D",
@@ -6097,9 +6630,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `u64,b-> (2->0)`; evidence: Shared .rdata vtable 0x06248880 (fan-in=6) with PED::_REMOVE_MEMBER_FROM_AI_GROUPS Source: VISE/docs/re-deep/discovered-unnamed-natives.md:129 (commit 1aba18c). x64 ABI `u64,b->`; evidence: Shared .rdata vtable 0x06248880 (fan-in=6) with PED::_REMOVE_MEMBER_FROM_AI_GROUPS Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:511 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xEBD41FA0EF27A74F",
@@ -6209,9 +6746,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,u64,i32->`; evidence: PED::_ADD_ITEM_TO_AI_GROUP_SECTION Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:468 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xECE8CF69D3B02227",
@@ -6310,9 +6851,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `i32,i32,i32-> (3->0)`; evidence: Exclusive terminal callee 0x048633E0 (fan-in=2, sz=238B) shared with AUDIO::_AUDIO_SOUND_SET_SOUND_SET_VARIABLE_FLOAT Source: VISE/docs/re-deep/discovered-unnamed-natives.md:457 (commit 1aba18c). x64 ABI `i32,i32,i32->`; evidence: Exclusive terminal callee 0x048633E0 (fan-in=2, sz=238B) shared with AUDIO::_AUDIO_SOUND_SET_SOUND_SET_VARIABLE_FLOAT Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:95 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xEE566962A01B2640",
@@ -6339,9 +6884,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 u32 animSceneHash (JOAAT32)) -> BOOL`; evidence: Checks [g_animSceneMgr+0x0C] < [g_animSceneMgr+0x28] (.data:0x0A9ECAC8) and tail-jumps to 0x031473E0. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:335 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xEF0DACEE0FEC2E10",
@@ -6378,9 +6927,12 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Upstream note: \"Traced with arguments: 0xEF0DACEE0FEC2E10(slot, 0x81DBF0B9, amount) was called with 450, 300, 300, 110, 15, 15; 450 + 300 + 110 + 15 = 875 = the payout.\" Source: Kerosene/research/cash/NOTES.md:33-40 (commit 3b33474).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence"
+      ]
     },
     {
       "hash": "0xEF18DF7F60B7E66F",
@@ -6441,9 +6993,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `u64,b->b (2->1)`; evidence: Exclusive shared callee 0x00E81040 (fan-in=2, sz=91B) shared with AUDIO::_PLAY_SOUND_FROM_SCRIPTED_PED_AMBIENT_SPEECH Source: VISE/docs/re-deep/discovered-unnamed-natives.md:460 (commit 1aba18c). x64 ABI `u64,b->b`; evidence: Exclusive shared callee 0x00E81040 (fan-in=2, sz=91B) shared with AUDIO::_PLAY_SOUND_FROM_SCRIPTED_PED_AMBIENT_SPEECH Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:98 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xF03D6B0B7AB5351B",
@@ -6480,9 +7036,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `u32,u32,u64-> (3->0)`; evidence: Binary strings: d0@0x04C109D0:\"Rage.fwLocalisedStringScript\" Source: VISE/docs/re-deep/discovered-unnamed-natives.md:455 (commit 1aba18c). x64 ABI `u32,u32,u64->`; evidence: Binary strings: d0@0x04C109D0:\"Rage.fwLocalisedStringScript\" Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:93 (commit 1aba18c). Upstream note: \".\\scripts\\vise-manage.ps1 lookup GET_PLAYER_PED --kind native .\\scripts\\vise-manage.ps1 lookup 0xF03D6B0B7AB5351B --kind native\" Source: VISE/docs/installer-cli.md:185-186 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xF1FD815062F68265",
@@ -6514,9 +7074,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `u32,u32->b (2->1)`; evidence: 2-hop exclusive callee 0x001CBA40 via 0x02461D10 (2hop_fanin=3, sz=102B) shared with AUDIO::LOCK_RADIO_STATION_TRACK_LIST, AUDIO::UNLOCK_RADIO_STATION_TRACK_LIST Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:289 (commit 1aba18c). x64 ABI `u32,u32->b`; evidence: 2-hop exclusive callee 0x001CBA40 via 0x02461D10 (2hop_fanin=3, sz=102B) shared with AUDIO::LOCK_RADIO_STATION_TRACK_LIST, AUDIO::UNLOCK_RADIO_STATION_TRACK_LIST Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:119 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xF3129B08E12A6992",
@@ -6543,9 +7107,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->`; evidence: Embedded hash 0xF3129B08E12A6992 at 0x144BF1779; unpacks [rax+0x0]:i32 -> impl 0x145870F70, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:950 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xF5FA75CD1DB37E7D",
@@ -6582,9 +7150,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `i32,i32,b->b (3->1)`; evidence: 2-hop exclusive callee 0x04870930 via 0x0246FB50 (2hop_fanin=2, sz=436B) shared with AUDIO::_CHANGE_ENTITY_RADIO_STATION \\ Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:287 (commit 1aba18c). evidence: Tunes a static/ambient world radio emitter by hash to a RadioStationSettings (type 0x36) hash. Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:162 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xF625BBF071B1E61D",
@@ -6626,9 +7198,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `h,v3,u32,i32->b (6->1)`; evidence: Binary strings: d2@0x02465850:\"disturbance\", d2@0x02465850:\"a disturbance\" Source: VISE/docs/re-deep/discovered-unnamed-natives.md:474 (commit 1aba18c). x64 ABI `h,v3,u32,i32->b`; evidence: Binary strings: d2@0x02465850:\"disturbance\", d2@0x02465850:\"a disturbance\" Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:112 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xF705EC66ECA84EBE",
@@ -6738,9 +7314,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `h,i32,u64,i32,i32,i32-> (7->0)`; evidence: 2-hop exclusive callee 0x01A97A70 via 0x01DB2AE0 (2hop_fanin=4, sz=175B) shared with TASK::_GET_PED_FLAG_FOR_ITEM_INTERACTION Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:210 (commit 1aba18c). x64 ABI `h,i32,u64,i32,i32,i32->`; evidence: 2-hop exclusive callee 0x01A97A70 via 0x01DB2AE0 (2hop_fanin=4, sz=175B) shared with TASK::_GET_PED_FLAG_FOR_ITEM_INTERACTION Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:809 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xF9B42C6F01A39E88",
@@ -6767,9 +7347,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 BOOL bCurrentThreadOnly) -> BOOL`; evidence: Queries g_scriptedSpeechMgr (.data:0x0AB739C0) via 0x02AA6C70, passing active scrThreadId when arg0!=0. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:347 (commit 1aba18c). x64 ABI `b->b`; evidence: Embedded hash 0xF9B42C6F01A39E88 at 0x144BF53E7; unpacks [rax+0x0]:b -> impl 0x144C07940, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1013 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xFBC5DA887D632DD1",
@@ -6796,9 +7380,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 u32 bgScriptNameHash (JOAAT32)) -> i32 bgScriptId`; evidence: Tail-calls 0x02F5AAC0(g_bgScriptMgr [.data:0x0AAE3B18], hash). Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:302 (commit 1aba18c). x64 ABI `u32->i32`; evidence: Embedded hash 0xFBC5DA887D632DD1 at 0x144BF24E2; unpacks [rax+0x0]:u32 -> impl 0x144C0E6E0, ret i32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:848 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xFCBF9A1833FF0D29",
@@ -6835,9 +7423,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `h,u32,b->b (4->1)`; evidence: Cracked JOAAT32: d2@0x0183B510:0x6E24E5B7=\"Radio\" Source: VISE/docs/re-deep/discovered-unnamed-natives.md:456 (commit 1aba18c). x64 ABI `h,u32,b->b`; evidence: Cracked JOAAT32: d2@0x0183B510:0x6E24E5B7=\"Radio\" Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:94 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xFD2745E884486216",
@@ -6869,9 +7461,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: 2 cells (0x10B): +0x00 u32 stationHash (JOAAT32), +0x08 BOOL musicOnly Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:181 (commit 1aba18c). x64 ABI `i32,b->`; evidence: Embedded hash 0xFD2745E884486216 at 0x144BF9320; unpacks [rax+0x0]:i32, [rax+0x8]:b -> impl 0x144C02D20, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1077 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xFDA0BC869A81E87B",
@@ -6903,9 +7499,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `u32,u64->i32 (2->1)`; evidence: Exclusive shared callee 0x04C10210 (fan-in=4, sz=99B) shared with AUDIO::_ADD_RADIO_STATION_CALLBACK Source: VISE/docs/re-deep/discovered-unnamed-natives.md:482 (commit 1aba18c). x64 ABI `u32,u64->i32`; evidence: Exclusive shared callee 0x04C10210 (fan-in=4, sz=99B) shared with AUDIO::_ADD_RADIO_STATION_CALLBACK Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:128 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xCADBD4B810AEDBD1",
@@ -6932,9 +7532,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->`; evidence: Embedded hash 0xCADBD4B810AEDBD1 at 0x144BF2979; unpacks [rax+0x0]:i32 -> impl 0x144C0E300, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:958 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x9C643B9A8D1B2E3B",
@@ -6966,9 +7570,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,u64->u32`; evidence: Embedded hash 0x9C643B9A8D1B2E3B at 0x144BF3476; unpacks [rax+0x0]:16B(h), [rax+0x10]:u64 [stack-guard shr,9] -> impl 0x144C0C480, ret u32 (zext32_u32) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:971 (commit 1aba18c). Upstream note: \"A hand-written ambient-speech creation native (_CREATE_NEW_SCRIPTED_PED_AMBIENT_SPEECH, RVA 0x04C0C480) shares the request layout by disassembly only; not called.\" Source: VISE/docs/re-deep/ambient-speech-1.0.2.1.md:97 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x897996699400483D",
@@ -6995,9 +7603,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: (ped) -> hash: last context said. The game stores a mixed form of the id; the native returns the whole context hash, so it equals what the play native takes. [called] 2026-12-07 Source: VISE/docs/re-deep/ambient-speech-1.0.2.1.md:15 (commit 1aba18c). x64 ABI `h->u32`; evidence: Embedded hash 0x897996699400483D at 0x144BF4506; unpacks [rax+0x0]:16B(h) via CPed*(0x14526E340) -> impl 0x145E8FF40, ret u32 (zext32_u32) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:987 (commit 1aba18c). Upstream note: \"Poll _GET_PLAYING_SPEECH_CONTEXT (context while speaking, 0 otherwise) and _GET_LAST_PLAYED_SPEECH_FOR_PED (last context).\" Source: VISE/docs/re-deep/ambient-speech-1.0.2.1.md:89 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x0FE6A1905D353621",
@@ -7024,9 +7636,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `b->b`; evidence: Embedded hash 0x0FE6A1905D353621 at 0x144BF5567; unpacks [rax+0x0]:b -> impl 0x1421467E0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1017 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xEE263907AB4E780E",
@@ -7058,9 +7674,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,b->b`; evidence: Embedded hash 0xEE263907AB4E780E at 0x144BF5E81; unpacks [rax+0x0]:16B(h), [rax+0x10]:b via CPed*(0x14526E340) -> impl 0x142146610, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1023 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x282AFA82276AFB26",
@@ -7087,9 +7707,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->b`; evidence: Embedded hash 0x282AFA82276AFB26 at 0x144BF6893; unpacks [rax+0x0]:i32 -> impl 0x144C06420, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1029 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xF5F5E1980FE3A8F1",
@@ -7116,9 +7740,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->b`; evidence: Embedded hash 0xF5F5E1980FE3A8F1 at 0x144BF69B3; unpacks [rax+0x0]:i32 -> impl 0x144C06360, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1032 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xC38393964E7013EC",
@@ -7145,9 +7773,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->i32`; evidence: Embedded hash 0xC38393964E7013EC at 0x144BF71E2; unpacks [rax+0x0]:i32 -> impl 0x144C05A90, ret i32 (cdqe_i32) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1042 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x7439640C669C97E5",
@@ -7223,9 +7855,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `b,b,b->`; evidence: Embedded hash 0x4877AC4CC9AA6EB7 at 0x144BF06BC; unpacks [rax+0x0]:b, [rax+0x8]:b, [rax+0x10]:b -> impl 0x144C10CA0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:931 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x4B2BD70BFA29E6A0",
@@ -7252,9 +7888,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32->b`; evidence: Embedded hash 0x4B2BD70BFA29E6A0 at 0x144BFA2F3; unpacks [rax+0x0]:u32 -> impl 0x144BFB840, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1091 (commit 1aba18c). x64 ABI `u32->b`; evidence: Embedded hash 0x4B2BD70BFA29E6A0 at 0x144BFA2F3; unpacks [rax+0x0]:u32 -> impl 0x144BFB840, ret b (movzx eax,al) -> [rsi+8]. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:443 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     }
   ]
 }

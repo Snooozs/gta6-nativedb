@@ -105,6 +105,7 @@ def compute_stats(builds: dict, namespaces: list[dict]) -> dict:
     total = 0
     conf_total: Counter[str] = Counter()
     documented_total = 0
+    with_evidence_total = 0
     ns_stats = []
 
     for ns_doc in namespaces:
@@ -114,9 +115,11 @@ def compute_stats(builds: dict, namespaces: list[dict]) -> dict:
         verified = sum(v for k, v in c.items() if k.startswith("verified-"))
         named = len(entries) - c["unnamed"]
         documented = sum(1 for e in entries if e["description"].strip())
+        with_evidence = sum(1 for e in entries if "Source:" in e["notes"])
 
         total += len(entries)
         documented_total += documented
+        with_evidence_total += with_evidence
         conf_total.update(c)
 
         ns_stats.append(
@@ -130,6 +133,7 @@ def compute_stats(builds: dict, namespaces: list[dict]) -> dict:
                 "guide": c["guide"] + c["guide-order-conflict"],
                 "unnamed": c["unnamed"],
                 "documented": documented,
+                "with_evidence": with_evidence,
             }
         )
 
@@ -142,6 +146,7 @@ def compute_stats(builds: dict, namespaces: list[dict]) -> dict:
         "verified": verified_total,
         "named": total - conf_total["unnamed"],
         "documented": documented_total,
+        "with_evidence": with_evidence_total,
         "confidence": dict(sorted(conf_total.items())),
         "namespaces": ns_stats,
     }
@@ -251,18 +256,19 @@ def write_namespaces_md(stats: dict, out_path: Path) -> None:
         f"- **Named:** `{stats['named']:,}` ({stats['named'] / stats['total'] * 100:.1f}%)",
         f"- **Verified in-game:** `{stats['verified']:,}`",
         f"- **With full description:** `{stats['documented']:,}`",
+        f"- **With cited evidence notes:** `{stats['with_evidence']:,}` ({stats['with_evidence'] / stats['total'] * 100:.1f}%)",
         "",
         "> Generated automatically by `python scripts/build.py`. Do not edit by hand.",
         "",
-        "| Namespace | Total | Verified | Corroborated | Inferred | Guide | Unnamed | Documented |",
-        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+        "| Namespace | Total | Verified | Corroborated | Inferred | Guide | Unnamed | Documented | With evidence |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for row in sorted(stats["namespaces"], key=lambda r: (-r["total"], r["namespace"])):
         ns = row["namespace"]
         lines.append(
             f"| [`{ns}`](../data/natives/{ns}.json) | {row['total']} | {row['verified']} | "
             f"{row['corroborated']} | {row['inferred']} | {row['guide']} | "
-            f"{row['unnamed']} | {row['documented']} |"
+            f"{row['unnamed']} | {row['documented']} | {row['with_evidence']} |"
         )
     lines.append("")
     out_path.write_text("\n".join(lines), encoding="utf-8")
@@ -286,6 +292,7 @@ def main() -> int:
             "verified": stats["verified"],
             "named": stats["named"],
             "documented": stats["documented"],
+            "with_evidence": stats["with_evidence"],
             "confidence": stats["confidence"],
         },
         "namespaces": [ns_doc["namespace"] for ns_doc in namespaces],

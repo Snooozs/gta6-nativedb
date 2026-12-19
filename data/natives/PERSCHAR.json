@@ -29,9 +29,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `Live -> Config (*(u32*)(*(void)(pc+0x50)))`; evidence: PERSCHAR::_GET_PERSCHAR_INFO_HASH Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:122 (commit 1aba18c). x64 ABI `h->i32`; evidence: _GET_PERSCHAR_INFO_HASH Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1034 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "perschar",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xCFF4391AEED220A9",
@@ -58,9 +62,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `u32->h (1->2)`; evidence: Exclusive shared callee 0x00BEA090 (fan-in=4, sz=93B) shared with PERSCHAR::_DELETE_PERSCHAR Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.md:139 (commit 1aba18c). evidence: PERSCHAR::_QUERY_PERSCHAR_INDEX_FROM_HASH Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:119 (commit 1aba18c). Upstream note: \"constexpr uint64_t kGetPlayerCharHash = 0x6BB683FC651CCE47ULL; constexpr uint64_t kGetPartnerCharHash = 0xD619914E19AA62DDULL; constexpr uint64_t kGetPartnerPed = 0xDA47D31E9BE29968ULL; constexpr uint64_t kQueryPersCharFromHash = 0xCFF4391AEED220A9ULL; constexpr uint64_t kGetPersCharPedIndex = 0x9351E011CE38F58EULL; constexpr uint64_t kIsPersCharEntityReady =...\" Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:154-161 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "perschar",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x9A7C26AEB0891C98",
@@ -87,9 +95,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: Live (spawns/gets instance; requires active scrThread) Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:118 (commit 1aba18c). x64 ABI `u32->h`; evidence: _CREATE_PERSISTENT_CHARACTER Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1013 (commit 1aba18c). Upstream note: \"0x0451BCD0 calls 0x058F67F0(&outGuid, persCharHash) (_CREATE_PERSISTENT_CHARACTER, requires active scrThread state != 7), fires event 0x1E3 (0x05CC9AC0), then calls 0x0192D3C0 (requires gs:[0x58]->[0]+0x1478).\" Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:87 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "perschar",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xB2A0083F03883A4B",
@@ -116,9 +128,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h->`; evidence: rage.tools listing-guess Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1015 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "perschar",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x093C2D7884DFB077",
@@ -145,9 +161,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h->`; evidence: rage.tools exe-ghidra-medium Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1024 (commit 1aba18c). Call site: \"_FORCE_DESPAWN_PERSCHAR\" Source: Kerosene/src/game.cpp:528 (commit 3b33474).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "perschar",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x88668B8DF3523C56",
@@ -174,9 +194,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: Live (forces spawn of PersChar ped) Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:128 (commit 1aba18c). x64 ABI `h->h`; evidence: rage.tools listing-guess Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1025 (commit 1aba18c). Upstream note: \"Every change ran game::rebuildStoryCharacter (despawn + _FORCE_SPAWN_PERSCHAR), and the game spawns a story character where it keeps them.\" Source: Kerosene/research/wardrobe/NOTES.md:71-73 (commit 3b33474).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "perschar",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xC2AFEF69CD5E1C47",
@@ -203,9 +227,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `Live (CPedECS_C30 0x04E23C00 -> 0x052EFD90)`; evidence: PERSCHAR::_GET_PERSCHAR_INDEX_FROM_PED_INDEX Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:120 (commit 1aba18c). x64 ABI `h->h`; evidence: _GET_PERSCHAR_INDEX_FROM_PED_INDEX Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1033 (commit 1aba18c). Upstream note: \"Lucia Wardrobe, Strip-Slot & Object Spawner Hardening: Fixed Lucia protagonist wardrobe detection (PERSCHAR::_GET_PERSCHAR_INDEX_FROM_PED_INDEX -> _GET_PERSCHAR_INFO_HASH), auto-refreshed wardrobe state on protagonist switches, cleared conflicting full-body outfits and story outfit overrides (PERSCHAR_SET_OUTFIT / SET_PRESET_OUTFIT_FOR_PED), wired Strip-Slot to 1.0.2.1...\" Source: VISE/docs/releases/v0.3.1.md:45 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "perschar",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x39FE8C2E5FF208F9",
@@ -232,9 +260,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: PERSCHAR::_GET_PERSCHAR_MODEL_NAME Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:123 (commit 1aba18c). VISE signature `(Hash p0) -> Hash`; x64 ABI `u32->u64`; evidence: return (Hash): vi-natives declares 32-bit Hash, x64 stores full raw 64-bit rax (mov qword ptr [rcx], rax). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:172 (commit 1aba18c). Upstream note: \"Pick a live, already-registered 64-bit MM3-64 ped model hash from CModelInfo ((info[0x99] & 7) == 6, see player-swap-and-mods-1.0.2.1.md §3.2) — or query the partner's model via PERSCHAR::_GET_PERSCHAR_MODEL_NAME (0x39FE8C2E5FF208F9).\" Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:233-234 (commit 1aba18c). Upstream note: \"Pro tip for live console verification: Calling PERSCHAR::_GET_PERSCHAR_MODEL_NAME(0x072B3FF4) (Jason) and PERSCHAR::_GET_PERSCHAR_MODEL_NAME(0xD058819F) (Lucia) returns the exact 64-bit CBaseModelInfo::m_modelHash for each protagonist (expected to confirm which of 0x6B13B6B43F959856 / 0xFBF1DAE41545B75D maps to Jason vs.\" Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:508 (commit 1aba18c). Upstream note: \"64-bit Model Hash Returns (2 natives): PERSCHAR::_GET_PERSCHAR_MODEL_NAME (0x39FE8C2E5FF208F9) and VEHICLE::_GET_BOXCAR_MODEL_FROM_TRAIN_CONFIG (0x60660F2A720A095E) return full 64-bit MurmurHash3_x64_128 model hashes via raw mov qword ptr [rcx], rax (vi-natives lists 32-bit Hash).\" Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:89 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "perschar",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x8213FCAC2369AA2B",
@@ -261,9 +293,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32->i32`; evidence: _GET_PERSCHAR_OUTFIT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1039 (commit 1aba18c). Upstream note: \"_SET_PERSCHAR_OUTFIT 0x12E2F421D207632D (character hash, outfit hash) and its getter 0x8213FCAC2369AA2B.\" Source: Kerosene/research/wardrobe/NOTES.md:11-13 (commit 3b33474).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "perschar",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x9351E011CE38F58E",
@@ -290,9 +326,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `Live (persChar+0x38 -> 0x04FDEC90)`; evidence: PERSCHAR::_GET_PERSCHAR_PED_INDEX Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:121 (commit 1aba18c). x64 ABI `h->h`; evidence: rage.tools listing-guess Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1040 (commit 1aba18c). Upstream note: \"constexpr uint64_t kGetPartnerCharHash = 0xD619914E19AA62DDULL; constexpr uint64_t kGetPartnerPed = 0xDA47D31E9BE29968ULL; constexpr uint64_t kQueryPersCharFromHash = 0xCFF4391AEED220A9ULL; constexpr uint64_t kGetPersCharPedIndex = 0x9351E011CE38F58EULL; constexpr uint64_t kIsPersCharEntityReady = 0xCD0642905E055F22ULL; constexpr uint64_t kChangePlayerToPed =...\" Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:155-161 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "perschar",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x59F8BD2814674C73",
@@ -319,9 +359,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h->b`; evidence: _IS_PERSISTENT_CHARACTER_DEAD Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1058 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "perschar",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x6ECCAA0C7FF20C03",
@@ -348,9 +392,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: PERSCHAR::_IS_PERSISTENT_CHARACTER_VALID Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:126 (commit 1aba18c). x64 ABI `h->b`; evidence: _IS_PERSISTENT_CHARACTER_VALID Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1062 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "perschar",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x6D32BF9374BBD8C5",
@@ -377,9 +425,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32->`; evidence: _RESET_PERSCHAR_SCHEDULE Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1080 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "perschar",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x8023FCE99CE32D28",
@@ -406,9 +458,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h->`; evidence: _RETASK_PERSISTENT_CHARACTER Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1084 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "perschar",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x687EADEAB6573D32",
@@ -435,9 +491,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h->b`; evidence: rage.tools listing-guess Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1085 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "perschar",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x12E2F421D207632D",
@@ -469,9 +529,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: +0x00 u32 persCharHash, +0x08 u32 outfitHash Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:131 (commit 1aba18c). x64 ABI `u32,u32->`; evidence: _SET_PERSCHAR_OUTFIT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1097 (commit 1aba18c). Upstream note: \"_SET_PERSCHAR_OUTFIT 0x12E2F421D207632D (character hash, outfit hash) and its getter 0x8213FCAC2369AA2B.\" Source: Kerosene/research/wardrobe/NOTES.md:11-13 (commit 3b33474).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "perschar",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x513A2986E7829A0C",
@@ -503,9 +567,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32,i32->`; evidence: rage.tools listing-guess Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1102 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "perschar",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     }
   ]
 }

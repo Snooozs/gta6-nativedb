@@ -29,9 +29,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 u32 scriptNameHash (JOAAT32 — NOT string!)) -> BOOL`; evidence: BREAKING CHANGE: Takes u32 JOAAT32 hash (NOT const char*!). Binary-searches loaded scrProgram table .data:0x0AB76980 (count u16 @ .data:0x0AB76988, stride 16B) and verifies (byte[0x00698610([prog+0x294]) + 0xF2] & 4) == 0. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:272 (commit 1aba18c). x64 ABI `i32->b`; evidence: Embedded hash 0xA30F4C78C1697E9D at 0x144468C53; unpacks [rax+0x0]:i32 -> impl 0x14446D4C0, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:849 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "script",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x609D7D7B5CB1768B",
@@ -58,9 +62,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 u32 scriptNameHash (JOAAT32)) -> BOOL`; evidence: Hashes scriptNameHash into streaming script store (.data:0x09DD7C58 buckets, 0x09DD7C60 count, 0x09DD7C48 12B nodes) and checks (streamIdx & 0x3FFFFF) != 0x3FFFFF. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:273 (commit 1aba18c). x64 ABI `u32->b`; evidence: Embedded hash 0x609D7D7B5CB1768B at 0x144468CB3; unpacks [rax+0x0]:u32 -> impl 0x14446D460, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:850 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "script",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xA3D9B69F43D36D80",
@@ -81,9 +89,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(*(none)*) -> u32 scriptNameHash (JOAAT32)`; evidence: Reads dword [activeGtaThread + 0x2B8]. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:282 (commit 1aba18c). x64 ABI `->i32`; evidence: Embedded hash 0xA3D9B69F43D36D80 at 0x14445E0ED; unpacks 0 args -> impl 0x1420F36C0, ret i32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:852 (commit 1aba18c). Code comment: \"(GET_ID_OF_THIS_THREAD, GET_HASH_OF_THIS_SCRIPT_NAME). Measured in game on 1.0.2.1, 2026-12-18.\" Source: vicehook/src/flow.cpp:1379 (commit 805f710).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "script",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x9410969FAAADA3CB",
@@ -104,9 +116,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(*(none)*) -> i32 threadId (4B)`; evidence: Calls 0x04F61E80 -> 0x04F61F00: reads tls[0]+0x1478 (scrVmContext*) -> [+0x08] (GtaThread*) -> [+0x348] (u32 m_threadId), validating [GtaThread+0x344] != 7. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:277 (commit 1aba18c). x64 ABI `->i32`; evidence: Embedded hash 0x9410969FAAADA3CB at 0x14446902D; unpacks 0 args -> impl 0x1411712A0, ret i32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:853 (commit 1aba18c). Upstream note: \"A listed id differs from what GET_ID_OF_THIS_THREAD returns inside the thread (29 against 41 in one test): use the listing's id for control calls.\" Source: VISE/docs/re-deep/reverse-engineering-methods-1.0.2.1.md:99 (commit 1aba18c). Upstream note: \"The thread id in the table differs from what GET_ID_OF_THIS_THREAD returns inside the thread (29 against 41 in one test).\" Source: VISE/docs/re-deep/script-engine-and-mission-starts-1.0.2.1.md:55 (commit 1aba18c). Upstream note: \"Without PLAYER_PED_ID, GET_FRAME_COUNT and GET_ID_OF_THIS_THREAD ViceHook stays off.\" Source: vicehook/docs/NEW-BUILD.md:32-34 (commit 805f710). Upstream note: \"Eliminated per-script-thread Swiss-table freeze lockups (0x03C32630 / 0x01A33B30): on-foot Noclip no longer spams FREEZE_ENTITY_POSITION(ped, true) every tick, acquires SET_ENTITY_COLLISION(false) once, and releases on the exact owning SCRIPT::GET_ID_OF_THIS_THREAD thread ID.\" Source: VISE/docs/releases/v0.3.1.md:31 (commit 1aba18c). Code comment: \"GET_ID_OF_THIS_THREAD\" Source: vicehook/src/core.cpp:699 (commit 805f710). Code comment: \"(GET_ID_OF_THIS_THREAD, GET_HASH_OF_THIS_SCRIPT_NAME). Measured in game on 1.0.2.1, 2026-12-18.\" Source: vicehook/src/flow.cpp:1379 (commit 805f710).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "script",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x27059BE8B91651C9",
@@ -138,9 +154,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 i32 threadId, +0x08 BOOL bIncludeExitingOrPausedStates (NEW 2nd arg!)) -> BOOL`; evidence: LOCKLESS STUB (does NOT acquire 0x14AAD44E0!). Expands to 2 cells: resolves GtaThread* via 0x04F61F30; returns false if NULL or [GtaThread+0x344]==7; when arg1==0 also returns false for states 4, 5, 6. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:278 (commit 1aba18c). x64 ABI `i32,b->b`; evidence: Embedded hash 0x27059BE8B91651C9 at 0x144469A72; unpacks [rax+0x0]:i32, [rax+0x8]:b -> impl 0x1420F2E30, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:856 (commit 1aba18c). Code comment: \"the way IS_THREAD_ACTIVE's handler does it: its call at +0x1A to a check (game+0x20F2E30 on 1.0.2.1) whose two\" Source: vicehook/src/flow.cpp:1374 (commit 805f710).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "script",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x1CF8044161B109EA",
@@ -161,9 +181,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(*(none)*) -> BOOL`; evidence: Returns dword [activeGtaThread + 0x3A8] != 0. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:280 (commit 1aba18c). x64 ABI `->b`; evidence: Embedded hash 0x1CF8044161B109EA at 0x14446063E; unpacks 0 args -> impl 0x144F61E50, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:857 (commit 1aba18c). Upstream note: \"Stopping a thread. _REQUEST_THREAD_EXIT sets thread+0x3A8 = 3 and thread+0x39D = 0; the thread leaves at its next IS_THREAD_EXIT_REQUESTED.\" Source: VISE/docs/re-deep/script-engine-and-mission-starts-1.0.2.1.md:13 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "script",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x817C8283C31C04E9",
@@ -184,9 +208,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(*(none)*) -> i32 threadId (4B; 0 when exhausted)`; evidence: Iterates flat GtaThread* array .data:0x09DF7858 (count u16 @ .data:0x09DF7860) via index .data:0x07BC3520, skipping NULL / threadId==0 / states 4,5,6; returns [GtaThread+0x348]. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:285 (commit 1aba18c). x64 ABI `->i32`; evidence: Embedded hash 0x817C8283C31C04E9 at 0x144461F8D; unpacks 0 args -> impl 0x145A286E0 -> 0x141CD35B0, ret i32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:858 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "script",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x232797B2C6C7D147",
@@ -207,9 +235,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(*(none)*) -> void`; evidence: Sets global iterator index dword [.data:0x07BC3520] = 0 (0x058856C0). Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:284 (commit 1aba18c). x64 ABI `->`; evidence: Embedded hash 0x232797B2C6C7D147 at 0x144461FCF; unpacks 0 args -> impl 0x1458856B0 -> 0x1458856C0, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:859 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "script",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x55FC706AA347CEA9",
@@ -236,9 +268,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 BOOL bNoLoadingScreen) -> void`; evidence: Writes byte [.data:0x09DF78A8] = bNoLoadingScreen. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:289 (commit 1aba18c). x64 ABI `b->`; evidence: Embedded hash 0x55FC706AA347CEA9 at 0x14446096D; unpacks [rax+0x0]:b -> impl 0x1444821B0, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:860 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "script",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x9837C9E1AF8DC5EA",
@@ -265,9 +301,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 u32 scriptNameHash (JOAAT32)) -> void`; evidence: Looks up streamIdx in .data:0x09DD7C48, finds script resource type 0x18 via 0x0548F2D0, decrements refcount [res+0x3C], and removes via GtaScriptHandler vtable+0xA8 when zero. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:276 (commit 1aba18c). x64 ABI `u32->`; evidence: Embedded hash 0x9837C9E1AF8DC5EA at 0x144469BE9; unpacks [rax+0x0]:u32 -> impl 0x14446C1E0, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:861 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "script",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x7779252003E86281",
@@ -288,9 +328,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(*(none)*) -> void`; evidence: SCRIPT::SHUTDOWN_LOADING_SCREEN Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:290 (commit 1aba18c). x64 ABI `->`; evidence: Embedded hash 0x7779252003E86281 at 0x144462B6F; unpacks 0 args -> impl 0x145A36890 -> 0x141CD70A0, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:862 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "script",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xBF15E5AD7812AD51",
@@ -317,9 +361,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 i32 threadId) -> void`; evidence: Calls 0x03DE0EF0: acquires thread-table lock .data:0x098C1878, hashes threadId (Murmur3 fmix32) into .data:0x098C1840/.data:0x098C1848, and invokes GtaThread->vtable+0x50 (Terminate). Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:279 (commit 1aba18c). x64 ABI `i32->`; evidence: Embedded hash 0xBF15E5AD7812AD51 at 0x144468B49; unpacks [rax+0x0]:i32 -> impl 0x14446D5C0 -> 0x143DE0EF0, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:863 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "script",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xF77F6F37AB9B41BA",
@@ -375,9 +423,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->i32`; evidence: Embedded hash 0x2C024B662D58A645 at 0x1444665A2 (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32) -> calls 0x14169CD40, returns cdqe i32 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:259 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "script",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x131BB29DFA1DB33C",
@@ -404,9 +456,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Hash p0) -> Any`; x64 ABI `u32->u64`; evidence: Return (Any) confirmed as full 64-bit u64 (mov qword [rcx], rax). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:81 (commit 1aba18c). x64 ABI `u32->u64`; evidence: Embedded hash 0x131BB29DFA1DB33C at 0x144466B60 (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32) -> calls 0x1417B8EA0, returns 64-bit qword u64 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:262 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "script",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xA74F3E653F07CF97",
@@ -438,9 +494,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32,i32->i32`; evidence: Embedded hash 0xA74F3E653F07CF97 at 0x144466BB5 (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32), +0x8 i32(d32) -> calls 0x144475720, returns cdqe i32 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:270 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "script",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xD7871DF8F0309F1A",
@@ -467,9 +527,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32->i32`; evidence: Embedded hash 0xD7871DF8F0309F1A at 0x144466AA2 (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32) -> calls 0x144475AA0, returns cdqe i32 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:271 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "script",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x35AC71F2B30D834B",
@@ -496,9 +560,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32->h`; evidence: Embedded hash 0x35AC71F2B30D834B at 0x14446747F (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32) -> calls 0x140AEDBF0, returns 16B xmmword (h) to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:255 (commit 1aba18c). Upstream note: \"lead's character hash, picks the other lead's ped with VI_GET_SCRIPT_ENTITY_BY_NAME, calls CHANGE_PLAYER_PED(GET_PLAYER_INDEX(), ped, FALSE, TRUE, FALSE), then uses PLAYER_PED_ID() at once.\" Source: vicehook/docs/research/player-model.md:74-75 (commit 805f710).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "script",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x56681708268EE031",
@@ -525,9 +593,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32->i32`; evidence: Embedded hash 0x56681708268EE031 at 0x144467C82 (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32) -> calls 0x1419B3170, returns cdqe i32 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:258 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "script",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x3A50DE2EA1CAA9DD",
@@ -554,9 +626,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32->h`; evidence: Embedded hash 0x3A50DE2EA1CAA9DD at 0x14446753F (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32) -> calls 0x144473220, returns 16B xmmword (h) to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:257 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "script",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x50B831D1E99F53A5",
@@ -583,9 +659,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32->h`; evidence: Embedded hash 0x50B831D1E99F53A5 at 0x14446771F (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32) -> calls 0x141B21CC0, returns 16B xmmword (h) to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:261 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "script",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xEB4FCC8E8A932C82",
@@ -612,9 +692,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32->h`; evidence: Embedded hash 0xEB4FCC8E8A932C82 at 0x144467BCF (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32) -> calls 0x14196AEF0, returns 16B xmmword (h) to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:256 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "script",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x0EC7D28323E8FF56",
@@ -680,9 +764,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32,h->b`; evidence: Embedded hash 0x9C8B8128C3FA0054 at 0x144468091 (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32), +0x8 h(16B) -> calls 0x144470DD0, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:274 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "script",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x81A8462CE17BB2C0",
@@ -714,9 +802,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32,h->b`; evidence: Embedded hash 0x81A8462CE17BB2C0 at 0x1444680F1 (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32), +0x8 h(16B) -> calls 0x144470C10, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:280 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "script",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x926D3FF8C25A2A61",
@@ -748,9 +840,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `u32,h->b (3->1)`; evidence: Cracked JOAAT32: d1@0x02A0EBB0:0xDD245B9C=\"VEHICLE\" Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.md:188 (commit 1aba18c). x64 ABI `u32,h->b`; evidence: Cracked JOAAT32: d1@0x02A0EBB0:0xDD245B9C=\"VEHICLE\" Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:699 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "script",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x03ED278E087DC09F",
@@ -787,9 +883,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32,u64,b->`; evidence: Embedded hash 0x03ED278E087DC09F at 0x144469B95 (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32), +0x8 u64(q64), +0x10 b(setne) -> calls 0x14446C280, returns void. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:304 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "script",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x1BB5DAAD21AA23D1",
@@ -816,9 +916,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `v3->i32`; evidence: Embedded hash 0x1BB5DAAD21AA23D1 at 0x144469B3D; unpacks [rax+0x0]:16B(v3) -> impl 0x14446C6F0, ret i32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:529 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "script",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x34C4F8991623E404",
@@ -845,9 +949,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: (+0x00 u64 iplHash64) -> void — CONTRADICTS UPSTREAM NAME! Calls the EXACT same function 0x0446BBF0 -> 0x023D7590(u64, dl=0) as REQUEST_IPL_HASH. Does NOT evict; it REQUESTS the IPL! Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:182 (commit 1aba18c). VISE signature `(Hash p0) -> void`; x64 ABI `u64->`; evidence: vi-natives names this STREAMING::_EVICT_IPL_HASH (estimate low), but stub 0x04469FB0 jumps to 0x14446BBF0 -> 0x1423D7590 (xor edx, edx; jmp 0x1423D72A0, state=0 REQUEST), identical to STREAMING::REQUEST_IPL_HASH (0x85651925A68983A5)! Calling it REQUESTS the IPL instead of evicting it. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:103 (commit 1aba18c). Upstream note: \"STREAMING::_EVICT_IPL_HASH (0x34C4F8991623E404 @ 0x04468CD0) is MISNAMED upstream: it calls 0x0446BBF0 -> 0x023D7590(u64, dl=0), which is identical to STREAMING::REQUEST_IPL_HASH.\" Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:167 (commit 1aba18c). Upstream note: \"state = 0 (0x1423D7590, xor edx, edx): called by STREAMING::REQUEST_IPL_HASH (0x85651925A68983A5) and STREAMING::_EVICT_IPL_HASH (0x34C4F8991623E404). _EVICT_IPL_HASH (estimate low in vi-natives) is misnamed — calling it requests the IPL rather than evicting it.\" Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:34 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "script",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x42781B0042461BAD",
@@ -962,9 +1070,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32,i32,i32,h,u64->b`; evidence: Embedded hash 0x969E32AABA75C352 at 0x144468EA2 (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32), +0x8 i32(d32), +0x10 i32(d32), +0x18 h(16B), +0x28 u64(q64) -> calls 0x1417AC660, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:293 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "script",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x9F6BE602193BA61B",
@@ -1011,9 +1123,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32,i32,i32,h,u64->`; evidence: Embedded hash 0x9F6BE602193BA61B at 0x144468E28 (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32), +0x8 i32(d32), +0x10 i32(d32), +0x18 h(16B), +0x28 u64(q64) -> calls 0x14446D250, returns void. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:321 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "script",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xA1CFFEF1A3F42846",
@@ -1045,9 +1161,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32,u32->`; evidence: _FACTION_COMPOUND_METRIC_RESET Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1301 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "script",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xC20997AF2658F6AD",
@@ -1084,9 +1204,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(int p0, int p1, Any p2) -> BOOL`; x64 ABI `i32,i32,u64->b`; evidence: Upgrades vi-natives Any slot(s) to concrete x64 types: p2@+0x10: Any -> u64 (mov r8, qword ptr [rax + 0x10]). Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:186 (commit 1aba18c). x64 ABI `i32,i32,u64->b`; evidence: Embedded hash 0xC20997AF2658F6AD at 0x144469ADA; unpacks [rax+0x0]:i32, [rax+0x8]:i32, [rax+0x10]:u64 -> impl 0x14446C730, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:528 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "script",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xE4F7CE1717B715B2",
@@ -1123,9 +1247,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32,i32,u64->b`; evidence: Embedded hash 0xE4F7CE1717B715B2 at 0x144468FDA (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32), +0x8 i32(d32), +0x10 u64(q64) -> calls 0x14190FD20, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:286 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "script",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xEF59D745E01C1081",
@@ -1167,9 +1295,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32,b,b,b->`; evidence: Embedded hash 0xEF59D745E01C1081 at 0x144468DC0 (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32), +0x8 b(setne), +0x10 b(setne), +0x18 b(setne) -> calls 0x14446D430, returns void. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:289 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "script",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xCA4D7C2F8DB34762",
@@ -1196,9 +1328,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 i32 threadId) -> u32 scriptNameHash (JOAAT32 — NOT const char*!)`; evidence: BREAKING CHANGE: Returns u32 JOAAT32 hash [GtaThread + 0x2B8] (or 0 if inactive/state 4..7), NOT a C string! Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:283 (commit 1aba18c). x64 ABI `i32->u32`; evidence: Embedded hash 0xCA4D7C2F8DB34762 at 0x14445E452; unpacks [rax+0x0]:i32 -> impl 0x145E52510, ret u32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:854 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "script",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xA8529B93821B9BCE",
@@ -1225,9 +1361,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 i32 threadId) -> void`; evidence: Sets dword [GtaThread + 0x3A8] = 3 and clears byte [GtaThread + 0x39D] = 0 when thread is alive (state != 7) and exit state is 0 or 3. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:281 (commit 1aba18c). x64 ABI `i32->`; evidence: Embedded hash 0xA8529B93821B9BCE at 0x1444612C9; unpacks [rax+0x0]:i32 -> impl 0x1444815E0, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:908 (commit 1aba18c). Upstream note: \"Stop an idle thread without restarting: _REQUEST_THREAD_EXIT makes it leave at its next exit check; three idle launcher threads left the table and read state 7.\" Source: VISE/docs/re-deep/reverse-engineering-methods-1.0.2.1.md:101 (commit 1aba18c). Upstream note: \"Stopping a thread. _REQUEST_THREAD_EXIT sets thread+0x3A8 = 3 and thread+0x39D = 0; the thread leaves at its next IS_THREAD_EXIT_REQUESTED.\" Source: VISE/docs/re-deep/script-engine-and-mission-starts-1.0.2.1.md:13 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "script",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     }
   ]
 }

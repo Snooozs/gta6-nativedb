@@ -39,9 +39,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "Upstream flag: third-party name contradicts binary layout ordering.",
+      "notes": "Upstream flag: third-party name contradicts binary layout ordering. VISE signature `(+0x00..+0x0F Entity_16B entity, +0x10 u32 p1, +0x18..+0x27 scrGuid_or_Vec3 p2) -> BOOL`; evidence: Resolves CPhysical via 0x00350170 and queries 0x0162C200. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:336 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "animscene",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x9AA2150E664D5D1C",
@@ -73,9 +77,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00..+0x0F Ped_16B ped, +0x10 u32 archetypeHash (JOAAT32)) -> i32 result`; evidence: Resolves CPed (entity+0x30==3) -> ECS component 0x04F12500 -> 0x00E408B0 -> 0x016D5290. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:341 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "animscene",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     }
   ]
 }

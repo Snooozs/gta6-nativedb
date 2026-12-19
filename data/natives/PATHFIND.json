@@ -49,9 +49,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Vector3 p0, Vector3 p1, float p2, BOOL p3, int p4) -> int`; x64 ABI `v3,v3,f32,u64,i32->i32`; evidence: Stub never reads internal arg slot(s) +0x28..+0x30 (dead legacy parameter(s)); callers must still push padding cell(s) so subsequent offsets align (total 7 cells). Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:110 (commit 1aba18c). x64 ABI `v3,v3,f32,u64,i32->i32`; evidence: Embedded hash 0x91AFD0A5032A371F at 0x144BC6334; unpacks [rax+0x0]:16B(v3), [rax+0x10]:16B(v3), [rax+0x20]:f32, [rax+0x28]:unused-gap (BOOL p3), [rax+0x30]:i32 -> impl 0x145E8F620, ret i32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:466 (commit 1aba18c). Upstream note: \"13 stubs skip internal legacy slots (e.g., TASK::TASK_VEHICLE_DRIVE_TO_COORD skips [rax+0x40] legacy modelHash; PHYSICS::BREAK_ENTITY_GLASS skips [rax+0x38]; ENTITY::APPLY_FORCE_TO_ENTITY_CENTER_OF_MASS skips [rax+0x28]; PATH::ADD_NAVMESH_BLOCKING_OBJECT skips [rax+0x28]; TASK::TASK_FOLLOW_TO_OFFSET_OF_ENTITY skips [rax+0x48], [rax+0x50], and [rax+0x60]).\" Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:55 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x3C5403F730DEC5A0",
@@ -88,9 +92,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 f32 x (UNPACKED cell 0!), +0x08 f32 y (UNPACKED cell 1!), +0x10 f32 radius (UNPACKED cell 2!)) -> void`; evidence: UNPACKED FLOATS: Reads [rax], [rax+8], [rax+0x10]. Queries active scrThreadId via 0x04F61E80 and tail-calls 0x017F7550. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:151 (commit 1aba18c). x64 ABI `f32,f32,f32->`; evidence: Embedded hash 0x3C5403F730DEC5A0 at 0x144BC63F5; unpacks [rax+0x0]:f32, [rax+0x8]:f32, [rax+0x10]:f32 -> impl 0x144BEF800, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:467 (commit 1aba18c). Upstream note: \"UNPACKED f32 cells (1 float per 8B cell): PATH::GET_APPROX_HEIGHT_FOR_POINT (+0x00 x, +0x08 y), PATH::GET_APPROX_FLOOR_FOR_POINT (+0x00 x, +0x08 y), and PATH::ADD_NAVMESH_REQUIRED_REGION (+0x00 x, +0x08 y, +0x10 radius).\" Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:89 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xE6B5C5157BEA26A4",
@@ -111,9 +119,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(*(none)*) -> BOOL`; evidence: PATH::ARE_ALL_NAVMESH_REGIONS_LOADED Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:152 (commit 1aba18c). x64 ABI `->b`; evidence: Embedded hash 0xE6B5C5157BEA26A4 at 0x144BC6ABE; unpacks 0 args -> impl 0x144BEF590 -> 0x143A8CF80, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:468 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xB4ECDC66F1514F24",
@@ -140,9 +152,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->b`; evidence: Embedded hash 0xB4ECDC66F1514F24 at 0x144BC9883; unpacks [rax+0x0]:i32 -> impl 0x14127E0D0, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:469 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xB0D1AE7ACC9AEE5C",
@@ -174,9 +190,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 f32 x (UNPACKED cell 0!), +0x08 f32 y (UNPACKED cell 1!)) -> f32`; evidence: UNPACKED 2D FLOATS: Reads [rax] and [rax+8] (2 separate 8-byte cells). Tail-jumps to 0x04DE4B40. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:149 (commit 1aba18c). x64 ABI `f32,f32->f32`; evidence: Embedded hash 0xB0D1AE7ACC9AEE5C at 0x144BCA603; unpacks [rax+0x0]:f32, [rax+0x8]:f32 -> impl 0x144BEBE50 -> 0x144DE4B40, ret f32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:470 (commit 1aba18c). Upstream note: \"UNPACKED f32 cells (1 float per 8B cell): PATH::GET_APPROX_HEIGHT_FOR_POINT (+0x00 x, +0x08 y), PATH::GET_APPROX_FLOOR_FOR_POINT (+0x00 x, +0x08 y), and PATH::ADD_NAVMESH_REQUIRED_REGION (+0x00 x, +0x08 y, +0x10 radius).\" Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:89 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x12754704D63DB404",
@@ -208,9 +228,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 f32 x (UNPACKED cell 0!), +0x08 f32 y (UNPACKED cell 1!)) -> f32`; evidence: UNPACKED 2D FLOATS: Reads [rax] and [rax+8] (2 separate 8-byte cells). Tail-jumps to 0x04F46F40. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:148 (commit 1aba18c). x64 ABI `f32,f32->f32`; evidence: Embedded hash 0x12754704D63DB404 at 0x144BCA673; unpacks [rax+0x0]:f32, [rax+0x8]:f32 -> impl 0x144BEBE40 -> 0x144F46F40, ret f32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:471 (commit 1aba18c). Upstream note: \"UNPACKED f32 cells (1 float per 8B cell): PATH::GET_APPROX_HEIGHT_FOR_POINT (+0x00 x, +0x08 y), PATH::GET_APPROX_FLOOR_FOR_POINT (+0x00 x, +0x08 y), and PATH::ADD_NAVMESH_REQUIRED_REGION (+0x00 x, +0x08 y, +0x10 radius).\" Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:89 (commit 1aba18c). Upstream note: \"Probes terrain height via MISC::GET_GROUND_Z_AND_NORMAL_FOR_3D_COORD across stepped heights, falling back to PATH::GET_APPROX_HEIGHT_FOR_POINT and finally fallback_z.\" Source: VISE/docs/gameplay-libs.md:63 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x5A8F016DECD0AD44",
@@ -272,9 +296,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: (+0x00..+0x0F Vector3_packed_16B pos, +0x10 UNUSED (SKIPPED cell! pass 0), +0x18 UNUSED (SKIPPED cell! pass 0), +0x20 Vector3_packed_16B* outRoadStart (MUST be alignas(16)!), +0x28 Vector3_packed_16B* outRoadEnd (MUST be alignas(16)!), +0x30 i32* outLanesA, +0x38 i32* outLanesB, +0x40 f32*... Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:132 (commit 1aba18c). VISE signature `(Vector3 p0, float p1, BOOL p2, Vector3* p3, Any* p4, Any* p5, Entity p6, BOOL p7) -> BOOL`; x64 ABI `v3,u64,u64,u64,u64,u64,h->b`; evidence: Stub never reads internal arg slot(s) +0x10..+0x20 (dead legacy parameter(s)); callers must still push padding cell(s) so subsequent offsets align (total 9 cells). Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:111 (commit 1aba18c). Upstream note: \"Packed 16B Vector3 (2 cells): GET_STREET_NAME_AT_COORD, GET_CLOSEST_VEHICLE_NODE_WITH_HEADING, GET_NTH_CLOSEST_VEHICLE_NODE_FAVOUR_DIRECTION, GET_NTH_CLOSEST_VEHICLE_NODE_ID_WITH_HEADING, GET_SAFE_COORD_FOR_PED, GET_RANDOM_VEHICLE_NODE, _GET_RANDOM_WATER_NODE, GET_CLOSEST_ROAD, GET_POSITION_BY_SIDE_OF_ROAD, _GET_POSITION_BY_SIDE_OF_ROAD_USING_HEADING,...\" Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:88 (commit 1aba18c). Upstream note: \"PATH::GET_CLOSEST_ROAD (0x0445DB60): 9 cells (0x48B) — cells +0x10 and +0x18 are UNREAD by the stub!\" Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:93 (commit 1aba18c). Upstream note: \"GET_VEHICLE_NODE_POSITION (0x020F3356), GET_CLOSEST_VEHICLE_NODE_WITH_HEADING & GET_NTH_CLOSEST_VEHICLE_NODE_FAVOUR_DIRECTION (0x018102D7), GET_CLOSEST_ROAD (0x04485FEF/0x04485FF8), GET_SPAWN_COORDS_FOR_VEHICLE_NODE (0x035EC4D3/0x035EC6D5), and _GET_POSITION_BY_SIDE_OF_ROAD_USING_HEADING (0x01C87C56) all emit aligned vmovaps xmmword...",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x34DBCCABDC3002B3",
@@ -326,9 +354,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00..+0x0F Vector3_packed_16B pos, +0x10 Vector3_packed_16B* outPos (MUST be alignas(16)!), +0x18 f32* outHeadingRad (RADIANS!), +0x20 i32 nodeFlags) -> BOOL`; evidence: 0x100. Writes outPos via ALIGNED vmovaps ([rbx], xmm0)! Heading computed by ComputeNodeHeading (0x0104... Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:126 (commit 1aba18c). VISE signature `(Vector3 p0, Vector3* p1, float* p2, int p3, float p4, BOOL p5) -> BOOL`; x64 ABI `v3,u64,u64,i32->b`; evidence: Stub only unpacks 5 cell(s), ignoring 2 trailing cell(s) passed by scripts (handlers.tsv=7 cells, vi-natives=7 cells). Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:113 (commit 1aba18c). Upstream note: \"Packed 16B Vector3 (2 cells): GET_STREET_NAME_AT_COORD, GET_CLOSEST_VEHICLE_NODE_WITH_HEADING, GET_NTH_CLOSEST_VEHICLE_NODE_FAVOUR_DIRECTION, GET_NTH_CLOSEST_VEHICLE_NODE_ID_WITH_HEADING, GET_SAFE_COORD_FOR_PED, GET_RANDOM_VEHICLE_NODE, _GET_RANDOM_WATER_NODE, GET_CLOSEST_ROAD, GET_POSITION_BY_SIDE_OF_ROAD, _GET_POSITION_BY_SIDE_OF_ROAD_USING_HEADING,...\" Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:88 (commit 1aba18c). Upstream note: \"GET_VEHICLE_NODE_POSITION (0x020F3356), GET_CLOSEST_VEHICLE_NODE_WITH_HEADING & GET_NTH_CLOSEST_VEHICLE_NODE_FAVOUR_DIRECTION (0x018102D7), GET_CLOSEST_ROAD (0x04485FEF/0x04485FF8), GET_SPAWN_COORDS_FOR_VEHICLE_NODE (0x035EC4D3/0x035EC6D5), and _GET_POSITION_BY_SIDE_OF_ROAD_USING_HEADING (0x01C87C56) all emit aligned vmovaps xmmword ptr [outPos].\" Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:95 (commit 1aba18c). Upstream note: \"ComputeNodeHeading (0x0104F8D0) (GET_CLOSEST_VEHICLE_NODE_WITH_HEADING, GET_NTH_CLOSEST_VEHICLE_NODE_FAVOUR_DIRECTION, GET_NTH_CLOSEST_VEHICLE_NODE_ID_WITH_HEADING):...",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x41605FF979625534",
@@ -349,9 +381,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->b`; evidence: Embedded hash 0x41605FF979625534 at 0x14445E04E; unpacks 0 args -> impl 0x144484A80, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:474 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x0A37557A444BA3C3",
@@ -372,9 +408,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->i32`; evidence: Embedded hash 0x0A37557A444BA3C3 at 0x14445E09D; unpacks 0 args -> impl 0x144484A30, ret i32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:475 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x9F9D0EB5D053DCA5",
@@ -426,9 +466,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: (+0x00..+0x0F Vector3_packed_16B pos, +0x10..+0x1F Vector3_packed_16B desiredPos, +0x20 i32 nthClosest (1-based), +0x28 Vector3_packed_16B* outPos (MUST be alignas(16)!), +0x30 f32* outHeadingRad (RADIANS!), +0x38 FindVehicleNodeParams* optionalFilterPtr (or 0), +0x40 i32 nodeFlags... Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:127 (commit 1aba18c). VISE signature `(Vector3 p0, Vector3 p1, int p2, int p3, Entity p4, int p5) -> BOOL`; x64 ABI `v3,v3,i32,u64,h,i32->b`; evidence: arg@+0x28: disasm=u64 (mov r9, qword ptr [rax + 0x28]) vs vn=int p3 (64-bit pointer/handle, NOT 32-bit int). Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:114 (commit 1aba18c). Upstream note: \"Packed 16B Vector3 (2 cells): GET_STREET_NAME_AT_COORD, GET_CLOSEST_VEHICLE_NODE_WITH_HEADING, GET_NTH_CLOSEST_VEHICLE_NODE_FAVOUR_DIRECTION, GET_NTH_CLOSEST_VEHICLE_NODE_ID_WITH_HEADING, GET_SAFE_COORD_FOR_PED, GET_RANDOM_VEHICLE_NODE, _GET_RANDOM_WATER_NODE, GET_CLOSEST_ROAD, GET_POSITION_BY_SIDE_OF_ROAD, _GET_POSITION_BY_SIDE_OF_ROAD_USING_HEADING,...\" Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:88 (commit 1aba18c). Upstream note: \"GET_VEHICLE_NODE_POSITION (0x020F3356), GET_CLOSEST_VEHICLE_NODE_WITH_HEADING & GET_NTH_CLOSEST_VEHICLE_NODE_FAVOUR_DIRECTION (0x018102D7), GET_CLOSEST_ROAD (0x04485FEF/0x04485FF8), GET_SPAWN_COORDS_FOR_VEHICLE_NODE (0x035EC4D3/0x035EC6D5), and _GET_POSITION_BY_SIDE_OF_ROAD_USING_HEADING (0x01C87C56) all emit aligned vmovaps xmmword ptr [outPos].\" Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:95 (commit 1aba18c). Upstream note: \"ComputeNodeHeading (0x0104F8D0) (GET_CLOSEST_VEHICLE_NODE_WITH_HEADING, GET_NTH_CLOSEST_VEHICLE_NODE_FAVOUR_DIRECTION, GET_NTH_CLOSEST_VEHICLE_NODE_ID_WITH_HEADING): returns raw...",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x58088992BEEB1557",
@@ -485,9 +529,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: (+0x00..+0x0F Vector3_packed_16B pos, +0x10 i32 nthClosest (1-based), +0x18 f32* outHeadingRad (RADIANS!), +0x20 i32* outNumLanes, +0x28 i32 nodeFlags) -> i32 nodeId (4B; -1 on fail) Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:128 (commit 1aba18c). VISE signature `(Vector3 p0, int p1, float* p2, int* p3, int p4, float p5, BOOL p6) -> int`; x64 ABI `v3,i32,u64,u64,i32->i32`; evidence: Stub only unpacks 6 cell(s), ignoring 2 trailing cell(s) passed by scripts (handlers.tsv=8 cells, vi-natives=8 cells). Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:115 (commit 1aba18c). Upstream note: \"Packed 16B Vector3 (2 cells): GET_STREET_NAME_AT_COORD, GET_CLOSEST_VEHICLE_NODE_WITH_HEADING, GET_NTH_CLOSEST_VEHICLE_NODE_FAVOUR_DIRECTION, GET_NTH_CLOSEST_VEHICLE_NODE_ID_WITH_HEADING, GET_SAFE_COORD_FOR_PED, GET_RANDOM_VEHICLE_NODE, _GET_RANDOM_WATER_NODE, GET_CLOSEST_ROAD, GET_POSITION_BY_SIDE_OF_ROAD, _GET_POSITION_BY_SIDE_OF_ROAD_USING_HEADING,...\" Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:88 (commit 1aba18c). Upstream note: \"ComputeNodeHeading (0x0104F8D0) (GET_CLOSEST_VEHICLE_NODE_WITH_HEADING, GET_NTH_CLOSEST_VEHICLE_NODE_FAVOUR_DIRECTION, GET_NTH_CLOSEST_VEHICLE_NODE_ID_WITH_HEADING): returns raw atan2f(-dx, dy) in RADIANS ([-pi, +pi]).\" Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:97 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x737FF61BE90B904E",
@@ -524,9 +572,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00..+0x0F Vector3_packed_16B pos, +0x10 i32 p1 (side/direction filter), +0x18 Vector3_packed_16B* outPos) -> BOOL`; evidence: Calls CPathFind::GetPositionBySideOfRoad (0x01A95C70) on g_pathFind (.data:0x0A9E88C0). Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:134 (commit 1aba18c). x64 ABI `v3,i32,u64->b`; evidence: Embedded hash 0x737FF61BE90B904E at 0x144469365; unpacks [rax+0x0]:16B(v3), [rax+0x10]:i32, [rax+0x18]:u64 -> impl 0x141A95C40, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:478 (commit 1aba18c). Upstream note: \"Packed 16B Vector3 (2 cells): GET_STREET_NAME_AT_COORD, GET_CLOSEST_VEHICLE_NODE_WITH_HEADING, GET_NTH_CLOSEST_VEHICLE_NODE_FAVOUR_DIRECTION, GET_NTH_CLOSEST_VEHICLE_NODE_ID_WITH_HEADING, GET_SAFE_COORD_FOR_PED, GET_RANDOM_VEHICLE_NODE, _GET_RANDOM_WATER_NODE, GET_CLOSEST_ROAD, GET_POSITION_BY_SIDE_OF_ROAD, _GET_POSITION_BY_SIDE_OF_ROAD_USING_HEADING,...\" Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:88 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xBF48C5826C1F247B",
@@ -583,9 +635,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: (+0x00..+0x0F Vector3_packed_16B centerPos, +0x10 f32 radius, +0x18 UNUSED (SKIPPED cell! pass 0), +0x20 BOOL bAvoidDeadEnds, +0x28 UNUSED (SKIPPED cell! pass 0), +0x30 Vector3_packed_16B* outPos, +0x38 i32* outNodeId (4B; 0 on fail)) -> BOOL Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:130 (commit 1aba18c). VISE signature `(Vector3 p0, float p1, BOOL p2, BOOL p3, BOOL p4, Vector3* p5, int* p6) -> BOOL`; x64 ABI `v3,f32,u64,b,u64,u64,u64->b`; evidence: Stub never reads internal arg slot(s) +0x18..+0x20, +0x28..+0x30 (dead legacy parameter(s)); callers must still push padding cell(s) so subsequent offsets align (total 8 cells). Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:116 (commit 1aba18c). Upstream note: \"Packed 16B Vector3 (2 cells): GET_STREET_NAME_AT_COORD, GET_CLOSEST_VEHICLE_NODE_WITH_HEADING, GET_NTH_CLOSEST_VEHICLE_NODE_FAVOUR_DIRECTION, GET_NTH_CLOSEST_VEHICLE_NODE_ID_WITH_HEADING, GET_SAFE_COORD_FOR_PED, GET_RANDOM_VEHICLE_NODE, _GET_RANDOM_WATER_NODE, GET_CLOSEST_ROAD, GET_POSITION_BY_SIDE_OF_ROAD, _GET_POSITION_BY_SIDE_OF_ROAD_USING_HEADING,...\" Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:88 (commit 1aba18c). Upstream note: \"PATH::GET_RANDOM_VEHICLE_NODE (0x0445E9E0) & PATH::_GET_RANDOM_WATER_NODE (0x0445EA60): 8 cells (0x40B) — cells +0x18 and +0x28 are UNREAD by the stub!\" Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:92 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x75BE663549E37178",
@@ -627,9 +683,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00..+0x0F Vector3_packed_16B pos, +0x10 BOOL bOnGround, +0x18 Vector3_packed_16B* outPos, +0x20 i32 flags) -> BOOL`; evidence: If pos.z <= -200.0f calls FindGroundZ (0x00FDBA70). Searches navmesh within 25.0f (.rdata:0x0615A7F8) via 0x03A912A0. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:129 (commit 1aba18c). x64 ABI `v3,b,u64,i32->b`; evidence: Embedded hash 0x75BE663549E37178 at 0x144BCE5DD; unpacks [rax+0x0]:16B(v3), [rax+0x10]:b, [rax+0x18]:u64, [rax+0x20]:i32 -> impl 0x144BE9040, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:480 (commit 1aba18c). Upstream note: \"Packed 16B Vector3 (2 cells): GET_STREET_NAME_AT_COORD, GET_CLOSEST_VEHICLE_NODE_WITH_HEADING, GET_NTH_CLOSEST_VEHICLE_NODE_FAVOUR_DIRECTION, GET_NTH_CLOSEST_VEHICLE_NODE_ID_WITH_HEADING, GET_SAFE_COORD_FOR_PED, GET_RANDOM_VEHICLE_NODE, _GET_RANDOM_WATER_NODE, GET_CLOSEST_ROAD, GET_POSITION_BY_SIDE_OF_ROAD, _GET_POSITION_BY_SIDE_OF_ROAD_USING_HEADING,...\" Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:88 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x4B3E1B3FD14BEF8D",
@@ -666,9 +726,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00..+0x0F Vector3_packed_16B pos, +0x10 u32* outStreetHash (4B JOAAT32), +0x18 u32* outCrossingRoadHash (4B JOAAT32)) -> void`; evidence: Queries up to 10 closest road nodes within 40.0f (0x42200000) via 0x01810670, resolves CPathNode (stride 0x34) in g_pathFind (.data:0x0A9E88C0, regions 0..0x12BF), reads u32 ... Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:124 (commit 1aba18c). x64 ABI `v3,u64,u64->`; evidence: Embedded hash 0x4B3E1B3FD14BEF8D at 0x14445D94C; unpacks [rax+0x0]:16B(v3), [rax+0x10]:u64, [rax+0x18]:u64 -> impl 0x144486500, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:482 (commit 1aba18c). Upstream note: \"Packed 16B Vector3 (2 cells): GET_STREET_NAME_AT_COORD, GET_CLOSEST_VEHICLE_NODE_WITH_HEADING, GET_NTH_CLOSEST_VEHICLE_NODE_FAVOUR_DIRECTION, GET_NTH_CLOSEST_VEHICLE_NODE_ID_WITH_HEADING, GET_SAFE_COORD_FOR_PED, GET_RANDOM_VEHICLE_NODE, _GET_RANDOM_WATER_NODE, GET_CLOSEST_ROAD, GET_POSITION_BY_SIDE_OF_ROAD, _GET_POSITION_BY_SIDE_OF_ROAD_USING_HEADING,...\" Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:88 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xB3A68B1C60FDF6F6",
@@ -695,9 +759,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `i32->b (1->1)`; evidence: Exclusive terminal callee 0x01490FE0 (fan-in=4, sz=79B) shared with PATH::GET_VEHICLE_NODE_POSITION Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.md:207 (commit 1aba18c). x64 ABI `i32->b`; evidence: Exclusive terminal callee 0x01490FE0 (fan-in=4, sz=79B) shared with PATH::GET_VEHICLE_NODE_POSITION Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:467 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x2083D368D7ACC242",
@@ -724,9 +792,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: HARDCODED NO-OP: Stub writes qword ptr [ctx->result] = 0 without reading ctx->args. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:140 (commit 1aba18c). VISE signature `(int p0) -> int`; x64 ABI `->i32`; evidence: Stub calls NO implementation in 1.0.2.1 (scripts pass 1 cells); writes hardcoded 0 to [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:117 (commit 1aba18c). Upstream note: \"Hardcoded No-Op: PATH::GET_VEHICLE_NODE_IS_SWITCHED_OFF (0x0445F570) ignores all arguments and unconditionally returns 0 (false).\" Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:100 (commit 1aba18c). Upstream note: \"PATH::GET_VEHICLE_NODE_IS_SWITCHED_OFF (0x2083D368D7ACC242, RVA 0x0445F570): calls no impl, writes hardcoded 0 to [rsi+8].\" Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:49 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xDB211E0471728D00",
@@ -758,9 +830,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 i32 nodeId, +0x08 Vector3_packed_16B* outPos (MUST be alignas(16)!)) -> void`; evidence: Resolves CPathNode* via 0x01490FD0 and copies 16B [node+0x00] to *outPos using ALIGNED vmovaps xmmword ptr [rsi], xmm0 (0x020F3356)! Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:137 (commit 1aba18c). x64 ABI `i32,u64->`; evidence: Embedded hash 0xDB211E0471728D00 at 0x14445F5FD; unpacks [rax+0x0]:i32, [rax+0x8]:u64 -> impl 0x1420F3330, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:485 (commit 1aba18c). Upstream note: \"Every row must hold: each bank lands on base + offset; a decoded position equals the live position native; a road-node id resolves to the road through GET_VEHICLE_NODE_POSITION.\" Source: VISE/docs/re-deep/reverse-engineering-methods-1.0.2.1.md:29 (commit 1aba18c). Upstream note: \"GET_VEHICLE_NODE_POSITION (0x020F3356), GET_CLOSEST_VEHICLE_NODE_WITH_HEADING & GET_NTH_CLOSEST_VEHICLE_NODE_FAVOUR_DIRECTION (0x018102D7), GET_CLOSEST_ROAD (0x04485FEF/0x04485FF8), GET_SPAWN_COORDS_FOR_VEHICLE_NODE (0x035EC4D3/0x035EC6D5), and _GET_POSITION_BY_SIDE_OF_ROAD_USING_HEADING (0x01C87C56) all emit aligned vmovaps xmmword ptr [outPos].\" Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:95 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x578EFCBCA05A775E",
@@ -797,9 +873,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00..+0x0F Vector3_packed_16B pos, +0x10 i32* outDensity (4B), +0x18 i32* outFlags (4B)) -> BOOL`; evidence: Searches radius 9.9f (0x411E6666) via 0x0513B900. Reads density=[CPathNode+0x2D] and packs flags from +0x2B (type==5 -> 0x01, ==0 -> 0x40), +0x0C (bit26 -> 0x04, bit5 -> 0x10, bit4 -> 0x80), and +0x2E ... Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:138 (commit 1aba18c). x64 ABI `v3,u64,u64->b`; evidence: Embedded hash 0x578EFCBCA05A775E at 0x14445F666; unpacks [rax+0x0]:16B(v3), [rax+0x10]:u64, [rax+0x18]:u64 -> impl 0x144482EC0, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:486 (commit 1aba18c). Upstream note: \"Packed 16B Vector3 (2 cells): GET_STREET_NAME_AT_COORD, GET_CLOSEST_VEHICLE_NODE_WITH_HEADING, GET_NTH_CLOSEST_VEHICLE_NODE_FAVOUR_DIRECTION, GET_NTH_CLOSEST_VEHICLE_NODE_ID_WITH_HEADING, GET_SAFE_COORD_FOR_PED, GET_RANDOM_VEHICLE_NODE, _GET_RANDOM_WATER_NODE, GET_CLOSEST_ROAD, GET_POSITION_BY_SIDE_OF_ROAD, _GET_POSITION_BY_SIDE_OF_ROAD_USING_HEADING,...\" Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:88 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xC06F9D5A07EC3819",
@@ -831,9 +911,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00..+0x0F Vector3_packed_16B minPos, +0x10..+0x1F Vector3_packed_16B maxPos) -> BOOL`; evidence: 4 cells (2x packed 16B Vector3). Calls 0x03A918D0. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:153 (commit 1aba18c). x64 ABI `v3,h->b`; evidence: Embedded hash 0xC06F9D5A07EC3819 at 0x144BCFB3C; unpacks [rax+0x0]:16B(v3), [rax+0x10]:16B(h) -> impl 0x144BE80A0, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:487 (commit 1aba18c). Upstream note: \"Packed 16B Vector3 (2 cells): GET_STREET_NAME_AT_COORD, GET_CLOSEST_VEHICLE_NODE_WITH_HEADING, GET_NTH_CLOSEST_VEHICLE_NODE_FAVOUR_DIRECTION, GET_NTH_CLOSEST_VEHICLE_NODE_ID_WITH_HEADING, GET_SAFE_COORD_FOR_PED, GET_RANDOM_VEHICLE_NODE, _GET_RANDOM_WATER_NODE, GET_CLOSEST_ROAD, GET_POSITION_BY_SIDE_OF_ROAD, _GET_POSITION_BY_SIDE_OF_ROAD_USING_HEADING,...\" Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:88 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x03AC94F6EDA40B54",
@@ -865,9 +949,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00..+0x0F Vector3_packed_16B pos) -> BOOL`; evidence: 2 cells ONLY (classic GTA V 4th Vehicle arg removed!). Calls 0x0014CE10. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:145 (commit 1aba18c). VISE signature `(Vector3 p0, Vehicle p1) -> BOOL`; x64 ABI `v3->b`; evidence: Stub only unpacks 2 cell(s), ignoring 2 trailing cell(s) passed by scripts (handlers.tsv=4 cells, vi-natives=4 cells). Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:118 (commit 1aba18c). Upstream note: \"Packed 16B Vector3 (2 cells): GET_STREET_NAME_AT_COORD, GET_CLOSEST_VEHICLE_NODE_WITH_HEADING, GET_NTH_CLOSEST_VEHICLE_NODE_FAVOUR_DIRECTION, GET_NTH_CLOSEST_VEHICLE_NODE_ID_WITH_HEADING, GET_SAFE_COORD_FOR_PED, GET_RANDOM_VEHICLE_NODE, _GET_RANDOM_WATER_NODE, GET_CLOSEST_ROAD, GET_POSITION_BY_SIDE_OF_ROAD, _GET_POSITION_BY_SIDE_OF_ROAD_USING_HEADING,...\" Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:88 (commit 1aba18c). Upstream note: \"13 stubs ignore trailing script cells (STREAMING::REQUEST_MODEL ignores BOOL p1; PATH::GET_CLOSEST_VEHICLE_NODE_WITH_HEADING ignores p4, p5; PATH::IS_POINT_ON_ROAD ignores Vehicle p1; INTERIOR::FORCE_ROOM_FOR_ENTITY ignores Hash p2; BUILTIN::START_NEW_SCRIPT_WITH_NAME_HASH ignores p3; VEHICLE::CREATE_PICK_UP_ROPE_FOR_CARGOBOB ignores BOOL p1).\" Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:56 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x0B0F4C34A7D65FD5",
@@ -894,9 +982,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 i32 nodeId) -> BOOL`; evidence: Returns (uint16_t)nodeId != 0xFFFF (cmp cx, -1; setne al). Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:141 (commit 1aba18c). x64 ABI `i32->b`; evidence: Embedded hash 0x0B0F4C34A7D65FD5 at 0x144460693; unpacks [rax+0x0]:i32 -> impl 0x1402FAD60, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:489 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x5DBFBFC6CB70DEE3",
@@ -938,9 +1030,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,v3,v3,i32->i32`; evidence: Embedded hash 0x5DBFBFC6CB70DEE3 at 0x144BD27AE; unpacks [rax+0x0]:16B(h), [rax+0x10]:16B(v3), [rax+0x20]:16B(v3), [rax+0x30]:i32 -> impl 0x144BE68D0 (CPed* resolve (0x14526E340)), ret i32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:490 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x6A6A83F1B9C66587",
@@ -967,9 +1063,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u64->`; evidence: Embedded hash 0x6A6A83F1B9C66587 at 0x144BD412A; unpacks [rax+0x0]:u64 -> impl 0x144BE5890, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:491 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x6111FBB121476EE9",
@@ -996,9 +1096,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `i32->f32 (1->1)`; evidence: Exclusive terminal callee 0x0447E450 (fan-in=3, sz=428B) shared with PATH::SIMULATED_ROUTE_IS_LOADED Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.md:210 (commit 1aba18c). x64 ABI `i32->f32`; evidence: Exclusive terminal callee 0x0447E450 (fan-in=3, sz=428B) shared with PATH::SIMULATED_ROUTE_IS_LOADED Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:470 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xC3486628DBF6EAFB",
@@ -1025,9 +1129,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->b`; evidence: Embedded hash 0xC3486628DBF6EAFB at 0x144462DE3; unpacks [rax+0x0]:i32 -> impl 0x14447E3F0, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:493 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xC0D6F978EF6166C8",
@@ -1074,9 +1182,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,v3,v3,f32,i32->`; evidence: Embedded hash 0xC0D6F978EF6166C8 at 0x144BDCC14; unpacks [rax+0x0]:i32, [rax+0x8]:16B(v3), [rax+0x18]:16B(v3), [rax+0x28]:f32, [rax+0x30]:i32 -> impl 0x1417872D0, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:494 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x0DA33E45F301059F",
@@ -1097,9 +1209,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->i32`; evidence: Embedded hash 0x0DA33E45F301059F at 0x14445DFFD; unpacks 0 args -> impl 0x144484AE0, ret i32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:301 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x1460DCEE7DFF25A3",
@@ -1189,9 +1305,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Hash p0) -> Any (rage.tools estimate low)`; x64 ABI `u32->h`; evidence: return_any_is_16byte: Return (Any) writes a full 16-byte xmmword (2 return cells = 16B handle/GUID/struct) via vmovups xmmword [rcx], xmm0, not a single 8-byte cell. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:37 (commit 1aba18c). x64 ABI `u32->h`; evidence: Embedded hash 0x38C1AF6813EE286F at 0x14445DEEF (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32) -> calls 0x144484CB0, returns 16B xmmword (h) to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:387 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x48F99BB6E9DD9D4D",
@@ -1218,9 +1338,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Entity p0) -> unsigned int`; x64 ABI `h->u32`; evidence: TASK::_GET_ATTACHED_ENTITY_ID_OF_SCENARIO_POINT Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:262 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x53C4A60D683DA651",
@@ -1247,9 +1371,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Hash p0) -> Any`; x64 ABI `u32->u64`; evidence: Return (Any) confirmed as full 64-bit u64 (mov qword [rcx], rax). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:104 (commit 1aba18c). x64 ABI `u32->u64`; evidence: Embedded hash 0x53C4A60D683DA651 at 0x14445DFB0 (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32) -> calls 0x144484AF0, returns 64-bit qword u64 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:367 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x619D2A7C39F89B95",
@@ -1270,9 +1398,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->i32`; evidence: Embedded hash 0x619D2A7C39F89B95 at 0x14445E80D; unpacks 0 args -> impl 0x144483B60, ret i32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:236 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x6220A49297974C21",
@@ -1299,9 +1431,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Hash p0) -> Any (rage.tools estimate low)`; x64 ABI `u32->h`; evidence: return_any_is_16byte: Return (Any) writes a full 16-byte xmmword (2 return cells = 16B handle/GUID/struct) via vmovups xmmword [rcx], xmm0, not a single 8-byte cell. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:38 (commit 1aba18c). x64 ABI `u32->h`; evidence: Embedded hash 0x6220A49297974C21 at 0x14445DE8F (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32) -> calls 0x144484CE0, returns 16B xmmword (h) to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:390 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x6803B06A9E424E19",
@@ -1322,9 +1458,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->b`; evidence: Embedded hash 0x6803B06A9E424E19 at 0x14445DD7E; unpacks 0 args -> impl 0x1458E7880 -> 0x1458E7890, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:299 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x70B3F63F7CD86634",
@@ -1351,9 +1491,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Vector3 p0) -> Any`; x64 ABI `v3->u64`; evidence: Return (Any) confirmed as full 64-bit u64 (mov qword [rcx], rax). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:115 (commit 1aba18c). x64 ABI `v3->u64`; evidence: Embedded hash 0x70B3F63F7CD86634 at 0x14445E90B (cmp [rcx+10h],0 + js); unpacks +0x0 v3(16B) -> calls 0x1458BDD90, returns 64-bit qword u64 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:378 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x749C90C786F9A031",
@@ -1374,9 +1518,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->i32`; evidence: Embedded hash 0x749C90C786F9A031 at 0x14445E8AD; unpacks 0 args -> impl 0x144483B40, ret i32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:238 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x7B50C4B17652077A",
@@ -1408,9 +1556,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Entity scenarioPoint, Hash modelHash) -> Entity (rage.tools exe-ghidra-official)`; x64 ABI `h,u64->h`; evidence: param_width_64bit_mismatch: p1 (Hash modelHash @ +0x10) is loaded as full 64-bit qword (u64 pointer/64-bit hash/ID), not 32-bit Hash. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:126 (commit 1aba18c). VISE signature `(Entity scenarioPoint, Hash modelHash) -> Entity`; x64 ABI `h,u64->h`; evidence: TASK::GET_PROP_FOR_SCENARIO_POINT Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:261 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x7D0EAC92549AC8DD",
@@ -1431,9 +1583,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `() -> Any`; x64 ABI `->u64`; evidence: Return (Any) confirmed as full 64-bit u64 (mov qword [rcx], rax). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:100 (commit 1aba18c). x64 ABI `->u64`; evidence: Embedded hash 0x7D0EAC92549AC8DD at 0x14445DCDB (cmp [rcx+10h],0 + js); unpacks no args -> calls 0x1420F36F0, returns 64-bit qword u64 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:358 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x84A07D673D6789C5",
@@ -1470,9 +1626,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32,u32,i32->`; evidence: _FACTION_COMPOUND_METRIC_TARGET Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1302 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x8CAFBB99DFF17B5F",
@@ -1509,9 +1669,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(int p0, Hash p1, BOOL p2) -> Any`; x64 ABI `i32,u32,b->u64`; evidence: Return (Any) confirmed as full 64-bit u64 (mov qword [rcx], rax). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:128 (commit 1aba18c). x64 ABI `i32,u32,b->u64`; evidence: Embedded hash 0x8CAFBB99DFF17B5F at 0x14445E61B (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32), +0x8 u32(d32), +0x10 b(setne) -> calls 0x144484130, returns 64-bit qword u64 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:394 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x8F82310ED7195F38",
@@ -1532,9 +1696,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `() -> Any`; x64 ABI `->u64`; evidence: Return (Any) confirmed as full 64-bit u64 (mov qword [rcx], rax). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:142 (commit 1aba18c). x64 ABI `->u64`; evidence: Embedded hash 0x8F82310ED7195F38 at 0x14445E7BB (cmp [rcx+10h],0 + js); unpacks no args -> calls 0x144483B70, returns 64-bit qword u64 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:420 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x95A9533DC8877A64",
@@ -1566,9 +1734,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32,u32->`; evidence: _FACTION_COMPOUND_METRIC_PROGRESS Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1300 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xAEC2F0891F05374F",
@@ -1605,9 +1777,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(int p0, Hash p1, BOOL p2) -> Any`; x64 ABI `i32,u32,b->u64`; evidence: Return (Any) confirmed as full 64-bit u64 (mov qword [rcx], rax). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:110 (commit 1aba18c). x64 ABI `i32,u32,b->u64`; evidence: Embedded hash 0xAEC2F0891F05374F at 0x14445E5BB (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32), +0x8 u32(d32), +0x10 b(setne) -> calls 0x144484410, returns 64-bit qword u64 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:370 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xB2D3D1F420EDAE03",
@@ -1634,9 +1810,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Hash p0) -> Any`; x64 ABI `u32->u64`; evidence: Return (Any) confirmed as full 64-bit u64 (mov qword [rcx], rax). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:125 (commit 1aba18c). x64 ABI `u32->u64`; evidence: Embedded hash 0xB2D3D1F420EDAE03 at 0x14445E770 (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32) -> calls 0x144483DA0, returns 64-bit qword u64 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:388 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xB444D69D74E254E2",
@@ -1663,9 +1843,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Hash p0) -> Any`; x64 ABI `u32->u64`; evidence: Return (Any) confirmed as full 64-bit u64 (mov qword [rcx], rax). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:123 (commit 1aba18c). x64 ABI `u32->u64`; evidence: Embedded hash 0xB444D69D74E254E2 at 0x14445DC90 (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32) -> calls 0x144485D00, returns 64-bit qword u64 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:385 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xB735284B7A23BA3C",
@@ -1697,9 +1881,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(int p0, BOOL p1) -> Any`; x64 ABI `i32,b->u64`; evidence: Return (Any) confirmed as full 64-bit u64 (mov qword [rcx], rax). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:135 (commit 1aba18c). x64 ABI `i32,b->u64`; evidence: Embedded hash 0xB735284B7A23BA3C at 0x14445DA97 (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32), +0x8 b(setne) -> calls 0x1444862C0, returns 64-bit qword u64 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:405 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xD095E8D9E0EB8FBE",
@@ -1720,9 +1908,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->b`; evidence: Embedded hash 0xD095E8D9E0EB8FBE at 0x14445DDCE; unpacks 0 args -> impl 0x1458E7850 -> 0x1458E7860, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:300 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xDD2D3F7F25C4288A",
@@ -1743,9 +1935,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `() -> Any`; x64 ABI `->u64`; evidence: Return (Any) confirmed as full 64-bit u64 (mov qword [rcx], rax). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:139 (commit 1aba18c). x64 ABI `->u64`; evidence: Embedded hash 0xDD2D3F7F25C4288A at 0x14445DAEB (cmp [rcx+10h],0 + js); unpacks no args -> calls 0x1444860B0, returns 64-bit qword u64 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:412 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xE3FF9B99DC3C21A1",
@@ -1772,9 +1968,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Hash p0) -> Any`; x64 ABI `u32->u64`; evidence: Return (Any) confirmed as full 64-bit u64 (mov qword [rcx], rax). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:124 (commit 1aba18c). x64 ABI `u32->u64`; evidence: Embedded hash 0xE3FF9B99DC3C21A1 at 0x14445DE2F (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32) -> calls 0x144484D20, returns 64-bit qword u64 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:386 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xEA14A239DDF47B1B",
@@ -1806,9 +2006,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32,u32->`; evidence: _FACTION_COMPOUND_METRIC_COMPLETED Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1298 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xF138ABC713B17A4C",
@@ -1829,9 +2033,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->i32`; evidence: Embedded hash 0xF138ABC713B17A4C at 0x14445E85D; unpacks 0 args -> impl 0x144483B50, ret i32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:237 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xF4F166391FF105CB",
@@ -1852,9 +2060,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->b`; evidence: Embedded hash 0xF4F166391FF105CB at 0x14445DD2E; unpacks 0 args -> impl 0x1458E78B0 -> 0x1458E78C0, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:298 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xD0DD7829E638A982",
@@ -1886,9 +2098,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,i32->b`; evidence: Embedded hash 0xD0DD7829E638A982 at 0x144BC6396; unpacks [rax+0x0]:i32, [rax+0x8]:i32 -> impl 0x144BEF860, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:496 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xA4747B395C86E46E",
@@ -1930,9 +2146,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: (+0x00 i32 nodeId, +0x08..+0x17 Vector3_packed_16B towardsPos, +0x18 Vector3_packed_16B* outSpawnPos (MUST be alignas(16)!), +0x20 f32* outHeadingDeg (DEGREES!)) -> void Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:136 (commit 1aba18c). x64 ABI `i32,v3,u64,u64->`; evidence: Embedded hash 0xA4747B395C86E46E at 0x14445F49F; unpacks [rax+0x0]:i32, [rax+0x8]:16B(v3), [rax+0x18]:u64, [rax+0x20]:u64 -> impl 0x144483090, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:481 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x26DEA6ED83CCB00B",
@@ -1959,9 +2179,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(const char* p0) -> int`; x64 ABI `u64->i32`; evidence: vi-natives declares 32-bit Hash/int/const char*/Any* for a 64-bit asset/model/IPL/navmesh hash, but x64 stub loads full 64-bit qword via mov r64, qword ptr [rax+off]: arg@+0x0: disasm=u64 64-bit hash (mov rcx, qword ptr [rax]) vs vn=const char* p0. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:122 (commit 1aba18c). VISE signature `(const char* p0) -> int`; x64 ABI `u64->i32`; evidence: Stub invokes impl 0x144BE6810 and then unconditionally writes hardcoded constant 1 (mov qword ptr [rax], 1) to [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:123 (commit 1aba18c). Upstream note: \"PATH::_NAVMESH_SWAP_ACTIVATE (0x26DEA6ED83CCB00B), _NAVMESH_SWAP_DEACTIVATE (0xFC4479F9AD84683D), _NAVMESH_SWAP_IS_ACTIVE (0xEA91A0BBA53F6BB3), and _NAVMESH_SWAP_IS_LOADED_AT_COORDS (0xD43C85B2C1B32EA3) all take raw 64-bit u64 swap hashes (stored directly via mov qword ptr [rcx+rax], rsi in 0x143A92100 / 0x143A6E830), not const char*.\" Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:45 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x00888BD299E44E1E",
@@ -1988,9 +2212,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->b`; evidence: Embedded hash 0x00888BD299E44E1E at 0x144BD2723; unpacks [rax+0x0]:i32 -> impl 0x144BE6980, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:530 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xFC4479F9AD84683D",
@@ -2017,9 +2245,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(const char* p0) -> int`; x64 ABI `u64->i32`; evidence: vi-natives declares 32-bit Hash/int/const char*/Any* for a 64-bit asset/model/IPL/navmesh hash, but x64 stub loads full 64-bit qword via mov r64, qword ptr [rax+off]: arg@+0x0: disasm=u64 64-bit hash (mov rcx, qword ptr [rax]) vs vn=const char* p0. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:124 (commit 1aba18c). VISE signature `(const char* p0) -> int`; x64 ABI `u64->i32`; evidence: Stub invokes impl 0x144BE6800 and then unconditionally writes hardcoded constant 1 (mov qword ptr [rax], 1) to [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:125 (commit 1aba18c). Upstream note: \"PATH::_NAVMESH_SWAP_ACTIVATE (0x26DEA6ED83CCB00B), _NAVMESH_SWAP_DEACTIVATE (0xFC4479F9AD84683D), _NAVMESH_SWAP_IS_ACTIVE (0xEA91A0BBA53F6BB3), and _NAVMESH_SWAP_IS_LOADED_AT_COORDS (0xD43C85B2C1B32EA3) all take raw 64-bit u64 swap hashes (stored directly via mov qword ptr [rcx+rax], rsi in 0x143A92100 / 0x143A6E830), not const char*.\" Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:45 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xEA91A0BBA53F6BB3",
@@ -2046,9 +2278,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(const char* p0) -> BOOL`; x64 ABI `u64->b`; evidence: vi-natives declares 32-bit Hash/int/const char*/Any* for a 64-bit asset/model/IPL/navmesh hash, but x64 stub loads full 64-bit qword via mov r64, qword ptr [rax+off]: arg@+0x0: disasm=u64 64-bit hash (mov rcx, qword ptr [rax]) vs vn=const char* p0. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:126 (commit 1aba18c). x64 ABI `u64->b`; evidence: Embedded hash 0xEA91A0BBA53F6BB3 at 0x144BD2AB4; unpacks [rax+0x0]:u64 -> impl 0x144BE67F0, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:538 (commit 1aba18c). Upstream note: \"PATH::_NAVMESH_SWAP_ACTIVATE (0x26DEA6ED83CCB00B), _NAVMESH_SWAP_DEACTIVATE (0xFC4479F9AD84683D), _NAVMESH_SWAP_IS_ACTIVE (0xEA91A0BBA53F6BB3), and _NAVMESH_SWAP_IS_LOADED_AT_COORDS (0xD43C85B2C1B32EA3) all take raw 64-bit u64 swap hashes (stored directly via mov qword ptr [rcx+rax], rsi in 0x143A92100 / 0x143A6E830), not const char*.\" Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:45 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xF8FC2DD02B8F8DA1",
@@ -2075,9 +2311,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->i32`; evidence: Embedded hash 0xF8FC2DD02B8F8DA1 at 0x144BD2802; unpacks [rax+0x0]:i32 -> impl 0x144BE68B0, ret i32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:531 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x11DD6E37C5F07D09",
@@ -2104,9 +2344,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->u32`; evidence: Embedded hash 0x11DD6E37C5F07D09 at 0x144BD2992; unpacks [rax+0x0]:i32 -> impl 0x144BE6820, ret u32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:532 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xBEF1499677FF8891",
@@ -2133,9 +2377,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->b`; evidence: Embedded hash 0xBEF1499677FF8891 at 0x144BD28D3; unpacks [rax+0x0]:i32 -> impl 0x144BE6860, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:533 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x549D840509E30121",
@@ -2162,9 +2410,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->i32`; evidence: Embedded hash 0x549D840509E30121 at 0x144BD2932; unpacks [rax+0x0]:i32 -> impl 0x144BE6840, ret i32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:534 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x51A93756BCF07CE6",
@@ -2196,9 +2448,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,i32->v3`; evidence: Embedded hash 0x51A93756BCF07CE6 at 0x144BD2873; unpacks [rax+0x0]:i32, [rax+0x8]:i32 -> impl 0x144BE6880, ret v3 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:535 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x3846911DD3783C1E",
@@ -2225,9 +2481,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->`; evidence: Embedded hash 0x3846911DD3783C1E at 0x144BD4179; unpacks [rax+0x0]:i32 -> impl 0x145A2C3E0, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:541 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x547C02B702A44CA5",
@@ -2259,9 +2519,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `v3,v3->i32`; evidence: Embedded hash 0x547C02B702A44CA5 at 0x144462C1B; unpacks [rax+0x0]:16B(v3), [rax+0x10]:16B(v3) -> impl 0x14447E8D0, ret i32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:546 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x04D9119AB6F82F1B",
@@ -2288,9 +2552,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->`; evidence: Embedded hash 0x04D9119AB6F82F1B at 0x144462C69; unpacks [rax+0x0]:i32 -> impl 0x14447E890, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:547 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x7280A1F49A57E694",
@@ -2317,9 +2585,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->b`; evidence: Embedded hash 0x7280A1F49A57E694 at 0x144462CC3; unpacks [rax+0x0]:i32 -> impl 0x14447E700, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:548 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     }
   ]
 }

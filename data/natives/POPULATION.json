@@ -34,9 +34,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: POPULATION::DISABLE_AMBIENT_ROAD_POPULATION Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:451 (commit 1aba18c). VISE signature `(+0x00 BOOL bDisableVehicles, +0x08 BOOL bDisablePeds) -> void`; evidence: Replaces classic road disabling for ambient traffic; passes active scrThreadId (0x04F61E80) + flags to 0x031088C0. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:155 (commit 1aba18c). Upstream note: \"Classic GTA V road-toggling natives (SET_ROADS_IN_AREA, SET_ROADS_IN_ANGLED_AREA, SET_ROADS_BACK_TO_ORIGINAL*, GET_CLOSEST_VEHICLE_NODE) are removed; ambient traffic suppression uses POPULATION::DISABLE_AMBIENT_ROAD_POPULATION / ENABLE_AMBIENT_ROAD_POPULATION / _CLEAR_AMBIENT_ROAD_POPULATION, PATH::_STOP_ROAD_TRAFFIC_AT_JUNCTION_FOR_TIME, and...\" Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:83 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "population",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x1ADD715E436F420B",
@@ -57,9 +61,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: Re-enables road traffic for active scrThread Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:452 (commit 1aba18c). VISE signature `(*(none)*) -> void`; evidence: Re-enables ambient road population for active scrThreadId via 0x03108C00. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:156 (commit 1aba18c). Upstream note: \"Classic GTA V road-toggling natives (SET_ROADS_IN_AREA, SET_ROADS_IN_ANGLED_AREA, SET_ROADS_BACK_TO_ORIGINAL*, GET_CLOSEST_VEHICLE_NODE) are removed; ambient traffic suppression uses POPULATION::DISABLE_AMBIENT_ROAD_POPULATION / ENABLE_AMBIENT_ROAD_POPULATION / _CLEAR_AMBIENT_ROAD_POPULATION, PATH::_STOP_ROAD_TRAFFIC_AT_JUNCTION_FOR_TIME, and...\" Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:83 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "population",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x2F1B8A9B5E1CE8E1",
@@ -86,9 +94,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32->u32`; evidence: Embedded hash 0x2F1B8A9B5E1CE8E1 at 0x144500902; unpacks [rax+0x0]:u32 -> impl 0x14581F010, ret u32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:562 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "population",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xCC48EC61C1505E3A",
@@ -120,9 +132,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Hash p0, int p1) -> Hash`; x64 ABI `u32,i32->u64`; evidence: Stub writes full 64-bit rax to [rsi+8] (mov qword ptr [rcx], rax), but vi-natives declares 32-bit -> Hash. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:127 (commit 1aba18c). x64 ABI `u32,i32->u64`; evidence: Embedded hash 0xCC48EC61C1505E3A at 0x144500A73; unpacks [rax+0x0]:u32, [rax+0x8]:i32 -> impl 0x145E53EC0, ret u64 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:563 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "population",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xA95B3C2418E398C3",
@@ -149,9 +165,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00..+0x0F Entity_16B vehicle) -> i32`; evidence: PROPSET::_GET_NUM_VEHICLE_PROP_SETS Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:310 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "population",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xD619914E19AA62DD",
@@ -172,9 +192,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: PLAYER::_GET_PARTNER_PLAYER_CHARACTER_HASH Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:60 (commit 1aba18c). x64 ABI `->i32`; evidence: Embedded hash 0xD619914E19AA62DD at 0x144500A1D (cmp [rcx+10h],0 + js); unpacks 0 args -> calls 0x1445174B0, returns cdqe 32-bit i32 to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:342 (commit 1aba18c). Upstream note: \"// Native hashes verified against profiles/natives.1.0.2.1.json constexpr uint64_t kGetPlayerCharHash = 0x6BB683FC651CCE47ULL; constexpr uint64_t kGetPartnerCharHash = 0xD619914E19AA62DDULL; constexpr uint64_t kGetPartnerPed = 0xDA47D31E9BE29968ULL; constexpr uint64_t kQueryPersCharFromHash = 0xCFF4391AEED220A9ULL; constexpr uint64_t kGetPersCharPedIndex =...\" Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:153-160 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "population",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x6B1BD1794A92BE59",
@@ -236,9 +260,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Volume p0, Hash p1, int p2, Hash p3, Hash p4, Hash p5, int p6, BOOL p7) -> void`; x64 ABI `i32,u32,i32,u32,u32,u32,i32->`; evidence: Stub only unpacks 7 cell(s), ignoring 1 trailing cell(s) passed by scripts (handlers.tsv=8 cells, vi-natives=8 cells). Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:128 (commit 1aba18c). x64 ABI `i32,u32,i32,u32,u32,u32,i32->`; evidence: Embedded hash 0x6B1BD1794A92BE59 at 0x1444FBD3D; unpacks [rax+0x0]:i32, [rax+0x8]:u32, [rax+0x10]:i32, [rax+0x18]:u32, [rax+0x20]:u32, [rax+0x28]:u32, [rax+0x30]:i32 -> impl 0x145C038F0, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:564 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "population",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xF4D6BEFD8B3D4C23",
@@ -265,9 +293,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->`; evidence: Embedded hash 0xF4D6BEFD8B3D4C23 at 0x144505539; unpacks [rax+0x0]:i32 -> impl 0x145E53B90, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:614 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "population",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xBFE6D77B08B1ECB0",
@@ -299,9 +331,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,i32->`; evidence: Embedded hash 0xBFE6D77B08B1ECB0 at 0x144507072; unpacks [rax+0x0]:16B(h,inline), [rax+0x10]:i32 -> impl 0x144511A80 (CPed* resolve (0x14526E340)), void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:639 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "population",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     }
   ]
 }

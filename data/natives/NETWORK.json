@@ -23,9 +23,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Call site: \"| 0x1421469C0 | NETWORK::GET_NETWORK_TIME (0x605594B785AB7801 @ 0x04C13730), NETWORK::GET_NETWORK_TIME_ACCURATE (0x06DFF16076FDC044 @ 0x04C136E0) |\" Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:326 (commit 1aba18c). Call site: \"| 0x1421469C0 | NETWORK::GET_NETWORK_TIME (0x605594B785AB7801)<br>NETWORK::GET_NETWORK_TIME_ACCURATE (0x06DFF16076FDC044) | Both return identical i32 network clock |\" Source: VISE/docs/ragetools-diff-report.md:228 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x06DFF16076FDC044",
@@ -46,9 +50,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Call site: \"| 0x1421469C0 | NETWORK::GET_NETWORK_TIME (0x605594B785AB7801 @ 0x04C13730), NETWORK::GET_NETWORK_TIME_ACCURATE (0x06DFF16076FDC044 @ 0x04C136E0) |\" Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:326 (commit 1aba18c). Call site: \"| 0x1421469C0 | NETWORK::GET_NETWORK_TIME (0x605594B785AB7801)<br>NETWORK::GET_NETWORK_TIME_ACCURATE (0x06DFF16076FDC044) | Both return identical i32 network clock |\" Source: VISE/docs/ragetools-diff-report.md:228 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xE2B9000F5D3903FC",
@@ -137,9 +145,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `() -> int`; x64 ABI `->i32`; evidence: 1.0.2.1 handler (73B) makes no impl call and writes hardcoded constant 0 directly to [ctx+8]. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:163 (commit 1aba18c). Upstream note: \"[19:36:27.119] selftest: drill: in story mode NETWORK_CAN_BAIL answers 0\" Source: vicehook/docs/compat/larp-20261216-drill.txt:25 (commit 805f710). Upstream note: \"[19:34:30.119] selftest: drill: in story mode NETWORK_CAN_BAIL answers 0\" Source: vicehook/docs/compat/victory-nvidia-20261216-drill.txt:25 (commit 805f710).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x8B21E109D57EED56",
@@ -160,9 +172,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `() -> int`; x64 ABI `->i32`; evidence: 1.0.2.1 handler (73B) makes no impl call and writes hardcoded constant 0 directly to [ctx+8]. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:164 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xB8623387387D86A6",
@@ -189,9 +205,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Entity p0) -> int`; x64 ABI `h->i32`; evidence: 1.0.2.1 handler (73B) makes no impl call and writes hardcoded constant 0 directly to [ctx+8]. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:165 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x94993271179FAE87",
@@ -218,9 +238,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Call site: \"| 0x144C1DEB0 | NETWORK::NETWORK_GET_LOCAL_HANDLE (0x94993271179FAE87 @ 0x04C14B60), NETWORK::NETWORK_HANDLE_FROM_PLAYER (0x938C494CC7714D47 @ 0x04C14DB0) |\" Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:327 (commit 1aba18c). Call site: \"| 0x144C1DEB0 | NETWORK::NETWORK_GET_LOCAL_HANDLE (0x94993271179FAE87)<br>NETWORK::NETWORK_HANDLE_FROM_PLAYER (0x938C494CC7714D47) | NETWORK_HANDLE_FROM_PLAYER skips player arg and falls through to local handle |\" Source: VISE/docs/ragetools-diff-report.md:229 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x0A5F5B6231A09763",
@@ -247,9 +271,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Any* p0) -> int`; x64 ABI `_->i32`; evidence: 1.0.2.1 handler (73B) makes no impl call and writes hardcoded constant 255 directly to [ctx+8]. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:166 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xDA9EFD8793F1D1FE",
@@ -299,9 +327,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `() -> int`; x64 ABI `->i32`; evidence: 1.0.2.1 handler (73B) makes no impl call and writes hardcoded constant 0 directly to [ctx+8]. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:167 (commit 1aba18c). Upstream note: \"[19:36:27.119] selftest: drill: in story mode NETWORK_GET_THIS_SCRIPT_IS_NETWORK_SCRIPT answers 0\" Source: vicehook/docs/compat/larp-20261216-drill.txt:26 (commit 805f710). Upstream note: \"[19:34:30.119] selftest: drill: in story mode NETWORK_GET_THIS_SCRIPT_IS_NETWORK_SCRIPT answers 0\" Source: vicehook/docs/compat/victory-nvidia-20261216-drill.txt:26 (commit 805f710).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x281E882D2BA347E8",
@@ -333,9 +365,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(int p0, Any* p1) -> void`; x64 ABI `_,_->`; evidence: 1.0.2.1 handler (57B) is a pure NOOP (profiler lock/unlock only, zero impl call, all 2 arg cell(s) ignored). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:151 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x29E1A3B35F02DE41",
@@ -367,9 +403,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(const char* p0, int p1) -> void (corroborated)`; x64 ABI `u64,u64->`; evidence: param_width_64bit_mismatch: p1 (int p1 @ +0x8) is loaded as full 64-bit qword (u64 pointer/64-bit hash/ID), not 32-bit int. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:122 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x938C494CC7714D47",
@@ -401,9 +441,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `_,u64->`; evidence: Internal arg slot(s) completely unread by 1.0.2.1 stub while later slots ARE read: +0x0 (Any p0). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:204 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x078513A3232AE227",
@@ -435,9 +479,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(const char* p0, int p1) -> void (corroborated)`; x64 ABI `u64,u64->`; evidence: param_width_64bit_mismatch: p1 (int p1 @ +0x8) is loaded as full 64-bit qword (u64 pointer/64-bit hash/ID), not 32-bit int. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:123 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x30D35713A7A8A53C",
@@ -516,9 +564,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Entity p0) -> int`; x64 ABI `h->i32`; evidence: 1.0.2.1 handler (73B) makes no impl call and writes hardcoded constant 1 directly to [ctx+8]. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:168 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xF571BECC908646C4",
@@ -568,9 +620,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `() -> int`; x64 ABI `->i32`; evidence: 1.0.2.1 handler (73B) makes no impl call and writes hardcoded constant 1 directly to [ctx+8]. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:169 (commit 1aba18c). Upstream note: \"[19:36:27.119] selftest: drill: in story mode NETWORK_IS_HOST_OF_THIS_SCRIPT answers 1\" Source: vicehook/docs/compat/larp-20261216-drill.txt:27 (commit 805f710). Upstream note: \"[19:34:30.119] selftest: drill: in story mode NETWORK_IS_HOST_OF_THIS_SCRIPT answers 1\" Source: vicehook/docs/compat/victory-nvidia-20261216-drill.txt:27 (commit 805f710).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x968C1ECA47202CF2",
@@ -597,9 +653,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(int p0) -> BOOL`; x64 ABI `u8->b`; evidence: p0 (int p0 @ +0x0) is loaded as single low byte u8, not int. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:316 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x4834287BC35A7093",
@@ -626,9 +686,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(int p0) -> BOOL`; x64 ABI `u8->b`; evidence: p0 (int p0 @ +0x0) is loaded as single low byte u8, not int. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:317 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xA1256E98DAA5A109",
@@ -655,9 +719,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(int p0) -> BOOL`; x64 ABI `u8->b`; evidence: p0 (int p0 @ +0x0) is loaded as single low byte u8, not int. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:318 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xD050042F598F4C99",
@@ -684,9 +752,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Entity p0) -> void`; x64 ABI `h->`; evidence: 1.0.2.1 handler (57B) is a pure NOOP (profiler lock/unlock only, zero impl call, all 2 arg cell(s) ignored). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:152 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x557C530415DC3B61",
@@ -738,9 +810,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `v3,f32,i32,_,h,b->`; evidence: Internal arg slot(s) completely unread by 1.0.2.1 stub while later slots ARE read: +0x20 (BOOL p3). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:205 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xC7A904DF8538ADEF",
@@ -966,9 +1042,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Entity p0) -> void`; x64 ABI `h->`; evidence: 1.0.2.1 handler (57B) is a pure NOOP (profiler lock/unlock only, zero impl call, all 2 arg cell(s) ignored). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:153 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xBE5AA4907B9D41DC",
@@ -995,9 +1075,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h->`; evidence: Embedded hash 0xBE5AA4907B9D41DC at 0x144C15F44; unpacks [rax+0x0]:16B(h) -> impl 0x144C1D0B0, void. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:399 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x5B9DDC114B38F026",
@@ -1018,9 +1102,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->`; evidence: _REMOVE_ALL_PORTABLE_PICKUPS Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:724 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x47D536F28EAECA0B",
@@ -1052,9 +1140,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Any p0, Any p1) -> void`; x64 ABI `_,_->`; evidence: 1.0.2.1 handler (57B) is a pure NOOP (profiler lock/unlock only, zero impl call, all 2 arg cell(s) ignored). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:154 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x77059C371FA17E57",
@@ -1086,9 +1178,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Entity p0, BOOL p1) -> void`; x64 ABI `h,_->`; evidence: 1.0.2.1 handler (57B) is a pure NOOP (profiler lock/unlock only, zero impl call, all 3 arg cell(s) ignored). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:155 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x0434E92F06C192B2",
@@ -1167,9 +1263,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `_->`; evidence: Trailing arg slot(s) completely unread/ignored by 1.0.2.1 stub: +0x0 (BOOL p0). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:232 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x086F87AEE620131E",
@@ -1196,9 +1296,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Hash p0) -> void (rage.tools iter2-medium)`; x64 ABI `u64->`; evidence: param_width_64bit_mismatch: p0 (Hash p0 @ +0x0) is loaded as full 64-bit qword (u64 pointer/64-bit hash/ID), not 32-bit Hash. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:124 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x110CC45544E1373D",
@@ -1254,9 +1358,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Any p0) -> void`; x64 ABI `_->`; evidence: signature_differs_resolved: Resolves rage.tools exe-behaviour+list-signature-differs: 1.0.2.1 handler is a pure 57B NOOP stub (no impl call, 1 arg cells ignored, ret=void). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:89 (commit 1aba18c). VISE signature `(Any p0) -> void`; x64 ABI `_->`; evidence: 1.0.2.1 handler (57B) is a pure NOOP (profiler lock/unlock only, zero impl call, all 1 arg cell(s) ignored). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:150 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x16F673F7EF8D8444",
@@ -1392,9 +1500,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `() -> int`; x64 ABI `->i32`; evidence: 1.0.2.1 handler (73B) makes no impl call and writes hardcoded constant 0 directly to [ctx+8]. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:170 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x3F5312683BF8A426",
@@ -1523,9 +1635,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `_,u64,i32->b`; evidence: Internal arg slot(s) completely unread by 1.0.2.1 stub while later slots ARE read: +0x0 (BOOL p0). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:206 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x68F3A3FA45CE9514",
@@ -1546,9 +1662,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `() -> int`; x64 ABI `->i32`; evidence: 1.0.2.1 handler (73B) makes no impl call and writes hardcoded constant 0 directly to [ctx+8]. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:171 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x6C9D7ED984C00D2E",
@@ -1575,9 +1695,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(int p0) -> void`; x64 ABI `u8->`; evidence: p0 (int p0 @ +0x0) is loaded as single low byte u8, not int. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:319 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x72C7F66A4407ABB9",
@@ -1638,9 +1762,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u64,_->u32`; evidence: Trailing arg slot(s) completely unread/ignored by 1.0.2.1 stub: +0x8 (int p1). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:234 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x80B8CBB6ACCA7A53",
@@ -1835,9 +1963,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `h->f32 (2->1)`; evidence: Rare ECS component CObjectECS_C1A (fan-in=2) shared with OBJECT::_COMPUTE_OBJECT_PATH_POINT Source: VISE/docs/re-deep/discovered-unnamed-natives.md:494 (commit 1aba18c). x64 ABI `h->f32`; evidence: Rare ECS component CObjectECS_C1A (fan-in=2) shared with OBJECT::_COMPUTE_OBJECT_PATH_POINT Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:456 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xB156FF787B8057AC",
@@ -1864,9 +1996,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Call site: \"| 0xB156FF787B8057AC | 0x04C153E0 | NETWORK::NETWORK_SET_LOCAL_PLAYER_INVINCIBLE_TIME | (Any p0) -> void | u64-> | 0x141ABFF00 |\" Source: VISE/docs/ragetools-prs/phase3-medium-cleanup.md:696 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xB29ADB63B686DF13",
@@ -1942,9 +2078,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Any p0, BOOL flag1, BOOL flag2) -> void`; x64 ABI `_,_,_->`; evidence: 1.0.2.1 handler (57B) is a pure NOOP (profiler lock/unlock only, zero impl call, all 3 arg cell(s) ignored). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:156 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xC0451B94F722C6BE",
@@ -2025,9 +2165,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `i32,b,f32,i32,i32-> (5->0)`; evidence: Exclusive shared callee 0x05AAD680 (fan-in=2, sz=57B) shared with NETWORK::_NETWORK_SPAWN_CONFIG_CLEAR_LIMIT_VOLUME Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.md:231 (commit 1aba18c). x64 ABI `i32,b,f32,i32,i32->`; evidence: Exclusive shared callee 0x05AAD680 (fan-in=2, sz=57B) shared with NETWORK::_NETWORK_SPAWN_CONFIG_CLEAR_LIMIT_VOLUME Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:444 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xE0ACE4E7BFA22104",
@@ -2069,9 +2213,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `i32,b,i32,i32-> (4->0)`; evidence: Exclusive shared callee 0x03243190 (fan-in=3, sz=95B) shared with NETWORK::_NETWORK_SPAWN_CONFIG_SET_LIMIT_VOLUME Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.md:232 (commit 1aba18c). x64 ABI `i32,b,i32,i32->`; evidence: Exclusive shared callee 0x03243190 (fan-in=3, sz=95B) shared with NETWORK::_NETWORK_SPAWN_CONFIG_SET_LIMIT_VOLUME Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:445 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xE3A87DD4FB9152ED",
@@ -2137,9 +2285,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Any* gamerHandle, Any* outName) -> int`; x64 ABI `u64,u64->i32`; evidence: 1.0.2.1 handler calls impl 0x144C1DF70, discards its return value, and unconditionally writes hardcoded constant 0 to [ctx+8]. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:186 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xE7D5CA98441B87C8",
@@ -2314,9 +2466,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `() -> int`; x64 ABI `->i32`; evidence: 1.0.2.1 handler (73B) makes no impl call and writes hardcoded constant 0 directly to [ctx+8]. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:179 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xFCD1F30D09AB4611",
@@ -2382,9 +2538,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Entity p0) -> int`; x64 ABI `h->i32`; evidence: 1.0.2.1 handler (73B) makes no impl call and writes hardcoded constant 255 directly to [ctx+8]. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:178 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x38A1A230BEAB4827",
@@ -2466,9 +2626,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Any p0, Any p1, Any p2, Any p3, Any* p4, Any p5, Any p6, Any p7, Any* p8, Any p9, Any p10, Any p11) -> void`; x64 ABI `s96B->`; evidence: avx2_struct_by_value: 1.0.2.1 stub unpacks by-value struct via AVX2 vmovups ymm: +0x0..+0x60 (96B / 12 cells). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:99 (commit 1aba18c). x64 ABI `s96B->`; evidence: NETWORK::_NETWORK_RESURRECT_LOCAL_PLAYER_2 Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:350 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x6EEFBF06423398E4",

@@ -49,6 +49,7 @@ interface DatabasePayload {
     verified: number;
     named: number;
     documented: number;
+    with_evidence: number;
     confidence: Record<string, number>;
   };
   namespaces: string[];
@@ -169,7 +170,10 @@ export default function NativeBrowser() {
         e.n.toLowerCase().includes(q) ||
         e.h.toLowerCase().includes(q) ||
         e.ns.toLowerCase().includes(q) ||
-        e.d.toLowerCase().includes(q)
+        e.d.toLowerCase().includes(q) ||
+        e.no.toLowerCase().includes(q) ||
+        e.rd.toLowerCase().includes(q) ||
+        e.t.some((t) => t.toLowerCase().includes(q))
       ) {
         return true;
       }
@@ -306,6 +310,9 @@ export default function NativeBrowser() {
                     <strong>{db.meta.verified.toLocaleString()}</strong> verified
                   </span>
                   <span>
+                    <strong>{db.meta.with_evidence.toLocaleString()}</strong> cited
+                  </span>
+                  <span>
                     <strong>{db.namespaces.length}</strong> namespaces
                   </span>
                 </div>
@@ -373,7 +380,21 @@ export default function NativeBrowser() {
                             No behavioral description yet.
                           </p>
                         )}
+                        {e.rd && (
+                          <p className="desc">
+                            <span className="desc-label">Returns:</span> {e.rd}
+                          </p>
+                        )}
                         {e.no && <p className="note">{e.no}</p>}
+                        {e.t.length > 0 && (
+                          <div className="tags">
+                            {e.t.map((tag) => (
+                              <span className="tag" key={`${e.h}-tag-${tag}`}>
+                                {tag}
+                              </span>
+                            ))}
+                          </div>
+                        )}
 
                         {e.p.length > 0 && (
                           <table className="params">
@@ -397,9 +418,10 @@ export default function NativeBrowser() {
                         )}
 
                         {e.ex.map((ex, i) => (
-                          <pre key={`${e.h}-ex-${i}`} className="sig">
-                            {ex.code}
-                          </pre>
+                          <div className="example" key={`${e.h}-ex-${i}`}>
+                            <span className="ex-lang">{ex.lang}</span>
+                            <pre className="sig">{ex.code}</pre>
+                          </div>
                         ))}
                       </article>
                     );

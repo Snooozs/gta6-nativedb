@@ -34,9 +34,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00..+0x0F Entity_16B vehicle, +0x10 u32 propsetHash) -> void`; evidence: PROPSET::_ADD_PROP_SET_FOR_VEHICLE Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:308 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "propset",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xAA26284BA753E8C5",
@@ -73,9 +77,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00..+0x0F PropSet_16B propset, +0x10 BOOL p1) -> void`; evidence: PROPSET::_DELETE_PROP_SET Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:312 (commit 1aba18c). x64 ABI `h,b,_->`; evidence: Trailing arg slot(s) completely unread/ignored by 1.0.2.1 stub: +0x18 (BOOL p2). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:235 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "propset",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x9F01F96A8C7D8E49",
@@ -122,9 +130,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00..+0x0F PropSet_16B propset, +0x10 i32 itemSetId, +0x18 u64 filterMask, +0x20 BOOL p3, +0x28 BOOL p4) -> i32`; evidence: PROPSET::_GET_ENTITIES_FROM_PROP_SET Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:313 (commit 1aba18c). VISE signature `(Entity p0, ItemSet p1, Hash p2, BOOL p3, BOOL p4) -> int (rage.tools listing-guess)`; x64 ABI `h,i32,u64,b,b->i32`; evidence: param_width_64bit_mismatch: p2 (Hash p2 @ +0x18) is loaded as full 64-bit qword (u64 pointer/64-bit hash/ID), not 32-bit Hash. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:125 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "propset",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x9FD7FC1A31D53290",
@@ -156,9 +168,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00..+0x0F Entity_16B vehicle, +0x10 i32 slotIndex_0_to_7) -> PropSet_16B`; evidence: PROPSET::_GET_VEHICLE_PROP_SET Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:311 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "propset",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xB29582692F6F5410",
@@ -185,9 +201,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 u32 propsetHash) -> BOOL`; evidence: PROPSET::_HAS_PROP_SET_LOADED_2 Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:306 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "propset",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xA70C535418D0A6E6",
@@ -214,9 +234,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 u32 propsetHash) -> BOOL`; evidence: PROPSET::_REQUEST_PROP_SET_2 Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:305 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "propset",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     }
   ]
 }

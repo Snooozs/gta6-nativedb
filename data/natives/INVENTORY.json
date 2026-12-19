@@ -39,9 +39,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,u64,u32->i32`; evidence: INVENTORY_GET_CHILDREN_IN_SLOT_COUNT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1207 (commit 1aba18c). Upstream note: \"INVENTORY_GET_CHILDREN_IN_SLOT_COUNT(same) -> 1: what's equipped in one slot.\" Source: Kerosene/research/vehicles/NOTES.md:171 (commit 3b33474). Upstream note: \"INVENTORY_GET_CHILDREN_IN_SLOT_COUNT (0x03E8A0D0 -> 0x03EA83F0) & _INVENTORY_GET_CHILDREN_IN_SLOT_ITEM (0x03E8A130 -> 0x03EA8280)\" Source: VISE/docs/re-deep/inventory-weapons-combat-1.0.2.1.md:172 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "inventory",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xE7A37576779202C1",
@@ -88,9 +92,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,u64,u32,u32,u64->b`; evidence: INVENTORY_GET_GUID_FROM_ITEMID Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1208 (commit 1aba18c). Upstream note: \"Record +0x30 = quantity = the cash on screen. - Read: _INVENTORY_GET_INVENTORY_ID_FROM_PED -> INVENTORY_GET_GUID_FROM_ITEMID(inv, zero, item, slot, out) -> INVENTORY_GET_INVENTORY_ITEM(inv, guid, out, FALSE) (returns a copy).\" Source: Kerosene/research/cash/NOTES.md:10-12 (commit 3b33474). Upstream note: \"The preview never calls _INVENTORY_EQUIP_ITEM_WITH_GUID or INVENTORY_GET_GUID_FROM_ITEMID.\" Source: Kerosene/research/paint/NOTES.md:32-37 (commit 3b33474). Upstream note: \"INVENTORY_GET_GUID_FROM_ITEMID (0x03E8A200 -> 0x03EA81B0) — bool(int32_t invId, Guid* parent, u32 itemHash, u32 slotHash, Guid* outGuid)\" Source: VISE/docs/re-deep/inventory-weapons-combat-1.0.2.1.md:169 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "inventory",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x3B546F7668FF1710",
@@ -130,11 +138,15 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "INVENTORY_GET_INVENTORY_ITEM(inv, guid, out, FALSE) (returns a copy).",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(int p0, Any* p1, Any* p2, BOOL p3) -> BOOL (corroborated)`; x64 ABI `i32,u64,u64,b->b`; evidence: unused_arg_slot: 1.0.2.1 stub never reads p3 (BOOL p3 @ +0x18) even though scripts pass 4 arg cells. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:30 (commit 1aba18c). x64 ABI `i32,u64,u64,b->b`; evidence: Embedded hash 0x3B546F7668FF1710 at 0x143E8A4FB (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32), +0x8 u64(q64), +0x10 u64(q64), +0x18 b(UNUSED) -> calls 0x143EA7E90, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:369 (commit 1aba18c). Upstream note: \"INVENTORY_GET_INVENTORY_ITEM(inv, guid, out, FALSE) (returns a copy).\" Source: Kerosene/research/cash/NOTES.md:12 (commit 3b33474). Upstream note: \"(Our INVENTORY_GET_INVENTORY_ITEM record is a copy with a different layout, quantity at +0x30; that is what Player > Cash reads.)\" Source: Kerosene/research/cash/NOTES.md:53-55 (commit 3b33474). Upstream note: \"Customization runs through the item database / inventory (ITEMDATABASE_* prices, slots, fill-outs; INVENTORY_GET_INVENTORY_ITEM / _CHILD / GET_CHILDREN_IN_SLOT_COUNT) plus the component getter 0x5F92 (36k calls in the livery phase).\" Source: Kerosene/research/paint/NOTES.md:32-37 (commit 3b33474). Upstream note: \"Trace in the car (count 10): the game polls the inventory (CREATE_ITEMSET / INVENTORY_GET_INVENTORY_ITEM ...).\" Source: Kerosene/research/vehicles/NOTES.md:165-167 (commit 3b33474).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "inventory",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x370F26D5ED02CF31",
@@ -166,9 +178,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,i32->i32`; evidence: _INVENTORY_GET_INVENTORY_ITEM_CATEGORY Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1237 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "inventory",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x406BB357E4B54984",
@@ -195,9 +211,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h->i32`; evidence: Embedded hash 0x406BB357E4B54984 at 0x143E8A2BD (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B) -> calls 0x1420A0D90, returns cdqe 32-bit i32 to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:378 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "inventory",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x8F1FD60C134D4A0C",
@@ -224,9 +244,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->i32`; evidence: _INVENTORY_GET_COLLECTION_INVENTORY_ID Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1236 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "inventory",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x966C9177B27F5C85",
@@ -253,9 +277,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->b`; evidence: Embedded hash 0x966C9177B27F5C85 at 0x143E8A493 (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32) -> calls 0x1420A0D00, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:381 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "inventory",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xE4281958371DFEEC",
@@ -282,9 +310,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h->i32`; evidence: Embedded hash 0xE4281958371DFEEC at 0x143E8A37D (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B) -> calls 0x1420A0D30, returns cdqe 32-bit i32 to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:380 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "inventory",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xA827E8BD9BAD4E2C",
@@ -321,9 +353,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32,u32,i32->i32`; evidence: _ITEMDATABASE_GET_DEFAULT_ITEM_SLOT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1170 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "inventory",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xF130826A5222E183",
@@ -360,9 +396,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(int p0, Hash p1, Hash p2) -> int`; x64 ABI `i32,u32,u32->u64`; evidence: return (int): vi-natives declares 32-bit int, x64 stores full raw 64-bit rax (mov qword ptr [rcx], rax). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:164 (commit 1aba18c). x64 ABI `i32,u32,u32->u64`; evidence: _INVENTORY_GET_ITEM_QUANTITY_IN_PATHSET Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1243 (commit 1aba18c). Upstream note: \"This is exposed to script directly as INVENTORY::_INVENTORY_GET_ITEM_QUANTITY_IN_PATHSET (0xF130826A5222E183 @ 0x03E8A700 -> 0x03EA7A00).\" Source: VISE/docs/re-deep/inventory-weapons-combat-1.0.2.1.md:187 (commit 1aba18c). Upstream note: \"64-bit INVENTORY Quantities (2 natives): _INVENTORY_GET_ITEM_QUANTITY_IN_PATHSET (0xF130826A5222E183) and _INVENTORY_GET_ITEM_QUANTITY_WITH_GUID (0xFDC7DDEE3681F2DC) store raw 64-bit rax into [rsi+8] (vi-natives lists 32-bit int).\" Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:88 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "inventory",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x1D895AB517F1AF41",
@@ -399,9 +439,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,u32,u32->i32`; evidence: _ITEMDATABASE_GET_ITEM_MAX_COUNT_IN_SLOT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1177 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "inventory",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xC1A5C0029BF076F3",
@@ -438,9 +482,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,u64,u64->i32`; evidence: _INVENTORY_CREATE_ITEM_COLLECTION_WITH_FILTER Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1228 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "inventory",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x7AD89F2F8CBCEE1D",
@@ -482,9 +530,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,u64,b,u32->i32`; evidence: Embedded hash 0x7AD89F2F8CBCEE1D at 0x143E89E12 (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32), +0x8 u64(q64), +0x10 b(setne), +0x18 u32(d32) -> calls 0x143EABAB0, returns cdqe 32-bit i32 to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:375 (commit 1aba18c). Upstream note: \"The preview never calls _INVENTORY_EQUIP_ITEM_WITH_GUID or INVENTORY_GET_GUID_FROM_ITEMID.\" Source: Kerosene/research/paint/NOTES.md:32-37 (commit 3b33474). Upstream note: \"Working today (src/wardrobe.cpp): the story characters' clothes are inventory items under character 0x4F31C2D3 > wardrobe 0x350BCC77 (slot 0x3DABBFA7); _INVENTORY_EQUIP_ITEM_WITH_GUID wears an owned item, VI_GIVE_ITEM_TO_PED_ASYNC adds one.\" Source: Kerosene/research/wardrobe/NOTES.md:3-7 (commit 3b33474). Upstream note: \"_INVENTORY_EQUIP_ITEM_WITH_GUID (0x03E89DC0 -> 0x03EABAB0) — bool(int32_t invId, Guid*, bool equip, u32 slotHash)\" Source: VISE/docs/re-deep/inventory-weapons-combat-1.0.2.1.md:173 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "inventory",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x4FC0409EFDA5E4E0",
@@ -516,9 +568,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(int p0, int p1) -> Any (rage.tools exe-ghidra-medium)`; x64 ABI `i32,u64->u64`; evidence: param_width_64bit_mismatch: p1 (int p1 @ +0x8) is loaded as 64-bit qword (u64 pointer/hash/i64) in 1.0.2.1, not 32-bit int. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:29 (commit 1aba18c). VISE signature `(int p0, int p1) -> Any`; x64 ABI `i32,u64->u64`; evidence: Return (Any) confirmed as full 64-bit u64 (mov qword [rcx], rax). Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:65 (commit 1aba18c). Upstream note: \"In the shop menu phase: START_NEW_SCRIPT_WITH_NAME_HASH (1 call), _INVENTORY_GET_FULL_INVENTORY_ITEM_DATA, FREEZE_ENTITY_POSITION, SET_ENTITY_VISIBLE, GET_PLAYERS_LAST_VEHICLE, _IS_TRACKED_ENTITY_VISIBLE.\" Source: Kerosene/research/paint/NOTES.md:61-66 (commit 3b33474).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "inventory",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x5C09919CEC2DCB5D",
@@ -545,9 +601,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h->i32`; evidence: Embedded hash 0x5C09919CEC2DCB5D at 0x143E8A31D (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B) -> calls 0x143EA8150, returns cdqe 32-bit i32 to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:379 (commit 1aba18c). Upstream note: \"Record +0x30 = quantity = the cash on screen. - Read: _INVENTORY_GET_INVENTORY_ID_FROM_PED -> INVENTORY_GET_GUID_FROM_ITEMID(inv, zero, item, slot, out) -> INVENTORY_GET_INVENTORY_ITEM(inv, guid, out, FALSE) (returns a copy).\" Source: Kerosene/research/cash/NOTES.md:10-12 (commit 3b33474). Upstream note: \"_INVENTORY_GET_INVENTORY_ID_FROM_PED (0x03E8A2D0 -> 0x03EA8150) — int32_t(Ped[16B])\" Source: VISE/docs/re-deep/inventory-weapons-combat-1.0.2.1.md:164 (commit 1aba18c). Upstream note: \"inv = _INVENTORY_GET_INVENTORY_ID_FROM_PED(player_ped) // returned 0xC0000003 cash = _INVENTORY_GET_INVENTORY_ITEM_COUNT_WITH_ITEMID(inv, 0x7C407083, 1) // int64; read $9, as the HUD showed\" Source: vicehook/docs/MONEY-LOOKS-MOVEMENT.md:29-30 (commit 805f710).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "inventory",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xD4C7C4BB3265B7A0",
@@ -589,9 +649,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,u64,i32,u64->b`; evidence: _INVENTORY_GET_INVENTORY_ITEM_CHILD Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1238 (commit 1aba18c). Upstream note: \"slot, +0x28 worn, +0x38 child count), _INVENTORY_GET_INVENTORY_ITEM_CHILD, _INVENTORY_EQUIP_ITEM_WITH_GUID\" Source: Kerosene/CHANGELOG.md:4201 (commit 3b33474). Call site: \"_INVENTORY_GET_INVENTORY_ITEM_CHILD(inv, guid*, index, out*)\" Source: Kerosene/src/inventory.cpp:19 (commit 3b33474).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "inventory",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x6F84BBD7653AC349",
@@ -628,9 +692,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32,u64,i32->b`; evidence: _ITEMDATABASE_GET_ITEM_COMPATIBLE_SLOTS Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1175 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "inventory",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xFDC7DDEE3681F2DC",
@@ -667,9 +735,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: _TRY_GET_INVENTORY_ITEM_COUNT / _INVENTORY_GET_ITEM_QUANTITY_WITH_ITEMID / _..._WITH_GUID Source: VISE/docs/re-deep/blips-and-cash-1.0.2.1.md:73 (commit 1aba18c). VISE signature `(int p0, Any* p1, BOOL p2) -> int`; x64 ABI `i32,u64,b->u64`; evidence: return (int): vi-natives declares 32-bit int, x64 stores full raw 64-bit rax (mov qword ptr [rcx], rax). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:165 (commit 1aba18c). Upstream note: \"64-bit INVENTORY Quantities (2 natives): _INVENTORY_GET_ITEM_QUANTITY_IN_PATHSET (0xF130826A5222E183) and _INVENTORY_GET_ITEM_QUANTITY_WITH_GUID (0xFDC7DDEE3681F2DC) store raw 64-bit rax into [rsi+8] (vi-natives lists 32-bit int).\" Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:88 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "inventory",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x0368842118780FA2",
@@ -706,9 +778,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: _TRY_GET_INVENTORY_ITEM_COUNT / _INVENTORY_GET_ITEM_QUANTITY_WITH_ITEMID / _..._WITH_GUID Source: VISE/docs/re-deep/blips-and-cash-1.0.2.1.md:73 (commit 1aba18c). VISE signature `(int p0, Hash p1, BOOL p2) -> int (rage.tools exe-ghidra-medium)`; x64 ABI `i32,u32,b->u64`; evidence: return_width_64bit_mismatch: Return writes full 64-bit qword (mov qword [rcx], rax, no cdqe/movzx) in 1.0.2.1; vi-natives lists int. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:31 (commit 1aba18c). Upstream note: \"inv = _INVENTORY_GET_INVENTORY_ID_FROM_PED(player_ped) // returned 0xC0000003 cash = _INVENTORY_GET_INVENTORY_ITEM_COUNT_WITH_ITEMID(inv, 0x7C407083, 1) // int64; read $9, as the HUD showed\" Source: vicehook/docs/MONEY-LOOKS-MOVEMENT.md:29-30 (commit 805f710).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "inventory",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x4DA0A53541FEDA8E",
@@ -755,9 +831,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,u64,u32,i32,u64->b`; evidence: _INVENTORY_GET_CHILDREN_IN_SLOT_ITEM Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1235 (commit 1aba18c). Upstream note: \"0x74C07A41 is most likely the Key Cloner gadget (name not found by joaat guesses). - _INVENTORY_GET_INVENTORY_ITEM_EQUIPPED_IN_SLOT(inv 0xA2000E7D, guid, slot 0x861004DC23C538BE, 0, out) -> true and INVENTORY_GET_CHILDREN_IN_SLOT_COUNT(same) -> 1: what's equipped in one slot.\" Source: Kerosene/research/vehicles/NOTES.md:169-171 (commit 3b33474).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "inventory",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x90507B02466E01E9",
@@ -794,9 +874,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32,u64,i32->b`; evidence: _ITEMDATABASE_GET_ITEM_FITS_SLOTS Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1176 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "inventory",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x2C0326487D05DB3C",
@@ -833,9 +917,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,i32,u64->b`; evidence: _INVENTORY_GET_ITEM_FROM_COLLECTION_INDEX Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1241 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "inventory",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xE6BD179ABD5D0CC5",
@@ -862,9 +950,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->b`; evidence: _INVENTORY_RELEASE_ITEM_COLLECTION Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1260 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "inventory",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xE4325CEB0D8AC296",
@@ -896,9 +988,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,u64->i32`; evidence: _INVENTORY_SWAP_INVENTORY_ITEM Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1268 (commit 1aba18c). Upstream note: \"Script-GC Object Warning: _INVENTORY_ADD_ITEM_BY_GUID, _INVENTORY_UNEQUIP_ITEM, _INVENTORY_SPEND_ITEM, _INVENTORY_SELL_ITEM, _INVENTORY_MOVE_INVENTORY_ITEM, _INVENTORY_SWAP_INVENTORY_ITEM, and _INVENTORY_COMMIT_* validate a script-VM GC descriptor header (cmp qword ptr [rcx+0x10], typeHash).\" Source: VISE/docs/re-deep/inventory-weapons-combat-1.0.2.1.md:177 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "inventory",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x439300A7595560A9",
@@ -935,9 +1031,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(BOOL p0, Any* p1, BOOL p2) -> BOOL (rage.tools listing-guess)`; x64 ABI `b,u64,u64->b`; evidence: param_width_64bit_mismatch: p2 (BOOL p2 @ +0x10) is loaded as 64-bit qword (u64 pointer/hash/i64) in 1.0.2.1, not 32-bit BOOL. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:32 (commit 1aba18c). x64 ABI `b,u64,u64->b`; evidence: Embedded hash 0x439300A7595560A9 at 0x143E8B89F (cmp [rcx+10h],0 + js); unpacks +0x0 b(setne), +0x8 u64(q64), +0x10 u64(q64) -> calls 0x143EA4B90, returns movzx bool to [rsi+8]. callee 0x143EA4B90 saves full 64-bit r8 in rsi (p2 is u64 ptr, not BOOL). Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:387 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "inventory",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xCAF09BEC02BE2E2B",
@@ -969,9 +1069,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,u64->`; evidence: _SET_ITEM_PROMPT_INFO_REQUEST Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1279 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "inventory",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     }
   ]
 }

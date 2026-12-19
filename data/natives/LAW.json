@@ -29,9 +29,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h->b`; evidence: ARE_WITNESSES_ACTIVE Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:880 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "law",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xB7E09B7422A029FE",
@@ -58,9 +62,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h->i32`; evidence: Takes 16-byte ped handle h resolved via 0x14526E340 -> 0x143EAF350(CPed*), stores cdqe score to [rsi+8]; embedded hash 0xB7E09B7422A029FE at 0x143E88686. Source: VISE/docs/natives-verified-1.0.2.1.md:129 (commit 1aba18c). evidence: Reads C4A+0x5F28 (-1 if invalid) Source: VISE/docs/re-deep/law-peds-world-1.0.2.1.md:195 (commit 1aba18c). Upstream note: \"GET_WANTED_SCORE = 17010, level 5: the raise stops exactly 1 point under the 6-star threshold.\" Source: Kerosene/research/wanted/NOTES.md:12-14 (commit 3b33474).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "law",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xEA75345552BFE39C",
@@ -97,9 +105,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "Upstream flag: third-party name contradicts binary layout ordering.",
+      "notes": "Upstream flag: third-party name contradicts binary layout ordering. x64 ABI `h,i32,b->b`; evidence: Embedded hash 0xEA75345552BFE39C at 0x143E8BD79 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B->resolve(0x14526E340)), +0x10 i32(d32), +0x18 b(setne) -> calls 0x1409DDEE0, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:283 (commit 1aba18c). Upstream note: \"(Natives the scripts did call constantly: _0x433592D1FAC6828F, _0x41BD4E31917C5AEF, IS_LAW_INCIDENT_ACTIVE, IS_INCIDENT_VALID, inventory natives.)\" Source: Kerosene/research/map/NOTES.md:17-20 (commit 3b33474). Upstream note: \"They called IS_LAW_INCIDENT_ACTIVE (~75/s), IS_INCIDENT_VALID (~60/s), _GET_CRIME_DISPATCH_TYPE_FOR_PLAYER, _GET_TIME_SINCE_LAST_SEEN_BY_LAW and GET_PLAYER_WANTED_LEVEL.\" Source: Kerosene/research/relationships/NOTES.md:31-34 (commit 3b33474).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "law",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x6E0B837F3F717FB3",
@@ -131,9 +143,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,u32->i32`; evidence: NUM_CRIMES_SUPPRESSED Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:881 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "law",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xD8FBD72A131C3CB4",
@@ -165,9 +181,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,b->`; evidence: _SUPPRESS_LAW_DETECTION_FOR_PED Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:996 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "law",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x9CA6B8E35DD3B90E",
@@ -194,9 +214,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h->b`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:888 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "law",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x9DB8A12CF2B48817",
@@ -228,9 +252,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 u32 guardZoneHash (JOAAT32), +0x08..+0x17 Entity_16B entity) -> BOOL`; evidence: Looks up guardZoneHash in hash table [[.data:0x0A9E9058]+0x78] (modulo [+0x80], chain stride +0x199E0) and adds entity. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:77 (commit 1aba18c). x64 ABI `i32,h->b`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:997 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "law",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x5B81B0768A340DF4",
@@ -287,9 +315,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,v3,i32,i32,u32,i32,b->i32`; evidence: Embedded hash 0x5B81B0768A340DF4 at 0x143E83A30 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B->resolve(0x14526E340)), +0x10 v3(16B), +0x20 i32(d32), +0x28 i32(d32), +0x30 u32(d32), +0x38 i32(d32), +0x40 b(setne) -> calls 0x143EB66F0, returns cdqe 32-bit i32 to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:289 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "law",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xB59B3DEC8EFBB72B",
@@ -321,9 +353,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,b->`; evidence: Embedded hash 0xB59B3DEC8EFBB72B at 0x143E928DB (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B), +0x10 b(setne) -> calls 0x143E94DC0, returns void. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:315 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "law",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x3C94A39B6A9AEF07",
@@ -360,9 +396,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,i32,u32->i32`; evidence: _CREATE_INCIDENT_FOR_ENTITY_FIRE Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:894 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "law",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xEBE3619BEB718537",
@@ -399,9 +439,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,i32,b->i32`; evidence: _GET_CRIME_DISPATCH_TYPE_FOR_PLAYER Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:905 (commit 1aba18c). Upstream note: \"They called IS_LAW_INCIDENT_ACTIVE (~75/s), IS_INCIDENT_VALID (~60/s), _GET_CRIME_DISPATCH_TYPE_FOR_PLAYER, _GET_TIME_SINCE_LAST_SEEN_BY_LAW and GET_PLAYER_WANTED_LEVEL.\" Source: Kerosene/research/relationships/NOTES.md:31-34 (commit 3b33474).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "law",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xE206F7AA8E825DD7",
@@ -438,9 +482,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,i32,b->f32`; evidence: _GET_TIME_SINCE_LAST_SEEN_BY_LAW Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:932 (commit 1aba18c). Upstream note: \"They called IS_LAW_INCIDENT_ACTIVE (~75/s), IS_INCIDENT_VALID (~60/s), _GET_CRIME_DISPATCH_TYPE_FOR_PLAYER, _GET_TIME_SINCE_LAST_SEEN_BY_LAW and GET_PLAYER_WANTED_LEVEL.\" Source: Kerosene/research/relationships/NOTES.md:31-34 (commit 3b33474).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "law",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xAD75FD1766BA5C1D",
@@ -477,9 +525,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,u32,b->b`; evidence: _HAS_BULLET_IMPACTED_FOUND_BY_LAW Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:941 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "law",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xC0B8505228BC3BD6",
@@ -511,9 +563,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,b->b`; evidence: rage.tools exe-ghidra-adjudicated Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:954 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "law",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x668D3D67FF63065D",
@@ -550,9 +606,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,u32,i32->`; evidence: Embedded hash 0x668D3D67FF63065D at 0x143E91BBA (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B->resolve(0x14526E340)), +0x10 u32(d32), +0x18 i32(d32) -> calls 0x143E95450, returns void. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:310 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "law",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x0E8BD0B87E6522A1",
@@ -584,9 +644,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,i32->`; evidence: _SET_MISSION_ENTITY_BEHAVIOUR Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:984 (commit 1aba18c). Upstream note: \"_SET_PED_LAW_BEHAVIOUR(ped, 0) (RDR2: the CLawBehavior flag bits) every 2 s.\" Source: Kerosene/research/bodyguards/POLICE.md:17 (commit 3b33474).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "law",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     }
   ]
 }

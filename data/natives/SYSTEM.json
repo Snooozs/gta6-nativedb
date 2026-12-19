@@ -29,9 +29,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 i32 priority) -> void`; evidence: Writes dword [activeGtaThread + 0x34C] = priority and sets dirty-sort flag byte [.data:0x098C1851] = 1 (0x01564B60). Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:298 (commit 1aba18c). x64 ABI `i32->`; evidence: Embedded hash 0x0D120D5EBD49A211 at 0x143DDF2F9; unpacks [rax+0x0]:i32 -> impl 0x141564B30, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:843 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "system",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x5ACCC56D14E3983C",
@@ -73,9 +77,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 u32 scriptNameHash (JOAAT32), +0x08 void* optionalManagedArgsObj (pass 0 for none!), +0x10 u32 stackSize) -> u32 threadId (4B)`; evidence: 3 cells (arg1 at +0x08 is a managed RAGE 9 GC struct/object pointer guarded by GC write-barrier .data:0x0ABCE178/.data:0x0ABCE1E8/.data:0x0ABCE1F8; pass 0 for no args!). Dis... Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:296 (commit 1aba18c). VISE signature `(Hash p0, Any* p1, int p2, Any p3) -> Hash`; x64 ABI `u32,u64,i32->u32`; evidence: Stub only unpacks 3 cell(s), ignoring 1 trailing cell(s) passed by scripts (handlers.tsv=4 cells, vi-natives=4 cells). Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:131 (commit 1aba18c). Upstream note: \"In the shop menu phase: START_NEW_SCRIPT_WITH_NAME_HASH (1 call), _INVENTORY_GET_FULL_INVENTORY_ITEM_DATA, FREEZE_ENTITY_POSITION, SET_ENTITY_VISIBLE, GET_PLAYERS_LAST_VEHICLE, _IS_TRACKED_ENTITY_VISIBLE.\" Source: Kerosene/research/paint/NOTES.md:61-66 (commit 3b33474). Upstream note: \"START_NEW_SCRIPT_WITH_NAME_HASH (0x5ACCC56D14E3983C, RVA 0x03DDF420) takes (script hash, argument object, entry hash). _SET_PROGRAM_GUID_FOR_THREAD (0x2387008DF9672C78, 0x03E912E0) takes (thread id, lo, hi, id) and sets three qwords on the thread. _SETUP_SCRIPT_THREAD_PAUSED (0x16D61BD21189FA24, 0x03E921F0) takes (thread id, paused).\" Source: VISE/docs/re-deep/script-engine-and-mission-starts-1.0.2.1.md:7 (commit 1aba18c). Upstream note: \"13 stubs ignore trailing script cells (STREAMING::REQUEST_MODEL ignores BOOL p1; PATH::GET_CLOSEST_VEHICLE_NODE_WITH_HEADING ignores p4, p5; PATH::IS_POINT_ON_ROAD ignores Vehicle p1; INTERIOR::FORCE_ROOM_FOR_ENTITY ignores Hash p2; BUILTIN::START_NEW_SCRIPT_WITH_NAME_HASH ignores p3; VEHICLE::CREATE_PICK_UP_ROPE_FOR_CARGOBOB...",
       "examples": [],
-      "tags": []
+      "tags": [
+        "system",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x0DBE8AFEE93E1FA1",
@@ -102,9 +110,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 void* managedObjectOrCallbackPtr (GC-guarded — NOT int timer!)) -> void`; evidence: CRITICAL UPSTREAM MISNAMING: NOT SETTIMERA! Structurally identical to BUILTIN::_SET_THIS_SCRIPT_STATE_CALLBACK, updating GC handle slot dword [activeGtaThread + 0x2B0] with full GC write-barrier (.data:0x0ABCE178) and arena lock (.data:0x0ABC3B80). Passin... Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:301 (commit 1aba18c). x64 ABI `u64->`; evidence: Embedded hash 0x0DBE8AFEE93E1FA1 at 0x143DDF3A0 (cmp [rcx+10h],0 + js); unpacks +0x0 u64(GC-ptr) -> calls 0x143DDF610, returns void. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:583 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "system",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x5B66B36A0DF963D0",
@@ -136,9 +148,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 void* managedDelegateObj (GC-guarded), +0x08 void* optionalManagedArg) -> u32 threadId (4B)`; evidence: Reads current script hash directly via gs:[0x58]->[0]+0x1478->[+0x08]->[+0x2B8] (0x02098CDC..0x02098CF6) and spawns delegate thread via [.data:0x06C32278]. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:297 (commit 1aba18c). VISE signature `(Any script, Any args) -> Hash`; x64 ABI `u64,u64->u32`; evidence: Upgrades vi-natives Any slot(s) to concrete x64 types: script@+0x0: Any -> u64 (mov rcx, qword ptr [rax]); args@+0x8: Any -> u64 (mov rdx, qword ptr [rax + 8]). Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:192 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "system",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     }
   ]
 }

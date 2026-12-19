@@ -42,11 +42,15 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "INTERIOR::ACTIVATE_INTERIOR_ENTITY_SET (4 args) and DEACTIVATE_INTERIOR_ENTITY_SET (3 args) take 32-bit JOAAT32 entity-set hashes, NOT strings.",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 i32 interiorId, +0x08 u32 entitySetHash, +0x10 i32 p2, +0x18 BOOL p3) -> void`; evidence: INTERIOR::ACTIVATE_INTERIOR_ENTITY_SET Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:203 (commit 1aba18c). x64 ABI `i32,i32,i32,b->`; evidence: Embedded hash 0xEE3128C6E8B2F554 at 0x143E82488; unpacks [rax+0x0]:i32, [rax+0x8]:i32, [rax+0x10]:i32, [rax+0x18]:b -> impl 0x143EB97B0, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:434 (commit 1aba18c). Upstream note: \"INTERIOR::ACTIVATE_INTERIOR_ENTITY_SET (4 args) and DEACTIVATE_INTERIOR_ENTITY_SET (3 args) take 32-bit JOAAT32 entity-set hashes, NOT strings.\" Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:175 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "interior",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x4035EC575E89D2A4",
@@ -73,9 +77,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00..+0x0F Entity_16B entity) -> void`; evidence: INTERIOR::CLEAR_ROOM_FOR_ENTITY Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:215 (commit 1aba18c). x64 ABI `h->`; evidence: Embedded hash 0x4035EC575E89D2A4 at 0x143E832B4; unpacks [rax+0x0]:16B(h) -> impl 0x143EB85E0 (CPhysical* resolve (0x1407BA630)), void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:435 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "interior",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xF85AE000CC47E5D3",
@@ -112,9 +120,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 i32 interiorId, +0x08 u32 entitySetHash, +0x10 BOOL p2) -> void`; evidence: INTERIOR::DEACTIVATE_INTERIOR_ENTITY_SET Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:204 (commit 1aba18c). x64 ABI `i32,i32,b->`; evidence: Embedded hash 0xF85AE000CC47E5D3 at 0x143E93184; unpacks [rax+0x0]:i32, [rax+0x8]:i32, [rax+0x10]:b -> impl 0x143E94020, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:436 (commit 1aba18c). Upstream note: \"INTERIOR::ACTIVATE_INTERIOR_ENTITY_SET (4 args) and DEACTIVATE_INTERIOR_ENTITY_SET (3 args) take 32-bit JOAAT32 entity-set hashes, NOT strings.\" Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:175 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "interior",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xB36896BA43D65676",
@@ -149,11 +161,15 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "INTERIOR::FORCE_ROOM_FOR_ENTITY takes 2 arguments only (16B Entity, i32 interiorId) — no roomHash parameter.",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00..+0x0F Entity_16B entity, +0x10 i32 interiorId) -> void`; evidence: INTERIOR::FORCE_ROOM_FOR_ENTITY Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:214 (commit 1aba18c). VISE signature `(Entity p0, Interior p1, Hash p2) -> void`; x64 ABI `h,i32->`; evidence: Stub only unpacks 3 cell(s), ignoring 1 trailing cell(s) passed by scripts (handlers.tsv=4 cells, vi-natives=4 cells). Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:108 (commit 1aba18c). Upstream note: \"INTERIOR::FORCE_ROOM_FOR_ENTITY takes 2 arguments only (16B Entity, i32 interiorId) — no roomHash parameter.\" Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:174 (commit 1aba18c). Upstream note: \"13 stubs ignore trailing script cells (STREAMING::REQUEST_MODEL ignores BOOL p1; PATH::GET_CLOSEST_VEHICLE_NODE_WITH_HEADING ignores p4, p5; PATH::IS_POINT_ON_ROAD ignores Vehicle p1; INTERIOR::FORCE_ROOM_FOR_ENTITY ignores Hash p2; BUILTIN::START_NEW_SCRIPT_WITH_NAME_HASH ignores p3; VEHICLE::CREATE_PICK_UP_ROPE_FOR_CARGOBOB ignores BOOL p1).\" Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:56 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "interior",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xA3B96F8F322C9361",
@@ -178,11 +194,15 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "INTERIOR::GET_INTERIOR_AT_COORDS, GET_INTERIOR_AT_COORDS_WITH_TYPE, GET_INTERIOR_FROM_COLLISION, and IS_COLLISION_MARKED_OUTSIDE all take a packed 16-byte Vector3 (2 script cells), NOT 3 separate float cells.",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00..+0x0F Vector3_packed_16B pos) -> i32`; evidence: INTERIOR::GET_INTERIOR_AT_COORDS Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:194 (commit 1aba18c). x64 ABI `v3->i32`; evidence: Embedded hash 0xA3B96F8F322C9361 at 0x143E85D8D; unpacks [rax+0x0]:16B(v3) -> impl 0x141B824C0, ret i32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:439 (commit 1aba18c). Upstream note: \"INTERIOR::GET_INTERIOR_AT_COORDS, GET_INTERIOR_AT_COORDS_WITH_TYPE, GET_INTERIOR_FROM_COLLISION, and IS_COLLISION_MARKED_OUTSIDE all take a packed 16-byte Vector3 (2 script cells), NOT 3 separate float cells.\" Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:173 (commit 1aba18c). Upstream note: \"Trainers can discover live interiors around the player via INTERIOR::GET_INTERIOR_AT_COORDS / GET_INTERIOR_FROM_PRIMARY_VIEW + GET_INTERIOR_LOCATION_AND_NAMEHASH (passing a u64* for outNameHash).\" Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:254 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "interior",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x5CC4EC3F5529E8F5",
@@ -214,9 +234,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00..+0x0F Vector3_packed_16B pos, +0x10 u64 mloNameHash64) -> i32`; evidence: INTERIOR::GET_INTERIOR_AT_COORDS_WITH_TYPE Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:195 (commit 1aba18c). x64 ABI `v3,u64->i32`; evidence: Embedded hash 0x5CC4EC3F5529E8F5 at 0x143E85D31; unpacks [rax+0x0]:16B(v3), [rax+0x10]:u64 -> impl 0x145DC3990, ret i32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:440 (commit 1aba18c). Upstream note: \"INTERIOR::GET_INTERIOR_AT_COORDS, GET_INTERIOR_AT_COORDS_WITH_TYPE, GET_INTERIOR_FROM_COLLISION, and IS_COLLISION_MARKED_OUTSIDE all take a packed 16-byte Vector3 (2 script cells), NOT 3 separate float cells.\" Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:173 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "interior",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xDE705969AFAB2E5A",
@@ -243,9 +267,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00..+0x0F Vector3_packed_16B pos) -> i32`; evidence: INTERIOR::GET_INTERIOR_FROM_COLLISION Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:212 (commit 1aba18c). x64 ABI `v3->i32`; evidence: Embedded hash 0xDE705969AFAB2E5A at 0x143E932CD; unpacks [rax+0x0]:16B(v3) -> impl 0x14196E550, ret i32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:441 (commit 1aba18c). Upstream note: \"INTERIOR::GET_INTERIOR_AT_COORDS, GET_INTERIOR_AT_COORDS_WITH_TYPE, GET_INTERIOR_FROM_COLLISION, and IS_COLLISION_MARKED_OUTSIDE all take a packed 16-byte Vector3 (2 script cells), NOT 3 separate float cells.\" Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:173 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "interior",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xA89B909E4BE89767",
@@ -272,9 +300,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00..+0x0F Entity_16B entity) -> i32`; evidence: INTERIOR::GET_INTERIOR_FROM_ENTITY Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:210 (commit 1aba18c). x64 ABI `h->i32`; evidence: Embedded hash 0xA89B909E4BE89767 at 0x143E85E4D; unpacks [rax+0x0]:16B(h) -> impl 0x1407BA550 (CPhysical* resolve (0x1407BA630)), ret i32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:442 (commit 1aba18c). Code comment: \"The parts expect to start outdoors on open ground. larp's save starts in a high-rise interior (z 194), where the game sets no wanted level, a car has no room and a real armchair keeps a sit going (M29 larp runs, 2026-12-17), so the player starts from the beach where VIctory's save starts, whichever save is loaded.\" Source: vicehook/menu/menu.cpp:4791-4794 (commit 805f710).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "interior",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x0EDA39AA4375D7E0",
@@ -295,9 +327,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(*(none)*) -> i32`; evidence: INTERIOR::GET_INTERIOR_FROM_PRIMARY_VIEW Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:211 (commit 1aba18c). x64 ABI `->i32`; evidence: Embedded hash 0x0EDA39AA4375D7E0 at 0x143E85E9D; unpacks 0 args -> impl 0x143EB1510, ret i32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:443 (commit 1aba18c). Upstream note: \"Trainers can discover live interiors around the player via INTERIOR::GET_INTERIOR_AT_COORDS / GET_INTERIOR_FROM_PRIMARY_VIEW + GET_INTERIOR_LOCATION_AND_NAMEHASH (passing a u64* for outNameHash).\" Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:254 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "interior",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xC3D4FD797BAE1782",
@@ -332,11 +368,15 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "INTERIOR::GET_INTERIOR_LOCATION_AND_NAMEHASH writes a 64-bit u64 MLO archetype hash ([proxy+0x110]) into *outNameHash!",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 i32 interiorId, +0x08 Vector3* outPos16B, +0x10 u64* outNameHash64) -> void`; evidence: INTERIOR::GET_INTERIOR_LOCATION_AND_NAMEHASH Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:197 (commit 1aba18c). x64 ABI `i32,u64,u64->`; evidence: Embedded hash 0xC3D4FD797BAE1782 at 0x143E85EF1; unpacks [rax+0x0]:i32, [rax+0x8]:u64, [rax+0x10]:u64 -> impl 0x143EB14B0, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:444 (commit 1aba18c). Upstream note: \"INTERIOR::GET_INTERIOR_LOCATION_AND_NAMEHASH writes a 64-bit u64 MLO archetype hash ([proxy+0x110]) into *outNameHash!\" Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:172 (commit 1aba18c). Upstream note: \"Trainers can discover live interiors around the player via INTERIOR::GET_INTERIOR_AT_COORDS / GET_INTERIOR_FROM_PRIMARY_VIEW + GET_INTERIOR_LOCATION_AND_NAMEHASH (passing a u64* for outNameHash).\" Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:254 (commit 1aba18c). Upstream note: \"The menu reads them from the game's interior pool the first time you open the page, the same fields the game's own GET_INTERIOR_LOCATION_AND_NAMEHASH reads: the position and the name64 of the name (nm04_clt_3_gf).\" Source: vicehook/docs/VICEMENU.md:373-380 (commit 805f710). Code comment: \"(GET_INTERIOR_LOCATION_AND_NAMEHASH) reads it: header +0 entries, +8 entry size, +0x0C count, +0x28 a word per\" Source: vicehook/menu/pages/teleport.cpp:60 (commit 805f710). Code comment: \"A native that faults holding the natives' lock: GET_INTERIOR_LOCATION_AND_NAMEHASH takes the lock, then its lookup\" Source: vicehook/tests/vhtest.cpp:593 (commit 805f710).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "interior",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x61E0B9FCD8284908",
@@ -363,9 +403,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00..+0x0F Entity_16B entity) -> i32`; evidence: INTERIOR::GET_KEY_FOR_ENTITY_IN_ROOM Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:217 (commit 1aba18c). x64 ABI `h->i32`; evidence: Embedded hash 0x61E0B9FCD8284908 at 0x143E862BD; unpacks [rax+0x0]:16B(h) -> impl 0x143EB1220 (CPhysical* resolve (0x1407BA630)), ret i32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:445 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "interior",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x14AD5039F891B91F",
@@ -392,9 +436,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00..+0x0F Entity_16B entity) -> u32`; evidence: INTERIOR::GET_ROOM_KEY_FROM_ENTITY Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:218 (commit 1aba18c). x64 ABI `h->u32`; evidence: Embedded hash 0x14AD5039F891B91F at 0x143E87741; unpacks [rax+0x0]:16B(h) -> impl 0x143EAFC50 (CPhysical* resolve (0x1407BA630)), ret u32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:447 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "interior",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xAE81DA4D0D6EC694",
@@ -421,9 +469,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00..+0x0F Vector3_packed_16B pos) -> BOOL`; evidence: INTERIOR::IS_COLLISION_MARKED_OUTSIDE Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:213 (commit 1aba18c). x64 ABI `v3->b`; evidence: Embedded hash 0xAE81DA4D0D6EC694 at 0x143E934FE; unpacks [rax+0x0]:16B(v3) -> impl 0x143E93B20, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:448 (commit 1aba18c). Upstream note: \"INTERIOR::GET_INTERIOR_AT_COORDS, GET_INTERIOR_AT_COORDS_WITH_TYPE, GET_INTERIOR_FROM_COLLISION, and IS_COLLISION_MARKED_OUTSIDE all take a packed 16-byte Vector3 (2 script cells), NOT 3 separate float cells.\" Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:173 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "interior",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xEDA0A7BDCD7EF35D",
@@ -455,9 +507,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 i32 interiorId, +0x08 u32 entitySetHash) -> BOOL`; evidence: INTERIOR::IS_INTERIOR_ENTITY_SET_ACTIVE Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:205 (commit 1aba18c). x64 ABI `i32,i32->b`; evidence: Embedded hash 0xEDA0A7BDCD7EF35D at 0x143E93556; unpacks [rax+0x0]:i32, [rax+0x8]:i32 -> impl 0x143E93AB0, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:449 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "interior",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x2BA240376BEA9F2D",
@@ -484,9 +540,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 i32 interiorId) -> BOOL`; evidence: INTERIOR::IS_INTERIOR_READY Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:201 (commit 1aba18c). x64 ABI `i32->b`; evidence: Embedded hash 0x2BA240376BEA9F2D at 0x143E8BE33; unpacks [rax+0x0]:i32 -> impl 0x143EA0540, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:450 (commit 1aba18c). Code comment: \"a far interior can take more than 5 s to stream in (int_con_1_gfa in an M29 run, 2026-12-17)\" Source: vicehook/menu/pages/teleport.cpp:114-115 (commit 805f710).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "interior",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xAF04EFE13F20E9E6",
@@ -513,9 +573,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h->b`; evidence: rage.tools estimate low Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:695 (commit 1aba18c). Call site: \"IS_INTERIOR_SCENE\" Source: Kerosene/src/engine.h:70 (commit 3b33474).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "interior",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xA6086093FE83E4CE",
@@ -542,9 +606,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 i32 interiorId) -> BOOL`; evidence: INTERIOR::IS_VALID_INTERIOR Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:200 (commit 1aba18c). x64 ABI `i32->b`; evidence: Embedded hash 0xA6086093FE83E4CE at 0x143E8C6A3; unpacks [rax+0x0]:i32 -> impl 0x1407CD910, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:451 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "interior",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x4097FE9742C2CC15",
@@ -571,9 +639,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 i32 interiorId) -> void`; evidence: INTERIOR::PIN_INTERIOR_IN_MEMORY Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:198 (commit 1aba18c). x64 ABI `i32->`; evidence: Embedded hash 0x4097FE9742C2CC15 at 0x143E8E9B9; unpacks [rax+0x0]:i32 -> impl 0x143E9A260, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:452 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "interior",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xA0E940A3A429E98C",
@@ -605,9 +677,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00..+0x0F Entity_16B entity, +0x10 i32 interiorId) -> void`; evidence: INTERIOR::RETAIN_ENTITY_IN_INTERIOR Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:216 (commit 1aba18c). x64 ABI `h,i32->`; evidence: Embedded hash 0xA0E940A3A429E98C at 0x143E8FD87; unpacks [rax+0x0]:16B(h), [rax+0x10]:i32 -> impl 0x143E96F70 (CPhysical* resolve (0x1407BA630)), void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:453 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "interior",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x7EB09FAAF802E5F4",
@@ -634,9 +710,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 i32 interiorId) -> void`; evidence: INTERIOR::UNPIN_INTERIOR Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:199 (commit 1aba18c). x64 ABI `i32->`; evidence: Embedded hash 0x7EB09FAAF802E5F4 at 0x143E92FF9; unpacks [rax+0x0]:i32 -> impl 0x143E942A0, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:455 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "interior",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x6C2584EC05513F56",
@@ -668,9 +748,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,u64->h`; evidence: _WEAPON_GET_OBJECT_FROM_INVENTORY_ITEM Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:874 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "interior",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xABBC7BD3B2060572",
@@ -697,9 +781,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 u64 mloNameHash64) -> i32`; evidence: INTERIOR::_GET_INTERIOR_BY_NAME_HASH Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:196 (commit 1aba18c). x64 ABI `u64->i32`; evidence: Embedded hash 0xABBC7BD3B2060572 at 0x143E85DE3; unpacks [rax+0x0]:u64 -> impl 0x143EB1550, ret i32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:458 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "interior",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xB5AD4707FB5E74A2",
@@ -726,9 +814,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->h`; evidence: Embedded hash 0xB5AD4707FB5E74A2 at 0x143E9312F (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32) -> calls 0x1420A02D0, returns vmovups 16B h to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:389 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "interior",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xE06C2F161AC98A65",
@@ -760,9 +852,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Call site: \"| 0xE06C2F161AC98A65 | 0x03E93010 | MISC::_UPDATE_OUTFIT_COLLECTION_ITEM | (int collection, Any item) -> BOOL | i32,u64->b | 0x143E94260 |\" Source: VISE/docs/ragetools-prs/phase3-medium-cleanup.md:695 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "interior",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xF2EDD71C5A9AE9B1",
@@ -783,9 +879,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(*(none)*) -> i32`; evidence: INTERIOR::GET_ROOM_KEY_FOR_GAME_VIEWPORT Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:219 (commit 1aba18c). x64 ABI `->i32`; evidence: Embedded hash 0xF2EDD71C5A9AE9B1 at 0x143E9331D; unpacks 0 args -> impl 0x143E93FA0, ret i32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:446 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "interior",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x8EF037D92A900E8F",
@@ -817,9 +917,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 i32 interiorId, +0x08 u32 entitySetHash) -> BOOL`; evidence: INTERIOR::_IS_INTERIOR_ENTITY_SET_VALID Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:207 (commit 1aba18c). x64 ABI `i32,i32->b`; evidence: Embedded hash 0x8EF037D92A900E8F at 0x143E93616; unpacks [rax+0x0]:i32, [rax+0x8]:i32 -> impl 0x143E93940, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:460 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "interior",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     }
   ]
 }

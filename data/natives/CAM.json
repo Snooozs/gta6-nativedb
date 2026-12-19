@@ -34,9 +34,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,b->`; evidence: Embedded hash 0xD1FA2EF6BD12A94F at 0x143CCD870; unpacks [rax+0x0]:i32, [rax+0x8]:b -> impl 0x143CEAFE0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:791 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x904F5A6D023F2080",
@@ -78,9 +82,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,h,v3,b->`; evidence: 6 arg cells: i32 cam ([rax]->ecx), 16-byte entity handle h ([rax+8..17h]->rdx), 16-byte v3 offset ([rax+18h..27h]->r8), bool isRelative ([rax+28h]!=0->r9b); calls 0x143CEAEE0(), void; embedded hash 0x904F5A6D023F2080 at 0x143CCD93E. Source: VISE/docs/natives-verified-1.0.2.1.md:40 (commit 1aba18c). VISE signature `(+0x00 i32 camHandle, +0x08..+0x17 Entity_16B entity, +0x18..+0x27 Vector3_packed_16B offset, +0x28 BOOL bRelativeOffset) -> void`; evidence: 6 cells (0x30B). Resolves CPhysical via 0x00350170, checks camScriptedCamera (0x38E933FA). Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:99 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xB3FCDB35203E1B5B",
@@ -127,9 +135,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,h,i32,v3,b->`; evidence: Embedded hash 0xB3FCDB35203E1B5B at 0x143CCD9B6; unpacks [rax+0x0]:i32, [rax+0x8]:16B(h), [rax+0x18]:i32, [rax+0x20]:16B(v3), [rax+0x30]:b -> impl 0x143CEAE10, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:793 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x15B993B9A8320786",
@@ -144,12 +156,12 @@
         {
           "name": "p0",
           "type": "uint",
-          "description": ""
+          "description": "Camera type hash (uint)"
         },
         {
           "name": "p1",
           "type": "bool",
-          "description": ""
+          "description": "Passed FALSE by Kerosene"
         }
       ],
       "builds": {
@@ -159,11 +171,20 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "",
-      "examples": [],
-      "tags": []
+      "description": "Creates a camera for a camera-type hash and returns its handle (or -1). Kerosene's freecam tries known hashes such as DEFAULT_SCRIPTED_CAMERA because GTA VI's script camera hash is not public.",
+      "return_description": "Camera handle (int); Kerosene treats negative as failure.",
+      "notes": "Kerosene freecam comment: script camera mode uses CREATE_CAMERA + RENDER_SCRIPT_CAMS; the camera-type hash GTA VI scripts pass is not public, so it tries DEFAULT_SCRIPTED_CAMERA / DEFAULT_SCRIPTED_FLY_CAMERA and validates with IS_CAM_RENDERING. Call: CAM::CREATE_CAMERA(h, FALSE). Source: Kerosene/src/freecam.cpp:3-7,78-89,113-123 (commit 3b33474).",
+      "examples": [
+        {
+          "lang": "cpp",
+          "code": "int cam = CAM::CREATE_CAMERA(h, FALSE);"
+        }
+      ],
+      "tags": [
+        "camera",
+        "freecam",
+        "experimental"
+      ]
     },
     {
       "hash": "0xD81D29F467466460",
@@ -215,9 +236,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32,v3,v3,f32,b,i32->i32`; evidence: 8 arg cells: u32 camHash ([rax]), v3 pos ([rax+8..17h]), v3 rot ([rax+18h..27h]), f32 fov (vmovss [rax+28h]), bool active ([rax+30h]!=0), i32 rotOrder ([rax+38h]); returns cdqe i32 Cam; embedded hash 0xD81D29F467466460 at 0x143CCFF59. Source: VISE/docs/natives-verified-1.0.2.1.md:42 (commit 1aba18c). evidence: (+0x00 u32 camHash (JOAAT32, NOT string), +0x08..+0x17 Vector3_packed_16B pos, +0x18..+0x27 Vector3_packed_16B rotRadians, +0x28 f32 fovDegrees, +0x30 BOOL bActivate, +0x38 i32 rotOrder (0..5)) -> i32 camHandle (4B) Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:85 (commit 1aba18c). Upstream note: \"EulerToMatrix (0x01B3AEA0) — called by SET_CAM_ROT, CREATE_CAMERA_WITH_PARAMS, and SET_CAM_PARAMS: reduces angles via Cody-Waite 2/pi = 0.63661975f (pure radians), dispatches all 6 rotOrder values (0..5) via .rdata jump table 0x06756A04 with a fast-path for rotOrder == 0 (XYZ).\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:29 (commit 1aba18c). Upstream note: \"CAMERA::CREATE_CAMERA and CAMERA::CREATE_CAMERA_WITH_PARAMS take a 32-bit JOAAT32 camHash (u32) resolved via camScriptDirector::CreateCamera (0x05A734C0) -> camFactoryLookup (0x01AB00B0, RTTI camBaseCamera = 0xFE12CE88).\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:37 (commit 1aba18c). Upstream note: \"0x397ED48C = DEFAULT_ANIMATED_CAMERA, -- or the scripted camera metadata hash loaded from RPF camera metadata) local cam = CAMERA.CREATE_CAMERA_WITH_PARAMS(camHash, pos, rotRad, fovDeg, true, 2) CAMERA.SET_CAM_COORD(cam, pos, false) -- 4th cell (BOOL) required in 1.0.2.1!\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:365-370 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x2802AEBAB1981F49",
@@ -249,9 +274,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,b->`; evidence: Reads i32 cam ([rax]->ecx) and bool bScriptHostCam ([rax+8]!=0->dl); calls 0x145DAD780(), void return; embedded hash 0x2802AEBAB1981F49 at 0x143CD0120. Source: VISE/docs/natives-verified-1.0.2.1.md:43 (commit 1aba18c). evidence: Destroys script resource type 0x12 (via GtaScriptHandler vtable+0xA8 or 0x00BD3130 if arg1!=0). Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:86 (commit 1aba18c). Upstream note: \"local ok_ex, exists = pcall(vise.native.call, \"CAMERA::DOES_CAM_EXIST\", \"i32->b\", cam_handle) if ok_ex and exists then pcall(vise.native.call, \"CAMERA::SET_CAM_ACTIVE\", \"i32,b->\", cam_handle, false) pcall(vise.native.call, \"CAMERA::DESTROY_CAM\", \"i32,b->\", cam_handle, false) end cam_handle = nil end pcall(vise.native.call, \"CAMERA::_RESET_GAMEPLAY_CAM_HEADING_AND_PITCH\",...\" Source: VISE/docs/luau-cookbook.md:480-488 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x14AA6AA9FA4BE224",
@@ -278,9 +307,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->`; evidence: Reads i32 cam ([rax]->ecx); calls 0x143CE3BF0(), void; embedded hash 0x14AA6AA9FA4BE224 at 0x143CD0169. Source: VISE/docs/natives-verified-1.0.2.1.md:44 (commit 1aba18c). VISE signature `(+0x00 i32 camHandle) -> void`; evidence: Checks camScriptedCamera (0x38E933FA) and calls vtable+0x50(cam, NULL). Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:100 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xDF8B1477D845EC92",
@@ -307,9 +340,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h->b`; evidence: PED::_DID_PED_INITIATE_COMBAT Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:552 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x89B028FBEAC52BA8",
@@ -336,9 +373,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->b`; evidence: Reads i32 cam ([rax]->ecx); calls 0x143CE3B70(), returns movzx eax,al bool; embedded hash 0x89B028FBEAC52BA8 at 0x143CD0293. Source: VISE/docs/natives-verified-1.0.2.1.md:45 (commit 1aba18c). VISE signature `(+0x00 i32 camHandle) -> BOOL`; evidence: Validates 4B pool handle against g_camPool (.data:0x09A631F0). Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:87 (commit 1aba18c). Upstream note: \"Release scripted cameras & reset gameplay camera pcall(vise.native.call, \"CAMERA::RENDER_SCRIPT_CAMS\", \"b,b,i32,b,b,i32->\", false, true, 250, true, false, 0) if cam_handle ~= nil then local ok_ex, exists = pcall(vise.native.call, \"CAMERA::DOES_CAM_EXIST\", \"i32->b\", cam_handle) if ok_ex and exists then pcall(vise.native.call, \"CAMERA::SET_CAM_ACTIVE\", \"i32,b->\", cam_handle,...\" Source: VISE/docs/luau-cookbook.md:477-485 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xD560FCBB94ED0EE3",
@@ -365,9 +406,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->v3`; evidence: Reads i32 cam ([rax]->edx); calls 0x145854FD0(&outVec, edx) and writes 16-byte v3 to [rsi+8]; embedded hash 0xD560FCBB94ED0EE3 at 0x143CD0BCF. Source: VISE/docs/natives-verified-1.0.2.1.md:46 (commit 1aba18c). VISE signature `(+0x00 i32 camHandle) -> Vector3_packed_16B`; evidence: Resolves 4B camHandle via 0x05855030, decodes tile-packed pos at frame+0x30. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:81 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xF594F09F7EFE2CD5",
@@ -394,9 +439,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->f32`; evidence: Reads i32 cam ([rax]->ecx); calls 0x143CE3160() returning f32 in xmm0, writes vmovss to [rsi+8]; embedded hash 0xF594F09F7EFE2CD5 at 0x143CD0C8C. Source: VISE/docs/natives-verified-1.0.2.1.md:47 (commit 1aba18c). VISE signature `(+0x00 i32 camHandle) -> f32`; evidence: Reads f32 [frame+0x50] (i.e. [cam+0x70] or [cam+0x120]) directly in degrees. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:83 (commit 1aba18c). Upstream note: \"GET_GAMEPLAY_CAM_FOV ([camGameplayDirector + 0x1D0]), GET_FINAL_RENDERED_CAM_FOV (.data:0x0A02CF90), and GET_CAM_FOV ([frame + 0x50]) return the raw degree float.\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:33 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xDAB18776640694A8",
@@ -428,9 +477,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,i32->v3`; evidence: Reads i32 cam ([rax]->edx) and i32 rotOrder ([rax+8]->r8d); calls 0x145DAD6F0(&outVec, edx, r8d) and writes 16-byte v3 to [rsi+8]; embedded hash 0xDAB18776640694A8 at 0x143CD0CF3. Source: VISE/docs/natives-verified-1.0.2.1.md:48 (commit 1aba18c). VISE signature `(+0x00 i32 camHandle, +0x08 i32 rotOrder (0..5)) -> Vector3_packed_16B`; evidence: Calls MatrixToEuler (0x01B4F1D0) on cam frame. Returns radians. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:82 (commit 1aba18c). Upstream note: \"MatrixToEuler (0x01B4F1D0) — called by GET_GAMEPLAY_CAM_ROT, GET_FINAL_RENDERED_CAM_ROT, and GET_CAM_ROT: extracts Euler angles directly via asinf/atan2f in radians.\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:28 (commit 1aba18c). Upstream note: \"ENTITY::SET_ENTITY_HEADING, CAMERA::GET_GAMEPLAY_CAM_ROT (0xA7D6A859FDAD2D4A), CAMERA::SET_CAM_ROT, CAMERA::GET_CAM_ROT, and PED::_CREATE_PED_OUTFIT (+0x18) all take/return radians.\" Source: VISE/docs/modding-guide.md:444 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x13D4BE90ACAD1FDA",
@@ -449,11 +502,19 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "",
-      "examples": [],
-      "tags": []
+      "description": "Returns the final rendered camera's world position as a Vector3.",
+      "return_description": "Vector3 position of the final rendered camera.",
+      "notes": "Kerosene's screen module uses GET_FINAL_RENDERED_CAM_COORD as the rendered camera position; visuals notes list a projection fallback built from final rendered cam coord/rot/FOV. Source: Kerosene/src/engine_vicehook.cpp:229-237 (commit 3b33474). Source: Kerosene/research/visuals/NOTES.md:24-26 (commit 3b33474).",
+      "examples": [
+        {
+          "lang": "cpp",
+          "code": "Vec3 cameraPosition() { return toVec3(CAM::GET_FINAL_RENDERED_CAM_COORD()); }"
+        }
+      ],
+      "tags": [
+        "camera",
+        "read-only"
+      ]
     },
     {
       "hash": "0xE1AF7095FB508868",
@@ -474,9 +535,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->f32`; evidence: 0 args; calls 0x143CE1A90() returning f32 in xmm0, writes vmovss to [rsi+8]; embedded hash 0xE1AF7095FB508868 at 0x143CD3017. Source: VISE/docs/natives-verified-1.0.2.1.md:50 (commit 1aba18c). VISE signature `(*(none)*) -> f32`; evidence: Reads f32 .data:0x0A02CF90 directly in degrees. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:80 (commit 1aba18c). Upstream note: \"GET_GAMEPLAY_CAM_FOV ([camGameplayDirector + 0x1D0]), GET_FINAL_RENDERED_CAM_FOV (.data:0x0A02CF90), and GET_CAM_FOV ([frame + 0x50]) return the raw degree float.\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:33 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x7A22D9359FD97A42",
@@ -491,7 +556,7 @@
         {
           "name": "p0",
           "type": "int",
-          "description": ""
+          "description": "Rotation order; Kerosene passes 2"
         }
       ],
       "builds": {
@@ -501,11 +566,19 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "",
-      "examples": [],
-      "tags": []
+      "description": "Returns the final rendered camera's rotation as a Vector3; Kerosene passes rotation order 2.",
+      "return_description": "Vector3 rotation (callers pass order 2).",
+      "notes": "Kerosene's screen::cameraYaw reads CAM::GET_FINAL_RENDERED_CAM_ROT(2). Sandbox earthquake tests read camera movement in degrees with GET_FINAL_RENDERED_CAM_ROT after shaking at amp 2. Source: Kerosene/src/engine_vicehook.cpp:234-237 (commit 3b33474). Source: Kerosene/research/sandbox/NOTES.md:35-38 (commit 3b33474).",
+      "examples": [
+        {
+          "lang": "cpp",
+          "code": "const Vector3 r = CAM::GET_FINAL_RENDERED_CAM_ROT(2);"
+        }
+      ],
+      "tags": [
+        "camera",
+        "read-only"
+      ]
     },
     {
       "hash": "0xF467A691A6ACDFDF",
@@ -524,11 +597,19 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "",
-      "examples": [],
-      "tags": []
+      "description": "Returns the gameplay camera's position as a Vector3.",
+      "return_description": "Vector3 position of the gameplay camera.",
+      "notes": "Kerosene's engine and freecam use GET_GAMEPLAY_CAM_COORD as the gameplay camera position. Source: Kerosene/src/engine_vicehook.cpp:232-233 (commit 3b33474). Source: Kerosene/src/freecam.cpp:103-108 (commit 3b33474).",
+      "examples": [
+        {
+          "lang": "cpp",
+          "code": "Vector3 gp = CAM::GET_GAMEPLAY_CAM_COORD();"
+        }
+      ],
+      "tags": [
+        "camera",
+        "read-only"
+      ]
     },
     {
       "hash": "0x311391AF095691A5",
@@ -547,11 +628,15 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "GET_GAMEPLAY_CAM_FOV ([camGameplayDirector + 0x1D0]), GET_FINAL_RENDERED_CAM_FOV (.data:0x0A02CF90), and GET_CAM_FOV ([frame + 0x50]) return the raw degree float.",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->f32`; evidence: 0 args; calls 0x143CE2080() returning xmm0 float, zeroes [rsi+8] qword then vmovss dword ptr [rax],xmm0; embedded hash 0x311391AF095691A5 at 0x143CD1EE7. Source: VISE/docs/natives-verified-1.0.2.1.md:53 (commit 1aba18c). VISE signature `(*(none)*) -> f32`; evidence: Reads f32 [camGameplayDirector+0x1D0] directly in degrees. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:75 (commit 1aba18c). Upstream note: \"GET_GAMEPLAY_CAM_FOV ([camGameplayDirector + 0x1D0]), GET_FINAL_RENDERED_CAM_FOV (.data:0x0A02CF90), and GET_CAM_FOV ([frame + 0x50]) return the raw degree float.\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:33 (commit 1aba18c). Upstream note: \"-- Note: rot is in RADIANS, fov is in DEGREES [1.0..130.0], camHash is 32-bit JOAAT32 local pos = CAMERA.GET_GAMEPLAY_CAM_COORD() local rotRad = CAMERA.GET_GAMEPLAY_CAM_ROT(2) -- YXZ fast-path, RADIANS local fovDeg = CAMERA.GET_GAMEPLAY_CAM_FOV() -- DEGREES\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:360-363 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xFB7667553B540AC9",
@@ -572,9 +657,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->f32`; evidence: 0 args; calls 0x143CE2070() returning f32 in xmm0, writes vmovss to [rsi+8]; embedded hash 0xFB7667553B540AC9 at 0x143CD1F47. Source: VISE/docs/natives-verified-1.0.2.1.md:54 (commit 1aba18c). VISE signature `(*(none)*) -> f32`; evidence: Uses atan2f (.rdata:0x06794620) and wraps delta to [-pi, +pi] radians (±3.14159274, ±6.28318548). Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:76 (commit 1aba18c). Upstream note: \"Gameplay heading & pitch natives — GET_GAMEPLAY_CAM_RELATIVE_HEADING (0x0422C810) uses atan2f and wraps deltas to [-pi, +pi] (±3.14159274f, ±6.28318548f); GET_GAMEPLAY_CAM_RELATIVE_PITCH (0x0422C950 -> 0x052A1570) uses asinf clamped to [-pi/2, +pi/2]; _CAM_SET_GAMEPLAY_HEADING_AND_PITCH, _CAM_SET_GAMEPLAY_RELATIVE_HEADING_AND_PITCH, _CAM_SET_GAMEPLAY_WORLD_HEADING, and...\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:30 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x57FC07D866552144",
@@ -595,9 +684,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->f32`; evidence: 0 args; calls 0x143CE2060() returning f32 in xmm0, writes vmovss to [rsi+8]; embedded hash 0x57FC07D866552144 at 0x143CD1FA7. Source: VISE/docs/natives-verified-1.0.2.1.md:55 (commit 1aba18c). VISE signature `(*(none)*) -> f32`; evidence: Uses asinf (0x05F40890) clamped to [-pi/2, +pi/2] and wraps via 0x052A1570 in radians. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:77 (commit 1aba18c). Upstream note: \"Gameplay heading & pitch natives — GET_GAMEPLAY_CAM_RELATIVE_HEADING (0x0422C810) uses atan2f and wraps deltas to [-pi, +pi] (±3.14159274f, ±6.28318548f); GET_GAMEPLAY_CAM_RELATIVE_PITCH (0x0422C950 -> 0x052A1570) uses asinf clamped to [-pi/2, +pi/2]; _CAM_SET_GAMEPLAY_HEADING_AND_PITCH, _CAM_SET_GAMEPLAY_RELATIVE_HEADING_AND_PITCH, _CAM_SET_GAMEPLAY_WORLD_HEADING, and...\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:30 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xA7D6A859FDAD2D4A",
@@ -612,7 +705,7 @@
         {
           "name": "p0",
           "type": "int",
-          "description": ""
+          "description": "Rotation order; Kerosene passes 2"
         }
       ],
       "builds": {
@@ -622,11 +715,19 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "",
-      "examples": [],
-      "tags": []
+      "description": "Returns the gameplay camera's rotation as a Vector3; callers pass rotation order 2.",
+      "return_description": "Vector3 rotation (callers pass order 2).",
+      "notes": "Kerosene freecam calls GET_GAMEPLAY_CAM_ROT(2) to follow mouse/stick changes of the gameplay camera, and stores the same rotation for look deltas. Source: Kerosene/src/freecam.cpp:103-110,144-152 (commit 3b33474).",
+      "examples": [
+        {
+          "lang": "cpp",
+          "code": "const Vector3 gr = CAM::GET_GAMEPLAY_CAM_ROT(2);"
+        }
+      ],
+      "tags": [
+        "camera",
+        "read-only"
+      ]
     },
     {
       "hash": "0x46F61F889670BA90",
@@ -647,9 +748,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->b`; evidence: Embedded hash 0x46F61F889670BA90 at 0x143CD413E; 0 args -> impl 0x143CE1280, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:840 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xE7EF47199C103381",
@@ -676,9 +781,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->b`; evidence: Reads i32 cam ([rax]->ecx); calls 0x143CE1530(), returns movzx eax,al bool; embedded hash 0xE7EF47199C103381 at 0x143CD3B23. Source: VISE/docs/natives-verified-1.0.2.1.md:57 (commit 1aba18c). x64 ABI `i32->b`; evidence: Embedded hash 0xE7EF47199C103381 at 0x143CD3B23; unpacks [rax+0x0]:i32 -> impl 0x143CE1530, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:831 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x55E842D4A87070E3",
@@ -705,9 +814,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->b`; evidence: Embedded hash 0x55E842D4A87070E3 at 0x143CD3B83; unpacks [rax+0x0]:i32 -> impl 0x143CE14E0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:832 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x3AC92C60BBEA0759",
@@ -722,7 +835,7 @@
         {
           "name": "p0",
           "type": "int",
-          "description": ""
+          "description": "Camera handle"
         }
       ],
       "builds": {
@@ -732,11 +845,19 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Checks whether the given script camera is actually rendering.",
       "return_description": "",
-      "notes": "",
-      "examples": [],
-      "tags": []
+      "notes": "Kerosene freecam uses IS_CAM_RENDERING (alongside checking the rendered camera position) to verify that a camera handle really renders. Source: Kerosene/src/freecam.cpp:3-7 (commit 3b33474).",
+      "examples": [
+        {
+          "lang": "cpp",
+          "code": "const bool rendering = CAM::IS_CAM_RENDERING(cam);"
+        }
+      ],
+      "tags": [
+        "camera",
+        "read-only"
+      ]
     },
     {
       "hash": "0x28CDFEA6D114BFD4",
@@ -763,9 +884,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->b`; evidence: Embedded hash 0x28CDFEA6D114BFD4 at 0x143CD3C43; unpacks [rax+0x0]:i32 -> impl 0x143CE1430, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:834 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xCE552407408387F8",
@@ -786,9 +911,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->b`; evidence: Embedded hash 0xCE552407408387F8 at 0x143CD3D5E; 0 args -> impl 0x14014B7A0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:837 (commit 1aba18c). x64 ABI `->b`; evidence: Embedded hash 0xCE552407408387F8 at 0x143CD3D5E; unpacks 0 args -> impl 0x14014B7A0, ret b (movzx eax,al) -> [rsi+8]. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:291 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xD2E611B48C32DFC7",
@@ -809,9 +938,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->b`; evidence: Embedded hash 0xD2E611B48C32DFC7 at 0x143CD3DAE; 0 args -> impl 0x143CE13D0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:838 (commit 1aba18c). x64 ABI `->b`; evidence: Embedded hash 0xD2E611B48C32DFC7 at 0x143CD3DAE; unpacks 0 args -> impl 0x143CE13D0, ret b (movzx eax,al) -> [rsi+8]. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:292 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x7A1B32DF74B52D9A",
@@ -832,9 +965,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->b`; evidence: Embedded hash 0x7A1B32DF74B52D9A at 0x143CD3DFE; 0 args -> impl 0x14208DC00, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:839 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xE140157F368C1995",
@@ -855,9 +992,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(*(none)*) -> BOOL`; evidence: CLOCK::_IS_CLOCK_PAUSED Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:209 (commit 1aba18c). Upstream note: \"PC wld.freezetime 是另一项开关，worker 0x1801A6E90 经解析出的内部 clock-stop 状态字节读写，保存旧字节并在关闭时恢复。其说明还要求睡眠/等待时允许时间推进，之后重新冻结。Scarlett 目标版的 PAUSE_CLOCK(0x6D40C881B2E5A6F3) setter 与 _IS_CLOCK_PAUSED(0xE140157F368C1995) query 的 ABI/状态读回已有 PE 汇编证据；setter 更新全局 pause byte 与 clock object bit 0x02。gta6master 世界页现新增独立“暂停游戏时钟”操作：保存原 paused bool、调用 setter 并立即 query 确认，关闭/卸载时仅在时钟仍 paused...\" Source: gta6master/analysis/pc-modifier-review.md:580 (commit c003f0b). Code comment: \"The game's idle camera hides the HUD, minimap and all, once the player has stood still a while: a pad press through the run script (selftest: pipeask) ends it\" Source: vicehook/tests/vhtest.cpp:410-412 (commit 805f710).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xB4913DED09CECB3A",
@@ -876,11 +1017,14 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Read-only check for the first-person aim camera; no setter is known.",
       "return_description": "",
-      "notes": "",
+      "notes": "Kerosene camera research: IS_FIRST_PERSON_AIM_CAM_ACTIVE (handler 0x3CD4150) is read-only too. Source: Kerosene/research/camera/NOTES.md:44-46 (commit 3b33474).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "camera",
+        "read-only"
+      ]
     },
     {
       "hash": "0xE391F2AC5DB3E2CB",
@@ -915,11 +1059,14 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Reads whether the game's first-person camera mode is active; no setter is known.",
       "return_description": "",
-      "notes": "Upstream flag: third-party name contradicts binary layout ordering.",
+      "notes": "Upstream flag: third-party name contradicts binary layout ordering. Kerosene camera research (1.0.2.1): the native (handler RVA 0x3CD41A0) reads ped flags through the player, not the game camera component; there is no setter. ViceMenu's check reads it too: the game picks first person from the active camera's type and no known native sets it. Source: Kerosene/research/camera/NOTES.md:42-46 (commit 3b33474). Source: vicehook/docs/VICEMENU.md:181-184 (commit 805f710).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "camera",
+        "read-only"
+      ]
     },
     {
       "hash": "0x02FB2A5D701F2DB0",
@@ -940,9 +1087,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->b`; evidence: Embedded hash 0x02FB2A5D701F2DB0 at 0x143CD424E; 0 args -> impl 0x143CE1210, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:843 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xB7CB1BED799F158E",
@@ -963,9 +1114,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->b`; evidence: 0 args; calls 0x14208DBE0(), zero-extends al via movzx eax,al into [rsi+8]; embedded hash 0xB7CB1BED799F158E at 0x143CD429E. Source: VISE/docs/natives-verified-1.0.2.1.md:60 (commit 1aba18c). x64 ABI `->b`; evidence: Embedded hash 0xB7CB1BED799F158E at 0x143CD429E; 0 args -> impl 0x14208DBE0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:844 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x5F5B241015B3A0B5",
@@ -984,11 +1139,16 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether the gameplay camera is shaking; in tests it was always false, even during the game's own explosion shake.",
       "return_description": "",
-      "notes": "",
+      "notes": "Sandbox lab tests (2026-12-13): IS_GAMEPLAY_CAM_SHAKING is always 0, even during an explosion's own shake; SHAKE_GAMEPLAY_CAM with JOLT_SHAKE still visibly jolted the camera. Source: Kerosene/research/sandbox/NOTES.md:35-39 (commit 3b33474). Source: Kerosene/src/sandbox.cpp:2096-2098 (commit 3b33474).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "camera",
+        "read-only",
+        "quirk",
+        "tested-in-game"
+      ]
     },
     {
       "hash": "0xFDDC69CD2E8ECC64",
@@ -1009,9 +1169,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->b`; evidence: Embedded hash 0xFDDC69CD2E8ECC64 at 0x143CD433E; 0 args -> impl 0x142104AF0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:846 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x138F8EF9DAEDBE35",
@@ -1032,9 +1196,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->b`; evidence: Embedded hash 0x138F8EF9DAEDBE35 at 0x143CD443E; 0 args -> impl 0x143CE1160, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:849 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x82BEAB87BC5462A5",
@@ -1055,9 +1223,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->b`; evidence: Embedded hash 0x82BEAB87BC5462A5 at 0x143CD448E; 0 args -> impl 0x143CE1130, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:850 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x0430B50DC8065BD9",
@@ -1078,9 +1250,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->b`; evidence: 0 args; calls 0x14208DB80(), returns movzx eax,al bool; embedded hash 0x0430B50DC8065BD9 at 0x143CD48FE. Source: VISE/docs/natives-verified-1.0.2.1.md:61 (commit 1aba18c). VISE signature `(*(none)*) -> BOOL`; evidence: Queries global screen fade state. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:101 (commit 1aba18c). Code comment: \"T1: a window picture taken while the screen is faded (a teleport, a model change) is black: wait for it, up to 5 s\" Source: vicehook/menu/menu.cpp:2976-2977 (commit 805f710).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x20D007B80AB8D37F",
@@ -1101,9 +1277,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->b`; evidence: 0 args; calls 0x14208DB70(), returns movzx eax,al bool; embedded hash 0x20D007B80AB8D37F at 0x143CD494E. Source: VISE/docs/natives-verified-1.0.2.1.md:62 (commit 1aba18c). VISE signature `(*(none)*) -> BOOL`; evidence: Queries global screen fade state. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:102 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x005D10DBF313339C",
@@ -1124,9 +1304,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(*(none)*) -> BOOL`; evidence: Queries global screen fade state (bit 2 of .data:0x098C1444). Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:103 (commit 1aba18c). x64 ABI `->b`; evidence: Embedded hash 0x005D10DBF313339C at 0x143CD499E; 0 args -> impl 0x145DAD5B0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:853 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x184772FFFD0C6410",
@@ -1147,9 +1331,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(*(none)*) -> BOOL`; evidence: Queries global screen fade state. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:104 (commit 1aba18c). x64 ABI `->b`; evidence: Embedded hash 0x184772FFFD0C6410 at 0x143CD49EE; 0 args -> impl 0x14208DB60, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:854 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x37FE7726C15C4CAF",
@@ -1170,9 +1358,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->b`; evidence: Embedded hash 0x37FE7726C15C4CAF at 0x143CD4A3E; 0 args -> impl 0x143CE1010, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:855 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x05D67639D16BE4A0",
@@ -1204,9 +1396,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `v3,f32->b`; evidence: Embedded hash 0x05D67639D16BE4A0 at 0x143CD4AA3; unpacks [rax+0x0]:16B(v3), [rax+0x10]:f32 -> impl 0x14208DB30, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:856 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xE3C5BF3D6B74C6CB",
@@ -1238,9 +1434,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,v3->`; evidence: 3 arg cells: i32 cam ([rax]->ecx) and packed 16-byte v3 coord (vmovups [rax+8]->rdx); calls 0x143CE0260(), void; embedded hash 0xE3C5BF3D6B74C6CB at 0x143CD5547. Source: VISE/docs/natives-verified-1.0.2.1.md:63 (commit 1aba18c). VISE signature `(+0x00 i32 camHandle, +0x08..+0x17 Vector3_packed_16B targetPos) -> void`; evidence: 3 cells (0x18B). Packed 16B Vector3. Requires camScriptedCamera (0x38E933FA); calls 0x03227510. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:97 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xF8B2C59E03D79819",
@@ -1282,9 +1482,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,h,v3,b->`; evidence: 6 arg cells: i32 cam ([rax]->ecx), 16-byte entity handle h ([rax+8..17h]->rdx), 16-byte v3 offset ([rax+18h..27h]->r8), bool p3 ([rax+28h]!=0->r9b); calls 0x143CE01A0(), void; embedded hash 0xF8B2C59E03D79819 at 0x143CD55BE. Source: VISE/docs/natives-verified-1.0.2.1.md:64 (commit 1aba18c). VISE signature `(+0x00 i32 camHandle, +0x08..+0x17 Entity_16B entity, +0x18..+0x27 Vector3_packed_16B offset, +0x28 BOOL bRelativeOffset) -> void`; evidence: 6 cells (0x30B). Resolves CPhysical via 0x00350170, checks camScriptedCamera (0x38E933FA). Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:98 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x631C84D85C0A271F",
@@ -1331,9 +1535,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,h,i32,v3,b->`; evidence: Embedded hash 0x631C84D85C0A271F at 0x143CD5636; unpacks [rax+0x0]:i32, [rax+0x8]:16B(h), [rax+0x18]:i32, [rax+0x20]:16B(v3), [rax+0x30]:b -> impl 0x143CE00D0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:861 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x1B6BD1B0CCD7EE98",
@@ -1383,11 +1591,19 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Enables or disables rendering of script cameras; used by Kerosene's freecam together with CREATE_CAMERA.",
       "return_description": "",
-      "notes": "",
-      "examples": [],
-      "tags": []
+      "notes": "Kerosene freecam script camera mode passes RENDER_SCRIPT_CAMS(TRUE/FALSE, FALSE, 0, TRUE, FALSE, 0) while creating a camera and verifying it renders. Source: Kerosene/src/freecam.cpp:3-7,78-87 (commit 3b33474).",
+      "examples": [
+        {
+          "lang": "cpp",
+          "code": "CAM::RENDER_SCRIPT_CAMS(TRUE, FALSE, 0, TRUE, FALSE, 0);"
+        }
+      ],
+      "tags": [
+        "camera",
+        "freecam"
+      ]
     },
     {
       "hash": "0x9EC7FF3778D6A435",
@@ -1419,9 +1635,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,b->`; evidence: Reads i32 cam ([rax]->ecx) and bool active ([rax+8]!=0->dl); calls 0x143CDEA40(), void return; embedded hash 0x9EC7FF3778D6A435 at 0x143CD64E0. Source: VISE/docs/natives-verified-1.0.2.1.md:66 (commit 1aba18c). VISE signature `(+0x00 i32 camHandle, +0x08 BOOL bActive) -> void`; evidence: Verifies script ownership via 0x01DD2290, then calls 0x05A73410 (activate) or 0x05A73450 (deactivate). Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:88 (commit 1aba18c). Upstream note: \"if cam_handle ~= nil then local ok_ex, exists = pcall(vise.native.call, \"CAMERA::DOES_CAM_EXIST\", \"i32->b\", cam_handle) if ok_ex and exists then pcall(vise.native.call, \"CAMERA::SET_CAM_ACTIVE\", \"i32,b->\", cam_handle, false) pcall(vise.native.call, \"CAMERA::DESTROY_CAM\", \"i32,b->\", cam_handle, false) end cam_handle = nil end pcall(vise.native.call,...\" Source: VISE/docs/luau-cookbook.md:479-487 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x783E537074EA51D6",
@@ -1468,9 +1688,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 i32 camTo, +0x08 i32 camFrom, +0x10 i32 durationMs, +0x18 i32 easeLocation, +0x20 i32 easeRotation) -> void`; evidence: Activates camTo and interpolates from camFrom. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:89 (commit 1aba18c). x64 ABI `i32,i32,i32,i32,i32->`; evidence: Embedded hash 0x783E537074EA51D6 at 0x143CD648D; unpacks [rax+0x0]:i32, [rax+0x8]:i32, [rax+0x10]:i32, [rax+0x18]:i32, [rax+0x20]:i32 -> impl 0x143CDEAA0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:868 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x59FFED67E470C31A",
@@ -1502,9 +1726,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,b->`; evidence: Embedded hash 0x59FFED67E470C31A at 0x143CD6530; unpacks [rax+0x0]:i32, [rax+0x8]:b -> impl 0x143CDE9C0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:870 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x611B6219061182BE",
@@ -1541,9 +1769,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,v3,b->`; evidence: GTA VI ABI change: 4 arg cells = i32 cam ([rax]->ecx), packed 16-byte v3 pos (vmovups [rax+8]->rdx), trailing bool ([rax+18h]!=0->r8b); calls 0x145DAD4B0(), void; embedded hash 0x611B6219061182BE at 0x143CD658F. Source: VISE/docs/natives-verified-1.0.2.1.md:67 (commit 1aba18c). VISE signature `(+0x00 i32 camHandle, +0x08..+0x17 Vector3_packed_16B pos, +0x18 BOOL bSetDirtyFlag) -> void`; evidence: 4 cells (0x20B) — NEW trailing BOOL cell at +0x18 (sets [cam+0xC4] \\ Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:93 (commit 1aba18c). Upstream note: \"New trailing dirty-flag BOOL cells on SET_CAM_COORD and SET_CAM_ROT:\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:38 (commit 1aba18c). Upstream note: \"0x397ED48C = DEFAULT_ANIMATED_CAMERA, -- or the scripted camera metadata hash loaded from RPF camera metadata) local cam = CAMERA.CREATE_CAMERA_WITH_PARAMS(camHash, pos, rotRad, fovDeg, true, 2) CAMERA.SET_CAM_COORD(cam, pos, false) -- 4th cell (BOOL) required in 1.0.2.1!\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:365-370 (commit 1aba18c). Upstream note: \"Note: Scripted camera handles (CAMERA::CREATE_CAMERA, CAMERA::SET_CAM_COORD) and blip handles are 4-byte i32, not 16-byte \"h\".\" Source: VISE/docs/luau-cookbook.md:122 (commit 1aba18c). Upstream note: \"Camera — Explicit *_rad() / *_deg() rotations & FOV [1..130], JOAAT32 camera creation & shakes, screen fade initiate/revoke, and trailing dirty-flag BOOL cells on SET_CAM_COORD/SET_CAM_ROT.\" Source: VISE/docs/modding-guide.md:282 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x09CFDEEEA1CD7E84",
@@ -1575,9 +1807,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,f32->`; evidence: Embedded hash 0x09CFDEEEA1CD7E84 at 0x143CD65DE; unpacks [rax+0x0]:i32, [rax+0x8]:f32 -> impl 0x143CDE960, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:872 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x77262BD6D89991A6",
@@ -1609,9 +1845,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,f32->`; evidence: Reads i32 cam ([rax]->ecx) and f32 fov (vmovss [rax+8]->xmm1); calls 0x145DAD420(), void; embedded hash 0x77262BD6D89991A6 at 0x143CD667E. Source: VISE/docs/natives-verified-1.0.2.1.md:68 (commit 1aba18c). VISE signature `(+0x00 i32 camHandle, +0x08 f32 fovDegrees) -> void`; evidence: Clamps fov to [1.0, 130.0] degrees (.rdata:0x05FC6ED8 & 0x0616C900) and stores to [cam+0x70]. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:95 (commit 1aba18c). Upstream note: \"SET_CAM_FOV (0x05DAD420) and CamSetParamsCore (0x0322AE00 / 0x0322B23D) clamp fov directly to [1.0, 130.0] degrees (.rdata:0x05FC6ED8 = 1.0f, .rdata:0x0616C900 = 130.0f) and store the scalar verbatim at [cam + 0x70].\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:32 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x9BE7E061BA0276EC",
@@ -1643,9 +1883,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,f32->`; evidence: Embedded hash 0x9BE7E061BA0276EC at 0x143CD66CE; unpacks [rax+0x0]:i32, [rax+0x8]:f32 -> impl 0x143CDE890, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:875 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x8D59EC9B56DBFD7D",
@@ -1677,9 +1921,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,f32->`; evidence: Embedded hash 0x8D59EC9B56DBFD7D at 0x143CD671E; unpacks [rax+0x0]:i32, [rax+0x8]:f32 -> impl 0x143CDE840, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:876 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x47C2B2F55B844000",
@@ -1751,9 +1999,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: (+0x00 i32 camHandle, +0x08..+0x17 Vector3_packed_16B pos, +0x18..+0x27 Vector3_packed_16B rotRadians, +0x28 f32 fovDegrees, +0x30 i32 durationMs, +0x38 i32 graphTypePos, +0x40 i32 graphTypeRot, +0x48 i32 rotOrder (0..5), +0x50 BOOL bSetDirtyFlag, +0x58 BOOL bFlag2) -> void... Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:96 (commit 1aba18c). x64 ABI `i32,v3,v3,f32,i32,i32,i32,i32,b,b->`; evidence: Embedded hash 0x47C2B2F55B844000 at 0x143CD67C9; unpacks [rax+0x0]:i32, [rax+0x8]:16B(v3), [rax+0x18]:16B(v3), [rax+0x28]:f32, [rax+0x30]:i32, [rax+0x38]:i32, [rax+0x40]:i32, [rax+0x48]:i32, [rax+0x50]:b, [rax+0x58]:b -> impl 0x143CDE750, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:877 (commit 1aba18c). Upstream note: \"EulerToMatrix (0x01B3AEA0) — called by SET_CAM_ROT, CREATE_CAMERA_WITH_PARAMS, and SET_CAM_PARAMS: reduces angles via Cody-Waite 2/pi = 0.63661975f (pure radians), dispatches all 6 rotOrder values (0..5) via .rdata jump table 0x06756A04 with a fast-path for rotOrder == 0 (XYZ).\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:29 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xF52878E69C20597E",
@@ -1795,9 +2047,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,v3,i32,b->`; evidence: GTA VI ABI change: 5 arg cells = i32 cam ([rax]->ecx), packed 16-byte v3 rot (vmovups [rax+8]->rdx), i32 rotOrder ([rax+18h]->r8d), trailing bool ([rax+20h]!=0->r9b); calls 0x145BD74D0(), void; embedded hash 0xF52878E69C20597E at 0x143CD6833. Source: VISE/docs/natives-verified-1.0.2.1.md:69 (commit 1aba18c). VISE signature `(+0x00 i32 camHandle, +0x08..+0x17 Vector3_packed_16B rotRadians, +0x18 i32 rotOrder (0..5), +0x20 BOOL bSetDirtyFlag) -> void`; evidence: = 0x08). Calls EulerToMatrix(0x01B3AEA0) in RADIANS, orthonormal-validates matrix (tol=0.01f, finite check), writes [cam... Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:94 (commit 1aba18c). Upstream note: \"EulerToMatrix (0x01B3AEA0) — called by SET_CAM_ROT, CREATE_CAMERA_WITH_PARAMS, and SET_CAM_PARAMS: reduces angles via Cody-Waite 2/pi = 0.63661975f (pure radians), dispatches all 6 rotOrder values (0..5) via .rdata jump table 0x06756A04 with a fast-path for rotOrder == 0 (XYZ).\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:29 (commit 1aba18c). Upstream note: \"New trailing dirty-flag BOOL cells on SET_CAM_COORD and SET_CAM_ROT:\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:38 (commit 1aba18c). Upstream note: \"CAMERA.SET_CAM_ROT(cam, rotRad, 2, false) -- 5th cell (BOOL) required in 1.0.2.1!\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:366-370 (commit 1aba18c). Upstream note: \"Camera — Explicit *_rad() / *_deg() rotations & FOV [1..130], JOAAT32 camera creation & shakes, screen fade initiate/revoke, and trailing dirty-flag BOOL cells on SET_CAM_COORD/SET_CAM_ROT.\" Source: VISE/docs/modding-guide.md:282 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x3B5BB7C7A8F1CA0A",
@@ -1824,9 +2080,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `f32->`; evidence: Embedded hash 0x3B5BB7C7A8F1CA0A at 0x143CD74EB; unpacks [rax+0x0]:f32 -> impl 0x143CDDB90, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:884 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x2FAF2B180658430A",
@@ -1863,9 +2123,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 i32 camHandle, +0x08 u32 shakeHash (JOAAT32, NOT string), +0x10 f32 amplitude) -> void`; evidence: Takes 32-bit JOAAT32 shakeHash via 0x0030A660 -> 0x011C5EA0. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:108 (commit 1aba18c). x64 ABI `i32,i32,f32->`; evidence: Embedded hash 0x2FAF2B180658430A at 0x143CD8D91; unpacks [rax+0x0]:i32, [rax+0x8]:i32, [rax+0x10]:f32 -> impl 0x143CDC640, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:893 (commit 1aba18c). Upstream note: \"All camera shake natives take 32-bit JOAAT32 shakeHash (u32), NOT strings: SHAKE_GAMEPLAY_CAM, SHAKE_CAM, CAM::SHAKE_CINEMATIC_CAM, and SHAKE_SCRIPT_GLOBAL resolve shakeHash in camMetadataMgr (0x14AB5D090) via 0x011C5EA0.\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:43 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x5C4C3EF3514BE106",
@@ -1897,9 +2161,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 u32 shakeHash (JOAAT32, NOT string), +0x08 f32 amplitude) -> void`; evidence: Dispatches camCinematicDirector (0x04E76200) vtable+0x58 with u32 shakeHash. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:109 (commit 1aba18c). x64 ABI `i32,f32->`; evidence: Embedded hash 0x5C4C3EF3514BE106 at 0x143CD8DDE; unpacks [rax+0x0]:i32, [rax+0x8]:f32 -> impl 0x143CDC600, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:922 (commit 1aba18c). Upstream note: \"All camera shake natives take 32-bit JOAAT32 shakeHash (u32), NOT strings: SHAKE_GAMEPLAY_CAM, SHAKE_CAM, CAM::SHAKE_CINEMATIC_CAM, and SHAKE_SCRIPT_GLOBAL resolve shakeHash in camMetadataMgr (0x14AB5D090) via 0x011C5EA0.\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:43 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xAFADFAD6264CE4B9",
@@ -1912,14 +2180,14 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "shake_name_hash",
           "type": "int",
-          "description": ""
+          "description": "joaat hash of the shake name (JOLT_SHAKE was the only name that moved the camera in tests)"
         },
         {
-          "name": "p1",
+          "name": "amplitude",
           "type": "float",
-          "description": ""
+          "description": "Shake amplitude (amp 2 tested)"
         }
       ],
       "builds": {
@@ -1929,11 +2197,15 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Starts a named camera shake with the given amplitude. In tests only JOLT_SHAKE visibly moved the camera; most GTA V shake names had little or no measurable effect.",
       "return_description": "",
-      "notes": "",
+      "notes": "Sandbox research (larp, 2026-12-13): SHAKE_GAMEPLAY_CAM(joaat(name), amp); of 12 names tried, only JOLT_SHAKE moved the camera (2.8 degrees in 20 frames at amp 2, read with GET_FINAL_RENDERED_CAM_ROT). LARGE / MEDIUM / SMALL / GRENADE_EXPLOSION_SHAKE, ROAD_VIBRATION, HAND, VIBRATE, DRUNK, SKY_DIVING produced under 0.1 degrees. Camera shake can't be measured while the game is covered or minimized (every shake reads 0). Source: Kerosene/research/sandbox/NOTES.md:35-39 (commit 3b33474). Source: Kerosene/src/sandbox.cpp:2095-2098 (commit 3b33474).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "camera",
+        "quirk",
+        "tested-in-game"
+      ]
     },
     {
       "hash": "0xCA838E0E35E4CF5C",
@@ -1960,9 +2232,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->`; evidence: Embedded hash 0xCA838E0E35E4CF5C at 0x143CD9279; unpacks [rax+0x0]:i32 -> impl 0x143CDC160, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:896 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x8F99EB4F48733B4B",
@@ -1994,9 +2270,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,b->`; evidence: Embedded hash 0x8F99EB4F48733B4B at 0x143CD92D0; unpacks [rax+0x0]:i32, [rax+0x8]:b -> impl 0x143CDC110, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:897 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x6F049A061F21BC2D",
@@ -2023,9 +2303,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `b->`; evidence: Embedded hash 0x6F049A061F21BC2D at 0x143CD93BD; unpacks [rax+0x0]:b -> impl 0x145DAD0F0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:900 (commit 1aba18c). Upstream note: \"PC CameraFx 路由入口 0x180027900 校验两个停止抖动 Native 路由，hash 分别为 0x6F049A061F21BC2D 和 0x06AE570AB66D82EB，并检查两个 shake gate 测试最终解析到同一个状态字段。路由不符时功能拒绝启用。\" Source: gta6master/analysis/pc-modifier-review.md:505 (commit c003f0b).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x30F1AEAC73838008",
@@ -2067,9 +2351,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `b,f32,i32,b->`; evidence: 4 arg cells: bool render ([rax]!=0->cl), f32 distance (vmovss [rax+8]->xmm1), i32 p2 ([rax+10h]->r8d), bool p3 ([rax+18h]!=0->r9b); calls 0x143CDBFB0(), void; embedded hash 0x30F1AEAC73838008 at 0x143CD947E. Source: VISE/docs/natives-verified-1.0.2.1.md:70 (commit 1aba18c). VISE signature `(+0x00 BOOL bRenderIfPaused, +0x08 f32 distance, +0x10 i32 blendType, +0x18 BOOL bFlag) -> void`; evidence: CAMERA::STOP_RENDERING_SCRIPT_CAMS_USING_CATCH_UP Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:91 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x0AA7656EB23C0C68",
@@ -2090,9 +2378,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `-> (0->0)`; evidence: Exclusive shared callee 0x02931C20 (fan-in=2, sz=221B) shared with MISC::_CONTINUE_STORY_MODE Source: VISE/docs/re-deep/discovered-unnamed-natives.md:356 (commit 1aba18c). x64 ABI `->`; evidence: Exclusive shared callee 0x02931C20 (fan-in=2, sz=221B) shared with MISC::_CONTINUE_STORY_MODE Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:373 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x0F64267B5E4B98B2",
@@ -2187,9 +2479,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 f32 relHeadingRad, +0x08 f32 relPitchRad) -> void`; evidence: Instant cut (interpScale=0.0f) via 0x0422CE20 & 0x0422CFC0 in radians. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:114 (commit 1aba18c). x64 ABI `f32,f32->`; evidence: Embedded hash 0x19A22EB794602C16 at 0x143CD0060; unpacks [rax+0x0]:f32, [rax+0x8]:f32 -> impl 0x143CE3DB0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:805 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x1E39988B8EE0911D",
@@ -2249,9 +2545,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Any door, float speed, BOOL toggle) -> void`; x64 ABI `u64,f32,b->`; evidence: p0 (door)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:240 (commit 1aba18c). x64 ABI `u64,f32,b->`; evidence: rage.tools exe-ghidra-medium Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:779 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x2CA5AF396475846F",
@@ -2307,9 +2607,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `b->`; evidence: Embedded hash 0x2FD87D99797956E1 at 0x143CD936D; unpacks [rax+0x0]:b -> impl 0x143CDC0D0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:899 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x3348F633E2487727",
@@ -2390,9 +2694,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u64,b,i32,i32,i32->`; evidence: (door, true, mask, value, 0): the scripts' lock/unlock. Unlock = (id, true, 1, 0, 0); lock = mask 1, value 1. On a locked garage door (0x010010C3) it cleared bit 0 at once (0x010010C2). Called from a debug port, 2026-12-10. Source: VISE/docs/re-deep/world-doors-1.0.2.1.md:24 (commit 1aba18c). VISE signature `(Any door, BOOL scripted, int flagsToSet, int flagsMask, int flagsExtra) -> void`; x64 ABI `u64,b,i32,i32,i32->`; evidence: p0 (door)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:226 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x3AE90DD31506F196",
@@ -2424,9 +2732,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 u32 shakeHash (JOAAT32, NOT string), +0x08 f32 amplitude) -> void`; evidence: Calls 0x04166C40 on camScriptDirector with u32 shakeHash. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:110 (commit 1aba18c). VISE signature `i32,f32-> (2->0)`; evidence: Exclusive terminal callee 0x04166C40 (fan-in=2, sz=88B) shared with CAMERA::SHAKE_GAMEPLAY_CAM Source: VISE/docs/re-deep/discovered-unnamed-natives.md:284 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x3B63083E829E8335",
@@ -2453,9 +2765,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Any p0) -> void`; x64 ABI `u64->`; evidence: p0 (p0)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:228 (commit 1aba18c). x64 ABI `u64->`; evidence: _RESET_DOOR_ACCESS_TYPE Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:731 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x3CE0D06D17E5230F",
@@ -2492,9 +2808,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Any door, float speed, BOOL toggle) -> void`; x64 ABI `u64,f32,b->`; evidence: p0 (door)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:241 (commit 1aba18c). x64 ABI `u64,f32,b->`; evidence: _START_DOOR_SWING_COUNTERCLOCKWISE Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:780 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x3D5707022479A126",
@@ -2577,9 +2897,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Any p0, float p1, BOOL p2) -> void`; x64 ABI `u64,f32,b->`; evidence: p0 (p0)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:238 (commit 1aba18c). x64 ABI `u64,f32,b->`; evidence: _START_DOOR_SWING_AWAY_FROM_PLAYER Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:777 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x48850716AEC19525",
@@ -2600,9 +2924,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `() -> Any`; x64 ABI `->u64`; evidence: Upgrades vi-natives Any slot(s) to concrete x64 types: return: Any -> u64 (mov qword ptr [rcx], rax). Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:199 (commit 1aba18c). x64 ABI `->u64`; evidence: Embedded hash 0x48850716AEC19525 at 0x143CD000A; unpacks 0 args -> impl 0x145A6FB60, ret u64 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:869 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x4AFC387AA4203167",
@@ -2623,9 +2951,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->`; evidence: Embedded hash 0x4AFC387AA4203167 at 0x143CD627F; 0 args -> impl 0x143CDF000, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:865 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x4CEEDCC24AA10604",
@@ -2662,9 +2994,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 u32 requestIdHash, +0x08 i32 fadeInDurationMs, +0x10 i32 p2) -> void`; evidence: 3 cells (0x18B). Replaces DO_SCREEN_FADE_IN. Revokes matching (scrThreadId, requestIdHash) via 0x01DC5300. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:106 (commit 1aba18c). VISE signature `u32,i32,i32-> (3->0)`; evidence: Exclusive shared callee 0x03CDEF00 (fan-in=2, sz=190B) shared with CAMERA::_INITIATE_SCREEN_FADE_OUT Source: VISE/docs/re-deep/discovered-unnamed-natives.md:283 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x4EEA37250E2A1346",
@@ -2691,9 +3027,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 i32 timestamp) -> i32`; evidence: CLOCK::_GET_YEAR_FROM_SECONDS Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:240 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x5372511E1F717AFE",
@@ -2735,9 +3075,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Any door, float speed, BOOL toggle, Vector3 coords) -> void`; x64 ABI `u64,f32,b,v3->`; evidence: p0 (door)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:242 (commit 1aba18c). x64 ABI `u64,f32,b,v3->`; evidence: _START_DOOR_SWING_TOWARDS_POSITION Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:781 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x560B2C8F98982057",
@@ -2779,9 +3123,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Any p0, float p1, BOOL p2, Vector3 p3) -> void`; x64 ABI `u64,f32,b,v3->`; evidence: p0 (p0)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:239 (commit 1aba18c). x64 ABI `u64,f32,b,v3->`; evidence: _START_DOOR_SWING_AWAY_FROM_POSITION Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:778 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x57A5A5F896D33466",
@@ -2802,9 +3150,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->`; evidence: Embedded hash 0x57A5A5F896D33466 at 0x143CD62BF; 0 args -> impl 0x143CDEFF0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:866 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x5C1AA3DF0CD60C71",
@@ -2825,9 +3177,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->f32`; evidence: Embedded hash 0x5C1AA3DF0CD60C71 at 0x143CD3077; 0 args -> impl 0x143CE1A80, ret f32 (f32) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:827 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x5D51AD41BD033BA8",
@@ -2854,9 +3210,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->b`; evidence: Embedded hash 0x5D51AD41BD033BA8 at 0x143CD3703; unpacks [rax+0x0]:i32 -> impl 0x143CE1770, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:829 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x6412EED4713A26E5",
@@ -2883,9 +3243,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Any p0) -> BOOL`; x64 ABI `u64->b`; evidence: p0 (p0)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:216 (commit 1aba18c). x64 ABI `u64->b`; evidence: rage.tools estimate low Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:706 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x6A7450138E6A4C29",
@@ -2906,9 +3270,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->`; evidence: Embedded hash 0x6A7450138E6A4C29 at 0x143CD633F; unpacks 0 args -> impl 0x143CDEFC0, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:656 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x6BA55EF6A2A154F5",
@@ -2929,9 +3297,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->b`; evidence: Embedded hash 0x6BA55EF6A2A154F5 at 0x143CD438E; 0 args -> impl 0x143CE11C0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:847 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x6E4F3215992D8BC6",
@@ -2996,9 +3368,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: +0x00..+0x0F Ped_16B, +0x10 BOOL p1, +0x18 BOOL p2, +0x20 u32 componentHash32 Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:183 (commit 1aba18c). x64 ABI `h,b,b,i32->u32`; evidence: Embedded hash 0x79066333149CF13C at 0x143CD5FD8; unpacks [rax+0x0]:16B(h), [rax+0x10]:b, [rax+0x18]:b, [rax+0x20]:i32 -> impl 0x143CDF0F0, ret u32 (zero-ext 32->64) -> [rsi+8]. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:203 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x808588301E24E772",
@@ -3083,9 +3459,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h->b`; evidence: Embedded hash 0x82206BF62D26A401 at 0x143CD922E; unpacks [rax+0x0]:16B(h) -> impl 0x143CDC1B0, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:340 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x85CF5CC01E0013D5",
@@ -3146,9 +3526,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Hash p0) -> Any (rage.tools estimate low)`; x64 ABI `u32->h`; evidence: return_any_is_16byte: Return (Any) writes a full 16-byte xmmword (2 return cells = 16B handle/GUID/struct) via vmovups xmmword [rcx], xmm0, not a single 8-byte cell. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:41 (commit 1aba18c). x64 ABI `u32->h`; evidence: Embedded hash 0x8F268E053AB28017 at 0x143CD364F (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32) -> calls 0x143CE17D0, returns 16B xmmword (h) to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:395 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x8F2AF5909D142522",
@@ -3169,9 +3553,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->f32`; evidence: Embedded hash 0x8F2AF5909D142522 at 0x143CD2FB7; 0 args -> impl 0x143CE1AA0, ret f32 (f32) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:825 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x91F71D5FF7D9FD87",
@@ -3237,9 +3625,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->`; evidence: Embedded hash 0x9302CBE369889FFA at 0x143CD01B9; unpacks [rax+0x0]:i32 -> impl 0x143CE3BD0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:808 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x94072A1041DC457F",
@@ -3294,9 +3686,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `-> (0->0)`; evidence: 2-hop exclusive callee 0x01B43DB0 via 0x01B43D40 (2hop_fanin=2, sz=150B) shared with CAMERA::_RESET_GAMEPLAY_CAM_PITCH Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:237 (commit 1aba18c). x64 ABI `->`; evidence: 2-hop exclusive callee 0x01B43DB0 via 0x01B43D40 (2hop_fanin=2, sz=150B) shared with CAMERA::_RESET_GAMEPLAY_CAM_PITCH Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:150 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x99F2649F4A35382E",
@@ -3323,9 +3719,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32->h`; evidence: Embedded hash 0x99F2649F4A35382E at 0x143CD31AF; unpacks [rax+0x0]:u32 -> impl 0x143CE1980, ret 16B h (vmovups) -> [rsi+8]. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:417 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x9F423A432B425A7F",
@@ -3381,9 +3781,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->f32`; evidence: Embedded hash 0xA26E871147659F51 at 0x143CD0C2C; unpacks [rax+0x0]:i32 -> impl 0x143CE31A0, ret f32 (f32) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:814 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xA2A64F95E82383DD",
@@ -3410,9 +3814,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Any p0) -> void`; x64 ABI `u64->`; evidence: p0 (p0)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:227 (commit 1aba18c). x64 ABI `u64->`; evidence: _RESET_DOOR_ACCESS_GROUP Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:730 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xAAAFF85ECD474B49",
@@ -3439,9 +3847,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u64->`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:544 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xB33E8AB4585E4033",
@@ -3517,9 +3929,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Any p0, BOOL p1, BOOL p2) -> void`; x64 ABI `u64,b,b->`; evidence: p0 (p0)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:205 (commit 1aba18c). x64 ABI `u64,b,b->`; evidence: _ASSOCIATE_DOOR_FLAGS_REQUEST_WITH_SCRIPT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:659 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xBAF8F65A463DFB9E",
@@ -3585,9 +4001,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `i32->b (1->1)`; evidence: Exclusive shared callee 0x05073C40 (fan-in=2, sz=144B) shared with CAMERA::_IS_IN_FULL_FIRST_PERSON_MODE Source: VISE/docs/re-deep/discovered-unnamed-natives.md:282 (commit 1aba18c). x64 ABI `i32->b`; evidence: Exclusive shared callee 0x05073C40 (fan-in=2, sz=144B) shared with CAMERA::_IS_IN_FULL_FIRST_PERSON_MODE Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:144 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xC47DF8E8CE79AF1C",
@@ -3614,9 +4034,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 i32 timestamp) -> i32`; evidence: CLOCK::_GET_SECONDS_FROM_SECONDS Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:235 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xC4E16243430F7907",
@@ -3658,9 +4082,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,b,i32,b->`; evidence: _DEFER_SET_VEHICLE_ON_GROUND_PROPERLY Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:443 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xC632EEABCBB403C9",
@@ -3710,9 +4138,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Any door) -> void`; x64 ABI `u64->`; evidence: p0 (door)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:229 (commit 1aba18c). x64 ABI `u64->`; evidence: rage.tools exe-ghidra-adjudicated Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:732 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xCE5A199ACE0F5739",
@@ -3739,9 +4171,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Hash p0) -> Entity`; x64 ABI `u64->h`; evidence: p0 (Hash p0)@+0x0: vi-natives declares 32-bit Hash, x64 loads full 64-bit u64 (mov rdx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:168 (commit 1aba18c). x64 ABI `u64->h`; evidence: _GET_SUB_ENTITY_OF_DOOR Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:698 (commit 1aba18c). Upstream note: \"64-bit OBJECT Door System (5 natives): _GET_DOOR_ENTITY_FLAG (0x4F3FC8D791D557F4), _GET_SUB_ENTITY_OF_DOOR (0xCE5A199ACE0F5739), _OVERRIDE_DOOR_SPEED (0xBF05E2EF908F9B47), _REGISTER_ON_DOOR_EVENT (0x8D486C72956C89A0), and _REGISTER_ON_DOOR_ENTITY_CHANGED (0xF0959BCF3DE80019) all load p0 via 64-bit mov r64, qword ptr [rax] (vi-natives lists 32-bit Hash/int).\" Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:86 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xCF39A624A3C86232",
@@ -3796,9 +4232,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(*(none)*) -> void`; evidence: CLOCK::_RESET_MILLISECONDS_PER_GAME_MINUTE Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:220 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xD6B5E3B63D7A02DE",
@@ -3825,9 +4265,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->b`; evidence: Embedded hash 0xD6B5E3B63D7A02DE at 0x143CD3D03; unpacks [rax+0x0]:i32 -> impl 0x143CE13F0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:836 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xDC063390A9407E47",
@@ -3877,9 +4321,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Any doorId) -> BOOL`; x64 ABI `u64->b`; evidence: p0 (doorId)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:218 (commit 1aba18c). x64 ABI `u64->b`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:708 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xDFF0F2C237224174",
@@ -3906,9 +4354,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `h-> (2->0)`; evidence: Exact ECS/bitmask match (W/W) on CPedECS_C0E->+0x650 [DWORD] with PED::_ADD_BUDDY_AREA Source: VISE/docs/re-deep/discovered-unnamed-natives.md:133 (commit 1aba18c). VISE signature `Exact ECS/bitmask match (W/W) on CPedECS_C0E->+0x650 [DWORD] with PED::_ADD_BUDDY_AREA`; x64 ABI `h->`; evidence: PED::_RESET_BUDDY_AREAS Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:531 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xE6730FDAA0BDEE03",
@@ -3964,9 +4416,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `b->`; evidence: Embedded hash 0xE785627253B5B4E5 at 0x143CD931D; unpacks [rax+0x0]:b -> impl 0x143CDC0F0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:898 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xEE35B42DB169C5D0",
@@ -4013,9 +4469,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 BOOL bRenderIfPaused, +0x08 f32 distance, +0x10 i32 blendType, +0x18 i32 p3, +0x20 i32 p4) -> void`; evidence: CAMERA::_STOP_RENDERING_SCRIPT_CAMS_USING_BLEND Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:92 (commit 1aba18c). VISE signature `b,f32,i32,i32,i32-> (5->0)`; evidence: Exclusive terminal callee 0x03CDBFD0 (fan-in=2, sz=208B) shared with CAMERA::STOP_RENDERING_SCRIPT_CAMS_USING_CATCH_UP Source: VISE/docs/re-deep/discovered-unnamed-natives.md:285 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xF3D1E646C85D1103",
@@ -4106,9 +4566,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 u32 requestIdHash, +0x08 i32 durationMs, +0x10 i32 p2, +0x18 i32 p3, +0x20 i32 p4, +0x28 BOOL p5, +0x30 i32 p6, +0x38 i32 p7) -> void`; evidence: 8 cells (0x40B). Replaces DO_SCREEN_FADE_OUT. Constructs FadeRequest (0x03CDEF00, vtable 0x06540C58) and submits type=3 into .data:0x0A9EC928 via 0x01DC53D0 ke... Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:105 (commit 1aba18c). x64 ABI `i32,i32,i32,i32,i32,b,i32,i32->`; evidence: Embedded hash 0xF9D89F596FC8A650 at 0x143CD3956; unpacks [rax+0x0]:i32, [rax+0x8]:i32, [rax+0x10]:i32, [rax+0x18]:i32, [rax+0x20]:i32, [rax+0x28]:b, [rax+0x30]:i32, [rax+0x38]:i32 -> impl 0x143CE15F0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:830 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xFB6559CAAF4BB56B",
@@ -4135,9 +4599,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Any p0) -> BOOL`; x64 ABI `u64->b`; evidence: p0 (p0)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:217 (commit 1aba18c). x64 ABI `u64->b`; evidence: rage.tools estimate low Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:707 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xFE4F0AC3A113154B",
@@ -4164,9 +4632,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Any doorId) -> BOOL`; x64 ABI `u64->b`; evidence: p0 (doorId)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:215 (commit 1aba18c). x64 ABI `u64->b`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:700 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x1A708DE222F483A5",
@@ -4193,9 +4665,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32->b`; evidence: Embedded hash 0x1A708DE222F483A5 at 0x143CD3CA3; unpacks [rax+0x0]:u32 -> impl 0x143CE1410, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:835 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x389BC6BE95B2DDB0",
@@ -4222,9 +4698,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->`; evidence: Embedded hash 0x389BC6BE95B2DDB0 at 0x143CD4C69; unpacks [rax+0x0]:i32 -> impl 0x143CE0F80, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:858 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x11C1E06D679085AE",
@@ -4261,9 +4741,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,b,b->`; evidence: Embedded hash 0x11C1E06D679085AE at 0x143CD58F3; unpacks [rax+0x0]:16B(h), [rax+0x10]:b, [rax+0x18]:b -> impl 0x143CDF8F0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:862 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x0B0E404D1B486BA1",
@@ -4295,9 +4779,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,u64->`; evidence: Embedded hash 0x0B0E404D1B486BA1 at 0x143CD6B4D; unpacks [rax+0x0]:i32, [rax+0x8]:u64 -> impl 0x143CDE4F0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:881 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xE48A98CDEE0CD449",
@@ -4329,9 +4817,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,f32->`; evidence: Embedded hash 0xE48A98CDEE0CD449 at 0x143CD662E; unpacks [rax+0x0]:i32, [rax+0x8]:f32 -> impl 0x143CDE8F0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:873 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x6C6C9CD486741BC3",
@@ -4358,9 +4850,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->`; evidence: Embedded hash 0x6C6C9CD486741BC3 at 0x143CD9B79; unpacks [rax+0x0]:i32 -> impl 0x143CDB690, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:907 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     }
   ]
 }

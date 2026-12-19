@@ -23,9 +23,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(*(none)*) -> void`; evidence: Via 0x05885500: sets dword [.data:0x0AB56F20] = 0. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:304 (commit 1aba18c). x64 ABI `->`; evidence: Embedded hash 0x1B6C104179335083 at 0x14445C77F; unpacks 0 args -> impl 0x144487E50 -> 0x145885500, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:231 (commit 1aba18c). Upstream note: \"Always clean up: call STREAMING::LOAD_SCENE_STOP() (NEVER NEW_LOAD_SCENE_STOP!), STREAMING::CLEAR_FOCUS(), and ENTITY::FREEZE_ENTITY_POSITION(ent, false).\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:322 (commit 1aba18c). Upstream note: \"STREAMING.LOAD_SCENE_STOP() -- Always stop with LOAD_SCENE_STOP (0x63C1863CA574FEE6) STREAMING.CLEAR_FOCUS() ENTITY.FREEZE_ENTITY_POSITION(ent, false) end\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:351-354 (commit 1aba18c). Upstream note: \"cam_handle = nil end pcall(vise.native.call, \"CAMERA::_RESET_GAMEPLAY_CAM_HEADING_AND_PITCH\", \"->\") pcall(vise.native.call, \"STREAMING::CLEAR_FOCUS\", \"->\")\" Source: VISE/docs/luau-cookbook.md:485-488 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xB1AD8D7227C4DDBC",
@@ -46,9 +50,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(*(none)*) -> void`; evidence: STREAMING::CLEAR_HD_AREA Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:308 (commit 1aba18c). x64 ABI `->`; evidence: Embedded hash 0xB1AD8D7227C4DDBC at 0x14445CE7F; unpacks 0 args -> impl 0x144487A50 -> 0x142203430, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:232 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xF280EAF2AC80BB34",
@@ -75,9 +83,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: STREAMING::DOES_ANIM_DICT_EXIST Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:261 (commit 1aba18c). x64 ABI `i32->b`; evidence: Embedded hash 0xF280EAF2AC80BB34 at 0x144468BF3; unpacks [rax+0x0]:i32 -> impl 0x14446D550, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:233 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x5E5F5D677AF55278",
@@ -98,9 +110,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->u32`; evidence: Embedded hash 0x5E5F5D677AF55278 at 0x14446907D; unpacks 0 args -> impl 0x145F17FF0, ret u32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:878 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xFF64BF35D8009017",
@@ -127,9 +143,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: STREAMING::HAS_ANIM_DICT_LOADED Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:259 (commit 1aba18c). x64 ABI `i32->b`; evidence: Embedded hash 0xFF64BF35D8009017 at 0x144469443; unpacks [rax+0x0]:i32 -> impl 0x14446CCC0, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:239 (commit 1aba18c). Code comment: \"HAS_ANIM_DICT_LOADED\" Source: vicehook/tests/luatest.cpp:2039 (commit 805f710).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xAA54B6477A470FBA",
@@ -156,9 +176,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32->b`; evidence: Embedded hash 0xAA54B6477A470FBA at 0x144469563; unpacks [rax+0x0]:u32 -> impl 0x14446CAC0, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:303 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x25E33C4DE0DC2949",
@@ -185,9 +209,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: STREAMING::HAS_CLIP_SET_LOADED Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:263 (commit 1aba18c). x64 ABI `i32->b`; evidence: Embedded hash 0x25E33C4DE0DC2949 at 0x144469503; unpacks [rax+0x0]:i32 -> impl 0x14446CB90, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:240 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xAF22F749C8DEC91C",
@@ -219,9 +247,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32,h->b`; evidence: Embedded hash 0xAF22F749C8DEC91C at 0x1444695D1; unpacks [rax+0x0]:u32, [rax+0x8]:16B(h) -> impl 0x14446CA70 (CPed* resolve (0x14526E340)), ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:886 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x622A2E49ED7C4747",
@@ -248,9 +280,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `3-arg u64 getter (real HAS_MODEL_LOADED is 0x622A2E49ED7C4747 @ 0x044695E0, u64->b)`; evidence: STREAMING::HAS_MODEL_LOADED Source: VISE/docs/natives-verified-1.0.2.1.md:24 (commit 1aba18c). x64 ABI `u64->b`; evidence: CRITICAL CORRECTION vs natives.1.0.2.1.json (which erroneously mapped 0x8D3BF9249A7145EE at 0x04461000, a 3-arg u64-returning native). Real HAS_MODEL_LOADED at 0x044695E0 reads 64-bit model key mov rcx, qword ptr [rax], calls 0x141B95E00 (0x1400BF810 lookup + 0x144F16110 loaded check), and... Source: VISE/docs/natives-verified-1.0.2.1.md:378 (commit 1aba18c). Upstream note: \"Vehicle models (CBaseModelInfo+0x99 & 7 == 5) automatically trigger recursive REQUEST_MODEL / HAS_MODEL_LOADED / SET_MODEL_AS_NO_LONGER_NEEDED for linked sub-models via [modelInfo+0x3C8] (0x01B95ED0).\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:254 (commit 1aba18c). Upstream note: \"64-bit Model Hash Width (MM3-64): STREAMING::REQUEST_MODEL, HAS_MODEL_LOADED, IS_MODEL_VALID, IS_MODEL_IN_CDIMAGE, _IS_THIS_MODEL_AN_OBJECT, SET_MODEL_AS_NO_LONGER_NEEDED, OBJECT::CREATE_OBJECT, and OBJECT::CREATE_OBJECT_NO_OFFSET all take 64-bit MM3-64 hashes (CBaseModelInfo+0x60).\" Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:262 (commit 1aba18c). Upstream note: \"-- Always hash prop model names with MM3-64 (0x144F66DE0), NOT JOAAT32! local model = mm3_64('Prop_Am_CS_Construction_Lift_01a_Anim') -- 0x2C99CD370F6D3C78 STREAMING.REQUEST_MODEL(model) while not STREAMING.HAS_MODEL_LOADED(model) do wait(0) end\" Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:340-343 (commit 1aba18c). Upstream note: \"Run inside an active scrThread (state != 7, TLS valid), stream the 64-bit model via STREAMING::REQUEST_MODEL / HAS_MODEL_LOADED, and spawn via...",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x6EC70A299A448D0D",
@@ -277,9 +313,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32->b`; evidence: Embedded hash 0x6EC70A299A448D0D at 0x144469683; unpacks [rax+0x0]:u32 -> impl 0x14446CA30, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:242 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x0F62045B14D3B3B1",
@@ -329,9 +369,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "Upstream flag: third-party name contradicts binary layout ordering.",
+      "notes": "Upstream flag: third-party name contradicts binary layout ordering. evidence: (+0x00 u64 iplHash64) -> BOOL — Replaces GTA V string IS_IPL_ACTIVE. Calls 0x023D7400 on Swiss table @ 0x149DF7928; returns stateByte != 3. Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:186 (commit 1aba18c). VISE signature `(Any* p0) -> BOOL`; x64 ABI `u64->b`; evidence: vi-natives declares 32-bit Hash/int/const char*/Any* for a 64-bit asset/model/IPL/navmesh hash, but x64 stub loads full 64-bit qword via mov r64, qword ptr [rax+off]: arg@+0x0: disasm=u64 64-bit hash (mov rcx, qword ptr [rax]) vs vn=Any* p0. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:92 (commit 1aba18c). Upstream note: \"STREAMING::IS_IPL_ACTIVE_HASH (0xEF42C48328864646, impl 0x14243CB70 -> 0x1423D7400) probes a SIMD SwissTable (vpbroadcastb/vpcmpeqb + cmp qword ptr [r11+rdi], rcx) and returns state != 3.\" Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:32 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x3888A0D530BA20AF",
@@ -352,9 +396,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "Upstream flag: third-party name contradicts binary layout ordering.",
+      "notes": "Upstream flag: third-party name contradicts binary layout ordering. VISE signature `(*(none)*) -> BOOL`; evidence: STREAMING::IS_LOAD_SCENE_ACTIVE Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:300 (commit 1aba18c). x64 ABI `->b`; evidence: Embedded hash 0x3888A0D530BA20AF at 0x14445FA4E; unpacks 0 args -> impl 0x1421DE620, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:244 (commit 1aba18c). Upstream note: \"if STREAMING.IS_LOAD_SCENE_ACTIVE() then STREAMING.LOAD_SCENE_STOP() -- NEVER NEW_LOAD_SCENE_STOP! end STREAMING.LOAD_SCENE_START_SPHERE(wp, 60.0, 0)\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:336-339 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xA3F8F868F6F608E4",
@@ -375,9 +423,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "Upstream flag: third-party name contradicts binary layout ordering.",
+      "notes": "Upstream flag: third-party name contradicts binary layout ordering. x64 ABI `->b`; evidence: 0 args; calls 0x1456A2B50 and writes movzx eax, al bool to [rsi+8]; embedded hash at 0x14445FA9E. Source: VISE/docs/natives-verified-1.0.2.1.md:379 (commit 1aba18c). VISE signature `(*(none)*) -> BOOL`; evidence: Via 0x0002C860: requires [.data:0x09DD7D4D]==1, [.data:0x09DD7D50]==2, and 0x04E23E40(&.data:0x07C260E0)==true. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:301 (commit 1aba18c). Upstream note: \"Use STREAMING::LOAD_SCENE_START_SPHERE(pos16B, radius, 0) + poll IS_LOAD_SCENE_LOADED() + finish with STREAMING::LOAD_SCENE_STOP().\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:249 (commit 1aba18c). Upstream note: \"150 frames / ~2.5s) polling STREAMING::IS_LOAD_SCENE_LOADED() and calling STREAMING::REQUEST_COLLISION_AT_COORD(vec3(x,y,z)) while waiting.\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:319 (commit 1aba18c). Upstream note: \"for _ = 1, 150 do STREAMING.REQUEST_COLLISION_AT_COORD(wp) if STREAMING.IS_LOAD_SCENE_LOADED() then break end wait_frame() end\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:341-345 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x292E82253C0F6216",
@@ -404,9 +456,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u64->b`; evidence: Reads 64-bit model key mov rcx, qword ptr [rax]; inner 0x1420F31C0 calls 0x1400BF810 and checks (byte [rax+0x99] & 7) == 6 (ped model type), returns bool; embedded hash at 0x144460524. Source: VISE/docs/natives-verified-1.0.2.1.md:380 (commit 1aba18c). VISE signature `(+0x00 u64 modelHash64 (MM3-64)) -> BOOL`; evidence: Returns (byte[modelInfo+0x99] & 7) == 6. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:292 (commit 1aba18c). Upstream note: \"A numbered family with a gap (bald eagle _00 and _03) gets the missing numbers too; the plugin checks every name in game (IS_MODEL_A_PED) and hides the ones the game rejects, so the count in game can be lower.\" Source: Kerosene/research/animals/NOTES.md:10-13 (commit 3b33474). Upstream note: \"STREAMING::IS_MODEL_A_PED (0x292E82253C0F6216 @ 0x044604E0 -> 0x020F31C0) calls CModelInfo::GetBaseModelInfoFromHashKey(u64 modelHash, nullptr, 0) (0x000BF810) and returns:\" Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:512 (commit 1aba18c). Upstream note: \"Iterates every entry in the CItemCatalogIndex at *(uintptr_t*)(gameBase + 0x0A922F30) (count at +0x14, u32* offsets at +0x18, entry = g_ItemDatabaseBase + off, entry+0x19 == 1, u64 modelHash = *(u64*)(entry + 0x20)), and filters each modelHash through CModelInfo::GetBaseModelInfoFromHashKey (0x000BF810) + MI_TYPE_PED == 6 (or STREAMING::IS_MODEL_A_PED 0x292E82253C0F6216).\" Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:535 (commit 1aba18c). Upstream note: \"// MI_TYPE_PED == 6 (verified in STREAMING::IS_MODEL_A_PED @ 0x020F31C0) if ((info[0x99] & 0x07u) != 6u) continue;\" Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:570-572 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xD21824F5CAB09D98",
@@ -433,9 +489,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u64->b`; evidence: Reads 64-bit model key mov rcx, qword ptr [rax]; inner 0x145E523C0 calls 0x1400BF810 and checks (byte [rax+0x99] & 7) == 5 (vehicle model type), returns bool; embedded hash at 0x144460584. Source: VISE/docs/natives-verified-1.0.2.1.md:381 (commit 1aba18c). VISE signature `(+0x00 u64 modelHash64 (MM3-64)) -> BOOL`; evidence: Returns (byte[modelInfo+0x99] & 7) == 5. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:291 (commit 1aba18c). Upstream note: \"for _, addon in ipairs(vise.vehicle_addons.list()) do local model = \"0x\" .. addon.hash local valid = vise.native.call(\"STREAMING::IS_MODEL_VALID\", \"u64->b\", model) local is_vehicle = vise.native.call(\"STREAMING::IS_MODEL_A_VEHICLE\", \"u64->b\", model) if valid and is_vehicle then vise.log(addon.id ..\" Source: VISE/docs/vehicle-addons.md:104-112 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x8E930071290C4928",
@@ -462,9 +522,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u64->b`; evidence: Reads 64-bit model key mov rcx, qword ptr [rax]; inner 0x14446C870 tail-jumps directly to IS_MODEL_VALID inner 0x14166AE10, returns bool; embedded hash at 0x144469A24. Source: VISE/docs/natives-verified-1.0.2.1.md:382 (commit 1aba18c). VISE signature `(+0x00 u64 modelHash64 (MM3-64)) -> BOOL`; evidence: Tail-jumps directly to 0x0166AE10 — byte-for-byte identical behavior to IS_MODEL_VALID. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:290 (commit 1aba18c). Upstream note: \"STREAMING::IS_MODEL_VALID (0x0445F9B0) and STREAMING::IS_MODEL_IN_CDIMAGE (0x044699E0) jump to the EXACT SAME implementation (0x0166AE10).\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:251 (commit 1aba18c). Upstream note: \"64-bit Model Hash Width (MM3-64): STREAMING::REQUEST_MODEL, HAS_MODEL_LOADED, IS_MODEL_VALID, IS_MODEL_IN_CDIMAGE, _IS_THIS_MODEL_AN_OBJECT, SET_MODEL_AS_NO_LONGER_NEEDED, OBJECT::CREATE_OBJECT, and OBJECT::CREATE_OBJECT_NO_OFFSET all take 64-bit MM3-64 hashes (CBaseModelInfo+0x60).\" Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:262 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xF848F103C6D37271",
@@ -491,9 +555,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u64->b`; evidence: Embedded hash 0xF848F103C6D37271 at 0x14445F9F4; loads 64-bit modelHash qword [rax] -> calls impl 0x14166AE10 (CModelInfo::GetModelInfo 0x1400BF810 full 64-bit hash bucket lookup), stores movzx bool at [rsi+8]. Source: VISE/docs/natives-verified-1.0.2.1.md:198 (commit 1aba18c). VISE signature `(+0x00 u64 modelHash64 (MM3-64)) -> BOOL`; evidence: Checks CModelInfo::GetBaseModelInfoFromHashKey (0x000BF810) != 0x3FFFFF, falling back to CD image index 0x00E2A370 != 0x3FFFFF. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:289 (commit 1aba18c). Upstream note: \"STREAMING::IS_MODEL_VALID (0x0445F9B0) and STREAMING::IS_MODEL_IN_CDIMAGE (0x044699E0) jump to the EXACT SAME implementation (0x0166AE10).\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:251 (commit 1aba18c). Upstream note: \"64-bit Model Hash Width (MM3-64): STREAMING::REQUEST_MODEL, HAS_MODEL_LOADED, IS_MODEL_VALID, IS_MODEL_IN_CDIMAGE, _IS_THIS_MODEL_AN_OBJECT, SET_MODEL_AS_NO_LONGER_NEEDED, OBJECT::CREATE_OBJECT, and OBJECT::CREATE_OBJECT_NO_OFFSET all take 64-bit MM3-64 hashes (CBaseModelInfo+0x60).\" Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:262 (commit 1aba18c). Upstream note: \"Loading happens asynchronously. - STREAMING::IS_MODEL_VALID (u64->b) with vise.mm3_64(\"my_cam\") is true once the game knows the model.\" Source: VISE/docs/custom-props.md:192-194 (commit 1aba18c). Upstream note: \"reported = true for _, addon in ipairs(vise.vehicle_addons.list()) do local model = \"0x\" .. addon.hash local valid = vise.native.call(\"STREAMING::IS_MODEL_VALID\", \"u64->b\", model) local is_vehicle = vise.native.call(\"STREAMING::IS_MODEL_A_VEHICLE\", \"u64->b\", model) if valid and is_vehicle then vise.log(addon.id ..\" Source: VISE/docs/vehicle-addons.md:103-111...",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xAD6886E212DF34E0",
@@ -514,9 +582,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->b`; evidence: Embedded hash 0xAD6886E212DF34E0 at 0x14445FE3E; unpacks 0 args -> impl 0x1420F3230 -> 0x1451ED070, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:250 (commit 1aba18c). Upstream note: \"Ensure execution inside a live RAGE scrThread / script fiber (never a render thread) and verify !STREAMING::IS_PLAYER_SWITCH_IN_PROGRESS() (otherwise 0x051ED070 blocks focus & load-scene calls).\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:315 (commit 1aba18c). Upstream note: \"-- Must run inside a live RAGE scrThread / script fiber (never a render thread) if MAP.IS_WAYPOINT_ACTIVE() and not STREAMING.IS_PLAYER_SWITCH_IN_PROGRESS() then local wp = MAP._GET_WAYPOINT_COORDS() -- packed 16B Vector3; Z may be 0.0 local ent = get_player_or_vehicle_entity()\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:327-330 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x1C49648FC78528B6",
@@ -558,9 +630,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00..+0x0F Vector3_packed_16B pos, +0x10..+0x1F Vector3_packed_16B dir, +0x20 f32 radius, +0x28 i32 flags) -> BOOL`; evidence: 6 cells (0x30B). Frustum load scene (bIsFrustum=1). Blocked when 0x051ED070()!=0; binds owner scrThreadId via 0x04F61E80. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:296 (commit 1aba18c). x64 ABI `v3,v3,f32,i32->b`; evidence: Embedded hash 0x1C49648FC78528B6 at 0x144460825; unpacks [rax+0x0]:16B(v3), [rax+0x10]:16B(v3), [rax+0x20]:f32, [rax+0x28]:i32 -> impl 0x145BA9640, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:254 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x40D0E830AEC0755A",
@@ -597,9 +673,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `v3,f32,i32->b`; evidence: Unpacks 4 cells: 16-byte v3 pos ([rax..rax+0Fh]), f32 radius ([rax+10h]), i32 flags ([rax+18h]); calls 0x144482200, returns movzx eax, al bool; embedded hash at 0x144460897. Source: VISE/docs/natives-verified-1.0.2.1.md:383 (commit 1aba18c). VISE signature `(+0x00..+0x0F Vector3_packed_16B pos, +0x10 f32 radius, +0x18 i32 flags) -> BOOL`; evidence: 4 cells (0x20B). Spherical load scene (bIsFrustum=0, dir={0,0,0}). Blocked when 0x051ED070()!=0. Recommended for teleports. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:297 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x63C1863CA574FEE6",
@@ -620,9 +700,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->`; evidence: 0 args, void return; calls 0x1444821E0; embedded hash at 0x1444608DF. Source: VISE/docs/natives-verified-1.0.2.1.md:384 (commit 1aba18c). VISE signature `(*(none)*) -> void`; evidence: ACTUAL load-scene stop! Calls 0x02761170(0), unpinning interior/entities and clearing .data:0x09DD7D4D = 0. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:298 (commit 1aba18c). Upstream note: \"CRITICAL UPSTREAM MISNAMING: STREAMING::NEW_LOAD_SCENE_STOP (0x0027EED4D15D9B32 @ 0x044608F0 -> 0x02761320) DOES NOT STOP THE LOAD SCENE!\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:250 (commit 1aba18c). Upstream note: \"Because classic blocking STREAMING::LOAD_SCENE and HUD::GET_FIRST_BLIP_INFO_ID(8) are removed in 1.0.2.1 — and because NEW_LOAD_SCENE_STOP does not actually stop the load scene — a safe teleport fiber must follow this exact sequence:\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:313 (commit 1aba18c). Upstream note: \"Always clean up: call STREAMING::LOAD_SCENE_STOP() (NEVER NEW_LOAD_SCENE_STOP!), STREAMING::CLEAR_FOCUS(), and ENTITY::FREEZE_ENTITY_POSITION(ent, false).\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:322 (commit 1aba18c). Upstream note: \"if STREAMING.IS_LOAD_SCENE_ACTIVE() then STREAMING.LOAD_SCENE_STOP() -- NEVER NEW_LOAD_SCENE_STOP! end STREAMING.LOAD_SCENE_START_SPHERE(wp, 60.0, 0)\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:336-339 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xAC5CC2B9B89CEBAF",
@@ -649,9 +733,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: JOAAT32 hash (asset type 0x0D) Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:260 (commit 1aba18c). x64 ABI `i32->`; evidence: Embedded hash 0xAC5CC2B9B89CEBAF at 0x144469C89; unpacks [rax+0x0]:i32 -> impl 0x14446C130, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:259 (commit 1aba18c). Upstream note: \"Every emitted .zcd requires a pgBasePageMap at dictionary +0x08 (one virtual page, the placeholder is 0x20 bytes). pgBase::Place skips the map when that pointer is null, and ClipStore then dereferences null on REMOVE_ANIM_DICT while unloading the dictionary.\" Source: VISE/docs/custom-animations.md:94-98 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x8FBDCB9F60CB7219",
@@ -678,9 +766,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32->`; evidence: Embedded hash 0x8FBDCB9F60CB7219 at 0x144469D29; unpacks [rax+0x0]:u32 -> impl 0x14446BF70, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:320 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x1183290F7E805E4E",
@@ -707,9 +799,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: STREAMING::REMOVE_CLIP_SET Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:264 (commit 1aba18c). x64 ABI `i32->`; evidence: Embedded hash 0x1183290F7E805E4E at 0x144469CD9; unpacks [rax+0x0]:i32 -> impl 0x14446C050, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:260 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x4BFEB469A5C1A308",
@@ -736,9 +832,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: (+0x00 u64 iplHash64) -> void — Replaces GTA V string REMOVE_IPL. Calls 0x0446BF60 -> 0x023D75C0(u64, dl=3) on Swiss table @ 0x149DF7928. Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:183 (commit 1aba18c). VISE signature `(const char* p0) -> void`; x64 ABI `u64->`; evidence: vi-natives declares 32-bit Hash/int/const char*/Any* for a 64-bit asset/model/IPL/navmesh hash, but x64 stub loads full 64-bit qword via mov r64, qword ptr [rax+off]: arg@+0x0: disasm=u64 64-bit hash (mov rcx, qword ptr [rax]) vs vn=const char* p0. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:97 (commit 1aba18c). Upstream note: \"Classic string REQUEST_IPL / REMOVE_IPL / IS_IPL_ACTIVE do not exist.\" Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:166 (commit 1aba18c). Upstream note: \"state = 3 (0x1423D75C0, mov dl, 3): called by STREAMING::REMOVE_IPL_HASH (0x4BFEB469A5C1A308, wrongly typed const char* in vi-natives) and STREAMING::_UNLOAD_IPL_HASH (0x7719EC1FF42C12B8).\" Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:36 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x61E37E5D0DF7997D",
@@ -765,9 +865,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32->`; evidence: Embedded hash 0x61E37E5D0DF7997D at 0x144469DC9; unpacks [rax+0x0]:u32 -> impl 0x14446BED0, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:262 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xAF2E76B07C5728E9",
@@ -794,9 +898,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00..+0x0F Vector3_packed_16B pos) -> void`; evidence: 2 cells (0x10B). Calls exact same 0x0446BD00 -> 0x00C1B9E0 as REQUEST_COLLISION_AT_COORD. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:295 (commit 1aba18c). x64 ABI `v3->`; evidence: Embedded hash 0xAF2E76B07C5728E9 at 0x14445C6C4; unpacks [rax+0x0]:16B(v3) -> impl 0x14446BD00, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:263 (commit 1aba18c). Upstream note: \"100% packed 16-byte Vector3 for all coordinate args: ALL coordinate-taking STREAMING:: natives (REQUEST_COLLISION_AT_COORD, REQUEST_ADDITIONAL_COLLISION_AT_COORD, LOAD_SCENE_START, LOAD_SCENE_START_SPHERE, SET_FOCUS_POS_AND_VEL, SET_HD_AREA) take packed 16-byte Vector3 (2 script cells per vector), NOT 3 separate floats.\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:247 (commit 1aba18c). Upstream note: \"STREAMING::REQUEST_COLLISION_AT_COORD (0x04469E80) and STREAMING::REQUEST_ADDITIONAL_COLLISION_AT_COORD (0x0445C680) call the EXACT SAME implementation (0x0446BD00 -> 0x00C1B9E0).\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:252 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xCDE06B4B579D5D52",
@@ -823,9 +931,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: JOAAT32 hash, NOT const char*! Remapped via 0x00311360 Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:258 (commit 1aba18c). x64 ABI `i32->`; evidence: Embedded hash 0xCDE06B4B579D5D52 at 0x144469E19; unpacks [rax+0x0]:i32 -> impl 0x14446BE10, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:264 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x857DFED91089EE4A",
@@ -852,9 +964,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: JOAAT32 hash (Swiss-table, asset type 0x27) Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:262 (commit 1aba18c). x64 ABI `i32->`; evidence: Embedded hash 0x857DFED91089EE4A at 0x144469E69; unpacks [rax+0x0]:i32 -> impl 0x14446BD10, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:265 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x9D5FCC36F5C8DF0E",
@@ -879,11 +995,15 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "STREAMING::REQUEST_COLLISION_AT_COORD (0x04469E80) and STREAMING::REQUEST_ADDITIONAL_COLLISION_AT_COORD (0x0445C680) call the EXACT SAME implementation (0x0446BD00 -> 0x00C1B9E0).",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `v3->`; evidence: Copies 16-byte 2-slot v3 coords from [rax] via vmovups/vmovaps to [rsp+20h] and passes &vec to 0x14446BD00; embedded hash at 0x144469EC4. Source: VISE/docs/natives-verified-1.0.2.1.md:385 (commit 1aba18c). VISE signature `(+0x00..+0x0F Vector3_packed_16B pos) -> void`; evidence: 2 cells (0x10B). Writes active=1 and pos to g_collisionRequest (.data:0x09DF78F0 / +0x10) via 0x00C1B9E0. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:294 (commit 1aba18c). Upstream note: \"STREAMING::REQUEST_COLLISION_AT_COORD (0x04469E80) and STREAMING::REQUEST_ADDITIONAL_COLLISION_AT_COORD (0x0445C680) call the EXACT SAME implementation (0x0446BD00 -> 0x00C1B9E0).\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:252 (commit 1aba18c). Upstream note: \"100% packed 16-byte Vector3 for all coordinate args: ALL coordinate-taking STREAMING:: natives (REQUEST_COLLISION_AT_COORD, REQUEST_ADDITIONAL_COLLISION_AT_COORD, LOAD_SCENE_START, LOAD_SCENE_START_SPHERE, SET_FOCUS_POS_AND_VEL, SET_HD_AREA) take packed 16-byte Vector3 (2 script cells per vector), NOT 3 separate floats.\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:247 (commit 1aba18c). Upstream note: \"Set streaming focus at destination: STREAMING::SET_FOCUS_POS_AND_VEL(vec3(x,y,z), vec3(0,0,0)) and call STREAMING::REQUEST_COLLISION_AT_COORD(vec3(x,y,z)).\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:317 (commit 1aba18c). Upstream note: \"150 frames / ~2.5s) polling STREAMING::IS_LOAD_SCENE_LOADED() and calling STREAMING::REQUEST_COLLISION_AT_COORD(vec3(x,y,z)) while waiting.\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:319 (commit 1aba18c). Upstream note: \"ENTITY.FREEZE_ENTITY_POSITION(ent, true) STREAMING.SET_FOCUS_POS_AND_VEL(wp, vec3(0.0, 0.0, 0.0))...",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x8C866061FC2240D2",
@@ -910,9 +1030,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32->`; evidence: Embedded hash 0x8C866061FC2240D2 at 0x144469F19; unpacks [rax+0x0]:u32 -> impl 0x14446BC00, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:325 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x85651925A68983A5",
@@ -939,9 +1063,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "Upstream flag: third-party name contradicts binary layout ordering.",
+      "notes": "Upstream flag: third-party name contradicts binary layout ordering. evidence: (+0x00 u64 iplHash64) -> void — Replaces GTA V string REQUEST_IPL. Calls 0x0446BBF0 -> 0x023D7590(u64, dl=0) on Swiss table @ 0x149DF7928. Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:181 (commit 1aba18c). VISE signature `(Hash p0) -> void`; x64 ABI `u64->`; evidence: vi-natives declares 32-bit Hash/int/const char*/Any* for a 64-bit asset/model/IPL/navmesh hash, but x64 stub loads full 64-bit qword via mov r64, qword ptr [rax+off]: arg@+0x0: disasm=u64 (mov rcx, qword ptr [rax]) vs vn=Hash p0. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:98 (commit 1aba18c). Upstream note: \"STREAMING::_EVICT_IPL_HASH (0x34C4F8991623E404 @ 0x04468CD0) is MISNAMED upstream: it calls 0x0446BBF0 -> 0x023D7590(u64, dl=0), which is identical to STREAMING::REQUEST_IPL_HASH.\" Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:167 (commit 1aba18c). Upstream note: \"state = 0 (0x1423D7590, xor edx, edx): called by STREAMING::REQUEST_IPL_HASH (0x85651925A68983A5) and STREAMING::_EVICT_IPL_HASH (0x34C4F8991623E404). _EVICT_IPL_HASH (estimate low in vi-natives) is misnamed — calling it requests the IPL rather than evicting it.\" Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:34 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x9DB903CF05D701C5",
@@ -973,9 +1101,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u64->`; evidence: Stub reads 64-bit model key via mov rcx, qword ptr [rax] (only slot 0 consumed; 32-bit joaat zero-extends cleanly) and calls 0x1419477F0 -> 0x141947800(rcx, 0) -> CModelInfo lookup 0x1400BF810 (full 64-bit div + cmp qword ptr [r11], rcx against 0x1476D5CD0); embedded hash at 0x14446109A. Source: VISE/docs/natives-verified-1.0.2.1.md:386 (commit 1aba18c). VISE signature `(+0x00 u64 modelHash64 (MM3-64)) -> void`; evidence: Calls 0x01947800(modelHash64, dl=0). Registers script resource 0x0F and recursively requests linked vehicle sub-models ([modelInfo+0x3C8]). Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:285 (commit 1aba18c). Upstream note: \"Ped creation (0x0075F310 -> 0x0075E940 -> 0x02794750) and DefaultLook 0x05B56080 build them; REQUEST_MODEL doesn't load a kit, and no native loads one by name.\" Source: Kerosene/research/wardrobe/NOTES.md:440-443 (commit 3b33474). Upstream note: \"Vehicle models (CBaseModelInfo+0x99 & 7 == 5) automatically trigger recursive REQUEST_MODEL / HAS_MODEL_LOADED / SET_MODEL_AS_NO_LONGER_NEEDED for linked sub-models via [modelInfo+0x3C8] (0x01B95ED0).\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:254 (commit 1aba18c). Upstream note: \"64-bit Model Hash Width (MM3-64): STREAMING::REQUEST_MODEL, HAS_MODEL_LOADED, IS_MODEL_VALID, IS_MODEL_IN_CDIMAGE, _IS_THIS_MODEL_AN_OBJECT, SET_MODEL_AS_NO_LONGER_NEEDED, OBJECT::CREATE_OBJECT, and OBJECT::CREATE_OBJECT_NO_OFFSET all take 64-bit MM3-64 hashes (CBaseModelInfo+0x60).\" Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:262 (commit 1aba18c). Upstream note: \"-- Must run inside a game script thread / fiber (never a render thread). -- Always hash prop model names with MM3-64 (0x144F66DE0), NOT JOAAT32! local model =...",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x43F2B1700D4DCAC4",
@@ -1002,9 +1134,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32->`; evidence: Embedded hash 0x43F2B1700D4DCAC4 at 0x144469FB9; unpacks [rax+0x0]:u32 -> impl 0x14446BB40, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:269 (commit 1aba18c). Upstream note: \"Assets: REQUEST_NAMED_PTFX_ASSET takes a joaat hash. core (0xC27BFEA1) is always loaded.\" Source: Kerosene/research/sandbox/NOTES.md:77-78 (commit 3b33474).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x70B42CF66AA5122A",
@@ -1031,9 +1167,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00..+0x0F Entity_16B entity) -> void`; evidence: 2 cells (0x10B). Blocked if 0x051ED070()!=0; sets focusMode=1 and writes entity pool handle to .data:0x0AB56F24. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:303 (commit 1aba18c). x64 ABI `h->`; evidence: Embedded hash 0x70B42CF66AA5122A at 0x14446A204; unpacks [rax+0x0]:16B(h) -> impl 0x14446B500 (CEntity* resolve (0x140350170)), void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:272 (commit 1aba18c). Upstream note: \"LOAD_SCENE_START, LOAD_SCENE_START_SPHERE, SET_FOCUS_POS_AND_VEL, and SET_FOCUS_ENTITY all early-exit / fail when PlayerSwitch is active (0x051ED070() != 0).\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:253 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x99BABF1DDA091077",
@@ -1065,9 +1205,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00..+0x0F Vector3_packed_16B pos, +0x10..+0x1F Vector3_packed_16B vel) -> void`; evidence: 4 cells (0x20B). Blocked if 0x051ED070()!=0; otherwise sets focusMode=2 (.data:0x0AB56F20) and writes pos/vel to +0x10/+0x20. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:302 (commit 1aba18c). x64 ABI `v3,v3->`; evidence: Embedded hash 0x99BABF1DDA091077 at 0x14446A272; unpacks [rax+0x0]:16B(v3), [rax+0x10]:16B(v3) -> impl 0x14446B4C0, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:273 (commit 1aba18c). Upstream note: \"100% packed 16-byte Vector3 for all coordinate args: ALL coordinate-taking STREAMING:: natives (REQUEST_COLLISION_AT_COORD, REQUEST_ADDITIONAL_COLLISION_AT_COORD, LOAD_SCENE_START, LOAD_SCENE_START_SPHERE, SET_FOCUS_POS_AND_VEL, SET_HD_AREA) take packed 16-byte Vector3 (2 script cells per vector), NOT 3 separate floats.\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:247 (commit 1aba18c). Upstream note: \"LOAD_SCENE_START, LOAD_SCENE_START_SPHERE, SET_FOCUS_POS_AND_VEL, and SET_FOCUS_ENTITY all early-exit / fail when PlayerSwitch is active (0x051ED070() != 0).\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:253 (commit 1aba18c). Upstream note: \"Set streaming focus at destination: STREAMING::SET_FOCUS_POS_AND_VEL(vec3(x,y,z), vec3(0,0,0)) and call STREAMING::REQUEST_COLLISION_AT_COORD(vec3(x,y,z)).\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:317 (commit 1aba18c). Upstream note: \"ENTITY.FREEZE_ENTITY_POSITION(ent, true) STREAMING.SET_FOCUS_POS_AND_VEL(wp, vec3(0.0, 0.0, 0.0)) STREAMING.REQUEST_COLLISION_AT_COORD(wp)\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:332-334 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x05CA34B247746FA5",
@@ -1099,9 +1243,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00..+0x0F Vector3_packed_16B pos, +0x10 f32 radius) -> void`; evidence: 3 cells (0x18B). Unpacks pos and calls 0x022033D0(x, y, z, radius). Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:307 (commit 1aba18c). x64 ABI `v3,f32->`; evidence: Embedded hash 0x05CA34B247746FA5 at 0x144462259; unpacks [rax+0x0]:16B(v3), [rax+0x10]:f32 -> impl 0x14447F030, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:274 (commit 1aba18c). Upstream note: \"100% packed 16-byte Vector3 for all coordinate args: ALL coordinate-taking STREAMING:: natives (REQUEST_COLLISION_AT_COORD, REQUEST_ADDITIONAL_COLLISION_AT_COORD, LOAD_SCENE_START, LOAD_SCENE_START_SPHERE, SET_FOCUS_POS_AND_VEL, SET_HD_AREA) take packed 16-byte Vector3 (2 script cells per vector), NOT 3 separate floats.\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:247 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xD742B065B5269106",
@@ -1128,9 +1276,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u64->`; evidence: Reads 64-bit model key mov rcx, qword ptr [rax]; inner 0x144482280 looks up via 0x1400BF810 and releases script streaming ref via 0x14548F2D0/0x1429E97A0; embedded hash at 0x1444607AA. Source: VISE/docs/natives-verified-1.0.2.1.md:387 (commit 1aba18c). VISE signature `(+0x00 u64 modelHash64 (MM3-64)) -> void`; evidence: Unregisters script resource 0x0F, recursively releases linked vehicle sub-model, and clears .data:0x09DD7D10 entry. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:288 (commit 1aba18c). Upstream note: \"Vehicle models (CBaseModelInfo+0x99 & 7 == 5) automatically trigger recursive REQUEST_MODEL / HAS_MODEL_LOADED / SET_MODEL_AS_NO_LONGER_NEEDED for linked sub-models via [modelInfo+0x3C8] (0x01B95ED0).\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:254 (commit 1aba18c). Upstream note: \"64-bit Model Hash Width (MM3-64): STREAMING::REQUEST_MODEL, HAS_MODEL_LOADED, IS_MODEL_VALID, IS_MODEL_IN_CDIMAGE, _IS_THIS_MODEL_AN_OBJECT, SET_MODEL_AS_NO_LONGER_NEEDED, OBJECT::CREATE_OBJECT, and OBJECT::CREATE_OBJECT_NO_OFFSET all take 64-bit MM3-64 hashes (CBaseModelInfo+0x60).\" Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:262 (commit 1aba18c). Upstream note: \"-- Note the mandatory dummy 0 in slot 5 (+0x28) for CREATE_OBJECT / CREATE_OBJECT_NO_OFFSET! -- CREATE_OBJECT(model64, vec3_16B, bNet, bScriptHost, 0 --[[+0x28 unused]], bForceObj, 0, 0, 0) local obj = OBJECT.CREATE_OBJECT(model, x, y, z, false, false, 0, true, 0, 0, 0) STREAMING.SET_MODEL_AS_NO_LONGER_NEEDED(model)\" Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:345-348 (commit 1aba18c). Upstream note: \"// Verified 1.0.2.1 Native Hashes constexpr uint64_t kRequestModel = 0x9DB903CF05D701C5ULL; constexpr uint64_t kHasModelLoaded =...",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xC13AA2AD9E8B21B2",
@@ -1177,9 +1329,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `v3,v3,f32,f32,i32->`; evidence: Embedded hash 0xC13AA2AD9E8B21B2 at 0x144462785; unpacks [rax+0x0]:16B(v3), [rax+0x10]:16B(v3), [rax+0x20]:f32, [rax+0x28]:f32, [rax+0x30]:i32 -> impl 0x14447EC80, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:278 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x02D2C54BC7F55EA8",
@@ -1200,9 +1356,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->`; evidence: Embedded hash 0x02D2C54BC7F55EA8 at 0x14445CE3F; 0 args -> impl 0x144487A60, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:526 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x05E8F916B13E5B9F",
@@ -1223,9 +1383,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->`; evidence: Embedded hash 0x05E8F916B13E5B9F at 0x14445CB5F; unpacks 0 args -> impl 0x144487CD0, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:285 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x060375BA5678B755",
@@ -1252,9 +1416,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32->`; evidence: Embedded hash 0x060375BA5678B755 at 0x14445C849; unpacks [rax+0x0]:u32 -> impl 0x144487E30 -> 0x142E01760, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:866 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x0FA73EDF06E56BE5",
@@ -1291,9 +1459,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(int p0, BOOL p1, BOOL p2) -> void`; x64 ABI `i32,b->`; evidence: Stub only unpacks 2 cell(s), ignoring 1 trailing cell(s) passed by scripts (handlers.tsv=3 cells, vi-natives=3 cells). Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:129 (commit 1aba18c). x64 ABI `i32,b->`; evidence: Embedded hash 0x0FA73EDF06E56BE5 at 0x14445C980; unpacks [rax+0x0]:i32, [rax+0x8]:b -> impl 0x1458A7B50, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:576 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x1C5FD52FA5B1E5BE",
@@ -1335,9 +1507,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,i32,_,b->u32`; evidence: Internal arg slot(s) completely unread by 1.0.2.1 stub while later slots ARE read: +0x10 (BOOL p2). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:219 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x24F432657ED52B5A",
@@ -1369,9 +1545,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Any p0, Any* p1) -> void`; x64 ABI `u64,u64->`; evidence: Upgrades vi-natives Any slot(s) to concrete x64 types: p0@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:140 (commit 1aba18c). x64 ABI `u64,u64->`; evidence: Embedded hash 0x24F432657ED52B5A at 0x14445CACE; unpacks [rax+0x0]:u64, [rax+0x8]:u64 -> impl 0x144487D00, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:524 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x2E10519A07E5E22B",
@@ -1442,9 +1622,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,i32->`; evidence: PED::_CLEAR_GENERATED_SCENARIOS_IN_SCRIPT_AREA Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:510 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x3666A6F0D1E16AE4",
@@ -1530,9 +1714,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Any p0, Any p1, Object p2, int p3, BOOL p4) -> BOOL (rage.tools estimate low)`; x64 ABI `h,h,i32,b->b`; evidence: scenario_point_16b_handle_abi: p0+p1 (Any p0, Any p1 @ +0x0..+0xF) form a single 16-byte ScenarioPoint script handle (stub loads low qword [rax+0x0] into scenario table lookup; +0x8 is unused handle padding). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:65 (commit 1aba18c). x64 ABI `h,h,i32,b->b`; evidence: Embedded hash 0x36EB3900A8A0EB2F at 0x14445CD4E (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B ScenarioPoint, low q64 read), +0x10 h(16B), +0x20 i32(d32), +0x28 b(setne) -> calls 0x144487B80, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:502 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x40685E48ED5D7DE5",
@@ -1559,9 +1747,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h->b`; evidence: ENTITY::_HAS_ANY_ACTIVE_PROP_CLAIM Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1174 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x444D4E68C11F28C9",
@@ -1582,9 +1774,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->`; evidence: Embedded hash 0x444D4E68C11F28C9 at 0x14445CC9F; unpacks 0 args -> impl 0x144487C30, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:290 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x4820097651A478B6",
@@ -1605,9 +1801,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->`; evidence: Embedded hash 0x4820097651A478B6 at 0x14445CC1F; unpacks 0 args -> impl 0x144487C70, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:288 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x56BA69A9C1652B41",
@@ -1628,9 +1828,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->`; evidence: Embedded hash 0x56BA69A9C1652B41 at 0x14445CDFF; unpacks 0 args -> impl 0x144487A70, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:292 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x67680E44A9AF860E",
@@ -1735,9 +1939,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,u32,b->b`; evidence: Embedded hash 0x7DE5578A4424564E at 0x1444699C9 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B->resolve(0x14526E340:CPed*)), +0x10 u32(d32), +0x18 b(setne) -> calls 0x14446C880, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:311 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x81BF65AC657CD72E",
@@ -1758,9 +1966,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(*(none)*) -> BOOL`; evidence: Returns dword [.data:0x0AB56F20] != 0. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:305 (commit 1aba18c). x64 ABI `->b`; evidence: Embedded hash 0x81BF65AC657CD72E at 0x1444698DE; unpacks 0 args -> impl 0x14446C910, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:305 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x8CD770D90B402AE8",
@@ -1792,9 +2004,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(*(none)*) -> void`; evidence: INTERIOR::_CLEAR_FORCED_INTERIOR Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:220 (commit 1aba18c). VISE signature `(int p0, BOOL p1) -> void`; x64 ABI `->`; evidence: Stub calls NO implementation in 1.0.2.1 (scripts pass 2 cells); returns void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:109 (commit 1aba18c). Upstream note: \"INTERIOR::_CLEAR_FORCED_INTERIOR (0x8CD770D90B402AE8 @ 0x0445C8B0) is a COMPLETE NO-OP STUB (locks and immediately unlocks 0x14AAD44E0 with zero side effects).\" Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:170 (commit 1aba18c). Upstream note: \"INTERIOR::_CLEAR_FORCED_INTERIOR (0x8CD770D90B402AE8, RVA 0x0445C8B0): calls no impl, void.\" Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:48 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x92EB55352A36EB37",
@@ -1815,9 +2031,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->`; evidence: Embedded hash 0x92EB55352A36EB37 at 0x14445CBDF; unpacks 0 args -> impl 0x144487C90, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:287 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x96C24F740576EE02",
@@ -1893,9 +2113,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,i32->`; evidence: Embedded hash 0x96C6E47F52783B96 at 0x14445C9CC; unpacks [rax+0x0]:i32, [rax+0x8]:i32 -> impl 0x144487D10, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:577 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xAE5032B6D67DF055",
@@ -1932,9 +2156,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,u32,i32->b`; evidence: Embedded hash 0xAE5032B6D67DF055 at 0x144469826 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B->resolve(0x14526E340:CPed*)), +0x10 u32(d32), +0x18 i32(d32) -> calls 0x1420F2EA0, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:310 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xBB37C9E0E033A2A5",
@@ -1961,9 +2189,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 u32 scriptNameHash (JOAAT32)) -> BOOL`; evidence: Binary-searches loaded scrProgram table .data:0x0AB76980 and validates program readiness via 0x01D6E4E0(prog, -1, 1) (checks [prog+0x168]!=0 and sub-module state [mod+0xF8]==1). Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:274 (commit 1aba18c). x64 ABI `u32->b`; evidence: Embedded hash 0xBB37C9E0E033A2A5 at 0x144469883; unpacks [rax+0x0]:u32 -> impl 0x14446C920, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:855 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xC1C7C0904B53C419",
@@ -2005,9 +2237,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,u32,h,i32->`; evidence: Embedded hash 0xC1C7C0904B53C419 at 0x14445C73A (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B), +0x10 u32(d32), +0x18 h(16B), +0x28 i32(d32) -> calls 0x144487E60, returns void. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:501 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xC2195EB4C8D8B319",
@@ -2039,9 +2275,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,u64->`; evidence: Embedded hash 0xC2195EB4C8D8B319 at 0x14445CB1D; unpacks [rax+0x0]:i32, [rax+0x8]:u64 -> impl 0x144487CF0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:525 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xCDF4D1D82322E8B4",
@@ -2062,9 +2302,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->`; evidence: Embedded hash 0xCDF4D1D82322E8B4 at 0x14445CCDF; unpacks 0 args -> impl 0x144487C10, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:291 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xD0C1413D14AC9171",
@@ -2085,9 +2329,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->`; evidence: Embedded hash 0xD0C1413D14AC9171 at 0x14445CB9F; unpacks 0 args -> impl 0x144487CB0, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:286 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xD40E14D34DE9A5BE",
@@ -2108,9 +2356,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->`; evidence: Embedded hash 0xD40E14D34DE9A5BE at 0x14445CC5F; unpacks 0 args -> impl 0x144487C50, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:289 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xD987FDDB1BFED843",
@@ -2215,9 +2467,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,i32,_,b->u32`; evidence: Internal arg slot(s) completely unread by 1.0.2.1 stub while later slots ARE read: +0x10 (Any unused). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:218 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xFD5D0406E0A81C8A",
@@ -2249,9 +2505,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,b->`; evidence: Embedded hash 0xFD5D0406E0A81C8A at 0x14445C930; unpacks [rax+0x0]:i32, [rax+0x8]:b -> impl 0x144487DF0, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:575 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xD1BF6B5B6BD836B2",
@@ -2283,9 +2543,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Hash p0, BOOL p1) -> BOOL`; x64 ABI `u32->b`; evidence: Stub only unpacks 1 cell(s), ignoring 1 trailing cell(s) passed by scripts (handlers.tsv=2 cells, vi-natives=2 cells). Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:105 (commit 1aba18c). x64 ABI `u32->b`; evidence: Embedded hash 0xD1BF6B5B6BD836B2 at 0x14445F7D3; unpacks [rax+0x0]:u32 -> impl 0x144482E40, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:304 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xF3059961D8B11E46",
@@ -2312,9 +2576,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u64->b`; evidence: Reads 64-bit model key mov rcx, qword ptr [rax]; inner 0x144482590 calls 0x140E2A370/0x1400BF810 and checks (byte [rax+0x52] >> 1) & 1, returns bool; embedded hash at 0x1444605E4. Source: VISE/docs/natives-verified-1.0.2.1.md:388 (commit 1aba18c). VISE signature `(+0x00 u64 modelHash64 (MM3-64)) -> BOOL`; evidence: Returns true if 0x00E2A370 != 0x3FFFFF OR (byte[modelInfo+0x52] & 2) != 0. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:293 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x35A5067AB1222616",
@@ -2341,9 +2609,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32->b`; evidence: Embedded hash 0x35A5067AB1222616 at 0x144460E63; unpacks [rax+0x0]:u32 -> impl 0x144481D90, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:324 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     }
   ]
 }

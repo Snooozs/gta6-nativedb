@@ -39,9 +39,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `v3,f32,u32->`; evidence: GTA VI 4-cell signature (282 calls): copies 16-byte 2-slot v3 coords ([rax..rax+0Fh]), f32 radius ([rax+10h] -> xmm1), and u32/u64 flags ([rax+18h] -> r8); calls 0x145A9A300; embedded hash at 0x143E82F8D. Source: VISE/docs/natives-verified-1.0.2.1.md:348 (commit 1aba18c). evidence: BREAKING: 4 cells only; +0x18 is a 64-bit bitmask (0x01D17C90) Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:456 (commit 1aba18c). Upstream note: \"MISC::CLEAR_AREA Breaking ABI: Consolidated to 4 cells (0x20 bytes): (Vector3_16B pos, f32 radius, u64 clearFlagsBitmask).\" Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:40 (commit 1aba18c). Upstream note: \"世界页新增清除玩家周围区域与扑灭范围内火焰操作，半径范围 5–300 米直接取自参考 trainer 控件，CLEAR_AREA 的 flag 0x0B5C0583 沿用其回调。\" Source: gta6master/analysis/menu-feature-comparison.md:70 (commit c003f0b). Upstream note: \"Clear Area / Keep Area Clear Crash Fix (#305): Stops calling natives (including DOES_ENTITY_EXIST) on handles already deleted on 1.0.2.1 (where freed handles still resolve in the handle table and fault) and runs the game's own CLEAR_AREA / CLEAR_AREA_OF_PEDS cleanup after the menu's deletions.\" Source: VISE/docs/releases/v0.7.1.md:21 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x9001C33C7F5C670E",
@@ -62,9 +66,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->`; evidence: 0 args, void return; calls 0x143EB87D0 -> 0x142372030 resetting weather override globals 0x0AB461CC/0x0AB46190/0x0AB46194 from weather cycle table at 0x0AB45E80+0xA4; embedded hash at 0x143E830DF. Source: VISE/docs/natives-verified-1.0.2.1.md:349 (commit 1aba18c). VISE signature `(*(none)*) -> void`; evidence: MISC::CLEAR_OVERRIDE_WEATHER Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:124 (commit 1aba18c). Upstream note: \"An override index (0xAB46418) is put into previous and next every frame while >= 0 (CLEAR_OVERRIDE_WEATHER sets it to -1, then re-forces the persistent type).\" Source: Kerosene/research/weather/NOTES.md:24-26 (commit 3b33474). Upstream note: \"Restore real-time simulation, clock, and dynamic weather pcall(vise.native.call, \"MISC::SET_TIME_SCALE\", \"f32->\", 1.0) pcall(vise.native.call, \"CLOCK::PAUSE_CLOCK\", \"b->\", false) pcall(vise.native.call, \"MISC::CLEAR_OVERRIDE_WEATHER\", \"->\") pcall(vise.native.call, \"MISC::CLEAR_WEATHER_TYPE_PERSIST\", \"->\") pcall(vise.native.call, \"MISC::_SET_WEATHER_TYPE_FROZEN\", \"b->\", false)\" Source: VISE/docs/luau-cookbook.md:494-499 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x06F0F25CE8AA699A",
@@ -85,9 +93,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->`; evidence: Embedded hash 0x06F0F25CE8AA699A at 0x143E832FF; 0 args -> impl 0x143EB85D0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:519 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xECE1B51627A201A3",
@@ -108,9 +120,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->`; evidence: 0 args, void return; inner 0x143EB8510 reads forced weather index dword ptr [0x14AB461CC] and if >= 0 tail-calls 0x142370C10(idx, dl=1); embedded hash at 0x143E8349F. Source: VISE/docs/natives-verified-1.0.2.1.md:350 (commit 1aba18c). VISE signature `(*(none)*) -> void`; evidence: MISC::CLEAR_WEATHER_TYPE_PERSIST Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:125 (commit 1aba18c). Upstream note: \"CLEAR_WEATHER_TYPE_PERSIST: 0x2370C10(persistent, 1): back into the cycle at that weather; not in the cycle: a random cycle weather over a transition, and the persistent index can stay set (cycle still stopped).\" Source: Kerosene/research/weather/NOTES.md:29-32 (commit 3b33474). Upstream note: \"pcall(vise.native.call, \"MISC::SET_TIME_SCALE\", \"f32->\", 1.0) pcall(vise.native.call, \"CLOCK::PAUSE_CLOCK\", \"b->\", false) pcall(vise.native.call, \"MISC::CLEAR_OVERRIDE_WEATHER\", \"->\") pcall(vise.native.call, \"MISC::CLEAR_WEATHER_TYPE_PERSIST\", \"->\") pcall(vise.native.call, \"MISC::_SET_WEATHER_TYPE_FROZEN\", \"b->\", false)\" Source: VISE/docs/luau-cookbook.md:495-499 (commit 1aba18c). Code comment: \"On screen: plain (sunny), thermal vision, night vision, each from the same camera\" Source: vicehook/menu/menu.cpp:4611-4612 (commit 805f710).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x9551F511A302F0F2",
@@ -137,9 +153,12 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Upstream note: \"DELETE_INCIDENT path, 0xD2E370F78B14A944, 0xDE5E897C76041647 1/0, CANCEL_ALL_POLICE_REPORTS, RESET_WANTED_LEVEL_DIFFICULTY): nothing changed. #34's heat clear doesn't work on 1.0.2.1.\" Source: Kerosene/research/heat/NOTES.md:46-47 (commit 3b33474).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence"
+      ]
     },
     {
       "hash": "0x95D5986334365DE0",
@@ -189,9 +208,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->`; evidence: 0 args, void return; calls 0x143EB3950; embedded hash at 0x143E8474F. Source: VISE/docs/natives-verified-1.0.2.1.md:351 (commit 1aba18c). VISE signature `(*(none)*) -> void`; evidence: MISC::FORCE_LIGHTNING_FLASH Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:148 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x79F684442F201E3B",
@@ -256,9 +279,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->f32`; evidence: Embedded hash 0x026AE368712401DA at 0x143CD0D57; 0 args -> impl 0x14208DCF0, ret f32 (f32) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:817 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x65313A107C5339A2",
@@ -300,9 +327,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Call site: \"| HIGH | 0xC1E9863F280D9A9B | 0x03E83570 | 0x03EB8440 | MISC::GET_RATIO_OF_CLOSEST_POINT_ON_LINE | v3,v3,v3,b->f32 (7->1) | EXCLUSIVE_CALLEE | Exclusive terminal callee 0x0516BC40 (fan-in=2, sz=48B) shared with MISC::GET_CLOSEST_POINT_ON_LINE |\" Source: VISE/docs/re-deep/discovered-unnamed-natives.md:362 (commit 1aba18c). Call site: \"| T2-HIGH | P1 | 0xC1E9863F280D9A9B | 0x03E83570 | MISC::GET_RATIO_OF_CLOSEST_POINT_ON_LINE | v3,v3,v3,b->f32 | - | EXCLUSIVE_CALLEE | Exclusive terminal callee 0x0516BC40 (fan-in=2, sz=48B) shared with MISC::GET_CLOSEST_POINT_ON_LINE |\" Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:379 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x97EFAD2028C369F5",
@@ -391,11 +422,15 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "GET_CURR_WEATHER_STATE takes pointers to two uint32 hashes and a float.",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u64,u64,u64->`; evidence: Unpacks 3 pointer args (Hash* prevOut, Hash* nextOut, float* interpOut) from [rax/rax+8/rax+10h]; inner 0x143EAF0F0 indexes weather type array qword ptr [0x14AB45EB8] (stride 0x38) by 0x0AB46190 and 0x0AB46194 and reads blend float 0x0AB46198; embedded hash at 0x143E88A12 (listed as... Source: VISE/docs/natives-verified-1.0.2.1.md:352 (commit 1aba18c). VISE signature `(+0x00 u32* outWeatherType1Hash, +0x08 u32* outWeatherType2Hash, +0x10 f32* outPercentWeather2) -> void`; evidence: MISC::GET_CURR_WEATHER_STATE Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:121 (commit 1aba18c). Upstream note: \"GET_CURR_WEATHER_STATE takes pointers to two uint32 hashes and a float.\" Source: gta6master/analysis/native-analysis-scarlett-1.0.2.1.md:211 (commit c003f0b). Upstream note: \"local WEATHER_STATE = 0xCBD0EB0DF539864D -- MISC::GET_CURR_WEATHER_STATE local NAMES = {} for _, n in ipairs({\"sunny\", \"am_clear\", \"fog\", \"am_heavyrain\", \"am_thunder_storm\", \"hurricane\"}) do NAMES[vh.joaat(n)] = n end\" Source: vicehook/docs/cookbook.md:957-961 (commit 805f710).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x030EFF3E882056A7",
@@ -416,9 +451,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->i32`; evidence: Lockless 0-arg stub (5,041 calls); inner 0x143EB1EF0 reads mov eax, dword ptr [0x14ABBEF44] (adjacent to game timer), sign-extends via cdqe to [rsi+8]; embedded hash at 0x143E85725. Source: VISE/docs/natives-verified-1.0.2.1.md:353 (commit 1aba18c). Upstream note: \"Without PLAYER_PED_ID, GET_FRAME_COUNT and GET_ID_OF_THIS_THREAD ViceHook stays off.\" Source: vicehook/docs/NEW-BUILD.md:32-34 (commit 805f710). Upstream note: \"Redesigned VISE Menu Header & Real Game FPS (plugins/vise-menu/): Replaces the header with a clean framed editorial banner across all 5 themes, fixes Telemetry & Perf HUD FPS to sample MISC::GET_FRAME_COUNT (0x030EFF3E882056A7) instead of the external D3D11 overlay thread's ~57–60 Hz loop, adds Temporary/Always/Off Save Warning HUD mode (#321), fixes God Mode latching...\" Source: VISE/docs/releases/v0.9.0.md:34 (commit 1aba18c). Code comment: \"scripts there once per game frame (GET_FRAME_COUNT changes): on the game's\" Source: vicehook/src/core.cpp:688 (commit 805f710). Code comment: \"cleared under that script. The thread elected is the one that calls PLAYER_PED_ID on the most frames; if it stops (its script ended) a new one is elected. Plugin scripts wait while an election runs (~2 s).\" Source: vicehook/src/core.cpp:695-698 (commit 805f710).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xEB31C3C7A18DFDD6",
@@ -439,9 +478,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->f32`; evidence: Lockless 0-arg stub (622 calls); inner 0x140738420 reads vmovss xmm0, dword ptr [0x14ABBEF4C] and writes f32 to [rsi+8]; embedded hash at 0x143E8576F. Source: VISE/docs/natives-verified-1.0.2.1.md:354 (commit 1aba18c). VISE signature `(*(none)*) -> f32`; evidence: MISC::GET_FRAME_TIME Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:179 (commit 1aba18c). Upstream note: \"Use add_allow to focus on candidates and add_block to suppress noisy hashes such as WAIT or GET_FRAME_TIME.\" Source: VISE/docs/native-tracer.md:20 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x582C0998B0981713",
@@ -462,9 +505,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->i32`; evidence: Lockless 0-arg stub (13,957 calls); inner 0x1405F2EF0 reads mov eax, dword ptr [0x14ABBEF40], sign-extends via cdqe to [rsi+8]; embedded hash at 0x143E85835. Source: VISE/docs/natives-verified-1.0.2.1.md:355 (commit 1aba18c). evidence: The signalled lights run off this timer (below). read and one write test, 2026-12-08 Source: VISE/docs/re-deep/vehicles-driving-traffic-1.0.2.1.md:118 (commit 1aba18c). Upstream note: \"Signalled junctions follow GET_GAME_TIMER.\" Source: VISE/docs/re-deep/vehicles-driving-traffic-1.0.2.1.md:131 (commit 1aba18c). Code comment: \"MISC::GET_GAME_TIMER\" Source: vicehook/menu/luahost.cpp:911 (commit 805f710). Code comment: \"nativeWatch on GET_GAME_TIMER: my own calls must not show; how often the game's scripts call it is only reported.\" Source: vicehook/tests/vhtest.cpp:1051 (commit 805f710).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x9CE61954D5D63565",
@@ -499,11 +546,15 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "MISC::GET_GROUND_Z_AND_NORMAL_FOR_3D_COORD is lock-free and requires alignas(16) (or nullptr) for outNormal because 0x00039B18 / 0x00039B38 execute aligned vmovaps.",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `v3,u64,u64->b`; evidence: Lockless 4-cell stub (370 calls): copies 16-byte v3 ([rax..rax+0Fh]), outZ ptr ([rax+10h] -> rdx), outNormal ptr ([rax+18h] -> r8); calls 0x1419AFE80 and writes movzx eax, al bool to [rsi+8]; embedded hash at 0x143E8594E. Source: VISE/docs/natives-verified-1.0.2.1.md:356 (commit 1aba18c). evidence: Lock-free! Rejects NaN/Inf coords (0x019AFEA5). outNormal MUST be alignas(16) or nullptr (vmovaps [rsi], xmm0 at 0x00039B18 & 0x00039B38). Source: VISE/docs/re-deep/law-peds-world-1.0.2.1.md:227 (commit 1aba18c). Upstream note: \"MISC::GET_GROUND_Z_AND_NORMAL_FOR_3D_COORD is lock-free and requires alignas(16) (or nullptr) for outNormal because 0x00039B18 / 0x00039B38 execute aligned vmovaps.\" Source: VISE/docs/re-deep/law-peds-world-1.0.2.1.md:26 (commit 1aba18c). Upstream note: \"// 4) Safe Ground-Z query (lock-free, alignas(16) normal or nullptr!) // MISC::GET_GROUND_Z_AND_NORMAL_FOR_3D_COORD (0x9CE61954D5D63565): 4 cells float groundZ = 0.0f; alignas(16) ScarlettVec3 normal{}; bool found = invoke.CallBool(0x9CE61954D5D63565ULL, pack_xy(x, y), pack_z(z), reinterpret_cast<uint64_t>(&groundZ),\" Source: VISE/docs/re-deep/law-peds-world-1.0.2.1.md:278-284 (commit 1aba18c). Upstream note: \"// MISC::GET_GROUND_Z_AND_NORMAL_FOR_3D_COORD (0x9CE61954D5D63565): 4 cells float groundZ = 0.0f; alignas(16) ScarlettVec3 normal{}; bool found = invoke.CallBool(0x9CE61954D5D63565ULL, pack_xy(x, y), pack_z(z), reinterpret_cast<uint64_t>(&groundZ), reinterpret_cast<uint64_t>(&normal));\" Source: VISE/docs/re-deep/law-peds-world-1.0.2.1.md:279-285 (commit 1aba18c). Upstream note: \"GET_ENTITY_COORDS me false -> $1 = (123.40, -456.70, 21.03) SET_ENTITY_COORDS me $1 false false false false -1.0 GET_ENTITY_MODEL veh -> $2 = 0x6B13B6B43F959856 (model keys are...",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x36D40BF6D8EA1B16",
@@ -530,9 +581,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u64->i32`; evidence: Embedded hash 0x36D40BF6D8EA1B16 at 0x143E85AA1 (right before GET_HEADING_FROM_VECTOR_2D); unpacks GTA VI script string [rax] (+14h bit 2 indirection at +28h) -> calls 0x1420A1910 -> 32-bit JOAAT 0x144FC21D0, sign-extends via cdqe to [rsi+8]. Source: VISE/docs/natives-verified-1.0.2.1.md:168 (commit 1aba18c). Upstream note: \"Classic case-insensitive ASCII JOAAT32 (MISC::GET_HASH_KEY 0x36D40BF6D8EA1B16 @ 0x03E85A60 -> 0x04FC21D0) remains in use for non-model engine identifiers.\" Source: VISE/docs/architecture/gta6-scarlett-ecs-reference.md:345 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x06D8E39DC72ADFD0",
@@ -564,9 +619,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Call site: \"| MISC::GET_HASH_KEY | 0x36D40BF6D8EA1B16 | 0x03E85A60 | u64->i32 | Embedded hash 0x36D40BF6D8EA1B16 at 0x143E85AA1 (right before GET_HEADING_FROM_VECTOR_2D); unpacks GTA VI script string [rax] (+14h bit 2 indirection at +28h) -> calls 0x1420A1910 -> 32-bit JOAAT 0x144FC21D0, sign-extends via cdqe to [rsi+8]. |\" Source: VISE/docs/natives-verified-1.0.2.1.md:168 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x3BD7DA745495FB31",
@@ -650,11 +709,15 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "GET_MODEL_DIMENSIONS would give real sizes (the game's scripts call it) but takes a model argument whose width (32 vs 64-bit key) isn't checked: test with native 0x2FAB58182347222A <key> &0 &1 before using it.",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Hash p0, Vector3* p1, Vector3* p2) -> void (corroborated)`; x64 ABI `u64,u64,u64->`; evidence: param_width_64bit_mismatch: p0 (Hash p0 @ +0x0) is loaded as full 64-bit qword (u64 pointer/64-bit hash/ID), not 32-bit Hash. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:117 (commit 1aba18c). x64 ABI `u64,u64,u64->`; evidence: MISC::GET_MODEL_DIMENSIONS Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:359 (commit 1aba18c). Upstream note: \"GET_MODEL_DIMENSIONS would give real sizes (the game's scripts call it) but takes a model argument whose width (32 vs 64-bit key) isn't checked: test with native 0x2FAB58182347222A <key> &0 &1 before using it.\" Source: Kerosene/research/visuals/NOTES.md:45-46 (commit 3b33474). Code comment: \"a block's top above its origin: GET_MODEL_DIMENSIONS reads 0, so it is\" Source: vicehook/menu/menu.cpp:1137 (commit 805f710).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x09D5557CAEFDE2C9",
@@ -675,9 +738,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->u32`; evidence: 0 args; inner 0x143EB0CF0 indexes qword ptr [0x14AB45EB8] (stride 0x38) by dword ptr [0x14AB46194] and returns 32-bit weather hash stored via cdqe to [rsi+8]; embedded hash at 0x143E8684D (listed as WORLD::GET_NEXT_WEATHER_TYPE_HASH_NAME in natives.1.0.2.1.json). Source: VISE/docs/natives-verified-1.0.2.1.md:370 (commit 1aba18c). VISE signature `(*(none)*) -> u32`; evidence: MISC::GET_NEXT_WEATHER_TYPE_HASH_NAME Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:123 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x4358CD16B414BD51",
@@ -698,9 +765,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->u32`; evidence: 0 args; inner 0x143EB0580 indexes qword ptr [0x14AB45EB8] (stride 0x38) by dword ptr [0x14AB46190] and returns 32-bit weather hash stored via cdqe to [rsi+8]; embedded hash at 0x143E86EFD (listed as WORLD::GET_PREV_WEATHER_TYPE_HASH_NAME in natives.1.0.2.1.json). Source: VISE/docs/natives-verified-1.0.2.1.md:371 (commit 1aba18c). VISE signature `(*(none)*) -> u32`; evidence: MISC::GET_PREV_WEATHER_TYPE_HASH_NAME Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:122 (commit 1aba18c). Code comment: \"M13: every weather type set and read back (GET_PREV_WEATHER_TYPE_HASH_NAME is the weather now); a time-cycle preset of\" Source: vicehook/menu/menu.cpp:4550 (commit 805f710). Code comment: \"put back at the end\" Source: vicehook/menu/menu.cpp:4558 (commit 805f710).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x9EFA59526A876795",
@@ -780,9 +851,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->f32`; evidence: 0 args; inner 0x14318A120 reads vmovss xmm0, dword ptr [0x14AB46204] and stub writes f32 to [rsi+8]; embedded hash at 0x143E87097. Source: VISE/docs/natives-verified-1.0.2.1.md:357 (commit 1aba18c). VISE signature `(*(none)*) -> f32`; evidence: MISC::GET_RAIN_LEVEL Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:137 (commit 1aba18c). Upstream note: \"GET_RAIN_LEVEL stays 0 even in heavy rain, and SET_RAIN(1.0) drew nothing (snow test 3).\" Source: Kerosene/research/weather/NOTES.md:77-78 (commit 3b33474).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x7F4740FDD1FC90FB",
@@ -803,9 +878,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(*(none)*) -> u32`; evidence: MISC::GET_REAL_WORLD_TIME Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:182 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x3A7999839CDE6897",
@@ -849,9 +928,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->f32`; evidence: 0 args; inner 0x143EAF750 reads vmovss xmm0, dword ptr [0x14AB46208] (adjacent to g_rainLevel 0x0AB46204) and writes f32 to [rsi+8]; embedded hash at 0x143E87C17. Source: VISE/docs/natives-verified-1.0.2.1.md:358 (commit 1aba18c). VISE signature `(*(none)*) -> f32`; evidence: MISC::GET_SNOW_LEVEL Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:139 (commit 1aba18c). Upstream note: \"The level is worked out every frame in 0x1F6D020: override (float at 0xAB46408) >= 0 ? override : blend(prev.Snow, next.Snow) (type data +0x1C), written to 0xAB46208, which GET_SNOW_LEVEL returns and ~20 systems read (particles, a shader variable 0x2812DA7A, ground deformation, audio).\" Source: Kerosene/research/weather/NOTES.md:48-55 (commit 3b33474).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xE81CA5834180DDAB",
@@ -872,9 +955,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(*(none)*) -> i32`; evidence: MISC::GET_SYSTEM_TIME Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:180 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x51C501E3C0CE8D01",
@@ -895,9 +982,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(*(none)*) -> f32`; evidence: MISC::GET_SYSTEM_TIME_STEP Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:181 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xFBEEAF5B004818B1",
@@ -918,9 +1009,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->f32`; evidence: 0 args; inner 0x1405C7D70 queries wind vector via 0x144F22960 and computes 3D length (vmulps/vhaddps/vrsqrtss), returning f32 to [rsi+8]; embedded hash at 0x143E88B57. Source: VISE/docs/natives-verified-1.0.2.1.md:359 (commit 1aba18c). VISE signature `(*(none)*) -> f32`; evidence: MISC::GET_WIND_SPEED Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:141 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x30BEE7EB3EAC1A43",
@@ -1035,9 +1130,12 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Upstream note: \"(Natives the scripts did call constantly: _0x433592D1FAC6828F, _0x41BD4E31917C5AEF, IS_LAW_INCIDENT_ACTIVE, IS_INCIDENT_VALID, inventory natives.)\" Source: Kerosene/research/map/NOTES.md:17-20 (commit 3b33474). Upstream note: \"They called IS_LAW_INCIDENT_ACTIVE (~75/s), IS_INCIDENT_VALID (~60/s), _GET_CRIME_DISPATCH_TYPE_FOR_PLAYER, _GET_TIME_SINCE_LAST_SEEN_BY_LAW and GET_PLAYER_WANTED_LEVEL.\" Source: Kerosene/research/relationships/NOTES.md:31-34 (commit 3b33474).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence"
+      ]
     },
     {
       "hash": "0xBC7CEFEA7DA35C12",
@@ -1104,9 +1202,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Call site: \"| HIGH | 0x89DB83537C66BE27 | 0x03E8BA30 | 0x03EA06C0 | MISC::IS_AREA_OCCUPIED | v3,v3,b,b,b,b,b,h,b->b (12->1) | EXCLUSIVE_CALLEE | Exclusive terminal callee 0x03EA00E0 (fan-in=2, sz=232B) shared with MISC::IS_POSITION_OCCUPIED |\" Source: VISE/docs/re-deep/discovered-unnamed-natives.md:368 (commit 1aba18c). Call site: \"| T2-HIGH | P1 | 0x89DB83537C66BE27 | 0x03E8BA30 | MISC::IS_AREA_OCCUPIED | v3,v3,b,b,b,b,b,h,b->b | - | EXCLUSIVE_CALLEE | Exclusive terminal callee 0x03EA00E0 (fan-in=2, sz=232B) shared with MISC::IS_POSITION_OCCUPIED |\" Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:385 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x020376BEFA4FF9E1",
@@ -1283,9 +1385,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Call site: \"| HIGH | 0x3A33291F0FB70F9A | 0x03E8F9F0 | 0x05BAA100 | MISC::_RESET_SPAWN_BLOCKING_AREAS | -> (0->0) | EXCLUSIVE_CALLEE | Exclusive terminal callee 0x0121CB60 (fan-in=2, sz=332B) shared with MISC::REMOVE_DISPATCH_SPAWN_BLOCKING_AREA |\" Source: VISE/docs/re-deep/discovered-unnamed-natives.md:373 (commit 1aba18c). Call site: \"| T2-HIGH | P1 | 0x3A33291F0FB70F9A | 0x03E8F9F0 | MISC::_RESET_SPAWN_BLOCKING_AREAS | -> | - | EXCLUSIVE_CALLEE | Exclusive terminal callee 0x0121CB60 (fan-in=2, sz=332B) shared with MISC::REMOVE_DISPATCH_SPAWN_BLOCKING_AREA |\" Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:390 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x5E2192A205C1C357",
@@ -1325,11 +1431,15 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "SET_CURR_WEATHER_STATE takes those two hashes, a float, and a boolean.",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32,u32,f32,b->`; evidence: Unpacks u32 hash1 ([rax]), u32 hash2 ([rax+8]), f32 percentWeather2 ([rax+10h]), bool enabled ([rax+18h]); inner 0x143E95200 resolves both hashes via 0x141CD5210 (weather manager 0x0AB45EB8) and tail-calls 0x142370DB0; embedded hash at 0x143E92059. Source: VISE/docs/natives-verified-1.0.2.1.md:360 (commit 1aba18c). VISE signature `(+0x00 u32 weatherType1Hash, +0x08 u32 weatherType2Hash, +0x10 f32 percentWeather2, +0x18 BOOL bFreezeWeather) -> void`; evidence: MISC::SET_CURR_WEATHER_STATE Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:120 (commit 1aba18c). Upstream note: \"SET_CURR_WEATHER_STATE takes those two hashes, a float, and a boolean.\" Source: gta6master/analysis/native-analysis-scarlett-1.0.2.1.md:211 (commit c003f0b). Upstream note: \"Weather hash 0x5E2192A205C1C357 has handler RVA 0x03E92010.\" Source: gta6master/analysis/native-analysis-scarlett-1.0.2.1.md:310 (commit c003f0b).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xD74E21B50513F772",
@@ -1356,9 +1466,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `b->`; evidence: Unpacks bool toggle ([rax]) via cmp/setne cl; inner 0x143E96360 dispatches pause (0x142226A50/0x1429D5E60) or unpause (0x142226A60/0x1429D5EB0); embedded hash at 0x143E9071D. Source: VISE/docs/natives-verified-1.0.2.1.md:361 (commit 1aba18c). Upstream note: \"世界页新增整局暂停开关，按参考 trainer 的 SET_GAME_PAUSED(toggle) 回调执行，卸载时请求解除暂停。\" Source: gta6master/analysis/menu-feature-comparison.md:78 (commit c003f0b).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x469B4D7149A5CD26",
@@ -1385,9 +1499,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Upstream note: \"Absent from 1.0.2.1: MISC::SET_GRAVITY_LEVEL, MISC::GET_GROUND_Z_FOR_3D_COORD, PED::SET_PED_TO_RAGDOLL, PED::ADD_ARMOUR_TO_PED.\" Source: VISE/docs/re-deep/law-peds-world-1.0.2.1.md:22 (commit 1aba18c). Code comment: \"SET_GRAVITY_LEVEL 0..3\" Source: vicehook/menu/menu.cpp:282 (commit 805f710).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xA57D0A7C46C570F5",
@@ -1414,9 +1532,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `b->`; evidence: PLAYER::_SET_PED_SWAP_ACTIVE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1616 (commit 1aba18c). Upstream note: \"SET_MISSION_FLAG is 0x37A6A63FE57FA549 at RVA 0x03E90DF0.\" Source: VISE/docs/re-deep/script-engine-and-mission-starts-1.0.2.1.md:12 (commit 1aba18c). Upstream note: \"SET_MISSION_FLAG(TRUE), later SET_MISSION_FLAG(FALSE): no visible effect on the missions on the map in either state.\" Source: vicehook/docs/research/peds-blips-mission-flag.md:61-62 (commit 805f710). Upstream note: \"(the UI kit's atlas of the game's own font and button icons) and texture_set_request / texture_set_release (the game's own texture sets and single UI pictures); pictures.md describes them. mission_flag_get follows phone_app_poll and reads the flag MISC::SET_MISSION_FLAG sets. phone_app_add_clone and phone_app_lock follow it. save_data_get and save_data_set expose script...\" Source: VISE/docs/ui/c-abi.md:123-129 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xD97CF029E6C203FA",
@@ -1441,11 +1563,15 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "MISC::SET_RAIN (0xD97CF029E6C203FA) Is Write-Only / Orphaned in 1.0.2.1: 0x03E95930 writes 0x14AB46404, which has zero readers anywhere in .text.",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `f32->`; evidence: Unpacks f32 intensity via vmovss xmm0, dword ptr [rax]; inner 0x143E95930 writes directly to weather override float [0x14AB46404]; embedded hash at 0x143E9142B. Source: VISE/docs/natives-verified-1.0.2.1.md:362 (commit 1aba18c). VISE signature `(+0x00 f32 intensity) -> void`; evidence: write_only_orphaned Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:136 (commit 1aba18c). Upstream note: \"MISC::SET_RAIN (0xD97CF029E6C203FA) Is Write-Only / Orphaned in 1.0.2.1: 0x03E95930 writes 0x14AB46404, which has zero readers anywhere in .text.\" Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:16 (commit 1aba18c). Upstream note: \"SET_RAIN(level) stores 0xAB46404; SET_WIND_SPEED(v >= 0) stores an override and sets its flag, v < 0 clears it; SET_WIND_DIRECTION stores 0xAB46410.\" Source: Kerosene/research/weather/NOTES.md:35-38 (commit 3b33474). Upstream note: \"GET_RAIN_LEVEL stays 0 even in heavy rain, and SET_RAIN(1.0) drew nothing (snow test 3).\" Source: Kerosene/research/weather/NOTES.md:77-78 (commit 3b33474). Upstream note: \"The validator catches unknown/hallucinated 64-bit native hashes, typoed NAMESPACE::NAME identifiers (with suggestions), known crash/overflow ABI hazards and NOOP stubs, dead PLAYER::SET_PLAYER_MODEL calls, Wave 4/5 scale & misnaming traps (SET_VEHICLE_ENGINE_HEALTH/DIRT_LEVEL > 1.0, SET_PED_ARMOUR timer trap, NEW_LOAD_SCENE_STOP, SET_RAIN/SET_WIND_DIRECTION),...\" Source: VISE/docs/modding-guide.md:71 (commit 1aba18c). Upstream note: \"MISC::SET_RAIN (0xD97CF029E6C203FA) is write-only / orphaned: It writes 0x14AB46404, which has zero readers anywhere in .text.\" Source: VISE/docs/modding-guide.md:514 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x1354C38D91A58041",
@@ -1477,9 +1603,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `b->`; evidence: Stub reads 1 bool from [rax] (cmp dword ptr [rax],0; setne cl; handlers.tsv notes 2 script cells pushed but x64 stub consumes only slot 0) and calls 0x143E95920 -> 0x1423721B0 updating weather cycle globals 0x0AB45F20/0x0AB46190/0x0AB46194/0x0AB461FC; embedded hash at 0x143E9147D. Source: VISE/docs/natives-verified-1.0.2.1.md:363 (commit 1aba18c). VISE signature `(+0x00 BOOL bRequireValidOrNonZeroParam) -> void`; evidence: MISC::SET_RANDOM_WEATHER_TYPE Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:126 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x58B086DFD377A745",
@@ -1564,9 +1694,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `f32->`; evidence: Unpacks f32 scale via vmovss xmm0, dword ptr [rax]; inner 0x143E957B0 writes [0x146DD88F4] and folds min/max across time-scale stack [0x146DD88F0..0x146DD8908] (198 calls); embedded hash at 0x143E9175B. Source: VISE/docs/natives-verified-1.0.2.1.md:364 (commit 1aba18c). evidence: Writes g_ScriptTimeScale (0x06DD88F4); aggregates 7 channels (0x06DD88F0..0x06DD8908, defaults 1.0f) via vminss into g_EffectiveTimeScale (0x06DF5B80) when [0x0AB778B0]==0 (effective upper cap 1.0f; vmaxss when !=0). Blocked when g_TimeScaleLocked (0x098F8278) != 0 (triggered... Source: VISE/docs/re-deep/law-peds-world-1.0.2.1.md:225 (commit 1aba18c). Upstream note: \"SET_TIME_SCALE does not write one global.\" Source: VISE/docs/re-deep/world-time-density-1.0.2.1.md:10 (commit 1aba18c). Upstream note: \"Our live notes called the wheel's channel (image+0x6DD88F8) channel 1 and said the wheel is a script-style SET_TIME_SCALE(0.1), while the native's code writes image+0x6DD88F4.\" Source: VISE/docs/re-deep/world-time-density-1.0.2.1.md:132 (commit 1aba18c). Upstream note: \"SET_TIME_SCALE reads a float, and its worker at RVA 0x03E957B0 writes the requested multiplier to RVA 0x06DD88F4.\" Source: gta6master/analysis/native-analysis-scarlett-1.0.2.1.md:209 (commit c003f0b). Upstream note: \"Time-scale hash 0xAF7AB7A9697D509F has handler RVA 0x03E91720.\" Source: gta6master/analysis/native-analysis-scarlett-1.0.2.1.md:311 (commit c003f0b). Code comment: \"the game resets its speed each frame\" Source: vicehook/examples/ports/after/menu-demo.cpp:51 (commit 805f710).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x01F6A4A5A6E8B0E5",
@@ -1623,9 +1757,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32,b,b,b,f32,b,b->`; evidence: Stub unpacks u32 weatherHash ([rax]), 3 bools ([rax+8/10h/18h]), f32 transitionTime ([rax+20h]), 2 bools ([rax+28h/30h]); inner 0x143E950F0 resolves hash via 0x141CD5210 against g_weatherTypeCount [0x14AB45E80] (weather manager block sharing 0x0AB45EB8) and calls transition 0x142370EB0 or... Source: VISE/docs/natives-verified-1.0.2.1.md:365 (commit 1aba18c). evidence: (+0x00 u32 weatherHash, +0x08 BOOL bSetNow, +0x10 BOOL bPersist, +0x18 BOOL bTransition, +0x20 f32 transitionTimeSeconds, +0x28 BOOL bLockFlag, +0x30 BOOL bClearWetness) -> void Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:119 (commit 1aba18c). Upstream note: \"All Weather & Season Natives Use 32-bit JOAAT32 Hashes (u32) — Zero String Weather Natives Exist: SET_WEATHER_TYPE_NOW, SET_WEATHER_TYPE_PERSIST, SET_WEATHER_TYPE_NOW_PERSIST, SET_WEATHER_TYPE_OVERTIME_PERSIST, SET_WEATHER_TYPE_TRANSITION, SET_OVERRIDE_WEATHER, SET_WEATHER_TYPE_CYCLE, SET_SNOW_LEVEL, SET_WIND, GET_WIND_DIRECTION, LOAD_CLOUD_HAT, and CLEAR_CLOUD_HAT are all...\" Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:13 (commit 1aba18c). Upstream note: \"MISC::SET_WEATHER_TYPE (0x01F6A4A5A6E8B0E5): Pass (hash, true, true, false, 0.0f, false, false) for instant persistent weather (equivalent to GTA V SET_WEATHER_TYPE_NOW_PERSIST), or (hash, false, false, true, seconds, false, false) for an overtime persistent transition (transitionTimeSeconds is multiplied by 1000.0f to ms inside 0x02370EB0).\" Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:185 (commit 1aba18c). Upstream note: \"世界页新增保持所选天气开关，按参考 trainer 的 Hold::Interval 周期调用 SET_WEATHER_TYPE(hash, true, true, false, 0.0f, false, true)；关闭随机天气、清除天气覆盖或卸载时停止保持。\" Source: gta6master/analysis/menu-feature-comparison.md:84 (commit...",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xA0A82DD5D52BBF6E",
@@ -1652,9 +1790,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `f32->`; evidence: Unlabeled weather sibling alphabetically between SET_WEATHER_TYPE (0x03E920D0) and SET_WIND_SPEED (0x03E921A0); unpacks f32 [rax], inner 0x143E950E0 writes directly to weather override block float [0x14AB46410] (12 bytes after SET_RAIN 0x0AB46404); embedded hash at 0x143E9218B. Source: VISE/docs/natives-verified-1.0.2.1.md:377 (commit 1aba18c). VISE signature `(+0x00 f32 wetnessOverride) -> void`; evidence: MISC::SET_WIND_DIRECTION Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:142 (commit 1aba18c). Upstream note: \"SET_RAIN(level) stores 0xAB46404; SET_WIND_SPEED(v >= 0) stores an override and sets its flag, v < 0 clears it; SET_WIND_DIRECTION stores 0xAB46410.\" Source: Kerosene/research/weather/NOTES.md:35-38 (commit 3b33474). Upstream note: \"MISC::SET_WIND_DIRECTION (0xA0A82DD5D52BBF6E) & MISC::_CLEAR_WIND_DIRECTION (0xA117AF47CF2C2E11) Are MISNAMED Upstream: They do not touch wind direction at all!\" Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:14 (commit 1aba18c). Upstream note: \"世界页新增“跟随系统时间”周期开关和风向角控件，分别按参考 trainer 回调调用 SET_CLOCK_TIME(hour, minute, second, false) 与 SET_WIND_DIRECTION(direction)。系统时间同步周期和 trainer 默认 interval 一致，均为 750 毫秒。风向范围 0–6.28 弧度取自参考菜单，SDK wrapper confidence 为 inferred-medium。\" Source: gta6master/analysis/menu-feature-comparison.md:79 (commit c003f0b). Upstream note: \"The validator catches unknown/hallucinated 64-bit native hashes, typoed NAMESPACE::NAME identifiers (with suggestions), known crash/overflow ABI hazards and NOOP stubs, dead PLAYER::SET_PLAYER_MODEL calls, Wave 4/5 scale & misnaming traps (SET_VEHICLE_ENGINE_HEALTH/DIRT_LEVEL > 1.0, SET_PED_ARMOUR timer trap, NEW_LOAD_SCENE_STOP, SET_RAIN/SET_WIND_DIRECTION),...\" Source: VISE/docs/modding-guide.md:71 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x23FB56602FF3D27D",
@@ -1681,9 +1823,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `f32->`; evidence: Unpacks f32 speed via vmovss xmm0, dword ptr [rax]; inner 0x143E950C0 clears override byte [0x149E70E08] when speed < 0.0f, otherwise tail-calls 0x142372400(xmm0, 0); embedded hash at 0x143E921DB. Source: VISE/docs/natives-verified-1.0.2.1.md:366 (commit 1aba18c). VISE signature `(+0x00 f32 speed) -> void`; evidence: MISC::SET_WIND_SPEED Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:140 (commit 1aba18c). Upstream note: \"SET_RAIN(level) stores 0xAB46404; SET_WIND_SPEED(v >= 0) stores an override and sets its flag, v < 0 clears it; SET_WIND_DIRECTION stores 0xAB46410.\" Source: Kerosene/research/weather/NOTES.md:35-38 (commit 3b33474). Upstream note: \"MISC::SET_WIND_SPEED (0x23FB56602FF3D27D): Passing speed < 0.0f clears 0x149E70E08 = 0.\" Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:186 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x389F90D37989AB34",
@@ -1750,9 +1896,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: A bullet owned by a ped copy is never fired (no hit, no impact). Owned by nobody (a null two-cell reference) it is fired: a test bullet with damage took 16 health. With damage 0, fired from about 0.8 m outside the body, it shows a shot without hurting the target. [seen] early sessions Source: VISE/docs/re-deep/outfits-and-peds-tasks-1.0.2.1.md:72 (commit 1aba18c). x64 ABI `v3,v3,i32,b,u32,h,b,f32,b->`; evidence: Embedded hash 0x389F90D37989AB34 at 0x143E84545; unpacks [rax+0x0]:16B(v3), [rax+0x10]:16B(v3), [rax+0x20]:i32, [rax+0x28]:b, [rax+0x30]:u32, [rax+0x38]:16B(h), [rax+0x48]:b, [rax+0x50]:f32, [rax+0x58]:b -> impl 0x143EB4010, void. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:486 (commit 1aba18c). Upstream note: \"Vehicle Rockets: SHOOT_SINGLE_BULLET_BETWEEN_COORDS (untested) needs a rocket weapon hash.\" Source: Kerosene/research/sandbox/NOTES.md:101 (commit 3b33474).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xF485D0741C588BD1",
@@ -1941,9 +2091,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->b`; evidence: _SHOULD_INVENTORY_USE_MISSION_INVENTORY Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1281 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x4D39395F74FBE457",
@@ -1970,9 +2124,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `f32->`; evidence: Immediately precedes _SET_WEATHER_TYPE_FROZEN (0x03E91FC0); unpacks f32 [rax], inner 0x143E95260 writes vmovss dword ptr [0x149E6FFDC], xmm0; embedded hash at 0x143E91FAB. Source: VISE/docs/natives-verified-1.0.2.1.md:374 (commit 1aba18c). VISE signature `(+0x00 f32 timeScale) -> void`; evidence: MISC::_SET_WEATHER_TIME_SCALE Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:158 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x03EA8FCE23FA8479",
@@ -1993,9 +2151,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->i32`; evidence: noop_const_stub: 1.0.2.1 handler makes no implementation call, ignores all arguments, and writes hardcoded const(1) directly to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:53 (commit 1aba18c). x64 ABI `->i32`; evidence: Embedded hash 0x03EA8FCE23FA8479 at 0x143E857BA (cmp [rcx+10h],0 + js); NO-OP stub (no impl call), writes hardcoded const(1) to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:429 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x058300C864B3A9B4",
@@ -2032,9 +2194,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,f32,b->`; evidence: Embedded hash 0x058300C864B3A9B4 at 0x143E91AE6 (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32), +0x8 f32(vmovss), +0x10 b(setne) -> calls 0x143E95500, returns void. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:309 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x06453B8AE7AE3E39",
@@ -2100,9 +2266,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->`; evidence: _IMMEDIATELY_REPORT_INCIDENT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:947 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x0A448C7BE12A8065",
@@ -2129,9 +2299,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u64->`; evidence: Embedded hash 0x0A448C7BE12A8065 at 0x143E91570; unpacks [rax+0x0]:u64 -> impl 0x145C20B00, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:919 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x0ACC0AA2A49B0ABF",
@@ -2197,9 +2371,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Hash perschar, Hash outfit) -> int`; x64 ABI `u32,u32->u32`; evidence: Stub stores 32-bit out-struct result via mov dword ptr [rcx], eax WITHOUT zero-clearing upper 32 bits of [rsi+8] (unlike all 9 sibling out-u32 stubs). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:156 (commit 1aba18c). x64 ABI `u32,u32->u32`; evidence: _GET_HANDLE_OF_PERSCHAR_OUTFIT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1029 (commit 1aba18c). Upstream note: \"Dirty Upper-32-Bit Out-Struct Return: PERSCHAR::_GET_HANDLE_OF_PERSCHAR_OUTFIT (0x0E21C2761D0FB0EB @ 0x03E85A00) stores mov dword ptr [rcx], eax without zero-clearing [rsi+8] first (unlike all 9 sibling out-struct u32 stubs).\" Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:97 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x128B4AF1E366DE4D",
@@ -2220,9 +2398,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `() -> BOOL`; x64 ABI `->b`; evidence: 1.0.2.1 handler (73B) makes no impl call and writes hardcoded constant 0 directly to [ctx+8]. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:162 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x1911CB718B03970E",
@@ -2249,9 +2431,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->`; evidence: Embedded hash 0x1911CB718B03970E at 0x143E914C9; unpacks [rax+0x0]:i32 -> impl 0x143E95900, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:523 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x1B2FD25990E7ED74",
@@ -2288,9 +2474,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,b->`; evidence: noop_void_stub: 1.0.2.1 handler makes no implementation call and ignores all arguments (only acquires/releases native profiling lock). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:39 (commit 1aba18c). x64 ABI `h,b->`; evidence: Embedded hash 0x1B2FD25990E7ED74 at 0x143E846CA (cmp [rcx+10h],0 + js); NO-OP void stub (no impl call, ignores 3 arg cell(s)). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:392 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x1DB7C07A600EA75A",
@@ -2342,9 +2532,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `f32,u64,u64,u64,i32,u64,b-> (7->0)`; evidence: Exclusive shared callee 0x04344230 (fan-in=3, sz=210B) shared with MISC::_GET_WEATHER_TYPE_TEMPERATURE Source: VISE/docs/re-deep/discovered-unnamed-natives.md:383 (commit 1aba18c). x64 ABI `f32,u64,u64,u64,i32,u64,b->`; evidence: Exclusive shared callee 0x04344230 (fan-in=3, sz=210B) shared with MISC::_GET_WEATHER_TYPE_TEMPERATURE Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:418 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x21657BA953693A3B",
@@ -2371,9 +2565,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `h->u64 (2->1)`; evidence: Deep 3-hop ECS/bitmask match (R/R) on CPedECS_C07->+0x160 [DWORD] with PED::_GET_ITEMSLOT_KIT_FOR_PED Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:126 (commit 1aba18c). VISE signature `Deep 3-hop ECS/bitmask match (R/R) on CPedECS_C07->+0x160 [DWORD] with PED::_GET_ITEMSLOT_KIT_FOR_PED`; x64 ABI `h->u64`; evidence: PED::_GET_EQUIPPED_ITEM_KIT_DATA_FOR_PED Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:558 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x21BDB85D84375015",
@@ -2405,9 +2603,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,b->`; evidence: _SET_WANTED_CHASE_ENABLED Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:991 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x2241C9B6F0DCF21F",
@@ -2483,9 +2685,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: (collection, out, flags) -> bool. The out argument receives a three-cell (24-byte) value. A smaller buffer is overrun and the game crashes a few seconds later; 32 bytes was safe for 30 reads in a row [crash, called]. The first 8 bytes hold a pointer to a script array: count at +0x08, element... Source: VISE/docs/re-deep/outfits-and-peds-tasks-1.0.2.1.md:20 (commit 1aba18c). evidence: LIVE (RAGE 9 GC HEAP!). Bit 0 of filterFlags includes restricted items. Allocates managed scrArray via 0x04F61F00/0x04F61F30. Prefer reading collection+0x48 directly. Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:176 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x285428D440A82814",
@@ -2517,9 +2723,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,u32->i32`; evidence: _GET_COP_POPULATION_SET_FOR_JURISDICTION Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:904 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x297621194AA4E314",
@@ -2546,9 +2756,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 u32 seasonHash) -> void`; evidence: MISC::_SET_WEATHER_SEASON Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:152 (commit 1aba18c). x64 ABI `u32->`; evidence: Embedded hash 0x297621194AA4E314 at 0x143E91F59; unpacks [rax+0x0]:u32 -> impl 0x143E95270, void. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:499 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x2CCF466CEB1A1080",
@@ -2639,9 +2853,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `v3,f32,f32,f32,b,b->i32`; evidence: noop_const_stub: 1.0.2.1 handler makes no implementation call, ignores all arguments, and writes hardcoded const(0xffffffffffffffff) directly to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:42 (commit 1aba18c). x64 ABI `v3,f32,f32,f32,b,b->i32`; evidence: Embedded hash 0x2E89A454BD6A8373 at 0x143E8290A (cmp [rcx+10h],0 + js); NO-OP stub (no impl call), writes hardcoded const(0xffffffffffffffff) to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:396 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x336FF3B161B9577A",
@@ -2678,9 +2896,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: +0x00 Ped(16B), +0x10 i32 slot, +0x18 BOOL incInactive Source: VISE/docs/re-deep/law-peds-world-1.0.2.1.md:199 (commit 1aba18c). x64 ABI `h,i32,b->i32`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:909 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x38363B4EA1F48A64",
@@ -2701,9 +2923,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Call site: \"| 0x38363B4EA1F48A64 | 0x03E85240 | MISC::_GET_DIRT_TYPE_HASHES | () -> Any | ->u64 | 0x143EB2BD0 |\" Source: VISE/docs/ragetools-prs/phase3-medium-cleanup.md:633 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x3E3C457F9E0D201B",
@@ -2740,9 +2966,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `i32,i32,u64->b (3->1)`; evidence: Exclusive terminal callee 0x01D8E120 (fan-in=3, sz=477B) shared with MISC::_COPY_OUTFIT_COLLECTION_TO_PERSCHAR_OUTFIT Source: VISE/docs/re-deep/discovered-unnamed-natives.md:360 (commit 1aba18c). x64 ABI `i32,i32,u64->b`; evidence: Exclusive terminal callee 0x01D8E120 (fan-in=3, sz=477B) shared with MISC::_COPY_OUTFIT_COLLECTION_TO_PERSCHAR_OUTFIT Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:377 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x40221393C9671267",
@@ -2763,9 +2993,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(*(none)*) -> BOOL`; evidence: MISC::_GET_CURRENT_TEMPERATURE_IS_COLD Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:166 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x428C3B6501DBFE54",
@@ -2792,9 +3026,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `i32->i32 (1->1)`; evidence: Exact ECS/bitmask match (R/R) on GLB_098f8368->+0x0 [BIT mask=0x1] with MISC::_INSERT_DISPATCH_BLOCKING_VOLUME Source: VISE/docs/re-deep/discovered-unnamed-natives.md:357 (commit 1aba18c). VISE signature `Exact ECS/bitmask match (R/R) on GLB_098f8368->+0x0 [BIT mask=0x1] with MISC::_INSERT_DISPATCH_BLOCKING_VOLUME`; x64 ABI `i32->i32`; evidence: MISC::_INSERT_DISPATCH_BLOCKING_SCRIPT_AREA Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:374 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x43D99B6876AB6B17",
@@ -2821,9 +3059,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h->b`; evidence: _GET_ARE_LAW_IGNORING_PED_APPEARANCE Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:902 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x445E49C55E96BD9E",
@@ -2865,9 +3107,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: Returned true for the player but did not change what the ped wore in most tests; one run changed head and hair. Inconsistent, not usable to dress a ped. [called] Source: VISE/docs/re-deep/outfits-and-peds-tasks-1.0.2.1.md:25 (commit 1aba18c). evidence: LIVE. Immediately applies collectionHandle (plus optional extra itemOrKitPair, pass 0 for none) to Ped. Pass flags = 0 (bit 7 controls 0x80 int... Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:169 (commit 1aba18c). Upstream note: \"Style 0 is the item's default (0x02776D40 falls back to the item's +0x18). - Script entry: _0x445E49C55E96BD9E (int inventory, u64 {item, style}, Ped, int flags) -> BOOL, handler 0x03E84630 -> 0x03EB3960: resolves the ped (0x0526E340) and calls 0x02772770(inventory, ped, &{item, style}, 0, 0, flags).\" Source: Kerosene/research/wardrobe/NOTES.md:80-85 (commit 3b33474). Upstream note: \"In game, wardrobe: dress Jason: 5 pieces sent, 5 accepted, clothing 3 -> 0, FAILED: the game took _0x445E49C55E96BD9E and nothing changed, so the fallback respawn ran (undressed, then respawned dressed).\" Source: Kerosene/research/wardrobe/NOTES.md:106-112 (commit 3b33474).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x5071F60BB354A77E",
@@ -2899,9 +3145,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 u32 weatherHash, +0x08 BOOL bConvertToUserUnits) -> f32`; evidence: MISC::_GET_WEATHER_TYPE_TEMPERATURE Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:163 (commit 1aba18c). x64 ABI `u32,b->f32`; evidence: Embedded hash 0x5071F60BB354A77E at 0x143E88A83; unpacks [rax+0x0]:u32, [rax+0x8]:b -> impl 0x143EAF080, ret f32 (vmovss) -> [rsi+8]. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:495 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x51BF6DDF6E7237B1",
@@ -2986,9 +3236,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `f32->f32 (1->1)`; evidence: Exclusive terminal callee 0x04344230 (fan-in=3, sz=210B) shared with MISC::_GET_WEATHER_TYPE_TEMPERATURE Source: VISE/docs/re-deep/discovered-unnamed-natives.md:382 (commit 1aba18c). x64 ABI `f32->f32`; evidence: Exclusive terminal callee 0x04344230 (fan-in=3, sz=210B) shared with MISC::_GET_WEATHER_TYPE_TEMPERATURE Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:417 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x55DF89ED587EA8DF",
@@ -3020,9 +3274,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `v3,f32->i32 (3->1)`; evidence: Exact ECS/bitmask match (R/R) on GLB_098f8488->+0x0 [BIT mask=0x1] with MISC::_INSERT_DISPATCH_BLOCKING_VOLUME Source: VISE/docs/re-deep/discovered-unnamed-natives.md:358 (commit 1aba18c). VISE signature `Exact ECS/bitmask match (R/R) on GLB_098f8488->+0x0 [BIT mask=0x1] with MISC::_INSERT_DISPATCH_BLOCKING_VOLUME`; x64 ABI `v3,f32->i32`; evidence: MISC::_INSERT_DISPATCH_BLOCKING_SPHERE Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:375 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x5B18E7A46F12F62E",
@@ -3049,9 +3307,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Hash p0) -> Any`; x64 ABI `u32->u64`; evidence: Return (Any) confirmed as full 64-bit u64 (mov qword [rcx], rax). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:127 (commit 1aba18c). x64 ABI `u32->u64`; evidence: Embedded hash 0x5B18E7A46F12F62E at 0x143E87AF0 (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32) -> calls 0x143EAF780, returns 64-bit qword u64 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:391 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x5DEA1F1A979DE4FB",
@@ -3088,9 +3350,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32,u32,i32->`; evidence: _SET_SAVED_PERSCHAR_OUTFIT_SOURCE Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1106 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x670513015E5CCC78",
@@ -3117,9 +3383,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `f32-> (1->0)`; evidence: 2-hop exclusive callee 0x02370DB0 via 0x0334B240 (2hop_fanin=2, sz=98B) shared with MISC::SET_CURR_WEATHER_STATE Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:270 (commit 1aba18c). x64 ABI `f32->`; evidence: 2-hop exclusive callee 0x02370DB0 via 0x0334B240 (2hop_fanin=2, sz=98B) shared with MISC::SET_CURR_WEATHER_STATE Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:411 (commit 1aba18c). Upstream note: \"MISC::SET_SNOW (0x670513015E5CCC78) Is MISNAMED Upstream: It does not touch g_snowLevel (0x14AB46208) or g_snowOverride (0x14AB46408).\" Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:15 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x69AA41189543AF68",
@@ -3156,9 +3426,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,u64,b->`; evidence: _GET_CHARGE_REPORT_FOR_PED Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:903 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x6B56EBD5447CE98C",
@@ -3185,9 +3459,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->i32`; evidence: Embedded hash 0x6B56EBD5447CE98C at 0x143E88C96 (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32) -> calls 0x143EAEE70, returns zero-ext 32-bit i32 to [rsi+8]. callee 0x143EAEE70 resolves script thread and returns dword [thread+0x424] zero-extended to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:420 (commit 1aba18c). VISE signature `(int threadId) -> int`; x64 ABI `i32->u32`; evidence: vi-natives declares signed int return, but x64 stub zero-extends 32-bit JOAAT/unsigned hash via mov qword [rcx], 0; mov dword [rcx], eax (impl 0x143EAEE70). Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:90 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x6C2973E1EC132C3D",
@@ -3263,9 +3541,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h->u32`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:920 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x6EB039853E3CE8B9",
@@ -3297,9 +3579,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,i32->`; evidence: _GET_ENTITIES_INVOLVED_IN_INCIDENT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:908 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x702229C7017811F7",
@@ -3331,9 +3617,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `i32,u64->b (2->1)`; evidence: Exclusive terminal callee 0x01D8E120 (fan-in=3, sz=477B) shared with MISC::_COPY_OUTFIT_COLLECTION_TO_PERSCHAR_OUTFIT Source: VISE/docs/re-deep/discovered-unnamed-natives.md:359 (commit 1aba18c). evidence: (collection, item). The item is a value, not a pointer: kit hash in the low 32 bits, state hash in the high 32 bits (state base is 0x44E21C90). An unknown state is refused; inserting the same item twice leaves one. [called] Source: VISE/docs/re-deep/outfits-and-peds-tasks-1.0.2.1.md:19 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x720E1FEEB8C2F549",
@@ -3354,9 +3644,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `() -> int (rage.tools estimate low)`; x64 ABI `->b`; evidence: return_type_mismatch: Return is normalized BOOL (movzx eax, al), whereas vi-natives declares int. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:138 (commit 1aba18c). x64 ABI `->b`; evidence: MISC::_GET_PAUSE_STATE_FLAGS Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:364 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x765C023CFD68C8C9",
@@ -3427,9 +3721,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `i32,i32,i32->u32 (3->1)`; evidence: 2-hop exclusive callee 0x03900390 via 0x03900DC0 (2hop_fanin=3, sz=356B) shared with MISC::_GET_BALLS_HIT_FIRST_BY_BALL Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:266 (commit 1aba18c). x64 ABI `i32,i32,i32->u32`; evidence: 2-hop exclusive callee 0x03900390 via 0x03900DC0 (2hop_fanin=3, sz=356B) shared with MISC::_GET_BALLS_HIT_FIRST_BY_BALL Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:407 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x7753CBBD1F06EB8C",
@@ -3495,9 +3793,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u64->u32`; evidence: Embedded hash 0x7E79460914D3E425 at 0x143E87C85; unpacks GTA VI script string [rax] -> calls 0x143EAF730, stores 32-bit stat hash at [rsi+8]. Source: VISE/docs/natives-verified-1.0.2.1.md:171 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x7F8ADB0301DBABC2",
@@ -3534,9 +3836,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32,u32,u64->b`; evidence: _GET_PLAYER_PERSCHAR_DIRT_INFO_FOR_ZONE Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1045 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x81699B9B6375D40C",
@@ -3568,9 +3874,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,i32->`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:907 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x83959D5574D7F0BE",
@@ -3602,9 +3912,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,b->`; evidence: _SET_USE_DISPATCH_RESPONSE Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:987 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x8456A4A63BF91AF7",
@@ -3675,9 +3989,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,u64->u32`; evidence: rage.tools exe-ghidra-adjudicated Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:948 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x8633229BB9084E2F",
@@ -3698,9 +4016,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(*(none)*) -> BOOL`; evidence: MISC::_GET_CURRENT_TEMPERATURE_IS_NORMAL Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:167 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x8A7A172421D89484",
@@ -3732,9 +4054,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `u8,i32->u64 (2->1)`; evidence: 2-hop exclusive callee 0x03E46150 via 0x03E46030 (2hop_fanin=4, sz=452B) shared with MISC::_GET_KIT_PROPERTY_VALUES, MISC::_GET_IDENTIFIERS_OF_KIT_ATTRIBUTE Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:274 (commit 1aba18c). x64 ABI `u8,i32->u64`; evidence: 2-hop exclusive callee 0x03E46150 via 0x03E46030 (2hop_fanin=4, sz=452B) shared with MISC::_GET_KIT_PROPERTY_VALUES, MISC::_GET_IDENTIFIERS_OF_KIT_ATTRIBUTE Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:422 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x8BAC713CC3A0E4B8",
@@ -3766,9 +4092,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `i32,i32->u32 (2->1)`; evidence: 2-hop exclusive callee 0x03900390 via 0x03900D20 (2hop_fanin=3, sz=356B) shared with MISC::_GET_BALLS_HIT_FIRST_BY_BALL Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:264 (commit 1aba18c). x64 ABI `i32,i32->u32`; evidence: 2-hop exclusive callee 0x03900390 via 0x03900D20 (2hop_fanin=3, sz=356B) shared with MISC::_GET_BALLS_HIT_FIRST_BY_BALL Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:405 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x953E3D745EBD5F97",
@@ -3795,9 +4125,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(const char* p0) -> Any`; x64 ABI `u64->u64`; evidence: Return (Any) confirmed as full 64-bit u64 (mov qword [rcx], rax). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:129 (commit 1aba18c). x64 ABI `u64->u64`; evidence: Embedded hash 0x953E3D745EBD5F97 at 0x143E8535C (cmp [rcx+10h],0 + js); unpacks +0x0 u64(SSO-str) -> calls 0x143EB2B50, returns 64-bit qword u64 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:397 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x95870E1A0ED5FA36",
@@ -3818,9 +4152,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(*(none)*) -> BOOL`; evidence: MISC::_GET_CURRENT_TEMPERATURE_IS_WARM Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:168 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x9E1672BF38BA217A",
@@ -3852,9 +4190,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32,i32->`; evidence: Embedded hash 0x9E1672BF38BA217A at 0x143E8266C (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32), +0x8 i32(d32) -> calls 0x143EB9650, returns void. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:357 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x9FB536C1F4096ED3",
@@ -3891,9 +4233,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: LIVE. Looks up g_PersCharDefaultOutfits (0x0AB569C8/0x0AB569D0). Writes active context hash (or fallback 0xE4DF46D5) to *outZoneOrContextHash — MUST... Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:171 (commit 1aba18c). VISE signature `(Hash perschar, Hash outfit, Any* outEntryHash) -> int`; x64 ABI `u32,u32,u64->u32`; evidence: return_unzeroed_sub64: Return executes mov dword ptr [ret], eax (32-bit store) WITHOUT zero-clearing upper 32 bits of [ctx+8]; vi-natives declares int. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:84 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xA117AF47CF2C2E11",
@@ -3914,9 +4260,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(*(none)*) -> void`; evidence: MISC::_CLEAR_WIND_DIRECTION Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:143 (commit 1aba18c). x64 ABI `->`; evidence: Embedded hash 0xA117AF47CF2C2E11 at 0x143E834DF; unpacks 0 args -> impl 0x143EB8500, void. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:487 (commit 1aba18c). Upstream note: \"MISC::SET_WIND_DIRECTION (0xA0A82DD5D52BBF6E) & MISC::_CLEAR_WIND_DIRECTION (0xA117AF47CF2C2E11) Are MISNAMED Upstream: They do not touch wind direction at all!\" Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:14 (commit 1aba18c). Upstream note: \"MISC::SET_WIND_DIRECTION (0xA0A82DD5D52BBF6E) & _CLEAR_WIND_DIRECTION (0xA117AF47CF2C2E11) are MISNAMED upstream: They do not change wind direction — they write/clear g_wetnessOverride (0x14AB46410), controlling global surface wetness!\" Source: VISE/docs/modding-guide.md:515 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xA1A61CD4B04C12D2",
@@ -3943,9 +4293,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `u32->i32 (1->1)`; evidence: Shared .rdata vtable 0x06316100 (fan-in=2) with MAP::BLIP_ADD_MODIFIER Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.md:114 (commit 1aba18c). x64 ABI `u32->i32`; evidence: Shared .rdata vtable 0x06316100 (fan-in=2) with MAP::BLIP_ADD_MODIFIER Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:329 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xA1AFF1EBFAAD1345",
@@ -3977,9 +4331,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 u32 seasonHash, +0x08 u32 cycleEntryHash) -> void`; evidence: MISC::_SET_WEATHER_SEASON_WITH_DAY Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:154 (commit 1aba18c). Upstream note: \"instruction that uses it (kRefs) after the PE timestamp; the season through native 0xA1AFF1EBFAAD1345 with the\" Source: Kerosene/CHANGELOG.md:1252 (commit 3b33474). Call site: \"(0xA1AFF1EBFAAD1345) the story never calls the right way: every save stays on early winter, the driest weather.\" Source: Kerosene/src/weatherfix.cpp:8 (commit 3b33474).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xA830EBBC8EF3BBB2",
@@ -4000,9 +4358,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `->i32 (0->1)`; evidence: Exact R<->W twin on GLB_0ab46140->+0x0 [WORD] with MISC::CLEAR_WEATHER_TYPE_PERSIST (->) Source: VISE/docs/re-deep/discovered-unnamed-natives.md:381 (commit 1aba18c). VISE signature `Exact R<->W twin on GLB_0ab46140->+0x0 [WORD] with MISC::CLEAR_WEATHER_TYPE_PERSIST (->)`; x64 ABI `->i32`; evidence: MISC::_GET_CURRENT_WEATHER_SEASON_DAY Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:416 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xABA6395F01117A29",
@@ -4034,9 +4396,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `i32,i32->u32 (2->1)`; evidence: Exclusive terminal callee 0x0512AB80 (fan-in=4, sz=448B) shared with MISC::_REGISTER_STORED_CHARACTER_ITEM_IN_SLOT Source: VISE/docs/re-deep/discovered-unnamed-natives.md:366 (commit 1aba18c). x64 ABI `i32,i32->u32`; evidence: Exclusive terminal callee 0x0512AB80 (fan-in=4, sz=448B) shared with MISC::_REGISTER_STORED_CHARACTER_ITEM_IN_SLOT Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:383 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xAD8AF72A3A7F5A90",
@@ -4092,9 +4458,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(int outfitCollection) -> Entity`; x64 ABI `i32->s12B`; evidence: return_12b_partial_struct: Return writes 12B (qword [ret] + dword [ret+8], leaving bytes 12..15 untouched) to 2-cell [ctx+8], whereas vi-natives lists -> Entity. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:82 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xB26F723EC6E0F618",
@@ -4121,9 +4491,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->u32`; evidence: Embedded hash 0xB26F723EC6E0F618 at 0x143E88C26; unpacks [rax+0x0]:i32 -> impl 0x143EAEEB0, ret u32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:885 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xB271E5BC174BBA1F",
@@ -4160,9 +4534,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32,f32,f32->`; evidence: Unlabeled weather manager sibling immediately before SET_WEATHER_TYPE (54 script calls; cell 0 confirmed Hash in names-native-hash-slots.tsv). Unpacks u32 weatherHash ([rax]), f32 duration ([rax+8]), f32 param2 ([rax+10h]); inner 0x143E951A0 resolves hash via 0x141CD5210 (< [0x14AB45E80]), calls... Source: VISE/docs/natives-verified-1.0.2.1.md:376 (commit 1aba18c). VISE signature `u32,f32,f32-> (3->0)`; evidence: Exclusive terminal callee 0x02370EB0 (fan-in=2, sz=68B) shared with MISC::SET_WEATHER_TYPE Source: VISE/docs/re-deep/discovered-unnamed-natives.md:374 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xB6A912351184D06A",
@@ -4204,9 +4582,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32,u64,u64,u64->b`; evidence: _GET_PLAYER_PERSCHAR_INCLUDED_KIT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1047 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xB6D3463D3684A7C8",
@@ -4238,9 +4620,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,b->`; evidence: Embedded hash 0xB6D3463D3684A7C8 at 0x143E91945 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B->resolve(0x14526E340)), +0x10 b(setne) -> calls 0x143E956B0, returns void. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:307 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xB89BD7319094ADD8",
@@ -4267,9 +4653,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(const char* p0) -> Any`; x64 ABI `u64->u64`; evidence: Return (Any) confirmed as full 64-bit u64 (mov qword [rcx], rax). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:130 (commit 1aba18c). x64 ABI `u64->u64`; evidence: Embedded hash 0xB89BD7319094ADD8 at 0x143E868AC (cmp [rcx+10h],0 + js); unpacks +0x0 u64(SSO-str) -> calls 0x143EB0CD0, returns 64-bit qword u64 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:399 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xB92F90AC7F21B6AD",
@@ -4301,9 +4691,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `i32,i32->u32 (2->1)`; evidence: 2-hop exclusive callee 0x03900C60 via 0x03900CE0 (2hop_fanin=2, sz=124B) shared with MISC::_GET_BALLS_HIT_FIRST_BY_BALL Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:265 (commit 1aba18c). x64 ABI `i32,i32->u32`; evidence: 2-hop exclusive callee 0x03900C60 via 0x03900CE0 (2hop_fanin=2, sz=124B) shared with MISC::_GET_BALLS_HIT_FIRST_BY_BALL Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:406 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xB95D6C052D41C9D1",
@@ -4359,9 +4753,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `i32->h (1->2)`; evidence: Rare 32-bit constant 0x830B8272 (fan-in=3) @0x0266D670 shared with MISC::_GET_ITEM_TYPE Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:275 (commit 1aba18c). x64 ABI `i32->h`; evidence: Rare 32-bit constant 0x830B8272 (fan-in=3) @0x0266D670 shared with MISC::_GET_ITEM_TYPE Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:423 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xBD98CF676638B3A1",
@@ -4388,9 +4786,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: Toggles bit 7 (0x80) of g_LawGlobalFlags 0x0A1E8940 Source: VISE/docs/re-deep/law-peds-world-1.0.2.1.md:201 (commit 1aba18c). x64 ABI `b->`; evidence: Embedded hash 0xBD98CF676638B3A1 at 0x143E91E6D (cmp [rcx+10h],0 + js); unpacks +0x0 b(setne) -> calls 0x143E952A0, returns void. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:313 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xC2F0F59F0FE34DE2",
@@ -4422,9 +4824,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,b->`; evidence: _SET_WANTED_ALERT_SUPPRESSION_BLOCKED Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:990 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xC359E06DA2A87B62",
@@ -4456,9 +4862,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,u32->`; evidence: _SET_WANTED_AI_COMBAT_INFO Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:988 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xC5DCDCD7FA57F0DE",
@@ -4514,9 +4924,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: LIVE. Reads ped ECS comp (0x050A16E0 + 0x158) via 0x03997EA0; returns 0 if none. Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:165 (commit 1aba18c). x64 ABI `h->u32`; evidence: Embedded hash 0xC876053467457493 at 0x143E85601; unpacks [rax+0x0]:16B(h) -> impl 0x143EB2130, ret u32 (zero-ext 32->64) -> [rsi+8]. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:221 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xCFAA3941C99C273E",
@@ -4572,9 +4986,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->f32`; evidence: _GET_PLAYER_PERSCHAR_DIRT_INTENSITY Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1046 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xD4FA814DA5711897",
@@ -4725,9 +5143,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,b->`; evidence: noop_void_stub: 1.0.2.1 handler makes no implementation call and ignores all arguments (only acquires/releases native profiling lock). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:40 (commit 1aba18c). x64 ABI `h,b->`; evidence: Embedded hash 0xD7387DCE9FF752DA at 0x143E8470A (cmp [rcx+10h],0 + js); NO-OP void stub (no impl call, ignores 3 arg cell(s)). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:393 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xD83248EA117A958C",
@@ -4754,9 +5176,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->`; evidence: Embedded hash 0xD83248EA117A958C at 0x143E91D09 (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32) -> calls 0x143E95330, returns void. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:312 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xD8FB6FBC27A4DA76",
@@ -4822,9 +5248,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,b->`; evidence: _SET_WANTED_DISPATCH_SEARCH_ENABLED Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:993 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xDBF781FADEF18E60",
@@ -4845,9 +5275,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(*(none)*) -> f32`; evidence: MISC::_GET_RAIN_PUDDLE_LEVEL Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:146 (commit 1aba18c). x64 ABI `->f32`; evidence: Embedded hash 0xDBF781FADEF18E60 at 0x143E870F7; unpacks 0 args -> impl 0x143EB0360, ret f32 (vmovss) -> [rsi+8]. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:490 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xDDDB538E4C474272",
@@ -4868,9 +5302,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: PLAYER::_GET_PLAYER_CHARACTER_SWAP_ACTIVE Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:63 (commit 1aba18c). x64 ABI `->b`; evidence: PLAYER::_GET_PLAYER_CHARACTER_SWAP_ACTIVE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1438 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xDE3A98CC00C0AD3D",
@@ -4902,9 +5340,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,b->`; evidence: _SET_WANTED_DISPATCH_RESPONSE_FLAG Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:992 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xDE5E897C76041647",
@@ -4936,9 +5378,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,b->`; evidence: rage.tools exe-behaviour-medium Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:890 (commit 1aba18c). Upstream note: \"DELETE_INCIDENT path, 0xD2E370F78B14A944, 0xDE5E897C76041647 1/0, CANCEL_ALL_POLICE_REPORTS, RESET_WANTED_LEVEL_DIFFICULTY): nothing changed. #34's heat clear doesn't work on 1.0.2.1.\" Source: Kerosene/research/heat/NOTES.md:46-47 (commit 3b33474).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xE6F5EF355D60987E",
@@ -4965,9 +5411,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u64->u64`; evidence: Embedded hash 0xE6F5EF355D60987E at 0x143E84C5F; unpacks GTA VI script string [rax] -> calls 0x1420A1950 (type=5) -> 64-bit case-insensitive MurmurHash3_x64_128 0x144F66DE0 (C1=0x87C37B91114253D5, C2=0x4CF5AD432745937F), stores full 64-bit hash at [rsi+8]. Source: VISE/docs/natives-verified-1.0.2.1.md:169 (commit 1aba18c). Upstream note: \"Namespace 5 (models & arbitrary string hashes, also exposed by MISC::_GET_ARBITRARY_STRING_HASH 0xE6F5EF355D60987E) dispatches to 0x04F66DE0:\" Source: VISE/docs/architecture/gta6-scarlett-ecs-reference.md:336 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xE7622B4886266059",
@@ -5004,9 +5454,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Any kitAndState, Any* hash, Any* garments) -> BOOL`; x64 ABI `u64,u64,u64->b`; evidence: p0 (Any kitAndState @ +0x0) confirmed as 64-bit u64 (u64(q64)). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:103 (commit 1aba18c). x64 ABI `u64,u64,u64->b`; evidence: Embedded hash 0xE7622B4886266059 at 0x143E8589C (cmp [rcx+10h],0 + js); unpacks +0x0 u64(q64), +0x8 u64(q64), +0x10 u64(q64) -> calls 0x143EB1D10, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:365 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xE8D8030504D180D3",
@@ -5058,9 +5512,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: +0x00 u32 collectionHandle, +0x08 u64 basePair, +0x10..+0x1F Ped_16B, +0x20 u64 overridePair1, +0x28 u64 overridePair2, +0x30 u32 flags Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:170 (commit 1aba18c). Upstream note: \"Flags with bit 7 clear add 0x80 (pass 0). _0xE8D8030504D180D3 (inv, ref, ped, any, any, int) is the longer form (0x03EB39E0).\" Source: Kerosene/research/wardrobe/NOTES.md:84-85 (commit 3b33474).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xE981890A1D04A3A6",
@@ -5092,9 +5550,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 i32 interiorId, +0x08 u32 entitySetHash) -> u64`; evidence: INTERIOR::_GET_ENTITIES_OF_INTERIOR_ENTITY_SET Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:208 (commit 1aba18c). VISE signature `(int interior, Hash entitySetHash) -> Any`; x64 ABI `i32,u32->u64`; evidence: Upgrades vi-natives Any slot(s) to concrete x64 types: return: Any -> u64 (mov qword ptr [rcx], rax). Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:181 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xE9A47BB4FEA07BFB",
@@ -5121,9 +5583,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 f32 blendFactor) -> void`; evidence: MISC::_SET_SCRIPTED_ENVIRONMENT_TIME_BLEND Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:171 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xEC3033DE5262205E",
@@ -5150,9 +5616,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: LIVE (RAGE 9 GC HEAP). Queries g_OutfitTagSwissTable (0x098F8130/0x098F8138). Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:179 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xF0906FD6CFF109C4",
@@ -5179,9 +5649,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(+0x00 u32 cycleEntryHash) -> void`; evidence: MISC::_SET_WEATHER_SEASON_DAY Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:153 (commit 1aba18c). x64 ABI `u32->`; evidence: Embedded hash 0xF0906FD6CFF109C4 at 0x143E91EB9; unpacks [rax+0x0]:u32 -> impl 0x143E95290, void. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:500 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xF1DA91BC5BD3E664",
@@ -5218,9 +5692,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,i32,b->`; evidence: Embedded hash 0xF1DA91BC5BD3E664 at 0x143E91CB4 (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32), +0x8 i32(d32), +0x10 b(setne) -> calls 0x143E95370, returns void. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:311 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xF33E27C8D1F03DC0",
@@ -5257,9 +5735,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32,u32,i32->`; evidence: _SET_SAVED_PERSCHAR_OUTFIT_TYPE Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1107 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xF58B6C49DED21EFB",
@@ -5325,9 +5807,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,b->`; evidence: Embedded hash 0xF7A9FC33FE08B0FA at 0x143E919A0 (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32), +0x8 b(setne) -> calls 0x143E95670, returns void. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:308 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xFE58E801D3E689E1",
@@ -5354,9 +5840,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Call site: \"| 0xFE58E801D3E689E1 | 0x03E85960 | MISC::_GET_GROUP_MEMBER_HASHES | (int id) -> Any | i32->u64 | 0x143EB1990 |\" Source: VISE/docs/ragetools-prs/phase3-medium-cleanup.md:641 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xFF6F18C5F9E9CDA0",
@@ -5383,9 +5873,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->`; evidence: rage.tools estimate low Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:989 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xF7BDEBD95D2A5D9D",
@@ -5446,9 +5940,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Volume p0, int p1) -> void (rage.tools listing-guess)`; x64 ABI `i32,u64->`; evidence: param_width_64bit_mismatch: p1 (int p1 @ +0x8) is loaded as 64-bit qword (u64 pointer/64-bit hash/ID) in 1.0.2.1, not 32-bit int. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:26 (commit 1aba18c). x64 ABI `i32,u64->`; evidence: Embedded hash 0xC681A377D032AD75 at 0x143E833ED (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32), +0x8 u64(q64) -> calls 0x143EB8590, returns void. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:341 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x36387E8742391C9B",
@@ -5475,9 +5973,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->b`; evidence: Embedded hash 0x36387E8742391C9B at 0x143E83CD3 (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32) -> calls 0x141657510, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:349 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x2E86A683986BCAC8",
@@ -5504,9 +6006,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `v3->`; evidence: Copies 16-byte 2-slot Vec3 from [rax] via vmovups/vmovaps to [rsp+20h] and passes &vec to 0x143EB3930; embedded hash at 0x143E847A4. Source: VISE/docs/natives-verified-1.0.2.1.md:367 (commit 1aba18c). VISE signature `(+0x00..+0x0F Vector3_packed_16B coords) -> void`; evidence: MISC::_FORCE_LIGHTNING_STRIKE_AT_COORDS Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:149 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x2B1050F111FB3F50",
@@ -5533,9 +6039,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->h`; evidence: Embedded hash 0x2B1050F111FB3F50 at 0x143E854CF (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32) -> calls 0x14026AD30, returns 16B xmmword (h) to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:345 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x0A2C87B322A9F541",
@@ -5567,9 +6077,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u64,u64->`; evidence: Unpacks 2 out-pointers (Hash*, Hash*) from [rax/rax+8]; inner 0x143EAF180 resolves forced weather indices 0x0AB461CC and 0x0AB461B0 through weather type table qword ptr [0x14AB45EB8] (stride 0x38); embedded hash at 0x143E888CE. Source: VISE/docs/natives-verified-1.0.2.1.md:368 (commit 1aba18c). VISE signature `(+0x00 u32* outPersistHash, +0x08 u32* outOvertimeTargetHash) -> void`; evidence: MISC::_GET_WEATHER_OVERRIDE Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:131 (commit 1aba18c). Upstream note: \"Kerosene's Back to Normal then sets that weather the cycle's way (now, !persist), which clears it. _GET_FORCED_WEATHER(&persist, &other): the persistent type's hash (0 if none).\" Source: Kerosene/research/weather/NOTES.md:29-32 (commit 3b33474).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xDEFC528DB7C473AB",
@@ -5590,9 +6104,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->i32`; evidence: Lockless 0-arg stub (5,485 calls); calls 0x1400708D0, sign-extends via cdqe to [rsi+8]; embedded hash at 0x143E857F5. Source: VISE/docs/natives-verified-1.0.2.1.md:369 (commit 1aba18c). VISE signature `(*(none)*) -> i32`; evidence: MISC::_GET_GAME_TIMER_NON_SCALED_CLIPPED Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:178 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x004F7197441A49C1",
@@ -5639,9 +6157,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "evidence: +0x00 Vec3(16B), +0x10 u32 incFlags, +0x18 u32 excFlags, +0x20 f32* outZ, +0x28 u32* outMatHash, +0x30 u32* outFlags Source: VISE/docs/re-deep/law-peds-world-1.0.2.1.md:228 (commit 1aba18c). x64 ABI `v3,i32,i32,u64,h->b`; evidence: Embedded hash 0x004F7197441A49C1 at 0x143E858FC [fast-path: no profiler hook]; unpacks [rax+0x0]:16B(v3), [rax+0x10]:i32, [rax+0x18]:i32, [rax+0x20]:u64, [rax+0x28]:16B(h) -> impl 0x143EB1B70, ret b (movzx eax,al) -> [rsi+8]. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:489 (commit 1aba18c). Upstream note: \"MISC::_GET_GROUND_Z_AND_MATERIAL_FOR_3D_COORD (0x004F7197441A49C1 @ 0x03E858B0, v3,i32,i32,u64,h->b) is a fast-path stub that omits the 0x140004B40 / 0x144D9DAB0 profiler wrapper.\" Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:44 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x87206AAC2372D00B",
@@ -5668,9 +6190,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->u32`; evidence: Embedded hash 0x87206AAC2372D00B at 0x143E85FC2 (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32) -> calls 0x143EB1330, returns zero-extended u32 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:418 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x5B021AE768FCC610",
@@ -5707,9 +6233,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `h,b,b->i32`; evidence: Embedded hash 0x5B021AE768FCC610 at 0x143E86A5C (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B), +0x10 b(setne), +0x18 b(setne) -> calls 0x143EB0BB0, returns cdqe i32 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:373 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xAFE31A23E7FECC6D",
@@ -5736,9 +6266,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->h`; evidence: Embedded hash 0xAFE31A23E7FECC6D at 0x143E86B1F (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32) -> calls 0x143EB0AE0, returns 16B xmmword (h) to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:377 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xBF98232BC004EAAC",
@@ -5765,9 +6299,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->h`; evidence: Embedded hash 0xBF98232BC004EAAC at 0x143E86C7F (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32) -> calls 0x143EB07B0, returns 16B xmmword (h) to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:363 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x086AC7EAE4F9A5D4",
@@ -5794,9 +6332,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->i32`; evidence: Embedded hash 0x086AC7EAE4F9A5D4 at 0x143E87D42 (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32) -> calls 0x143EAF720, returns cdqe i32 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:400 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xE8C8E64C1A873751",
@@ -5823,9 +6365,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32->h`; evidence: Embedded hash 0xE8C8E64C1A873751 at 0x143E8814F (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32) -> calls 0x143EAF4E0, returns 16B xmmword (h) to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:366 (commit 1aba18c). Upstream note: \"To find it, look near that position for a vehicle of the model that wasn't there before: ENTITY::_GET_ENTITIES_NEAR_POINT (\"v3,f32,i32,i32->i32\", type 2 for vehicles) into an item set, then MISC::_GET_VEHICLE_FROM_INDEXED_ITEM and ENTITY::GET_ENTITY_MODEL for each.\" Source: VISE/docs/luau-cookbook.md:1304 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x25B9A814D864F969",
@@ -5852,9 +6398,12 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Upstream note: \"autosave queued with _QUEUE_SAVEGAME_OPERATION 0 afterwards loaded again cleanly.\" Source: vicehook/docs/CONSOLE.md:114-118 (commit 805f710). Upstream note: \"0.9.1 holds that autosave: see \"Saves while changed\". - _QUEUE_SAVEGAME_OPERATION 0 (the story autosave) reported done within a second each time, but no new save version came of it while a mission started 17 s later (missions hold autosaves); the version that did come was the game's own.\" Source: vicehook/docs/research/player-model.md:118-122 (commit 805f710). Upstream note: \"That is why a held autosave is made by ViceHook once the hold ends. - The 0.9.1 guard's first build held only _QUEUE_SAVEGAME_OPERATION.\" Source: vicehook/docs/research/player-model.md:144-146 (commit 805f710). Code comment: \"_QUEUE_SAVEGAME_OPERATION 0), then the player's ped, model and character hash every 10 s for 20 minutes, while the\" Source: vicehook/menu/menu.cpp:3324 (commit 805f710). Code comment: \"the free-roam autosave, on this save copy\" Source: vicehook/menu/menu.cpp:3691 (commit 805f710).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence"
+      ]
     },
     {
       "hash": "0x247EEB5028B53208",
@@ -5881,9 +6430,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `b->`; evidence: Unpacks bool toggle ([rax]) via cmp/setne cl; inner 0x143E95250 tail-calls 0x1423721A0 toggling freeze flag byte ptr [0x14AB461D0]; embedded hash at 0x143E91FFD. Source: VISE/docs/natives-verified-1.0.2.1.md:375 (commit 1aba18c). VISE signature `(+0x00 BOOL frozen) -> void`; evidence: MISC::_SET_WEATHER_TYPE_FROZEN Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:128 (commit 1aba18c). Upstream note: \"Skipped entirely while _SET_WEATHER_TYPE_FROZEN (0x247EEB5028B53208, byte 0xAB461D0) is set.\" Source: Kerosene/research/weather/NOTES.md:24-26 (commit 3b33474). Upstream note: \"pcall(vise.native.call, \"CLOCK::PAUSE_CLOCK\", \"b->\", false) pcall(vise.native.call, \"MISC::CLEAR_OVERRIDE_WEATHER\", \"->\") pcall(vise.native.call, \"MISC::CLEAR_WEATHER_TYPE_PERSIST\", \"->\") pcall(vise.native.call, \"MISC::_SET_WEATHER_TYPE_FROZEN\", \"b->\", false)\" Source: VISE/docs/luau-cookbook.md:496-499 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xCBA0BB22FE8830DF",
@@ -5904,9 +6457,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(*(none)*) -> BOOL`; evidence: MISC::_SHOULD_USE_24_HOUR_CLOCK Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:170 (commit 1aba18c). x64 ABI `->b`; evidence: Embedded hash 0xCBA0BB22FE8830DF at 0x143E923BE (cmp [rcx+10h],0 + js); unpacks no args -> calls 0x143E95050, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:403 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x45ADEEF5A743238A",
@@ -5950,9 +6507,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(*(none)*) -> BOOL`; evidence: MISC::_SHOULD_USE_METRIC_TEMPERATURE Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:169 (commit 1aba18c). x64 ABI `->b`; evidence: Embedded hash 0x8A4554B000B550CD at 0x143E9245E (cmp [rcx+10h],0 + js); unpacks no args -> calls 0x143E95030, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:411 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x1247A15D70DBEA80",
@@ -5973,9 +6534,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `->b`; evidence: Embedded hash 0x1247A15D70DBEA80 at 0x143E924AE (cmp [rcx+10h],0 + js); unpacks no args -> calls 0x143E95020, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:368 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     }
   ]
 }

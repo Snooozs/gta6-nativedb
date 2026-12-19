@@ -139,9 +139,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Call site: \"| HIGH | 0xABC5EDE96572F653 | 0x04A8D6F0 | 0x01907F60 | VOLUME::REQUEST_VOLUME_LOCK_WITH_ARGS | u64->u32 (1->1) | EXCLUSIVE_CALLEE | Exclusive shared callee 0x00E1F5F0 (fan-in=2, sz=57B) shared with VOLUME::GET_VOLUME_LOCK_REQUEST_STATUS |\" Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.md:248 (commit 1aba18c). Call site: \"| T2-HIGH | P2 | 0xABC5EDE96572F653 | 0x04A8D6F0 | VOLUME::REQUEST_VOLUME_LOCK_WITH_ARGS | u64->u32 | info_any_upgrade | EXCLUSIVE_CALLEE | Exclusive shared callee 0x00E1F5F0 (fan-in=2, sz=57B) shared with VOLUME::GET_VOLUME_LOCK_REQUEST_STATUS |\" Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:937 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "volume",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xEB76EEDDE798A436",
@@ -576,9 +580,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u32,v3,v3,v3,_->i32`; evidence: Trailing arg slot(s) completely unread/ignored by 1.0.2.1 stub: +0x38 (BOOL p4). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:251 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "volume",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x51891F834418971C",
@@ -645,9 +653,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `(Any p0, Vector3 p1, Vector3 p2, Vector3 p3, Any p4, Any p5, Any p6, BOOL p7, BOOL p8) -> Volume`; x64 ABI `_,v3,v3,v3,_,_,_,_,_->i32`; evidence: 1.0.2.1 handler calls impl 0x1422106E0, discards its return value, and unconditionally writes hardcoded constant -1 to [ctx+8]. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:190 (commit 1aba18c). x64 ABI `_,v3,v3,v3,_,_,_,_,_->i32`; evidence: Trailing arg slot(s) completely unread/ignored by 1.0.2.1 stub: +0x0 (Any p0), +0x8 (Vector3 p1), +0x10, +0x18 (Vector3 p2), +0x20, +0x28 (Vector3 p3), +0x30, +0x38 (Any p4), +0x40 (Any p5), +0x48 (Any p6), +0x50 (BOOL p7), +0x58 (BOOL p8). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:252 (commit 1aba18c). Upstream note: \"MISC::IS_PROSPERO_VERSION is a frameless 36B leaf returning 0 (Scarlett build), TASK::IS_PED_BEING_ARRESTED resolves the CPed* handle via 0x14526E340 and discards it to return 0, and VOLUME::_CREATE_SPEED_VOLUME calls 0x1422106E0 and unconditionally returns -1.\" Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:146 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "volume",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xE5062379AFDFDD05",

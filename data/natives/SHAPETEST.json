@@ -54,9 +54,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `i32,u64,u64,u64,u64,b->u32`; evidence: Embedded hash 0xAEF704E212175383 at 0x14445F3F0 (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32), +0x8 u64(q64), +0x10 u64(q64), +0x18 u64(q64), +0x20 u64(q64), +0x28 b(setne) -> calls 0x141ABA1A0, returns zero-extended u32 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:569 (commit 1aba18c). Upstream note: \"SHAPETEST::GET_SHAPE_TEST_RESULT_INCLUDING_MATERIAL Out-Pointer Pair-Copy: Stub 0x0445F320 executes vmovups xmm0, xmmword ptr [rax+0x20]; vmovups xmmword ptr [rsp+0x20], xmm0 — a compiler-vectorized stack copy of TWO 64-bit out-pointers (Hash* materialHash @ +0x20 and Entity* entityHit @ +0x28), refuting vi-natives's bogus by-value Entity p4.\" Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:172 (commit 1aba18c). Upstream note: \"vise::game::AlignedVec3: alignas(16) 4-float buffer for native out-pointers that emit aligned vmovaps stores (GET_GROUND_Z_AND_NORMAL_FOR_3D_COORD, GET_SHAPE_TEST_RESULT).\" Source: VISE/docs/modding-guide.md:270 (commit 1aba18c). Upstream note: \"Aligned SIMD Out-Pointers: Natives like GET_GROUND_Z_AND_NORMAL_FOR_3D_COORD and GET_SHAPE_TEST_RESULT emit aligned vmovaps stores to out-pointers — always back them with alignas(16) (vise::game::AlignedVec3).\" Source: VISE/docs/modding-guide.md:476 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "shapetest",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x5CE1AA79C886F927",
@@ -103,9 +107,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `v3,v3,i32,h,i32->i32`; evidence: Embedded hash 0x5CE1AA79C886F927 at 0x144462E77 (cmp [rcx+10h],0 + js); unpacks +0x0 v3(16B), +0x10 v3(16B), +0x20 i32(d32), +0x28 h(16B), +0x38 i32(d32) -> calls 0x14447E110, returns cdqe i32 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:575 (commit 1aba18c). Call site: \"The pair weapons.cpp's gun modes use (tested in game): everything (-1), the ignored entity, options 7.\" Source: Kerosene/src/engine_vicehook.cpp:215-216 (commit 3b33474). Call site: \"(START_EXPENSIVE_SYNCHRONOUS_SHAPE_TEST_LOS_PROBE + GET_SHAPE_TEST_RESULT, checked in game: status 2,\" Source: Kerosene/src/weapons.cpp:31 (commit 3b33474).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "shapetest",
+        "upstream-evidence",
+        "vise-disassembly",
+        "tested-in-game"
+      ]
     },
     {
       "hash": "0x3BBFE2E701B99E9D",
@@ -162,9 +171,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `v3,v3,v3,i32,i32,h,i32->i32`; evidence: Embedded hash 0x3BBFE2E701B99E9D at 0x14446313E (cmp [rcx+10h],0 + js); unpacks +0x0 v3(16B), +0x10 v3(16B), +0x20 v3(16B), +0x30 i32(d32), +0x38 i32(d32), +0x40 h(16B), +0x50 i32(d32) -> calls 0x14447D920, returns cdqe i32 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:570 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "shapetest",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x7075537FD7A862E4",
@@ -216,9 +229,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `v3,v3,f32,i32,h,i32->i32`; evidence: Embedded hash 0x7075537FD7A862E4 at 0x1444631D0 (cmp [rcx+10h],0 + js); unpacks +0x0 v3(16B), +0x10 v3(16B), +0x20 f32(vmovss), +0x28 i32(d32), +0x30 h(16B), +0x40 i32(d32) -> calls 0x14447D600, returns cdqe i32 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:574 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "shapetest",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xC22B06F181160A27",
@@ -265,9 +282,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `v3,v3,i32,h,i32->i32`; evidence: Embedded hash 0xC22B06F181160A27 at 0x144463257 (cmp [rcx+10h],0 + js); unpacks +0x0 v3(16B), +0x10 v3(16B), +0x20 i32(d32), +0x28 h(16B), +0x38 i32(d32) -> calls 0x1456C3330, returns cdqe i32 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:572 (commit 1aba18c). Upstream note: \"PC 准星探测 hash 0xC22B06F181160A27 也出现在 Scarlett TSV，但登记为 unnamed/Any 且无参数签名。PC 地图揭示使用的另一 hash 0xA99134918CCB7BFD 也在目标表中以同样未命名状态出现，与准星传送无关。hash 存在只能证明映像中有对应 Native handler slot，不能证明其返回结果、输出结构或 PC 用法在 Scarlett 中等价。Scarlett 的目标任务标记 registry、当前 objective/mission-start 选择，以及 shape-probe/ground-hit 的异步结果链尚未确认。\" Source: gta6master/analysis/pc-modifier-review.md:312 (commit c003f0b).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "shapetest",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0xF608CDCF55A4837C",
@@ -319,9 +340,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `v3,v3,f32,i32,h,i32->i32`; evidence: Embedded hash 0xF608CDCF55A4837C at 0x1444632F0 (cmp [rcx+10h],0 + js); unpacks +0x0 v3(16B), +0x10 v3(16B), +0x20 f32(vmovss), +0x28 i32(d32), +0x30 h(16B), +0x40 i32(d32) -> calls 0x14447D2D0, returns cdqe i32 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:571 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "shapetest",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x0D8AD85198086247",
@@ -348,9 +373,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u64->`; evidence: Embedded hash 0x0D8AD85198086247 at 0x144462F1A; unpacks [rax+0x0]:u64 -> impl 0x14447E010, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:337 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "shapetest",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x418326E5C44A0CB2",
@@ -377,9 +406,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u64->`; evidence: Embedded hash 0x418326E5C44A0CB2 at 0x144462ECA; unpacks [rax+0x0]:u64 -> impl 0x14447E070 (CPed* resolve (0x14526E340)), void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:336 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "shapetest",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x4FE0642E29F94E2F",
@@ -406,9 +439,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "x64 ABI `u64->`; evidence: Embedded hash 0x4FE0642E29F94E2F at 0x144462F6A; unpacks [rax+0x0]:u64 -> impl 0x14447DFA0, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:338 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "shapetest",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x50842C300C43409C",
@@ -465,9 +502,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "VISE signature `v3,v3,v3,u64,i32,i32,i32->i32 (10->1)`; evidence: Exclusive shared callee 0x002A9B90 (fan-in=2, sz=186B) shared with SHAPETEST::START_SHAPE_TEST_BOX Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.md:258 (commit 1aba18c). x64 ABI `v3,v3,v3,u64,i32,i32,i32->i32`; evidence: Exclusive shared callee 0x002A9B90 (fan-in=2, sz=186B) shared with SHAPETEST::START_SHAPE_TEST_BOX Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:716 (commit 1aba18c).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "shapetest",
+        "upstream-evidence",
+        "vise-disassembly"
+      ]
     },
     {
       "hash": "0x805795B80008F164",
