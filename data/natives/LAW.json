@@ -1,0 +1,592 @@
+{
+  "namespace": "LAW",
+  "build": "xboxsx-1.0.2.1",
+  "source": "scripthook-vi-nativedb-cc-by-4.0",
+  "license": "CC-BY-4.0",
+  "natives": [
+    {
+      "hash": "0xD7790B74961E7E88",
+      "name": "ARE_WITNESSES_ACTIVE",
+      "namespace": "LAW",
+      "confidence": "corroborated",
+      "verified_in_game": false,
+      "return_type": "bool",
+      "args_cells": 2,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x3E82BD0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0xB7E09B7422A029FE",
+      "name": "GET_WANTED_SCORE",
+      "namespace": "LAW",
+      "confidence": "corroborated",
+      "verified_in_game": false,
+      "return_type": "int",
+      "args_cells": 2,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x3E88620",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0xEA75345552BFE39C",
+      "name": "IS_LAW_INCIDENT_ACTIVE",
+      "namespace": "LAW",
+      "confidence": "guide-order-conflict",
+      "verified_in_game": false,
+      "return_type": "bool",
+      "args_cells": 4,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "int",
+          "description": ""
+        },
+        {
+          "name": "p2",
+          "type": "bool",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x3E8BD00",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "Upstream flag: third-party name contradicts binary layout ordering.",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x6E0B837F3F717FB3",
+      "name": "NUM_CRIMES_SUPPRESSED",
+      "namespace": "LAW",
+      "confidence": "corroborated",
+      "verified_in_game": false,
+      "return_type": "int",
+      "args_cells": 3,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "uint",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x3E8E710",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0xD8FBD72A131C3CB4",
+      "name": "_ARE_ANY_LAW_PEDS_INVESTIGATING",
+      "namespace": "LAW",
+      "confidence": "guide",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 3,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "bool",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x3E92770",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x9CA6B8E35DD3B90E",
+      "name": "_ARE_LAW_PEDS_ENABLED_FOR_TRAIN",
+      "namespace": "LAW",
+      "confidence": "guide",
+      "verified_in_game": false,
+      "return_type": "bool",
+      "args_cells": 2,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x3E82C50",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x9DB8A12CF2B48817",
+      "name": "_CREATE_GUARD_ZONE_FOR_ENTITY",
+      "namespace": "LAW",
+      "confidence": "guide",
+      "verified_in_game": false,
+      "return_type": "bool",
+      "args_cells": 3,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "int",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "Vector3",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4BDC6F0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x5B81B0768A340DF4",
+      "name": "_CREATE_LAW_DISPATCH_RESPONSE_FOR_COORDS",
+      "namespace": "LAW",
+      "confidence": "guide",
+      "verified_in_game": false,
+      "return_type": "int",
+      "args_cells": 9,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "Vector3",
+          "description": ""
+        },
+        {
+          "name": "p2",
+          "type": "int",
+          "description": ""
+        },
+        {
+          "name": "p3",
+          "type": "int",
+          "description": ""
+        },
+        {
+          "name": "p4",
+          "type": "uint",
+          "description": ""
+        },
+        {
+          "name": "p5",
+          "type": "int",
+          "description": ""
+        },
+        {
+          "name": "p6",
+          "type": "bool",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x3E83980",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0xB59B3DEC8EFBB72B",
+      "name": "_ENABLE_DISPATCH_LAW_2",
+      "namespace": "LAW",
+      "confidence": "guide",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 3,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "bool",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x3E92890",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x3C94A39B6A9AEF07",
+      "name": "_FORCE_LAW_ON_LOCAL_PLAYER_IMMEDIATELY",
+      "namespace": "LAW",
+      "confidence": "guide",
+      "verified_in_game": false,
+      "return_type": "int",
+      "args_cells": 4,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "int",
+          "description": ""
+        },
+        {
+          "name": "p2",
+          "type": "uint",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x3E83770",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0xEBE3619BEB718537",
+      "name": "_GET_CRIME_DISPATCH_TYPE_FOR_PLAYER",
+      "namespace": "LAW",
+      "confidence": "guide",
+      "verified_in_game": false,
+      "return_type": "uint",
+      "args_cells": 4,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "int",
+          "description": ""
+        },
+        {
+          "name": "p2",
+          "type": "bool",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x3E84FA0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0xE206F7AA8E825DD7",
+      "name": "_GET_TIME_SINCE_LAST_SEEN_BY_LAW",
+      "namespace": "LAW",
+      "confidence": "guide",
+      "verified_in_game": false,
+      "return_type": "float",
+      "args_cells": 4,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "int",
+          "description": ""
+        },
+        {
+          "name": "p2",
+          "type": "bool",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x3E87F20",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0xAD75FD1766BA5C1D",
+      "name": "_HAS_PLAYER_BEEN_FOUND_BY_LAW_ACTIVE_SEARCH",
+      "namespace": "LAW",
+      "confidence": "guide",
+      "verified_in_game": false,
+      "return_type": "bool",
+      "args_cells": 4,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "int",
+          "description": ""
+        },
+        {
+          "name": "p2",
+          "type": "bool",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x3E88D40",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0xC0B8505228BC3BD6",
+      "name": "_IS_GUARD_PED_INVESTIGATING",
+      "namespace": "LAW",
+      "confidence": "guide",
+      "verified_in_game": false,
+      "return_type": "bool",
+      "args_cells": 3,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "bool",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4BD2150",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x668D3D67FF63065D",
+      "name": "_SET_CUSTOM_LAW_DISPATCH_RESPONSE",
+      "namespace": "LAW",
+      "confidence": "guide",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 4,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "uint",
+          "description": ""
+        },
+        {
+          "name": "p2",
+          "type": "int",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x3E91B50",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x0E8BD0B87E6522A1",
+      "name": "_SET_PED_LAW_BEHAVIOUR",
+      "namespace": "LAW",
+      "confidence": "guide",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 3,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "int",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x3E90CC0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    }
+  ]
+}

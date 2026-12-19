@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Snooozs/gta6-nativedb/schema/native.schema.json",
+  "title": "GTA VI NativeDB Namespace File",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["namespace", "build", "source", "license", "natives"],
+  "properties": {
+    "namespace": {
+      "type": "string",
+      "pattern": "^[A-Z0-9_]+$"
+    },
+    "build": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "license": {
+      "type": "string",
+      "const": "CC-BY-4.0"
+    },
+    "natives": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "hash",
+          "name",
+          "namespace",
+          "confidence",
+          "verified_in_game",
+          "return_type",
+          "args_cells",
+          "ret_cells",
+          "params",
+          "builds",
+          "source",
+          "description",
+          "return_description",
+          "notes",
+          "examples",
+          "tags"
+        ],
+        "properties": {
+          "hash": { "type": "string", "pattern": "^0x[0-9A-F]{16}$" },
+          "name": { "type": "string", "minLength": 1 },
+          "namespace": { "type": "string", "pattern": "^[A-Z0-9_]+$" },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "verified-descriptive",
+              "verified-high",
+              "verified-medium",
+              "verified-deny",
+              "corroborated",
+              "inferred-high",
+              "inferred-medium",
+              "guide",
+              "guide-order-conflict",
+              "unnamed"
+            ]
+          },
+          "verified_in_game": { "type": "boolean" },
+          "return_type": { "type": "string", "minLength": 1 },
+          "args_cells": { "type": ["integer", "null"], "minimum": 0 },
+          "ret_cells": { "type": ["integer", "null"], "minimum": 0 },
+          "params": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["name", "type", "description"],
+              "properties": {
+                "name": { "type": "string", "minLength": 1 },
+                "type": { "type": "string", "minLength": 1 },
+                "description": { "type": "string" }
+              }
+            }
+          },
+          "builds": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["rva", "pe_timestamp"],
+              "properties": {
+                "rva": { "type": "string", "pattern": "^0x[0-9A-F]+$" },
+                "pe_timestamp": { "type": "integer", "minimum": 0 }
+              }
+            }
+          },
+          "source": { "type": "string", "minLength": 1 },
+          "description": { "type": "string" },
+          "return_description": { "type": "string" },
+          "notes": { "type": "string" },
+          "examples": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["lang", "code"],
+              "properties": {
+                "lang": { "type": "string", "enum": ["cpp", "lua", "text"] },
+                "code": { "type": "string", "minLength": 1 }
+              }
+            }
+          },
+          "tags": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    }
+  }
+}

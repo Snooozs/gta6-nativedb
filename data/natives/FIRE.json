@@ -1,0 +1,686 @@
+{
+  "namespace": "FIRE",
+  "build": "xboxsx-1.0.2.1",
+  "source": "scripthook-vi-nativedb-cc-by-4.0",
+  "license": "CC-BY-4.0",
+  "natives": [
+    {
+      "hash": "0x6256DACF8290A709",
+      "name": "ADD_EXPLOSION",
+      "namespace": "FIRE",
+      "confidence": "corroborated",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 7,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Vector3",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "int",
+          "description": ""
+        },
+        {
+          "name": "p2",
+          "type": "float",
+          "description": ""
+        },
+        {
+          "name": "p3",
+          "type": "bool",
+          "description": ""
+        },
+        {
+          "name": "p4",
+          "type": "bool",
+          "description": ""
+        },
+        {
+          "name": "p5",
+          "type": "float",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x3C04930",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0xC5985661AC45DA60",
+      "name": "ADD_EXPLOSION_WITH_USER_VFX",
+      "namespace": "FIRE",
+      "confidence": "corroborated",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 8,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Vector3",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "int",
+          "description": ""
+        },
+        {
+          "name": "p2",
+          "type": "uint",
+          "description": ""
+        },
+        {
+          "name": "p3",
+          "type": "float",
+          "description": ""
+        },
+        {
+          "name": "p4",
+          "type": "bool",
+          "description": ""
+        },
+        {
+          "name": "p5",
+          "type": "bool",
+          "description": ""
+        },
+        {
+          "name": "p6",
+          "type": "float",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x3C048A0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x9B2B2FE927B56E85",
+      "name": "ADD_OWNED_EXPLOSION",
+      "namespace": "FIRE",
+      "confidence": "guide-order-conflict",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 9,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "Vector3",
+          "description": ""
+        },
+        {
+          "name": "p2",
+          "type": "int",
+          "description": ""
+        },
+        {
+          "name": "p3",
+          "type": "float",
+          "description": ""
+        },
+        {
+          "name": "p4",
+          "type": "bool",
+          "description": ""
+        },
+        {
+          "name": "p5",
+          "type": "bool",
+          "description": ""
+        },
+        {
+          "name": "p6",
+          "type": "float",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x3C04BB0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "Upstream flag: third-party name contradicts binary layout ordering.",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x80BB7D9E49B9049A",
+      "name": "GET_CLOSEST_FIRE_POS",
+      "namespace": "FIRE",
+      "confidence": "corroborated",
+      "verified_in_game": false,
+      "return_type": "bool",
+      "args_cells": 3,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "Vector3",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x3C08F80",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x0519E1F7069E8439",
+      "name": "GET_NUMBER_OF_FIRES_IN_RANGE",
+      "namespace": "FIRE",
+      "confidence": "corroborated",
+      "verified_in_game": false,
+      "return_type": "int",
+      "args_cells": 3,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Vector3",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "float",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x3C0BC20",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x31DA83C1E4283C8E",
+      "name": "IS_ENTITY_ON_FIRE",
+      "namespace": "FIRE",
+      "confidence": "corroborated",
+      "verified_in_game": false,
+      "return_type": "bool",
+      "args_cells": 2,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x3C0E2C0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x4005500F26917D51",
+      "name": "IS_EXPLOSION_ACTIVE_IN_AREA",
+      "namespace": "FIRE",
+      "confidence": "corroborated",
+      "verified_in_game": false,
+      "return_type": "bool",
+      "args_cells": 5,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "int",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "Vector3",
+          "description": ""
+        },
+        {
+          "name": "p2",
+          "type": "Vector3",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x3C0E890",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0xEC5DA52C7C6E45BC",
+      "name": "IS_EXPLOSION_IN_AREA",
+      "namespace": "FIRE",
+      "confidence": "corroborated",
+      "verified_in_game": false,
+      "return_type": "bool",
+      "args_cells": 5,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "int",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "Vector3",
+          "description": ""
+        },
+        {
+          "name": "p2",
+          "type": "Vector3",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x3C0E900",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x27D3446F29D227B9",
+      "name": "IS_EXPLOSION_IN_SPHERE",
+      "namespace": "FIRE",
+      "confidence": "corroborated",
+      "verified_in_game": false,
+      "return_type": "bool",
+      "args_cells": 4,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "int",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "Vector3",
+          "description": ""
+        },
+        {
+          "name": "p2",
+          "type": "float",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x3C0E9D0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x5BB297DD3B238BE7",
+      "name": "START_ENTITY_FIRE",
+      "namespace": "FIRE",
+      "confidence": "corroborated",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 5,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "float",
+          "description": ""
+        },
+        {
+          "name": "p2",
+          "type": "int",
+          "description": ""
+        },
+        {
+          "name": "p3",
+          "type": "int",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x3C16D70",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0xFBAFC777947C9E81",
+      "name": "START_SCRIPT_FIRE",
+      "namespace": "FIRE",
+      "confidence": "corroborated",
+      "verified_in_game": false,
+      "return_type": "int",
+      "args_cells": 6,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Vector3",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "float",
+          "description": ""
+        },
+        {
+          "name": "p2",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "p3",
+          "type": "float",
+          "description": ""
+        },
+        {
+          "name": "p4",
+          "type": "int",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x3C170A0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x3BF3E1677C6F8AE2",
+      "name": "STOP_ENTITY_FIRE",
+      "namespace": "FIRE",
+      "confidence": "corroborated",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 4,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "bool",
+          "description": ""
+        },
+        {
+          "name": "p2",
+          "type": "bool",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x3C17470",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x42BDE8F724C70DB8",
+      "name": "STOP_FIRE_IN_RANGE",
+      "namespace": "FIRE",
+      "confidence": "corroborated",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 3,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Vector3",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "float",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x3C174E0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x49C2A82A199DB28E",
+      "name": "_0x49C2A82A199DB28E",
+      "namespace": "FIRE",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "bool",
+      "args_cells": 2,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "int",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "int",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x3C0E970",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x2308366D5BBABA6D",
+      "name": "_IS_ENTITY_BEING_DAMAGED_BY_FIRE",
+      "namespace": "FIRE",
+      "confidence": "guide",
+      "verified_in_game": false,
+      "return_type": "bool",
+      "args_cells": 2,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x3C0DCF0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x3F29A69C323DACAA",
+      "name": "_IS_ENTITY_CONSUMED_BY_FIRE",
+      "namespace": "FIRE",
+      "confidence": "guide",
+      "verified_in_game": false,
+      "return_type": "bool",
+      "args_cells": 2,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x3C0DD50",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x3036EF851DB7DD5B",
+      "name": "_IS_EXPLOSION_IN_VOLUME",
+      "namespace": "FIRE",
+      "confidence": "guide",
+      "verified_in_game": false,
+      "return_type": "bool",
+      "args_cells": 2,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "int",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "int",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x3C0EA40",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    }
+  ]
+}

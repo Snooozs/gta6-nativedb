@@ -1,0 +1,129 @@
+{
+  "namespace": "TXD",
+  "build": "xboxsx-1.0.2.1",
+  "source": "scripthook-vi-nativedb-cc-by-4.0",
+  "license": "CC-BY-4.0",
+  "natives": [
+    {
+      "hash": "0x883D2D2F45FE9C4D",
+      "name": "DOES_STREAMED_TXD_EXIST",
+      "namespace": "TXD",
+      "confidence": "corroborated",
+      "verified_in_game": false,
+      "return_type": "bool",
+      "args_cells": 1,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "uint",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x44BDB80",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0xEAF6001B418DA6E2",
+      "name": "HAS_STREAMED_TXD_LOADED",
+      "namespace": "TXD",
+      "confidence": "corroborated",
+      "verified_in_game": false,
+      "return_type": "bool",
+      "args_cells": 1,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "uint",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x44BFB00",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x4B9BA7B224E42F80",
+      "name": "REQUEST_STREAMED_TXD",
+      "namespace": "TXD",
+      "confidence": "corroborated",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 2,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "uint",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "bool",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x44C2420",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x089D534D7DCD0C82",
+      "name": "SET_STREAMED_TXD_AS_NO_LONGER_NEEDED",
+      "namespace": "TXD",
+      "confidence": "guide-order-conflict",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 1,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "uint",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x44C1220",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "Upstream flag: third-party name contradicts binary layout ordering.",
+      "examples": [],
+      "tags": []
+    }
+  ]
+}

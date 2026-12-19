@@ -1,0 +1,3576 @@
+{
+  "namespace": "OBJECT",
+  "build": "xboxsx-1.0.2.1",
+  "source": "scripthook-vi-nativedb-cc-by-4.0",
+  "license": "CC-BY-4.0",
+  "natives": [
+    {
+      "hash": "0x8F449242470AF9DF",
+      "name": "BLOCK_PICKUP_FROM_PLAYER_COLLECTION",
+      "namespace": "OBJECT",
+      "confidence": "guide-order-conflict",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 3,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "bool",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C17810",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "Upstream flag: third-party name contradicts binary layout ordering.",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0xC22A05A7045F73AF",
+      "name": "CREATE_PICKUP",
+      "namespace": "OBJECT",
+      "confidence": "corroborated",
+      "verified_in_game": false,
+      "return_type": "Entity",
+      "args_cells": 12,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "uint",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "Vector3",
+          "description": ""
+        },
+        {
+          "name": "p2",
+          "type": "uint",
+          "description": ""
+        },
+        {
+          "name": "p3",
+          "type": "int",
+          "description": ""
+        },
+        {
+          "name": "p4",
+          "type": "bool",
+          "description": ""
+        },
+        {
+          "name": "p5",
+          "type": "uint",
+          "description": ""
+        },
+        {
+          "name": "p6",
+          "type": "int",
+          "description": ""
+        },
+        {
+          "name": "p7",
+          "type": "float",
+          "description": ""
+        },
+        {
+          "name": "p8",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p9",
+          "type": "int",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C12CA0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x78DD3D9C6CE6EBD9",
+      "name": "DELETE_OBJECT",
+      "namespace": "OBJECT",
+      "confidence": "corroborated",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 1,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C12DE0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x0BE8DEC0405B71D0",
+      "name": "DOES_OBJECT_OF_TYPE_EXIST_AT_COORDS",
+      "namespace": "OBJECT",
+      "confidence": "corroborated",
+      "verified_in_game": false,
+      "return_type": "bool",
+      "args_cells": 5,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Vector3",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "float",
+          "description": ""
+        },
+        {
+          "name": "p2",
+          "type": "uint",
+          "description": ""
+        },
+        {
+          "name": "p3",
+          "type": "bool",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C12EB0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x52BF8B2E503E358A",
+      "name": "DOES_PICKUP_EXIST",
+      "namespace": "OBJECT",
+      "confidence": "corroborated",
+      "verified_in_game": false,
+      "return_type": "bool",
+      "args_cells": 2,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C12F20",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x0825515C26104924",
+      "name": "DOES_PICKUP_OBJECT_EXIST",
+      "namespace": "OBJECT",
+      "confidence": "corroborated",
+      "verified_in_game": false,
+      "return_type": "bool",
+      "args_cells": 2,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C12F80",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x03F702CB2068322B",
+      "name": "DOOR_SYSTEM_GET_IS_PHYSICS_LOADED",
+      "namespace": "OBJECT",
+      "confidence": "corroborated",
+      "verified_in_game": false,
+      "return_type": "bool",
+      "args_cells": 1,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x3CD02B0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0xB83742EA063E97EC",
+      "name": "FIX_OBJECT_FRAGMENT",
+      "namespace": "OBJECT",
+      "confidence": "corroborated",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 2,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C15F60",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0xB6C9BC961EBC05DD",
+      "name": "GET_CLOSEST_OBJECT_OF_TYPE",
+      "namespace": "OBJECT",
+      "confidence": "corroborated",
+      "verified_in_game": false,
+      "return_type": "Entity",
+      "args_cells": 7,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "float",
+          "description": ""
+        },
+        {
+          "name": "p2",
+          "type": "uint",
+          "description": ""
+        },
+        {
+          "name": "p3",
+          "type": "bool",
+          "description": ""
+        },
+        {
+          "name": "p4",
+          "type": "bool",
+          "description": ""
+        },
+        {
+          "name": "p5",
+          "type": "bool",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C132F0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x6472FA69490402F8",
+      "name": "GET_OBJECT_FRAGMENT_DAMAGE_HEALTH",
+      "namespace": "OBJECT",
+      "confidence": "corroborated",
+      "verified_in_game": false,
+      "return_type": "float",
+      "args_cells": 4,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "bool",
+          "description": ""
+        },
+        {
+          "name": "p2",
+          "type": "bool",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C13860",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x04745BDC452B1AF1",
+      "name": "GET_OBJECT_TINT_INDEX",
+      "namespace": "OBJECT",
+      "confidence": "inferred-medium",
+      "verified_in_game": false,
+      "return_type": "int",
+      "args_cells": 2,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C13950",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x1FCA5ECCE9C1DAD2",
+      "name": "GET_OFFSET_FROM_COORD_AND_HEADING_IN_WORLD_COORDS",
+      "namespace": "OBJECT",
+      "confidence": "corroborated",
+      "verified_in_game": false,
+      "return_type": "Vector3",
+      "args_cells": 5,
+      "ret_cells": 3,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Vector3",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "float",
+          "description": ""
+        },
+        {
+          "name": "p2",
+          "type": "Vector3",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C139B0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x9CF4DA51AF6643AA",
+      "name": "GET_PICKUP_OBJECT",
+      "namespace": "OBJECT",
+      "confidence": "corroborated",
+      "verified_in_game": false,
+      "return_type": "Entity",
+      "args_cells": 2,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C13B20",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0xB633BC1D754048F3",
+      "name": "HAS_OBJECT_BEEN_BROKEN",
+      "namespace": "OBJECT",
+      "confidence": "corroborated",
+      "verified_in_game": false,
+      "return_type": "bool",
+      "args_cells": 3,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "bool",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C13EE0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x832176EF02C98921",
+      "name": "HIDE_PORTABLE_PICKUP_WHEN_DETACHED",
+      "namespace": "OBJECT",
+      "confidence": "inferred-medium",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 3,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "bool",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C14070",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0xEEBA5EB63ACE1175",
+      "name": "IS_DOOR_CLOSED",
+      "namespace": "OBJECT",
+      "confidence": "corroborated",
+      "verified_in_game": false,
+      "return_type": "bool",
+      "args_cells": 1,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "uint",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x3CD3FE0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x77C1B37ED58F4517",
+      "name": "IS_POINT_IN_ANGLED_AREA",
+      "namespace": "OBJECT",
+      "confidence": "corroborated",
+      "verified_in_game": false,
+      "return_type": "bool",
+      "args_cells": 9,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "Vector3",
+          "description": ""
+        },
+        {
+          "name": "p2",
+          "type": "Vector3",
+          "description": ""
+        },
+        {
+          "name": "p3",
+          "type": "float",
+          "description": ""
+        },
+        {
+          "name": "p4",
+          "type": "bool",
+          "description": ""
+        },
+        {
+          "name": "p5",
+          "type": "bool",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C14290",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x0E606D855241B7F6",
+      "name": "ONLY_CLEAN_UP_OBJECT_WHEN_OUT_OF_RANGE",
+      "namespace": "OBJECT",
+      "confidence": "corroborated",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 2,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C16020",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x11DF055CA757AF15",
+      "name": "PLACE_OBJECT_ON_GROUND_PROPERLY",
+      "namespace": "OBJECT",
+      "confidence": "corroborated",
+      "verified_in_game": false,
+      "return_type": "bool",
+      "args_cells": 4,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "bool",
+          "description": ""
+        },
+        {
+          "name": "p2",
+          "type": "bool",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C16080",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x91D6BFDC6D5104A0",
+      "name": "PREVENT_COLLECTION_OF_PORTABLE_PICKUP",
+      "namespace": "OBJECT",
+      "confidence": "corroborated",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 4,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "bool",
+          "description": ""
+        },
+        {
+          "name": "p2",
+          "type": "bool",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C160F0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x9C50EA5369F459D8",
+      "name": "REMOVE_OBJECT_HIGH_DETAIL_MODEL",
+      "namespace": "OBJECT",
+      "confidence": "inferred-medium",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 1,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C162D0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x5132D54DCD772753",
+      "name": "REMOVE_PICKUP",
+      "namespace": "OBJECT",
+      "confidence": "corroborated",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 2,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C16310",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x106F150ABF9EC807",
+      "name": "SET_ACTIVATE_OBJECT_PHYSICS_AS_SOON_AS_IT_IS_UNFROZEN",
+      "namespace": "OBJECT",
+      "confidence": "corroborated",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 3,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "bool",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C16A20",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0xE5A04550431A6AC8",
+      "name": "SET_CUTSCENES_WEAPON_FLASHLIGHT_ON_THIS_FRAME",
+      "namespace": "OBJECT",
+      "confidence": "guide-order-conflict",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 3,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "bool",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C16DA0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "Upstream flag: third-party name contradicts binary layout ordering.",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x791B61620AC7F7E6",
+      "name": "SET_FORCE_OBJECT_THIS_FRAME",
+      "namespace": "OBJECT",
+      "confidence": "corroborated",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 3,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Vector3",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "float",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C16CC0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x34C22E2DB27629F8",
+      "name": "SET_OBJECT_ALLOW_LOW_LOD_BUOYANCY",
+      "namespace": "OBJECT",
+      "confidence": "corroborated",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 3,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "bool",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C16F40",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x309B4C55880CC0D3",
+      "name": "SET_OBJECT_FORCE_VEHICLES_TO_AVOID",
+      "namespace": "OBJECT",
+      "confidence": "corroborated",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 3,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "bool",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C17250",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x9CD391093154AB0B",
+      "name": "SET_OBJECT_GLOW_IN_SAME_TEAM",
+      "namespace": "OBJECT",
+      "confidence": "inferred-medium",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 3,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "float",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C17310",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x218206F00920916F",
+      "name": "SET_OBJECT_PHYSICS_PARAMS",
+      "namespace": "OBJECT",
+      "confidence": "corroborated",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 11,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "float",
+          "description": ""
+        },
+        {
+          "name": "p2",
+          "type": "float",
+          "description": ""
+        },
+        {
+          "name": "p3",
+          "type": "Vector3",
+          "description": ""
+        },
+        {
+          "name": "p4",
+          "type": "Vector3",
+          "description": ""
+        },
+        {
+          "name": "p5",
+          "type": "float",
+          "description": ""
+        },
+        {
+          "name": "p6",
+          "type": "float",
+          "description": ""
+        },
+        {
+          "name": "p7",
+          "type": "float",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C17450",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x59989637210610E8",
+      "name": "SET_OBJECT_SPEED_BOOST_AMOUNT",
+      "namespace": "OBJECT",
+      "confidence": "inferred-medium",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 3,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "bool",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C175D0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0xAAEF5A2D1490E564",
+      "name": "SET_OBJECT_TAKES_DAMAGE_FROM_COLLIDING_WITH_BUILDINGS",
+      "namespace": "OBJECT",
+      "confidence": "corroborated",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 3,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "bool",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C17A70",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0xF0A5027E758C6E96",
+      "name": "SET_OBJECT_TARGETTABLE",
+      "namespace": "OBJECT",
+      "confidence": "corroborated",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 3,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "bool",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C17690",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0xACDB2FCC68E25FFA",
+      "name": "SET_OBJECT_TINT_INDEX",
+      "namespace": "OBJECT",
+      "confidence": "corroborated",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 3,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "int",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C176F0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x0DE5F3C56D17809F",
+      "name": "SET_PICKUP_NOT_LOOTABLE",
+      "namespace": "OBJECT",
+      "confidence": "corroborated",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 3,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "bool",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C17930",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0xB5D931480F975EE7",
+      "name": "VI_CREATE_OBJECT_ASYNC",
+      "namespace": "OBJECT",
+      "confidence": "inferred-medium",
+      "verified_in_game": false,
+      "return_type": "Any",
+      "args_cells": 11,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "Vector3",
+          "description": ""
+        },
+        {
+          "name": "p2",
+          "type": "bool",
+          "description": ""
+        },
+        {
+          "name": "p3",
+          "type": "bool",
+          "description": ""
+        },
+        {
+          "name": "p4",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "p5",
+          "type": "bool",
+          "description": ""
+        },
+        {
+          "name": "p6",
+          "type": "bool",
+          "description": ""
+        },
+        {
+          "name": "p7",
+          "type": "int",
+          "description": ""
+        },
+        {
+          "name": "p8",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "p9",
+          "type": "int",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C129C0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x022B466821EE9130",
+      "name": "_0x022B466821EE9130",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 3,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "bool",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C16BA0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x025CAFF2ACF09065",
+      "name": "_0x025CAFF2ACF09065",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "bool",
+      "args_cells": 2,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C13F50",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x0BEF5D03B6EBC651",
+      "name": "_0x0BEF5D03B6EBC651",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "bool",
+      "args_cells": 2,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C15FC0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x0C0E746EFC703F7D",
+      "name": "_0x0C0E746EFC703F7D",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "uint",
+      "args_cells": 1,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "int",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C16610",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x0FF370C83441E757",
+      "name": "_0x0FF370C83441E757",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 3,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "bool",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C17190",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x19A0C5033BDC7EBE",
+      "name": "_0x19A0C5033BDC7EBE",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "int",
+      "args_cells": 2,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C13170",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x1CA2A6463CAA602A",
+      "name": "_0x1CA2A6463CAA602A",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 3,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "bool",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C16B40",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x214E627E7B9B21F8",
+      "name": "_0x214E627E7B9B21F8",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 1,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "bool",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C16370",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x24F3F576C9731D15",
+      "name": "_0x24F3F576C9731D15",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "int",
+      "args_cells": 1,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C138E0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x263424AFBCBFBE12",
+      "name": "_0x263424AFBCBFBE12",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 3,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "bool",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C17130",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x26EA3D1B72750F90",
+      "name": "_0x26EA3D1B72750F90",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 5,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "p2",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "p3",
+          "type": "bool",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C16C20",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x296D6A052E6AD739",
+      "name": "_0x296D6A052E6AD739",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "bool",
+      "args_cells": 2,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C168F0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x2B4E089BA69A7F64",
+      "name": "_0x2B4E089BA69A7F64",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 3,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "bool",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C17630",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x2C0B666F97C78603",
+      "name": "_0x2C0B666F97C78603",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 1,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "uint",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C16780",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x2C5AF4C43264E58B",
+      "name": "_0x2C5AF4C43264E58B",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 3,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "bool",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C16C60",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x30B517F0D9A361B2",
+      "name": "_0x30B517F0D9A361B2",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "bool",
+      "args_cells": 3,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "bool",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C16550",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x37FAB8C8CE7F39E4",
+      "name": "_0x37FAB8C8CE7F39E4",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 2,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C16430",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x3A5FF20611E0852E",
+      "name": "_0x3A5FF20611E0852E",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 3,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "int",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C17750",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x3A790A69AA5B1055",
+      "name": "_0x3A790A69AA5B1055",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 2,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "uint",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C16500",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x3C83482294263CEA",
+      "name": "_0x3C83482294263CEA",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 3,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "int",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C13110",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x424FA48F4E6D5D82",
+      "name": "_0x424FA48F4E6D5D82",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 4,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "uint",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p2",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C169C0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x47A38E27535068A9",
+      "name": "_0x47A38E27535068A9",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "bool",
+      "args_cells": 2,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C140D0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x48F4E68CB83A49BF",
+      "name": "_0x48F4E68CB83A49BF",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 4,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "bool",
+          "description": ""
+        },
+        {
+          "name": "p2",
+          "type": "int",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C16890",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x5A8349804CB73DEB",
+      "name": "_0x5A8349804CB73DEB",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "bool",
+      "args_cells": 4,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "int",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "int",
+          "description": ""
+        },
+        {
+          "name": "p2",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "p3",
+          "type": "bool",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C16950",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x5E4DAB1B523144E7",
+      "name": "_0x5E4DAB1B523144E7",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 3,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "float",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C17A10",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x62A9BE8131B3751D",
+      "name": "_0x62A9BE8131B3751D",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "bool",
+      "args_cells": 0,
+      "ret_cells": 1,
+      "params": [],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C141E0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x63F2CFDEDA1DC8D3",
+      "name": "_0x63F2CFDEDA1DC8D3",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 2,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C13070",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x6AA98A5ECE88B9C7",
+      "name": "_0x6AA98A5ECE88B9C7",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "bool",
+      "args_cells": 0,
+      "ret_cells": 1,
+      "params": [],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C14190",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x6CAF7C79B4758F44",
+      "name": "_0x6CAF7C79B4758F44",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 3,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "bool",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C16AE0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x6EDBDCC629CCFFFE",
+      "name": "_0x6EDBDCC629CCFFFE",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "uint",
+      "args_cells": 1,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "int",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C166D0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x72B6A7519D066200",
+      "name": "_0x72B6A7519D066200",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 3,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "bool",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C17870",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x73F81ED2B2C0D074",
+      "name": "_0x73F81ED2B2C0D074",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "bool",
+      "args_cells": 2,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C167D0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x76F4E17736ADDD93",
+      "name": "_0x76F4E17736ADDD93",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 5,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "int",
+          "description": ""
+        },
+        {
+          "name": "p2",
+          "type": "int",
+          "description": ""
+        },
+        {
+          "name": "p3",
+          "type": "int",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C170D0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x78CF3C612952D30F",
+      "name": "_0x78CF3C612952D30F",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 5,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "bool",
+          "description": ""
+        },
+        {
+          "name": "p2",
+          "type": "bool",
+          "description": ""
+        },
+        {
+          "name": "p3",
+          "type": "bool",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C163C0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x7ACB8F8EAA69A1D7",
+      "name": "_0x7ACB8F8EAA69A1D7",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 0,
+      "ret_cells": null,
+      "params": [],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C130D0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x82ED7FBC8826B3C3",
+      "name": "_0x82ED7FBC8826B3C3",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "int",
+      "args_cells": 2,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C13230",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x86136ED3E98E15B0",
+      "name": "_0x86136ED3E98E15B0",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 3,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "bool",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C16FA0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x8E1A2837A38068D9",
+      "name": "_0x8E1A2837A38068D9",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "bool",
+      "args_cells": 2,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "int",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "int",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C13AC0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x90BBF18029130F9D",
+      "name": "_0x90BBF18029130F9D",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 4,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "bool",
+          "description": ""
+        },
+        {
+          "name": "p2",
+          "type": "bool",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C12E30",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x942DD628601D9452",
+      "name": "_0x942DD628601D9452",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 0,
+      "ret_cells": null,
+      "params": [],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C12FE0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x94DEE5E8B9DAF941",
+      "name": "_0x94DEE5E8B9DAF941",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "int",
+      "args_cells": 2,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C131D0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x95B2FC8B4221753B",
+      "name": "_0x95B2FC8B4221753B",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 3,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "int",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C177B0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x95D8CC32BFAFCE0B",
+      "name": "_0x95D8CC32BFAFCE0B",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 5,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "int",
+          "description": ""
+        },
+        {
+          "name": "p2",
+          "type": "int",
+          "description": ""
+        },
+        {
+          "name": "p3",
+          "type": "float",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C17070",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x99AA091336E23A77",
+      "name": "_0x99AA091336E23A77",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "bool",
+      "args_cells": 2,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C13FB0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x9EA506425251CEF5",
+      "name": "_0x9EA506425251CEF5",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 3,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "bool",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C178D0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x9F27FDEB59666A81",
+      "name": "_0x9F27FDEB59666A81",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "bool",
+      "args_cells": 1,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "int",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C14010",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0xA1ECCE88F4CC110F",
+      "name": "_0xA1ECCE88F4CC110F",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "bool",
+      "args_cells": 2,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C16830",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0xA22ED4904073E43C",
+      "name": "_0xA22ED4904073E43C",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 2,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "uint",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "bool",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C165C0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0xADD7D9C0205EDC80",
+      "name": "_0xADD7D9C0205EDC80",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 4,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "Entity",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C173D0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0xC3144654613674A9",
+      "name": "_0xC3144654613674A9",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 1,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "bool",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C13020",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0xC324BB1B5ACEEFBB",
+      "name": "_0xC324BB1B5ACEEFBB",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 3,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "int",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "int",
+          "description": ""
+        },
+        {
+          "name": "p2",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C16730",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0xCC3E4B57B7CE42AB",
+      "name": "_0xCC3E4B57B7CE42AB",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 3,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "float",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C17500",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0xD6344483D0CD661B",
+      "name": "_0xD6344483D0CD661B",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "bool",
+      "args_cells": 5,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "float",
+          "description": ""
+        },
+        {
+          "name": "p2",
+          "type": "float",
+          "description": ""
+        },
+        {
+          "name": "p3",
+          "type": "bool",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C16490",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0xE2EB7E2EB1B8BA6C",
+      "name": "_0xE2EB7E2EB1B8BA6C",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "bool",
+      "args_cells": 2,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C14130",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0xED5232186B69FB6C",
+      "name": "_0xED5232186B69FB6C",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "int",
+      "args_cells": 2,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C13290",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0xF136C94E1547734E",
+      "name": "_0xF136C94E1547734E",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "uint",
+      "args_cells": 1,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "int",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C16670",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0xF96D5A8E41EFEA9D",
+      "name": "_0xF96D5A8E41EFEA9D",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 5,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "int",
+          "description": ""
+        },
+        {
+          "name": "p2",
+          "type": "int",
+          "description": ""
+        },
+        {
+          "name": "p3",
+          "type": "bool",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C17000",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0xFB2F78A04FC0C8EE",
+      "name": "_0xFB2F78A04FC0C8EE",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 3,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "int",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C17990",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0xFC9F28BE7220A67E",
+      "name": "_0xFC9F28BE7220A67E",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "bool",
+      "args_cells": 2,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C14230",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0xFD99EB6F2171EFEA",
+      "name": "_0xFD99EB6F2171EFEA",
+      "namespace": "OBJECT",
+      "confidence": "unnamed",
+      "verified_in_game": false,
+      "return_type": "Vector3",
+      "args_cells": 6,
+      "ret_cells": 3,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Vector3",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "Vector3",
+          "description": ""
+        },
+        {
+          "name": "p2",
+          "type": "Vector3",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C13A30",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x406466F555530CC3",
+      "name": "_DAMAGE_OBJECT_FRAGMENT_BY_INDEX",
+      "namespace": "OBJECT",
+      "confidence": "guide",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 3,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "int",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C12D80",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x4F3FC8D791D557F4",
+      "name": "_DOOR_SYSTEM_CHECK_ACTION_FLAG",
+      "namespace": "OBJECT",
+      "confidence": "guide",
+      "verified_in_game": false,
+      "return_type": "bool",
+      "args_cells": 2,
+      "ret_cells": 1,
+      "params": [
+        {
+          "name": "p0",
+          "type": "uint",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "int",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x3CD1970",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x14F139BAADCF40CB",
+      "name": "_DOOR_SYSTEM_CLEAR_FORCED_OPEN_PLAYER",
+      "namespace": "OBJECT",
+      "confidence": "guide",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 1,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x3CCE4E0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0xE809A77600466002",
+      "name": "_SET_OBJECT_BREAK_SCALE",
+      "namespace": "OBJECT",
+      "confidence": "guide",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 3,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "float",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C172B0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x2324453AD86839CC",
+      "name": "_SET_OBJECT_BURN_LEVEL",
+      "namespace": "OBJECT",
+      "confidence": "guide",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 4,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "float",
+          "description": ""
+        },
+        {
+          "name": "p2",
+          "type": "bool",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C16A80",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x010C80883550D433",
+      "name": "_SET_OBJECT_INTERACTION_PRESET",
+      "namespace": "OBJECT",
+      "confidence": "guide",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 3,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "int",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C171F0",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0x2B67D96048FE825B",
+      "name": "_SET_OBJECT_KICKABLE",
+      "namespace": "OBJECT",
+      "confidence": "guide",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 3,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "bool",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C17370",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    },
+    {
+      "hash": "0xB8E55F715DD8ED17",
+      "name": "_SET_OBJECT_TARGETTABLE_FOCUS",
+      "namespace": "OBJECT",
+      "confidence": "guide",
+      "verified_in_game": false,
+      "return_type": "void",
+      "args_cells": 4,
+      "ret_cells": null,
+      "params": [
+        {
+          "name": "p0",
+          "type": "Entity",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "type": "bool",
+          "description": ""
+        },
+        {
+          "name": "p2",
+          "type": "bool",
+          "description": ""
+        }
+      ],
+      "builds": {
+        "xboxsx-1.0.2.1": {
+          "rva": "0x4C17560",
+          "pe_timestamp": 1794606036
+        }
+      },
+      "source": "scripthook-vi-nativedb-cc-by-4.0",
+      "description": "",
+      "return_description": "",
+      "notes": "",
+      "examples": [],
+      "tags": []
+    }
+  ]
+}
