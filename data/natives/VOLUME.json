@@ -23,9 +23,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x04A802E0, 1 script call sites, 0 arg cells, 1 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0x59F6F5C1D129F106 (CREATE_VOLUME_AGGREGATE). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:192889-192905 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0xA3B9C5ACBC079810",
@@ -38,9 +40,9 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "volume",
           "type": "int",
-          "description": ""
+          "description": "Handle of the volume to delete."
         }
       ],
       "builds": {
@@ -50,11 +52,19 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Deletes the volume with the given handle.",
       "return_description": "",
-      "notes": "",
-      "examples": [],
-      "tags": []
+      "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:193396 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: corroborated. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime. ragetools code/scripts read: handler takes native lock and calls virtual method +0xA8 on managers with type 0x1A and the handle; scripts check DOES_VOLUME_EXIST before deleting and clear the handle afterward; not tested because volumes cannot be created from vi-scripting scripts. ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x04A80580, 318 script call sites, 1 arg cells, 0 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0x43F867EF5C463A53 (DELETE_VOLUME). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:193396-193418 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "if DoesVolumeExist(volume) then\n    DeleteVolume(volume)\nend\nvolume = 0"
+        }
+      ],
+      "tags": [
+        "ragetools-docs",
+        "documented"
+      ]
     },
     {
       "hash": "0x124CCD5C6D5872F4",
@@ -67,7 +77,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "volume",
           "type": "int",
           "description": ""
         }
@@ -81,9 +91,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x04A811A0, 963 script call sites, 1 arg cells, 1 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0x92A78D0BEDB332A3 (DOES_VOLUME_EXIST). sixexplorer signature metadata supplies parameter names: p0=volume. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:192801-192823 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x124CCD5C6D5872F4 (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0xC59D079908F0FFFE",
@@ -96,7 +108,7 @@
       "ret_cells": 3,
       "params": [
         {
-          "name": "p0",
+          "name": "volume",
           "type": "int",
           "description": ""
         }
@@ -110,9 +122,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x04A87610, 967 script call sites, 1 arg cells, 2 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0xF70F00013A62F866 (GET_VOLUME_COORDS). sixexplorer signature metadata supplies parameter names: p0=volume. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:193568-193590 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0xC59D079908F0FFFE (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0xBA0A7DFD4CC59FBC",
@@ -158,7 +172,7 @@
       "ret_cells": 3,
       "params": [
         {
-          "name": "p0",
+          "name": "volume",
           "type": "int",
           "description": ""
         }
@@ -172,9 +186,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x04A87810, 304 script call sites, 1 arg cells, 2 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0x18675BC914891122 (GET_VOLUME_ROTATION). sixexplorer signature metadata supplies parameter names: p0=volume. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:193879-193901 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0xEB76EEDDE798A436 (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0xBE922981C1D5DA4D",
@@ -187,7 +203,7 @@
       "ret_cells": 3,
       "params": [
         {
-          "name": "p0",
+          "name": "volume",
           "type": "int",
           "description": ""
         }
@@ -201,9 +217,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x04A87870, 550 script call sites, 1 arg cells, 2 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0x3E2A25B2416DD67E (GET_VOLUME_SCALE). sixexplorer signature metadata supplies parameter names: p0=volume. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:193545-193567 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0xBE922981C1D5DA4D (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0xEF3A3F140DA958AD",
@@ -216,14 +234,14 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "volume",
           "type": "int",
-          "description": ""
+          "description": "Handle of the volume to test against, as returned by a volume creation native or `_TAG_GET_VOLUME`."
         },
         {
-          "name": "p1",
+          "name": "point",
           "type": "Vector3",
-          "description": ""
+          "description": "World position to test."
         }
       ],
       "builds": {
@@ -233,11 +251,19 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "",
-      "examples": [],
-      "tags": []
+      "description": "Returns true when a world position lies inside the given volume; false for an invalid or unknown volume handle.",
+      "return_description": "True if the point is inside the volume, false if it is outside or the handle is -1 or unknown.",
+      "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:193902 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: corroborated. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime. ragetools code/notes: -1 gives null; other handles are class-checked against 0x2A72C62B; a live volume gets virtual call +0xB0 with the point; not tested in game; aggregate-volume forwarding is unknown. ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x04A89530, 7220 script call sites, 3 arg cells, 1 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0xF256A75210C5C0EB (IS_POINT_IN_VOLUME). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:193902-193929 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "local playerCoords = GetEntityCoords(PlayerPedId(), false)\nif IsPointInVolume(volume, playerCoords) then\n    print('The player is inside the volume')\nend"
+        }
+      ],
+      "tags": [
+        "ragetools-docs",
+        "documented"
+      ]
     },
     {
       "hash": "0x9EA3CC21ABE47A89",
@@ -250,12 +276,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "volume",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "pos",
           "type": "Vector3",
           "description": ""
         }
@@ -269,9 +295,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x04A950D0, 64 script call sites, 3 arg cells, 1 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0x541B8576615C33DE (SET_VOLUME_COORDS). sixexplorer signature metadata supplies parameter names: p0=volume, p1=pos. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:193368-193395 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x9EA3CC21ABE47A89 (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0xE4A90FBE5F830E4D",
@@ -284,12 +312,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "volume",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "rot",
           "type": "Vector3",
           "description": ""
         }
@@ -303,9 +331,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x04A95200, 19 script call sites, 3 arg cells, 1 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0xA07CF1B21B56F041 (SET_VOLUME_ROTATION). sixexplorer signature metadata supplies parameter names: p0=volume, p1=rot. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:193685-193712 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0xE4A90FBE5F830E4D (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0x3BF81DC25B916742",
@@ -318,12 +348,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "volume",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "scale",
           "type": "Vector3",
           "description": ""
         }
@@ -337,9 +367,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x04A95260, 18 script call sites, 3 arg cells, 1 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0xA46E98BDC407E23D (SET_VOLUME_SCALE). sixexplorer signature metadata supplies parameter names: p0=volume, p1=scale. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:192939-192966 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x3BF81DC25B916742 (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0x48D47A74CAE28E47",
@@ -366,9 +398,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `VOLUME::_GET_VOLUME_LOCK_FROM_REQUEST`; confidence `rage.tools r1-medium`; handler RVA `0x04A87670`. ragetools research: Returns byte +0x48 of the lock request record; read only when GET_VOLUME_LOCK_REQUEST_STATUS==3 and passed to _RELEASE_LOCK_VOLUME, so it is the granted lock id, not a failure reason. Fits GET_VOLUME_COORDS<x<_GET_VOLUME_LOCK_REQUEST_FOR_ENTITY. Source: VISE/profiles/natives.1.0.2.1.json:33156-33158 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:193020-193044 (commit 96ec79d). gta6master handler table lists image RVA `0x04A87670` (stub `81` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:4638 (commit c003f0b). openRAGE script scan at RVA `0x04a87670` records args 1, returns 1, calls 46 across 32 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04a87670.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "volume",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xAA1583712AD20CFC",
@@ -381,7 +418,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "volume",
           "type": "int",
           "description": ""
         },
@@ -391,7 +428,7 @@
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         }
@@ -405,9 +442,16 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:193419 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus. Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `VOLUME::_SET_VOLUME_OWNER_PED`; confidence `rage.tools exe-ghidra-consensus`; handler RVA `0x04A95180`. ragetools research: Resolves the volume (as GET_VOLUME_SCALE) and a ped, gets or adds an owner record for the volume and adds/removes the ped in its 8-slot list; coastguardstealhelis calls it after SET_PED_DEFENSIVE_AREA_VOLUME with that volume. | blind second reading: _SET_VOLUME_OWNER_PED Source: VISE/profiles/natives.1.0.2.1.json:33221-33223 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:193419-193451 (commit 96ec79d). gta6master handler table lists image RVA `0x04A95180` (stub `125` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:5208 (commit c003f0b). VISE ECS component analysis links this handler to ECS component(s) `CPedECS_C30` (handler RVA `0x04A95180`, impl RVA `0x04A9B4C0`, call_depth 0, source `catalog`). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:27825 (commit 1aba18c). openRAGE script scan at RVA `0x04a95180` records args 4, returns 0, calls 4 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04a95180.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ragetools-docs",
+        "volume",
+        "upstream-evidence",
+        "ragetools-research",
+        "vise-ecs",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xBE72557D090ABB82",
@@ -434,9 +478,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `VOLUME::_GET_VOLUME_LOCK_REQUEST_FOR_ENTITY`; confidence `rage.tools exe-behaviour-medium`; handler RVA `0x04A876D0`. ragetools research: (entity) -> int: CDynamicEntity (0xB1389614), 141a8e7f0 lookup; scripts pass the result to _RELEASE_LOCK_VOLUME and compare it with their stored lock id before 0x46D70CF796A253D2 (attach entity to lock); between _GET_VOLUME_LOCK_REQUEST_FAILURE_REASON and _STATUS Source: VISE/profiles/natives.1.0.2.1.json:33161-33163 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:193522-193544 (commit 96ec79d). gta6master handler table lists image RVA `0x04A876D0` (stub `117` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:4639 (commit c003f0b). openRAGE script scan at RVA `0x04a876d0` records args 2, returns 1, calls 3 across 2 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04a876d0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "volume",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xD9EA41BA8BC5573A",
@@ -468,9 +517,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `VOLUME::_SET_VOLUME_LOCK_RELEASE_DELAY`; confidence `rage.tools iter2-medium`; handler RVA `0x04A95130`. ragetools research: Writes +0xe4 of the lock request record (flag bit 0 set); _RELEASE_LOCK_VOLUME non-immediate sets expiry +0xf4 = +0xe4 + now. gamemodes passes 120000/240000 ms right after REQUEST_VOLUME_LOCK_WITH_ARGS. Window COORDS<x<OWNER_PED Source: VISE/profiles/natives.1.0.2.1.json:33216-33218 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:193614-193644 (commit 96ec79d). gta6master handler table lists image RVA `0x04A95130` (stub `75` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:5207 (commit c003f0b). openRAGE script scan at RVA `0x04a95130` records args 2, returns 0, calls 1 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04a95130.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "volume",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xF3A2846480287202",
@@ -483,7 +537,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "volume",
           "type": "int",
           "description": ""
         }
@@ -497,9 +551,15 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:193930 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus. Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `VOLUME::_GET_VOLUME_PARENT_ENTITY`; confidence `rage.tools exe-ghidra-consensus`; handler RVA `0x04A877B0`. ragetools research: Volume lookup shared with GET_VOLUME_COORDS/ROTATION/SCALE, then a component holding an entity reference converted to a script handle; script only uses volumes whose result is null. | blind second reading: _GET_VOLUME_PARENT_ENTITY Source: VISE/profiles/natives.1.0.2.1.json:33166-33168 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:193930-193952 (commit 96ec79d). gta6master handler table lists image RVA `0x04A877B0` (stub `94` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:4641 (commit c003f0b). openRAGE script scan at RVA `0x04a877b0` records args 1, returns 2, calls 1 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04a877b0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ragetools-docs",
+        "volume",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x7D72588C91F2C3C0",
@@ -512,12 +572,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "volume",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "aggregate",
           "type": "int",
           "description": ""
         }
@@ -531,9 +591,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence rage.tools listing-guess, handler RVA 0x04A7E500, 1 script call sites, 2 arg cells, 0 return cells. sixexplorer signature metadata supplies parameter names: p0=volume, p1=aggregate. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:193280-193306 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x7D72588C91F2C3C0 (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0xEA99CA4EF14873D4",
@@ -672,22 +734,22 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "volumeType",
           "type": "uint",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "pos",
           "type": "Vector3",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "rot",
           "type": "Vector3",
           "description": ""
         },
         {
-          "name": "p3",
+          "name": "scale",
           "type": "Vector3",
           "description": ""
         }
@@ -701,9 +763,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence rage.tools iter1-high, handler RVA 0x04A80330, 196 script call sites, 7 arg cells, 1 return cells. ragetools research evidence: 0x04A80330 (impl 0x041b9dbf0->SharedBy2_CreateVolumeByHash): exact RDR3 community match (Hash volumeType + 3x 2-cell Vector3 = 7/1 cells); 196 calls pass volbox (0x9FDE1AC6), coords, rot, scale, checked w/ DOES_VOLUME_EXIST; sorts CREATE_VOLUME_AGGREGATE..DELETE_ALL_TRAINS.. sixexplorer signature metadata supplies parameter names: p0=volumeType, p1=pos, p2=rot, p3=scale. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:193713-193750 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0xE5062379AFDFDD05 (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "disassembly-evidence"
+      ]
     },
     {
       "hash": "0x0D239F60A8C8E665",
@@ -716,17 +780,17 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "volume",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "min",
           "type": "Any",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "max",
           "type": "Any",
           "description": ""
         }
@@ -740,9 +804,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence rage.tools listing-guess, handler RVA 0x04A875C0, 4 script call sites, 3 arg cells, 0 return cells. sixexplorer signature metadata supplies parameter names: p0=volume, p1=min, p2=max. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:192769-192800 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x0D239F60A8C8E665 (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0x594E7932095759AD",
@@ -755,7 +821,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "request",
           "type": "int",
           "description": ""
         }
@@ -769,9 +835,12 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:193186 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3. ragetools ABI/catalog metadata: confidence rage.tools exe-ghidra-consensus-3, handler RVA 0x04A8AC30, 9 script call sites, 1 arg cells, 1 return cells. ragetools canonical name: _IS_VEHICLE_WORLD_LOCK_REQUEST_VALID. ragetools aliases: _IS_VOLUME_LOCK_REQUEST_VALID_2, IS_VOLUME_LOCK_REQUEST_VALID. ragetools research evidence: Byte index into lock-request array (SharedBy5 with volume natives, stride 0x100), returns +0xf8 bit 0; scripts call _RELEASE_LOCK_VOLUME when true. Window IS_VEHICLE_WINDOW_INTACT..IS_VEHICLE_WRECKED forbids the guide's VOLUME name. | third blind reading agrees: _IS_VEHICLE_WORLD_LOCK_REQUEST_VALID. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:193186-193211 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ragetools-docs",
+        "disassembly-evidence"
+      ]
     },
     {
       "hash": "0x48F1C0CF13BC3D00",
@@ -784,12 +853,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "volLock",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "pos",
           "type": "Vector3",
           "description": ""
         }
@@ -803,9 +872,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence rage.tools exe-behaviour-medium, handler RVA 0x04A8BEE0, 1 script call sites, 3 arg cells, 0 return cells. ragetools research evidence: (lock request id, vector) -> 14266c040(volume lock manager DAT_14a4bbff8, id, &vec, 0); fits the packet bracket MODIFY_VEHICLE_TOP_SPEED..SET_PED_DROPS_INVENTORY_WEAPON, but the handler before it, REMOVE_ALL_PED_WEAPONS (0xB6BD, model-verified-medium), then sorts out of place. sixexplorer signature metadata supplies parameter names: p0=volLock, p1=pos. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:193045-193072 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x48F1C0CF13BC3D00 (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "disassembly-evidence"
+      ]
     },
     {
       "hash": "0x1BB6E1EE02013391",
@@ -818,7 +889,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "volLockRequestId",
           "type": "int",
           "description": ""
         },
@@ -837,9 +908,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence rage.tools listing-guess, handler RVA 0x04A8CCB0, 82 script call sites, 2 arg cells, 0 return cells. sixexplorer signature metadata supplies parameter names: p0=volLockRequestId. sixexplorer signature notes: Names from RDR3; types from the game code, which differs from RDR3's signature: p1 is not in RDR3's signature; the game reads it as a 32-bit integer. This lines up with RDR3's signature in more than one way; it takes the one that keeps RDR3's arguments first and puts the new ones after them. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:192824-192850 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x1BB6E1EE02013391 (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     }
   ]
 }

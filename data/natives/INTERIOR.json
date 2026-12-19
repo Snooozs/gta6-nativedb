@@ -96,19 +96,19 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "interior",
           "type": "int",
-          "description": ""
+          "description": "Interior handle, as returned by GetInteriorAtCoords."
         },
         {
-          "name": "p1",
+          "name": "entitySetHash",
           "type": "int",
-          "description": ""
+          "description": "Hash of the entity set to deactivate."
         },
         {
-          "name": "p2",
+          "name": "remove",
           "type": "bool",
-          "description": ""
+          "description": "Scripts pass true almost always. In the code, true removes the set from the interior's list outright, false only flags it."
         }
       ],
       "builds": {
@@ -118,14 +118,20 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Deactivates an interior entity set; the entity-set hash is a 32-bit JOAAT32 value, not a string.",
       "return_description": "",
-      "notes": "VISE signature `(+0x00 i32 interiorId, +0x08 u32 entitySetHash, +0x10 BOOL p2) -> void`; evidence: INTERIOR::DEACTIVATE_INTERIOR_ENTITY_SET Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:204 (commit 1aba18c). x64 ABI `i32,i32,b->`; evidence: Embedded hash 0xF85AE000CC47E5D3 at 0x143E93184; unpacks [rax+0x0]:i32, [rax+0x8]:i32, [rax+0x10]:b -> impl 0x143E94020, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:436 (commit 1aba18c). Upstream note: \"INTERIOR::ACTIVATE_INTERIOR_ENTITY_SET (4 args) and DEACTIVATE_INTERIOR_ENTITY_SET (3 args) take 32-bit JOAAT32 entity-set hashes, NOT strings.\" Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:175 (commit 1aba18c).",
-      "examples": [],
+      "notes": "VISE signature `(+0x00 i32 interiorId, +0x08 u32 entitySetHash, +0x10 BOOL p2) -> void`; evidence: INTERIOR::DEACTIVATE_INTERIOR_ENTITY_SET Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:204 (commit 1aba18c). x64 ABI `i32,i32,b->`; evidence: Embedded hash 0xF85AE000CC47E5D3 at 0x143E93184; unpacks [rax+0x0]:i32, [rax+0x8]:i32, [rax+0x10]:b -> impl 0x143E94020, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:436 (commit 1aba18c). Upstream note: \"INTERIOR::ACTIVATE_INTERIOR_ENTITY_SET (4 args) and DEACTIVATE_INTERIOR_ENTITY_SET (3 args) take 32-bit JOAAT32 entity-set hashes, NOT strings.\" Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:175 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:43649 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: corroborated. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "local interior = GetInteriorAtCoords(GetEntityCoords(PlayerPedId(), false))\nlocal setHash = 0xB6942B0C\nif IsInteriorEntitySetActive(interior, setHash) then\n    DeactivateInteriorEntitySet(interior, setHash, true)\nend"
+        }
+      ],
       "tags": [
         "interior",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -232,7 +238,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the interior at a packed Vector3 position for an MLO/model hash; takes a packed Vector3 and a 64-bit hash.",
       "return_description": "",
       "notes": "VISE signature `(+0x00..+0x0F Vector3_packed_16B pos, +0x10 u64 mloNameHash64) -> i32`; evidence: INTERIOR::GET_INTERIOR_AT_COORDS_WITH_TYPE Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:195 (commit 1aba18c). x64 ABI `v3,u64->i32`; evidence: Embedded hash 0x5CC4EC3F5529E8F5 at 0x143E85D31; unpacks [rax+0x0]:16B(v3), [rax+0x10]:u64 -> impl 0x145DC3990, ret i32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:440 (commit 1aba18c). Upstream note: \"INTERIOR::GET_INTERIOR_AT_COORDS, GET_INTERIOR_AT_COORDS_WITH_TYPE, GET_INTERIOR_FROM_COLLISION, and IS_COLLISION_MARKED_OUTSIDE all take a packed 16-byte Vector3 (2 script cells), NOT 3 separate float cells.\" Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:173 (commit 1aba18c).",
       "examples": [],
@@ -265,7 +271,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the interior from collision at a packed Vector3 position.",
       "return_description": "",
       "notes": "VISE signature `(+0x00..+0x0F Vector3_packed_16B pos) -> i32`; evidence: INTERIOR::GET_INTERIOR_FROM_COLLISION Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:212 (commit 1aba18c). x64 ABI `v3->i32`; evidence: Embedded hash 0xDE705969AFAB2E5A at 0x143E932CD; unpacks [rax+0x0]:16B(v3) -> impl 0x14196E550, ret i32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:441 (commit 1aba18c). Upstream note: \"INTERIOR::GET_INTERIOR_AT_COORDS, GET_INTERIOR_AT_COORDS_WITH_TYPE, GET_INTERIOR_FROM_COLLISION, and IS_COLLISION_MARKED_OUTSIDE all take a packed 16-byte Vector3 (2 script cells), NOT 3 separate float cells.\" Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:173 (commit 1aba18c).",
       "examples": [],
@@ -288,7 +294,7 @@
         {
           "name": "p0",
           "type": "Entity",
-          "description": ""
+          "description": "The entity (ped, vehicle or object) to query."
         }
       ],
       "builds": {
@@ -298,14 +304,20 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "VISE signature `(+0x00..+0x0F Entity_16B entity) -> i32`; evidence: INTERIOR::GET_INTERIOR_FROM_ENTITY Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:210 (commit 1aba18c). x64 ABI `h->i32`; evidence: Embedded hash 0xA89B909E4BE89767 at 0x143E85E4D; unpacks [rax+0x0]:16B(h) -> impl 0x1407BA550 (CPhysical* resolve (0x1407BA630)), ret i32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:442 (commit 1aba18c). Code comment: \"The parts expect to start outdoors on open ground. larp's save starts in a high-rise interior (z 194), where the game sets no wanted level, a car has no room and a real armchair keeps a sit going (M29 larp runs, 2026-12-17), so the player starts from the beach where VIctory's save starts, whichever save is loaded.\" Source: vicehook/menu/menu.cpp:4791-4794 (commit 805f710).",
-      "examples": [],
+      "description": "Returns the handle of the interior the given entity is currently in, or 0 when the entity is not inside any interior.",
+      "return_description": "The interior handle the entity is in, or 0 if it is not in an interior or the entity is invalid.",
+      "notes": "VISE signature `(+0x00..+0x0F Entity_16B entity) -> i32`; evidence: INTERIOR::GET_INTERIOR_FROM_ENTITY Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:210 (commit 1aba18c). x64 ABI `h->i32`; evidence: Embedded hash 0xA89B909E4BE89767 at 0x143E85E4D; unpacks [rax+0x0]:16B(h) -> impl 0x1407BA550 (CPhysical* resolve (0x1407BA630)), ret i32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:442 (commit 1aba18c). Code comment: \"The parts expect to start outdoors on open ground. larp's save starts in a high-rise interior (z 194), where the game sets no wanted level, a car has no room and a real armchair keeps a sit going (M29 larp runs, 2026-12-17), so the player starts from the beach where VIctory's save starts, whichever save is loaded.\" Source: vicehook/menu/menu.cpp:4791-4794 (commit 805f710). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:43349 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-medium. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "local ped = PlayerPedId()\nlocal interior = GetInteriorFromEntity(ped)\nlocal inside = IsValidInterior(interior)\nprint(('Interior handle %s, inside: %s'):format(tostring(interior), tostring(inside)))"
+        }
+      ],
       "tags": [
         "interior",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -729,12 +741,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "inventoryId",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "itemGuid",
           "type": "Any",
           "description": ""
         }
@@ -748,12 +760,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `i32,u64->h`; evidence: _WEAPON_GET_OBJECT_FROM_INVENTORY_ITEM Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:874 (commit 1aba18c).",
+      "notes": "x64 ABI `i32,u64->h`; evidence: _WEAPON_GET_OBJECT_FROM_INVENTORY_ITEM Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:874 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:196269 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-adjudicated.",
       "examples": [],
       "tags": [
         "interior",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -833,14 +846,14 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "collection",
           "type": "int",
-          "description": ""
+          "description": "Handle of the outfit collection, from `_REQUEST_OUTFIT_COLLECTION` or `_GET_HANDLE_OF_PERSCHAR_OUTFIT`."
         },
         {
-          "name": "p1",
+          "name": "item",
           "type": "Any",
-          "description": ""
+          "description": "The kit to update and its new state, packed as `kit | (state << 32)`."
         }
       ],
       "builds": {
@@ -850,14 +863,20 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "Call site: \"| 0xE06C2F161AC98A65 | 0x03E93010 | MISC::_UPDATE_OUTFIT_COLLECTION_ITEM | (int collection, Any item) -> BOOL | i32,u64->b | 0x143E94260 |\" Source: VISE/docs/ragetools-prs/phase3-medium-cleanup.md:695 (commit 1aba18c).",
-      "examples": [],
+      "description": "Changes the state of a kit that is already in an outfit collection: the item that has the same kit is rewritten with the new state, and the native returns true when something changed.",
+      "return_description": "True if the state of the kit was replaced; false if the kit is not in the collection, the state is already the one given, or the state is 0.",
+      "notes": "Call site: \"| 0xE06C2F161AC98A65 | 0x03E93010 | MISC::_UPDATE_OUTFIT_COLLECTION_ITEM | (int collection, Any item) -> BOOL | i32,u64->b | 0x143E94260 |\" Source: VISE/docs/ragetools-prs/phase3-medium-cleanup.md:695 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:78622 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-high. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "local kit = 0xDC09F658\nlocal collection = RequestOutfitCollection()\nInsertOutfitCollectionItem(collection, kit | (joaat('base') << 32))\nlocal changed = UpdateOutfitCollectionItem(collection, kit | (0xC9DA2588 << 32))\nprint(changed)\nReleaseOutfitCollection(collection)"
+        }
+      ],
       "tags": [
         "interior",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {

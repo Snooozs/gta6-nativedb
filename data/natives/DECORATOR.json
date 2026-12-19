@@ -93,12 +93,12 @@
         {
           "name": "p0",
           "type": "Entity",
-          "description": ""
+          "description": "The entity to read the decorator from."
         },
         {
-          "name": "p1",
+          "name": "key",
           "type": "int",
-          "description": ""
+          "description": "Joaat hash of the decorator name, as passed to DECOR_SET_INT."
         }
       ],
       "builds": {
@@ -108,14 +108,20 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "x64 ABI `h,i32->i32`; evidence: Embedded hash 0x889D0264BB249D8D at 0x143CDA480 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B), +0x10 i32(d32) -> calls 0x143CDAAB0, returns cdqe i32 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:526 (commit 1aba18c).",
-      "examples": [],
+      "description": "Reads the integer stored under a decorator key on an entity, or 0 when there is none.",
+      "return_description": "The stored integer, or 0 if the entity has no value under this key.",
+      "notes": "x64 ABI `h,i32->i32`; evidence: Embedded hash 0x889D0264BB249D8D at 0x143CDA480 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B), +0x10 i32(d32) -> calls 0x143CDAAB0, returns cdqe i32 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:526 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:16971 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-high. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "local ped = PlayerPedId()\nlocal key = 0x45EEBD7D\nlocal before = DecorGetInt(ped, key)\nDecorSetInt(ped, key, -5)\nlocal value = DecorGetInt(ped, key)\nprint(before, value)"
+        }
+      ],
       "tags": [
         "decorator",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -234,12 +240,12 @@
         {
           "name": "p0",
           "type": "Entity",
-          "description": ""
+          "description": "The entity to remove the decorator from."
         },
         {
-          "name": "p1",
+          "name": "key",
           "type": "int",
-          "description": ""
+          "description": "Joaat hash of the decorator name to remove."
         }
       ],
       "builds": {
@@ -249,14 +255,20 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "x64 ABI `h,i32->b`; evidence: Embedded hash 0x85F775E2D4580A78 at 0x143CDA771 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B), +0x10 i32(d32) -> calls 0x143CDA8D0, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:533 (commit 1aba18c).",
-      "examples": [],
+      "description": "Removes a decorator value from an entity, so DECOR_EXIST_ON turns false and the getters read 0 again.",
+      "return_description": "True if the entity has a decorator list (the key need not be present), false if the entity handle is invalid or the entity has no decorators.",
+      "notes": "x64 ABI `h,i32->b`; evidence: Embedded hash 0x85F775E2D4580A78 at 0x143CDA771 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B), +0x10 i32(d32) -> calls 0x143CDA8D0, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:533 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:16943 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-medium. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "local ped = PlayerPedId()\nlocal key = 0x45EEBD7D\nDecorSetInt(ped, key, 7)\nlocal removed = DecorRemove(ped, key)\nprint(removed, DecorExistOn(ped, key), DecorGetInt(ped, key))"
+        }
+      ],
       "tags": [
         "decorator",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -315,17 +327,17 @@
         {
           "name": "p0",
           "type": "Entity",
-          "description": ""
+          "description": "The entity the value is attached to (tested with a ped and a vehicle)."
         },
         {
-          "name": "p1",
+          "name": "key",
           "type": "int",
-          "description": ""
+          "description": "Joaat hash of the registered decorator name. Scripts pass hashed constants such as 0x45EEBD7D."
         },
         {
-          "name": "p2",
+          "name": "value",
           "type": "int",
-          "description": ""
+          "description": "The integer to store under the key."
         }
       ],
       "builds": {
@@ -335,14 +347,20 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "Upstream flag: third-party name contradicts binary layout ordering. x64 ABI `h,i32,i32->b`; evidence: Embedded hash 0xAD59F6F01770B280 at 0x143CDA275 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B), +0x10 i32(d32), +0x18 i32(d32) -> calls 0x143CDAE20, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:525 (commit 1aba18c).",
-      "examples": [],
+      "description": "Stores an integer value under a decorator key on an entity, so it can be read back later with DECOR_GET_INT.",
+      "return_description": "True if the entity exists, false if the handle is invalid (for example entity 0). True does not prove the value was stored: unregistered keys return true but store nothing.",
+      "notes": "Upstream flag: third-party name contradicts binary layout ordering. x64 ABI `h,i32,i32->b`; evidence: Embedded hash 0xAD59F6F01770B280 at 0x143CDA275 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B), +0x10 i32(d32), +0x18 i32(d32) -> calls 0x143CDAE20, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:525 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:17043 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-high. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "local ped = PlayerPedId()\nlocal key = 0x45EEBD7D\nlocal stored = DecorSetInt(ped, key, 42)\nprint(stored, DecorGetInt(ped, key))"
+        }
+      ],
       "tags": [
         "decorator",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {

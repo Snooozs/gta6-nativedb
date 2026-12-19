@@ -23,25 +23,28 @@ Clean-room, validated, **single-source-of-truth** native database for **GTA VI**
 | Inferred (`inferred-high` / `inferred-medium`) | **223** |
 | Guide (`guide` / `guide-order-conflict`) | **603** |
 | Unnamed (`_0x<hash>`) | **4,776** |
-| Documented (behavioral description) | **162** |
-| With cited evidence notes (`Source: ...`) | **5,828** (85.3%, 51 namespaces) |
+| Documented (behavioral description) | **511** |
+| With cited evidence notes (`Source: ...`) | **6,829** (100%, 54 namespaces) |
 
 See [docs/NAMESPACES.md](docs/NAMESPACES.md) for the full per-namespace breakdown.
 
 ### Evidence-Backed Notes
 
-Behavioral descriptions, parameter names, examples, quirks, and ABI notes are only added when supported by hand-written upstream documentation, source comments, in-game test logs, or disassembly reports. Every enriched entry carries explicit `Source: <repo>/<path>:<line> (commit ...)` citations in `notes` and is merged via `scripts/apply_enrichment.py` without changing `confidence` or `verified_in_game`.
+Behavioral descriptions, parameter names, examples, quirks, and ABI notes are only added when supported by hand-written upstream documentation, source comments, in-game test logs, disassembly reports, or cited catalog metadata. Every entry carries explicit `Source: <repo>/<path>:<line> (commit ...)` or `Source: <url> (accessed ...)` citations in `notes` and is merged via `scripts/apply_enrichment.py` without changing `confidence` or `verified_in_game`.
 
-Current enrichment draws from six MIT-licensed repositories:
+Current enrichment draws from these public sources:
 
-- [0x000NULL/vicehook](https://github.com/0x000NULL/vicehook) — `805f710`
-- [ACDevkit/Kerosene](https://github.com/ACDevkit/Kerosene) — `3b33474`
-- [letilav0/VISE](https://github.com/letilav0/VISE) — `1aba18c`
-- [oakboat/gta6master](https://github.com/oakboat/gta6master) — `c003f0b`
-- [KillianG/gta6-mod-sdk](https://github.com/KillianG/gta6-mod-sdk) — `f2386b2`
-- [KillianG/gta6-cheat-menu](https://github.com/KillianG/gta6-cheat-menu) — `d2a3445`
+- [0x000NULL/vicehook](https://github.com/0x000NULL/vicehook) — MIT, `805f710`
+- [ACDevkit/Kerosene](https://github.com/ACDevkit/Kerosene) — MIT, `3b33474`
+- [letilav0/VISE](https://github.com/letilav0/VISE) — MIT, `1aba18c`
+- [oakboat/gta6master](https://github.com/oakboat/gta6master) — MIT, `c003f0b`
+- [KillianG/gta6-mod-sdk](https://github.com/KillianG/gta6-mod-sdk) — MIT, `f2386b2`
+- [KillianG/gta6-cheat-menu](https://github.com/KillianG/gta6-cheat-menu) — MIT, `d2a3445`
+- [VantaGTA6/natives](https://github.com/VantaGTA6/natives) — MIT, `96ec79d` (includes `ragetools/vi-natives` a8b3491 metadata; Vanta's NOTICE states permission was obtained from the ragetools authors)
+- [openRAGE-org/gta6-natives](https://github.com/openRAGE-org/gta6-natives) — script-scan data under CC0 1.0 per its README/LICENSE, `1dbb94f` (only short factual `args`/`returns`/`calls`/`scripts` counts used)
+- [SixExplorer per-native pages](https://sixexplorer.com/natives/) — accessed 2026-12-19 (only short factual signature/parameter metadata used; no code or prose copied)
 
-Of 6,829 natives, 5,828 have at least one cited upstream source (51 of 54 namespaces). The remaining 1,001 entries (831 unnamed plus 170 named/corroborated candidates) had no mention in those public repositories at the time of research and are intentionally left without invented descriptions or notes. In-game verification is still tracked separately by `verified_in_game`.
+All **6,829 natives across all 54 namespaces** now have at least one cited source. 511 entries have a full behavioral description; the remaining entries carry evidence-backed ABI/disassembly metadata, candidate identities, parameter information, or usage counts. For the 831 formerly unnamed `_0x...` entries, candidate catalog identities are documented in `notes` only — their database names were **not** renamed. In-game verification is still tracked separately by `verified_in_game` (62 entries); no behavior was invented from a native's name.
 
 ## Repository Layout
 

@@ -161,14 +161,20 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "x64 ABI `->i32`; evidence: 0 args; calls 0x143CE3130 (reads clock global 0x0AB5CDC0/0x0AB5CDD0), sign-extends via cdqe to [rsi+8]; embedded hash at 0x143CD0E4D (listed as WORLD::GET_CLOCK_HOURS in natives.1.0.2.1.json). Source: VISE/docs/natives-verified-1.0.2.1.md:335 (commit 1aba18c). VISE signature `(*(none)*) -> i32`; evidence: CLOCK::GET_CLOCK_HOURS Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:215 (commit 1aba18c). Upstream note: \"GET_SCREEN_COORD_FROM_WORLD_COORD (NPC marker), own projection fallback from GET_FINAL_RENDERED_CAM_COORD / ROT / FOV, GET_PED_NEARBY_PEDS / VEHICLES (+ GET_CLOSEST_* ring fallback), GET_ENTITY_HEALTH / MAX_HEALTH, IS_PED_IN_COMBAT, IS_WAYPOINT_ACTIVE + _GET_WAYPOINT_COORDS (Teleport to Waypoint), GET_CLOCK_HOURS / MINUTES (verified-high), IS_PLAYER_FREE_AIMING...\" Source: Kerosene/research/visuals/NOTES.md:25-30 (commit 3b33474). Upstream note: \"GET_CLOCK_HOURS, GET_CLOCK_MINUTES, and GET_CLOCK_SECONDS handlers at RVAs 0x03CD0E10, 0x03CD0E60, and 0x03CD0F00 call workers at 0x03CE3130, 0x03CE3120, and 0x03CE3100.\" Source: gta6master/analysis/native-analysis-scarlett-1.0.2.1.md:207 (commit c003f0b). Upstream note: \"PC wld.time 在 0x1801534A0 说明为“保持所选小时，关闭后从该时刻继续”。0x1801A0B50 调用 PC Native hash 0x1772F4E2FE7B8AF5，按小时、分钟、秒零和 fire-event bool 的顺序设置，然后读取 PC clock record 核验结果。Scarlett 的对应 setter 是不同 hash SET_CLOCK_TIME(0x04D21127C5AD3A60)，本项目按目标版 ABI 调用它并用 GET_CLOCK_HOURS / GET_CLOCK_MINUTES 读回；目标 handler 将三个 getter 的 worker EAX 结果 sign-extend 后写入 Native return slot，补足 TSV 的 Any return...\" Source: gta6master/analysis/pc-modifier-review.md:579 (commit c003f0b). Upstream note: \"GET_CLOCK_HOURS and GET_CLOCK_MINUTES give the time in the game.\" Source: vicehook/docs/cookbook.md:533 (commit 805f710).",
-      "examples": [],
+      "description": "Returns the hour on the in-game clock as a 32-bit integer.",
+      "return_description": "The current hour, an integer from 0 to 23.",
+      "notes": "x64 ABI `->i32`; evidence: 0 args; calls 0x143CE3130 (reads clock global 0x0AB5CDC0/0x0AB5CDD0), sign-extends via cdqe to [rsi+8]; embedded hash at 0x143CD0E4D (listed as WORLD::GET_CLOCK_HOURS in natives.1.0.2.1.json). Source: VISE/docs/natives-verified-1.0.2.1.md:335 (commit 1aba18c). VISE signature `(*(none)*) -> i32`; evidence: CLOCK::GET_CLOCK_HOURS Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:215 (commit 1aba18c). Upstream note: \"GET_SCREEN_COORD_FROM_WORLD_COORD (NPC marker), own projection fallback from GET_FINAL_RENDERED_CAM_COORD / ROT / FOV, GET_PED_NEARBY_PEDS / VEHICLES (+ GET_CLOSEST_* ring fallback), GET_ENTITY_HEALTH / MAX_HEALTH, IS_PED_IN_COMBAT, IS_WAYPOINT_ACTIVE + _GET_WAYPOINT_COORDS (Teleport to Waypoint), GET_CLOCK_HOURS / MINUTES (verified-high), IS_PLAYER_FREE_AIMING...\" Source: Kerosene/research/visuals/NOTES.md:25-30 (commit 3b33474). Upstream note: \"GET_CLOCK_HOURS, GET_CLOCK_MINUTES, and GET_CLOCK_SECONDS handlers at RVAs 0x03CD0E10, 0x03CD0E60, and 0x03CD0F00 call workers at 0x03CE3130, 0x03CE3120, and 0x03CE3100.\" Source: gta6master/analysis/native-analysis-scarlett-1.0.2.1.md:207 (commit c003f0b). Upstream note: \"PC wld.time 在 0x1801534A0 说明为“保持所选小时，关闭后从该时刻继续”。0x1801A0B50 调用 PC Native hash 0x1772F4E2FE7B8AF5，按小时、分钟、秒零和 fire-event bool 的顺序设置，然后读取 PC clock record 核验结果。Scarlett 的对应 setter 是不同 hash SET_CLOCK_TIME(0x04D21127C5AD3A60)，本项目按目标版 ABI 调用它并用 GET_CLOCK_HOURS / GET_CLOCK_MINUTES 读回；目标 handler 将三个 getter 的 worker EAX 结果 sign-extend 后写入 Native return slot，补足 TSV 的 Any return...\" Source: gta6master/analysis/pc-modifier-review.md:579 (commit c003f0b). Upstream note: \"GET_CLOCK_HOURS and GET_CLOCK_MINUTES give the time in the game.\" Source: vicehook/docs/cookbook.md:533 (commit 805f710). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:12951 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-high. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "local hour = GetClockHours()\nlocal night = hour >= 21 or hour < 6\nprint(('%02d:00, %s'):format(hour, night and 'night' or 'day'))"
+        }
+      ],
       "tags": [
         "clock",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -188,14 +194,20 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "x64 ABI `->i32`; evidence: 0 args; calls 0x143CE3120, sign-extends via cdqe to [rsi+8]; embedded hash at 0x143CD0E9D (listed as WORLD::GET_CLOCK_MINUTES in natives.1.0.2.1.json). Source: VISE/docs/natives-verified-1.0.2.1.md:336 (commit 1aba18c). VISE signature `(*(none)*) -> i32`; evidence: CLOCK::GET_CLOCK_MINUTES Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:216 (commit 1aba18c). Upstream note: \"GET_CLOCK_HOURS, GET_CLOCK_MINUTES, and GET_CLOCK_SECONDS handlers at RVAs 0x03CD0E10, 0x03CD0E60, and 0x03CD0F00 call workers at 0x03CE3130, 0x03CE3120, and 0x03CE3100.\" Source: gta6master/analysis/native-analysis-scarlett-1.0.2.1.md:207 (commit c003f0b). Upstream note: \"PC wld.time 在 0x1801534A0 说明为“保持所选小时，关闭后从该时刻继续”。0x1801A0B50 调用 PC Native hash 0x1772F4E2FE7B8AF5，按小时、分钟、秒零和 fire-event bool 的顺序设置，然后读取 PC clock record 核验结果。Scarlett 的对应 setter 是不同 hash SET_CLOCK_TIME(0x04D21127C5AD3A60)，本项目按目标版 ABI 调用它并用 GET_CLOCK_HOURS / GET_CLOCK_MINUTES 读回；目标 handler 将三个 getter 的 worker EAX 结果 sign-extend 后写入 Native return slot，补足 TSV 的 Any return...\" Source: gta6master/analysis/pc-modifier-review.md:579 (commit c003f0b). Upstream note: \"GET_CLOCK_HOURS and GET_CLOCK_MINUTES give the time in the game.\" Source: vicehook/docs/cookbook.md:533 (commit 805f710). Upstream note: \"vh.on_frame(function() local h = vh.native(\"CLOCK::GET_CLOCK_HOURS\") local m = vh.native(\"CLOCK::GET_CLOCK_MINUTES\") vh.draw.text(string.format(\"%02d:%02d\", h, m), 0.98, 0.02, 0.03, 0xFFFFFFFF, 2, 2) end)\" Source: vicehook/docs/cookbook.md:536-540 (commit 805f710).",
-      "examples": [],
+      "description": "Returns the minutes on the in-game clock as a 32-bit integer.",
+      "return_description": "The current minute, an integer from 0 to 59.",
+      "notes": "x64 ABI `->i32`; evidence: 0 args; calls 0x143CE3120, sign-extends via cdqe to [rsi+8]; embedded hash at 0x143CD0E9D (listed as WORLD::GET_CLOCK_MINUTES in natives.1.0.2.1.json). Source: VISE/docs/natives-verified-1.0.2.1.md:336 (commit 1aba18c). VISE signature `(*(none)*) -> i32`; evidence: CLOCK::GET_CLOCK_MINUTES Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:216 (commit 1aba18c). Upstream note: \"GET_CLOCK_HOURS, GET_CLOCK_MINUTES, and GET_CLOCK_SECONDS handlers at RVAs 0x03CD0E10, 0x03CD0E60, and 0x03CD0F00 call workers at 0x03CE3130, 0x03CE3120, and 0x03CE3100.\" Source: gta6master/analysis/native-analysis-scarlett-1.0.2.1.md:207 (commit c003f0b). Upstream note: \"PC wld.time 在 0x1801534A0 说明为“保持所选小时，关闭后从该时刻继续”。0x1801A0B50 调用 PC Native hash 0x1772F4E2FE7B8AF5，按小时、分钟、秒零和 fire-event bool 的顺序设置，然后读取 PC clock record 核验结果。Scarlett 的对应 setter 是不同 hash SET_CLOCK_TIME(0x04D21127C5AD3A60)，本项目按目标版 ABI 调用它并用 GET_CLOCK_HOURS / GET_CLOCK_MINUTES 读回；目标 handler 将三个 getter 的 worker EAX 结果 sign-extend 后写入 Native return slot，补足 TSV 的 Any return...\" Source: gta6master/analysis/pc-modifier-review.md:579 (commit c003f0b). Upstream note: \"GET_CLOCK_HOURS and GET_CLOCK_MINUTES give the time in the game.\" Source: vicehook/docs/cookbook.md:533 (commit 805f710). Upstream note: \"vh.on_frame(function() local h = vh.native(\"CLOCK::GET_CLOCK_HOURS\") local m = vh.native(\"CLOCK::GET_CLOCK_MINUTES\") vh.draw.text(string.format(\"%02d:%02d\", h, m), 0.98, 0.02, 0.03, 0xFFFFFFFF, 2, 2) end)\" Source: vicehook/docs/cookbook.md:536-540 (commit 805f710). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:12968 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-high. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "local hours = GetClockHours()\nlocal minutes = GetClockMinutes()\nprint(('Game time is %02d:%02d'):format(hours, minutes))"
+        }
+      ],
       "tags": [
         "clock",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -242,14 +254,20 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "x64 ABI `->i32`; evidence: 0 args; calls 0x143CE3100, sign-extends via cdqe to [rsi+8]; embedded hash at 0x143CD0F3D (listed as WORLD::GET_CLOCK_SECONDS in natives.1.0.2.1.json). Source: VISE/docs/natives-verified-1.0.2.1.md:337 (commit 1aba18c). VISE signature `(*(none)*) -> i32`; evidence: CLOCK::GET_CLOCK_SECONDS Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:217 (commit 1aba18c). Upstream note: \"GET_CLOCK_HOURS, GET_CLOCK_MINUTES, and GET_CLOCK_SECONDS handlers at RVAs 0x03CD0E10, 0x03CD0E60, and 0x03CD0F00 call workers at 0x03CE3130, 0x03CE3120, and 0x03CE3100.\" Source: gta6master/analysis/native-analysis-scarlett-1.0.2.1.md:207 (commit c003f0b).",
-      "examples": [],
+      "description": "Returns the second of the current in-game minute, from 0 to 59.",
+      "return_description": "The current second, an integer from 0 to 59.",
+      "notes": "x64 ABI `->i32`; evidence: 0 args; calls 0x143CE3100, sign-extends via cdqe to [rsi+8]; embedded hash at 0x143CD0F3D (listed as WORLD::GET_CLOCK_SECONDS in natives.1.0.2.1.json). Source: VISE/docs/natives-verified-1.0.2.1.md:337 (commit 1aba18c). VISE signature `(*(none)*) -> i32`; evidence: CLOCK::GET_CLOCK_SECONDS Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:217 (commit 1aba18c). Upstream note: \"GET_CLOCK_HOURS, GET_CLOCK_MINUTES, and GET_CLOCK_SECONDS handlers at RVAs 0x03CD0E10, 0x03CD0E60, and 0x03CD0F00 call workers at 0x03CE3130, 0x03CE3120, and 0x03CE3100.\" Source: gta6master/analysis/native-analysis-scarlett-1.0.2.1.md:207 (commit c003f0b). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:13450 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-high. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "local seconds = GetClockSeconds()\nprint(('Seconds on the in-game clock: %d'):format(seconds))"
+        }
+      ],
       "tags": [
         "clock",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -370,14 +388,14 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "pause",
           "type": "bool",
-          "description": ""
+          "description": "True to pause the in-game clock, false to resume it."
         },
         {
           "name": "p1",
           "type": "bool",
-          "description": ""
+          "description": "Always 0 in scripts; the game never reads it."
         }
       ],
       "builds": {
@@ -389,12 +407,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "PAUSE_CLOCK holds the time of day where it is.",
       "return_description": "",
-      "notes": "x64 ABI `b->`; evidence: Stub unpacks 1 bool from [rax] (cmp dword ptr [rax],0; setne cl; 2nd stack cell unused by x64 stub) and calls 0x143CE0480 -> 0x1429974E0(mgr, cl); embedded hash at 0x143CD53FD. Source: VISE/docs/natives-verified-1.0.2.1.md:339 (commit 1aba18c). VISE signature `(+0x00 BOOL toggle) -> void`; evidence: CLOCK::PAUSE_CLOCK Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:208 (commit 1aba18c). Upstream note: \"PAUSE_CLOCK holds the time of day where it is.\" Source: vicehook/docs/cookbook.md:481 (commit 805f710). Upstream note: \"CLOCK::PAUSE_CLOCK dereferences [0x00A54D90() + 0x123] without a null check (unsafe outside a script thread context).\" Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:18 (commit 1aba18c). Upstream note: \"Target PE handler VA 0x143CD53C0 dispatches PAUSE_CLOCK hash 0x6D40C881B2E5A6F3, decodes one 32-bit boolean, and calls 0x143CE0480.\" Source: gta6master/analysis/native-analysis-scarlett-1.0.2.1.md:24 (commit c003f0b). Upstream note: \"The source Native table labels PAUSE_CLOCK and _IS_CLOCK_PAUSED as likely.\" Source: gta6master/analysis/native-analysis-scarlett-1.0.2.1.md:25 (commit c003f0b). Upstream note: \"Do not claim that repeated PAUSE_CLOCK(true) requests reproduce PC sleep handling without target-side stage detection and a runtime sleep/wake test.\" Source: gta6master/analysis/native-analysis-scarlett-1.0.2.1.md:26 (commit c003f0b).",
+      "notes": "x64 ABI `b->`; evidence: Stub unpacks 1 bool from [rax] (cmp dword ptr [rax],0; setne cl; 2nd stack cell unused by x64 stub) and calls 0x143CE0480 -> 0x1429974E0(mgr, cl); embedded hash at 0x143CD53FD. Source: VISE/docs/natives-verified-1.0.2.1.md:339 (commit 1aba18c). VISE signature `(+0x00 BOOL toggle) -> void`; evidence: CLOCK::PAUSE_CLOCK Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:208 (commit 1aba18c). Upstream note: \"PAUSE_CLOCK holds the time of day where it is.\" Source: vicehook/docs/cookbook.md:481 (commit 805f710). Upstream note: \"CLOCK::PAUSE_CLOCK dereferences [0x00A54D90() + 0x123] without a null check (unsafe outside a script thread context).\" Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:18 (commit 1aba18c). Upstream note: \"Target PE handler VA 0x143CD53C0 dispatches PAUSE_CLOCK hash 0x6D40C881B2E5A6F3, decodes one 32-bit boolean, and calls 0x143CE0480.\" Source: gta6master/analysis/native-analysis-scarlett-1.0.2.1.md:24 (commit c003f0b). Upstream note: \"The source Native table labels PAUSE_CLOCK and _IS_CLOCK_PAUSED as likely.\" Source: gta6master/analysis/native-analysis-scarlett-1.0.2.1.md:25 (commit c003f0b). Upstream note: \"Do not claim that repeated PAUSE_CLOCK(true) requests reproduce PC sleep handling without target-side stage detection and a runtime sleep/wake test.\" Source: gta6master/analysis/native-analysis-scarlett-1.0.2.1.md:26 (commit c003f0b). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:13159 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: corroborated.",
       "examples": [],
       "tags": [
         "clock",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -430,7 +449,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets the in-game date from day, month and year arguments; months count from 0 in 1.0.2.1.",
       "return_description": "",
       "notes": "x64 ABI `i32,i32,i32->`; evidence: Unpacks 3 i32 args (day, month, year) from [rax/rax+8/rax+10h] into ecx/edx/r8d and calls 0x143CDE6F0; embedded hash at 0x143CD6930 (listed as WORLD::SET_CLOCK_DATE in natives.1.0.2.1.json). Source: VISE/docs/natives-verified-1.0.2.1.md:340 (commit 1aba18c). VISE signature `(+0x00 i32 day, +0x08 i32 month, +0x10 i32 year) -> void`; evidence: CLOCK::SET_CLOCK_DATE Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:210 (commit 1aba18c). Upstream note: \"Season (snow test 4): SET_CLOCK_DATE works (months count from 0; the game started on 31/7/2019), but a winter date changed nothing on the ground. fallensnow.xml has per-season ground settings, but the coverage map (fallen_snow/texturegridinfo.meta) has only its fallback textures in this build: no full ground cover.\" Source: Kerosene/research/weather/NOTES.md:73-75 (commit 3b33474).",
       "examples": [],
@@ -451,24 +470,24 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "hour",
           "type": "int",
-          "description": ""
+          "description": "Hour, 0 to 23."
         },
         {
-          "name": "p1",
+          "name": "minute",
           "type": "int",
-          "description": ""
+          "description": "Minute, 0 to 59."
         },
         {
-          "name": "p2",
+          "name": "second",
           "type": "int",
-          "description": ""
+          "description": "Second, 0 to 59."
         },
         {
           "name": "p3",
           "type": "bool",
-          "description": ""
+          "description": "Always false in the game's scripts. true also sets the time at once; no difference was seen."
         }
       ],
       "builds": {
@@ -480,12 +499,18 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "CLOCK::SET_CLOCK_TIME Takes 4 Arguments & Default Day Length Is 2 Real Hours: +0x18 BOOL bTriggerSkipTimeEvent dispatches a SKIP_TIME (0x9636DA06) event (0x0263A630). g_msPerGameMinute (0x147F028E4) defaults to 5000 (0x1388) ms/game-minute (120 real minutes per 24h game day, vs GTA V's 2000 ms / 48 min).",
       "return_description": "",
-      "notes": "x64 ABI `i32,i32,i32,b->`; evidence: Unpacks i32 hour ([rax]), i32 minute ([rax+8]), i32 second ([rax+10h]), and bool p3 ([rax+18h], cmp/setne r9b); inner 0x143CDE5E0 invokes 0x143013920 (clock global 0x0AB5CDC0) and sets dirty byte [0x1492E0030]=1; embedded hash at 0x143CD69E8 (listed as WORLD::SET_CLOCK_TIME in natives.1.0.2.1.json). Source: VISE/docs/natives-verified-1.0.2.1.md:341 (commit 1aba18c). VISE signature `(+0x00 i32 hour, +0x08 i32 minute, +0x10 i32 second, +0x18 BOOL bTriggerSkipTimeEvent) -> void`; evidence: CLOCK::SET_CLOCK_TIME Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:205 (commit 1aba18c). Upstream note: \"CLOCK::SET_CLOCK_TIME Takes 4 Arguments & Default Day Length Is 2 Real Hours: +0x18 BOOL bTriggerSkipTimeEvent dispatches a SKIP_TIME (0x9636DA06) event (0x0263A630). g_msPerGameMinute (0x147F028E4) defaults to 5000 (0x1388) ms/game-minute (120 real minutes per 24h game day, vs GTA V's 2000 ms / 48 min).\" Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:18 (commit 1aba18c). Upstream note: \"世界页新增“跟随系统时间”周期开关和风向角控件，分别按参考 trainer 回调调用 SET_CLOCK_TIME(hour, minute, second, false) 与 SET_WIND_DIRECTION(direction)。系统时间同步周期和 trainer 默认 interval 一致，均为 750 毫秒。风向范围 0–6.28 弧度取自参考菜单，SDK wrapper confidence 为 inferred-medium。\" Source: gta6master/analysis/menu-feature-comparison.md:79 (commit c003f0b). Upstream note: \"时钟设置修正为参考 trainer 使用的 SET_CLOCK_TIME(hour, minute, second, false) 参数，并补入整点加减和六档预设时间。\" Source: gta6master/analysis/menu-feature-comparison.md:83 (commit c003f0b). Upstream note: \"SET_CLOCK_TIME handler RVA 0x03CD69A0 reads three signed 32-bit values from argument offsets +0, +8, and +0x10, and a boolean from +0x18, then calls worker RVA 0x03CDE5E0.\" Source: gta6master/analysis/native-analysis-scarlett-1.0.2.1.md:205 (commit...",
-      "examples": [],
+      "notes": "x64 ABI `i32,i32,i32,b->`; evidence: Unpacks i32 hour ([rax]), i32 minute ([rax+8]), i32 second ([rax+10h]), and bool p3 ([rax+18h], cmp/setne r9b); inner 0x143CDE5E0 invokes 0x143013920 (clock global 0x0AB5CDC0) and sets dirty byte [0x1492E0030]=1; embedded hash at 0x143CD69E8 (listed as WORLD::SET_CLOCK_TIME in natives.1.0.2.1.json). Source: VISE/docs/natives-verified-1.0.2.1.md:341 (commit 1aba18c). VISE signature `(+0x00 i32 hour, +0x08 i32 minute, +0x10 i32 second, +0x18 BOOL bTriggerSkipTimeEvent) -> void`; evidence: CLOCK::SET_CLOCK_TIME Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:205 (commit 1aba18c). Upstream note: \"CLOCK::SET_CLOCK_TIME Takes 4 Arguments & Default Day Length Is 2 Real Hours: +0x18 BOOL bTriggerSkipTimeEvent dispatches a SKIP_TIME (0x9636DA06) event (0x0263A630). g_msPerGameMinute (0x147F028E4) defaults to 5000 (0x1388) ms/game-minute (120 real minutes per 24h game day, vs GTA V's 2000 ms / 48 min).\" Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:18 (commit 1aba18c). Upstream note: \"世界页新增“跟随系统时间”周期开关和风向角控件，分别按参考 trainer 回调调用 SET_CLOCK_TIME(hour, minute, second, false) 与 SET_WIND_DIRECTION(direction)。系统时间同步周期和 trainer 默认 interval 一致，均为 750 毫秒。风向范围 0–6.28 弧度取自参考菜单，SDK wrapper confidence 为 inferred-medium。\" Source: gta6master/analysis/menu-feature-comparison.md:79 (commit c003f0b). Upstream note: \"时钟设置修正为参考 trainer 使用的 SET_CLOCK_TIME(hour, minute, second, false) 参数，并补入整点加减和六档预设时间。\" Source: gta6master/analysis/menu-feature-comparison.md:83 (commit c003f0b). Upstream note: \"SET_CLOCK_TIME handler RVA 0x03CD69A0 reads three signed 32-bit values from argument offsets +0, +8, and +0x10, and a boolean from +0x18, then calls worker RVA 0x03CDE5E0.\" Source: gta6master/analysis/native-analysis-scarlett-1.0.2.1.md:205 (commit... Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:12761 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-high. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "SetClockTime(3, 30, 0, false)\nprint(('Clock set to %02d:%02d'):format(GetClockHours(), GetClockMinutes()))"
+        }
+      ],
       "tags": [
         "clock",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -545,9 +570,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_ADD_VALUE_TO_TRACKED_ACTIVITY`; confidence `rage.tools estimate low`; handler RVA `0x03CCD790`. ragetools research: LOW: 143ceb040 finds the key in tracked-activity map 0x1492dff90 (records _START_TRACKING_ACTIVITY creates), inserts the int into the record's hash set (the one _ZERO_ACTIVITY_GUIDS empties) and marks it dirty. Sorts after _ADD_TO_SECONDS_SINCE_BASE_YEAR. Source: VISE/profiles/natives.1.0.2.1.json:10218-10220 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:66099-66129 (commit 96ec79d). gta6master handler table lists image RVA `0x03CCD790` (stub `75` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:1024 (commit c003f0b). openRAGE script scan at RVA `0x03ccd790` records args 2, returns 0, calls 2 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/03ccd790.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "clock",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x78887E27C51AC622",

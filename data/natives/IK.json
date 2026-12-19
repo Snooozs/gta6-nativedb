@@ -34,9 +34,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence rage.tools listing-guess, handler RVA 0x03E93390, 7 script call sites, 3 arg cells, 1 return cells. sixexplorer signature notes: p0: the game uses it as an entity handle. p1: small whole numbers. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:42925-42951 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0xAF2338BA9F67EC6E (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0x13AFBB72F46085FE",
@@ -68,9 +70,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence rage.tools listing-guess, handler RVA 0x03E933F0, 3 script call sites, 3 arg cells, 0 return cells. sixexplorer signature notes: p0: the game uses it as an entity handle, and the scripts pass Ped values. p1: the scripts pass an address; what it points to isn't known. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:42898-42924 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x13AFBB72F46085FE (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0xCBD44B3A990614BB",
@@ -83,12 +87,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "args",
           "type": "Any",
           "description": ""
         }
@@ -102,9 +106,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence rage.tools listing-guess, handler RVA 0x03E93450, 73 script call sites, 3 arg cells, 0 return cells. sixexplorer signature metadata supplies parameter names: p0=ped, p1=args. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:42952-42978 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0xCBD44B3A990614BB (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0x0449C28DF1540E7D",
@@ -117,7 +123,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": ""
         },
@@ -141,9 +147,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence rage.tools exe-behaviour-medium, handler RVA 0x03E93330, 4 script call sites, 4 arg cells, 0 return cells. ragetools canonical name: _INVERSE_KINEMATICS_DISABLE_FOR_PED. ragetools aliases: _INVERSE_KINEMATICS_SET_DISABLED_FOR_PED. ragetools research evidence: (ped, ik index 0..8, bool): IK component 14531ddb0 (the same one as the _INVERSE_KINEMATICS_* handlers after it); a switch maps the index to one or two solver bits (5 -> 6 and 0x1d), set in the override mask +0x5ac with the value in +0x5b4 (14143b0f0); exactly RDR2's _INVERSE_KINEMATICS_SET_DISABLED_FOR_PED, renamed to. sixexplorer signature metadata supplies parameter names: p0=ped. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:42863-42897 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x0449C28DF1540E7D (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "disassembly-evidence"
+      ]
     }
   ]
 }

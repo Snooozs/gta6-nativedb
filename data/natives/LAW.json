@@ -60,7 +60,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns a ped's wanted score as an i32 (reads C4A+0x5F28, or -1 if invalid).",
       "return_description": "",
       "notes": "x64 ABI `h->i32`; evidence: Takes 16-byte ped handle h resolved via 0x14526E340 -> 0x143EAF350(CPed*), stores cdqe score to [rsi+8]; embedded hash 0xB7E09B7422A029FE at 0x143E88686. Source: VISE/docs/natives-verified-1.0.2.1.md:129 (commit 1aba18c). evidence: Reads C4A+0x5F28 (-1 if invalid) Source: VISE/docs/re-deep/law-peds-world-1.0.2.1.md:195 (commit 1aba18c). Upstream note: \"GET_WANTED_SCORE = 17010, level 5: the raise stops exactly 1 point under the 6-star threshold.\" Source: Kerosene/research/wanted/NOTES.md:12-14 (commit 3b33474).",
       "examples": [],
@@ -233,7 +233,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "zone",
           "type": "int",
           "description": ""
         },
@@ -252,12 +252,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "VISE signature `(+0x00 u32 guardZoneHash (JOAAT32), +0x08..+0x17 Entity_16B entity) -> BOOL`; evidence: Looks up guardZoneHash in hash table [[.data:0x0A9E9058]+0x78] (modulo [+0x80], chain stride +0x199E0) and adds entity. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:77 (commit 1aba18c). x64 ABI `i32,h->b`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:997 (commit 1aba18c).",
+      "notes": "VISE signature `(+0x00 u32 guardZoneHash (JOAAT32), +0x08..+0x17 Entity_16B entity) -> BOOL`; evidence: Looks up guardZoneHash in hash table [[.data:0x0A9E9058]+0x78] (modulo [+0x80], chain stride +0x199E0) and adds entity. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:77 (commit 1aba18c). x64 ABI `i32,h->b`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:997 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:52225 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
       "examples": [],
       "tags": [
         "law",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -506,12 +507,12 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "faction",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         }
@@ -525,12 +526,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `h,u32,b->b`; evidence: _HAS_BULLET_IMPACTED_FOUND_BY_LAW Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:941 (commit 1aba18c).",
+      "notes": "x64 ABI `h,u32,b->b`; evidence: _HAS_BULLET_IMPACTED_FOUND_BY_LAW Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:941 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:52516 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
       "examples": [],
       "tags": [
         "law",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -549,7 +551,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "checkGroupFlag",
           "type": "bool",
           "description": ""
         }
@@ -563,12 +565,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `h,b->b`; evidence: rage.tools exe-ghidra-adjudicated Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:954 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b->b`; evidence: rage.tools exe-ghidra-adjudicated Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:954 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:52924 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-adjudicated.",
       "examples": [],
       "tags": [
         "law",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -587,12 +590,12 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "response",
           "type": "uint",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "faction",
           "type": "int",
           "description": ""
         }
@@ -606,12 +609,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `h,u32,i32->`; evidence: Embedded hash 0x668D3D67FF63065D at 0x143E91BBA (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B->resolve(0x14526E340)), +0x10 u32(d32), +0x18 i32(d32) -> calls 0x143E95450, returns void. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:310 (commit 1aba18c).",
+      "notes": "x64 ABI `h,u32,i32->`; evidence: Embedded hash 0x668D3D67FF63065D at 0x143E91BBA (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B->resolve(0x14526E340)), +0x10 u32(d32), +0x18 i32(d32) -> calls 0x143E95450, returns void. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:310 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:51104 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
       "examples": [],
       "tags": [
         "law",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {

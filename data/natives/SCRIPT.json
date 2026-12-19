@@ -114,14 +114,20 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "VISE signature `(*(none)*) -> i32 threadId (4B)`; evidence: Calls 0x04F61E80 -> 0x04F61F00: reads tls[0]+0x1478 (scrVmContext*) -> [+0x08] (GtaThread*) -> [+0x348] (u32 m_threadId), validating [GtaThread+0x344] != 7. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:277 (commit 1aba18c). x64 ABI `->i32`; evidence: Embedded hash 0x9410969FAAADA3CB at 0x14446902D; unpacks 0 args -> impl 0x1411712A0, ret i32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:853 (commit 1aba18c). Upstream note: \"A listed id differs from what GET_ID_OF_THIS_THREAD returns inside the thread (29 against 41 in one test): use the listing's id for control calls.\" Source: VISE/docs/re-deep/reverse-engineering-methods-1.0.2.1.md:99 (commit 1aba18c). Upstream note: \"The thread id in the table differs from what GET_ID_OF_THIS_THREAD returns inside the thread (29 against 41 in one test).\" Source: VISE/docs/re-deep/script-engine-and-mission-starts-1.0.2.1.md:55 (commit 1aba18c). Upstream note: \"Without PLAYER_PED_ID, GET_FRAME_COUNT and GET_ID_OF_THIS_THREAD ViceHook stays off.\" Source: vicehook/docs/NEW-BUILD.md:32-34 (commit 805f710). Upstream note: \"Eliminated per-script-thread Swiss-table freeze lockups (0x03C32630 / 0x01A33B30): on-foot Noclip no longer spams FREEZE_ENTITY_POSITION(ped, true) every tick, acquires SET_ENTITY_COLLISION(false) once, and releases on the exact owning SCRIPT::GET_ID_OF_THIS_THREAD thread ID.\" Source: VISE/docs/releases/v0.3.1.md:31 (commit 1aba18c). Code comment: \"GET_ID_OF_THIS_THREAD\" Source: vicehook/src/core.cpp:699 (commit 805f710). Code comment: \"(GET_ID_OF_THIS_THREAD, GET_HASH_OF_THIS_SCRIPT_NAME). Measured in game on 1.0.2.1, 2026-12-18.\" Source: vicehook/src/flow.cpp:1379 (commit 805f710).",
-      "examples": [],
+      "description": "Returns the current script thread's id from GtaThread+0x348; in one test it differed from the id shown in the script list.",
+      "return_description": "The id of the calling script thread, or 0 when there is none (always 0 from a vi-scripting script).",
+      "notes": "VISE signature `(*(none)*) -> i32 threadId (4B)`; evidence: Calls 0x04F61E80 -> 0x04F61F00: reads tls[0]+0x1478 (scrVmContext*) -> [+0x08] (GtaThread*) -> [+0x348] (u32 m_threadId), validating [GtaThread+0x344] != 7. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:277 (commit 1aba18c). x64 ABI `->i32`; evidence: Embedded hash 0x9410969FAAADA3CB at 0x14446902D; unpacks 0 args -> impl 0x1411712A0, ret i32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:853 (commit 1aba18c). Upstream note: \"A listed id differs from what GET_ID_OF_THIS_THREAD returns inside the thread (29 against 41 in one test): use the listing's id for control calls.\" Source: VISE/docs/re-deep/reverse-engineering-methods-1.0.2.1.md:99 (commit 1aba18c). Upstream note: \"The thread id in the table differs from what GET_ID_OF_THIS_THREAD returns inside the thread (29 against 41 in one test).\" Source: VISE/docs/re-deep/script-engine-and-mission-starts-1.0.2.1.md:55 (commit 1aba18c). Upstream note: \"Without PLAYER_PED_ID, GET_FRAME_COUNT and GET_ID_OF_THIS_THREAD ViceHook stays off.\" Source: vicehook/docs/NEW-BUILD.md:32-34 (commit 805f710). Upstream note: \"Eliminated per-script-thread Swiss-table freeze lockups (0x03C32630 / 0x01A33B30): on-foot Noclip no longer spams FREEZE_ENTITY_POSITION(ped, true) every tick, acquires SET_ENTITY_COLLISION(false) once, and releases on the exact owning SCRIPT::GET_ID_OF_THIS_THREAD thread ID.\" Source: VISE/docs/releases/v0.3.1.md:31 (commit 1aba18c). Code comment: \"GET_ID_OF_THIS_THREAD\" Source: vicehook/src/core.cpp:699 (commit 805f710). Code comment: \"(GET_ID_OF_THIS_THREAD, GET_HASH_OF_THIS_SCRIPT_NAME). Measured in game on 1.0.2.1, 2026-12-18.\" Source: vicehook/src/flow.cpp:1379 (commit 805f710). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:143187 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: corroborated. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "local threadId = GetIdOfThisThread()\nprint(('Script thread id: %d'):format(threadId))"
+        }
+      ],
       "tags": [
         "script",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -152,7 +158,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether a script thread is active; false for NULL/state 7, and when arg1 is 0 also false for states 4, 5 and 6.",
       "return_description": "",
       "notes": "VISE signature `(+0x00 i32 threadId, +0x08 BOOL bIncludeExitingOrPausedStates (NEW 2nd arg!)) -> BOOL`; evidence: LOCKLESS STUB (does NOT acquire 0x14AAD44E0!). Expands to 2 cells: resolves GtaThread* via 0x04F61F30; returns false if NULL or [GtaThread+0x344]==7; when arg1==0 also returns false for states 4, 5, 6. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:278 (commit 1aba18c). x64 ABI `i32,b->b`; evidence: Embedded hash 0x27059BE8B91651C9 at 0x144469A72; unpacks [rax+0x0]:i32, [rax+0x8]:b -> impl 0x1420F2E30, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:856 (commit 1aba18c). Code comment: \"the way IS_THREAD_ACTIVE's handler does it: its call at +0x1A to a check (game+0x20F2E30 on 1.0.2.1) whose two\" Source: vicehook/src/flow.cpp:1374 (commit 805f710).",
       "examples": [],
@@ -179,7 +185,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether the active script thread has an exit request ([activeGtaThread+0x3A8] != 0).",
       "return_description": "",
       "notes": "VISE signature `(*(none)*) -> BOOL`; evidence: Returns dword [activeGtaThread + 0x3A8] != 0. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:280 (commit 1aba18c). x64 ABI `->b`; evidence: Embedded hash 0x1CF8044161B109EA at 0x14446063E; unpacks 0 args -> impl 0x144F61E50, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:857 (commit 1aba18c). Upstream note: \"Stopping a thread. _REQUEST_THREAD_EXIT sets thread+0x3A8 = 3 and thread+0x39D = 0; the thread leaves at its next IS_THREAD_EXIT_REQUESTED.\" Source: VISE/docs/re-deep/script-engine-and-mission-starts-1.0.2.1.md:13 (commit 1aba18c).",
       "examples": [],
@@ -206,7 +212,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the next active script thread id (0 when exhausted), skipping NULL threads, id 0 and states 4, 5, 6.",
       "return_description": "",
       "notes": "VISE signature `(*(none)*) -> i32 threadId (4B; 0 when exhausted)`; evidence: Iterates flat GtaThread* array .data:0x09DF7858 (count u16 @ .data:0x09DF7860) via index .data:0x07BC3520, skipping NULL / threadId==0 / states 4,5,6; returns [GtaThread+0x348]. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:285 (commit 1aba18c). x64 ABI `->i32`; evidence: Embedded hash 0x817C8283C31C04E9 at 0x144461F8D; unpacks 0 args -> impl 0x145A286E0 -> 0x141CD35B0, ret i32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:858 (commit 1aba18c).",
       "examples": [],
@@ -299,7 +305,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Releases a script resource by script-name hash: decrements the refcount and removes it when zero.",
       "return_description": "",
       "notes": "VISE signature `(+0x00 u32 scriptNameHash (JOAAT32)) -> void`; evidence: Looks up streamIdx in .data:0x09DD7C48, finds script resource type 0x18 via 0x0548F2D0, decrements refcount [res+0x3C], and removes via GtaScriptHandler vtable+0xA8 when zero. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:276 (commit 1aba18c). x64 ABI `u32->`; evidence: Embedded hash 0x9837C9E1AF8DC5EA at 0x144469BE9; unpacks [rax+0x0]:u32 -> impl 0x14446C1E0, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:861 (commit 1aba18c).",
       "examples": [],
@@ -394,9 +400,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence rage.tools exe-behaviour-medium, handler RVA 0x03C19A50, 940 script call sites, 1 arg cells, 2 return cells. ragetools canonical name: _GET_SCRIPT_AREA_POSITION. ragetools aliases: VI_GET_AREA_COORDS. ragetools research evidence: area id (144f1f810) -> shape (+0x18) vfunc +0x20 -> Vector3, zero if absent; scripthook-vi: VI_GET_AREA_COORDS; COORDS would sort before NAME_HASH, so POSITION. sixexplorer signature notes: p0: the results of . The result: the scripts pass it on as a Vector3. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:81065-81089 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0xF77F6F37AB9B41BA (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "disassembly-evidence"
+      ]
     },
     {
       "hash": "0x2C024B662D58A645",
@@ -730,9 +738,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence rage.tools exe-behaviour-medium, handler RVA 0x03C19FE0, 3483 script call sites, 3 arg cells, 1 return cells. ragetools canonical name: _IS_POINT_IN_SCRIPT_AREA. ragetools aliases: VI_IS_POINT_IN_AREA. ragetools research evidence: no bracket; helper 0x143c1e2f0: obj=id lookup 0x144f1f810 (=0x1413975d0, table 0x14ab5d228), shape obj+0x18, vfunc +0x40(point) -> bool; 3483 calls as (_0x2C024B662D58A645 VI_GET_SCRIPT_AREA_BY_NAME(h), GET_ENTITY_COORDS(...)). sixexplorer signature notes: p0: the results of . p1: the scripts pass vectors. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:57958-57987 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x0EC7D28323E8FF56 (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "disassembly-evidence"
+      ]
     },
     {
       "hash": "0x9C8B8128C3FA0054",
@@ -987,9 +997,15 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `SCRIPT::_GET_ENTITY_ROBBERY_INFO`; confidence `rage.tools exe-behaviour-medium`; handler RVA `0x04468F20`. ragetools research: 14446d080: resolves the object's robbery component and, by the script class of arg2 (0x5678D12F RobberySafeInfo, 0x4DA0B18B RobberyTillInfo, 5 others; names-types.tsv), fills it from component kinds 1,2,4,7,8,0xb,0xe; setter twin is 0xD987FDDB1BFED843 Source: VISE/profiles/natives.1.0.2.1.json:24446-24448 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:140752-140779 (commit 96ec79d). gta6master handler table lists image RVA `0x04468F20` (stub `105` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:2815 (commit c003f0b). VISE ECS component analysis links this handler to ECS component(s) `CObjectECS_C11` (handler RVA `0x04468F20`, impl RVA `0x0446D080`, call_depth 1, source `catalog`). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:46005 (commit 1aba18c). openRAGE script scan at RVA `0x04468f20` records args 3, returns 1, calls 11 across 6 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04468f20.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "script",
+        "upstream-evidence",
+        "ragetools-research",
+        "vise-ecs",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x6A1E5D2F30F2398B",
@@ -1002,12 +1018,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "site",
           "type": "uint",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "kind",
           "type": "int",
           "description": ""
         }
@@ -1021,9 +1037,15 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:141970 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `SCRIPT::_GET_ENTITY_FIXTURE_TYPE_COUNT`; confidence `rage.tools exe-ghidra-medium`; handler RVA `0x04468EC0`. ragetools research: 14194df00: site binary-searched in DAT_14ab76980, then switch on kind 0..16 returns a u16 count field (+0x28..+0x138); scripts loop index < count calling 969E for each fixture Source: VISE/profiles/natives.1.0.2.1.json:24441-24443 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:141970-141999 (commit 96ec79d). gta6master handler table lists image RVA `0x04468EC0` (stub `84` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:2814 (commit c003f0b). openRAGE script scan at RVA `0x04468ec0` records args 2, returns 1, calls 43 across 10 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04468ec0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ragetools-docs",
+        "script",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x969E32AABA75C352",
@@ -1223,17 +1245,17 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "site",
           "type": "uint",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "index",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "outInfo",
           "type": "Any",
           "description": ""
         }
@@ -1247,12 +1269,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `u32,i32,u64->b`; evidence: Embedded hash 0xE4F7CE1717B715B2 at 0x144468FDA (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32), +0x8 i32(d32), +0x10 u64(q64) -> calls 0x14190FD20, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:286 (commit 1aba18c).",
+      "notes": "x64 ABI `u32,i32,u64->b`; evidence: Embedded hash 0xE4F7CE1717B715B2 at 0x144468FDA (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32), +0x8 i32(d32), +0x10 u64(q64) -> calls 0x14190FD20, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:286 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:146005 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
       "examples": [],
       "tags": [
         "script",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -1314,9 +1337,9 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "threadId",
           "type": "int",
-          "description": ""
+          "description": "Id of a script thread, as returned by GET_ID_OF_THIS_THREAD."
         }
       ],
       "builds": {
@@ -1326,14 +1349,20 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "VISE signature `(+0x00 i32 threadId) -> u32 scriptNameHash (JOAAT32 — NOT const char*!)`; evidence: BREAKING CHANGE: Returns u32 JOAAT32 hash [GtaThread + 0x2B8] (or 0 if inactive/state 4..7), NOT a C string! Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:283 (commit 1aba18c). x64 ABI `i32->u32`; evidence: Embedded hash 0xCA4D7C2F8DB34762 at 0x14445E452; unpacks [rax+0x0]:i32 -> impl 0x145E52510, ret u32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:854 (commit 1aba18c).",
-      "examples": [],
+      "description": "Returns the name hash of the script that owns the thread with the given id, or 0 when there is no such thread or it is ending.",
+      "return_description": "The name hash of the script running the thread, or 0 when the id is 0, unknown or the thread is ending.",
+      "notes": "VISE signature `(+0x00 i32 threadId) -> u32 scriptNameHash (JOAAT32 — NOT const char*!)`; evidence: BREAKING CHANGE: Returns u32 JOAAT32 hash [GtaThread + 0x2B8] (or 0 if inactive/state 4..7), NOT a C string! Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:283 (commit 1aba18c). x64 ABI `i32->u32`; evidence: Embedded hash 0xCA4D7C2F8DB34762 at 0x14445E452; unpacks [rax+0x0]:i32 -> impl 0x145E52510, ret u32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:854 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:145081 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-behaviour+list-medium. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "local scriptName = GetNameOfScriptWithThisId(GetIdOfThisThread())\nprint(('Script name hash: 0x%X'):format(scriptName))"
+        }
+      ],
       "tags": [
         "script",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -1359,7 +1388,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Requests an active script thread to exit at its next IS_THREAD_EXIT_REQUESTED check; sets exit state to 3.",
       "return_description": "",
       "notes": "VISE signature `(+0x00 i32 threadId) -> void`; evidence: Sets dword [GtaThread + 0x3A8] = 3 and clears byte [GtaThread + 0x39D] = 0 when thread is alive (state != 7) and exit state is 0 or 3. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:281 (commit 1aba18c). x64 ABI `i32->`; evidence: Embedded hash 0xA8529B93821B9BCE at 0x1444612C9; unpacks [rax+0x0]:i32 -> impl 0x1444815E0, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:908 (commit 1aba18c). Upstream note: \"Stop an idle thread without restarting: _REQUEST_THREAD_EXIT makes it leave at its next exit check; three idle launcher threads left the table and read state 7.\" Source: VISE/docs/re-deep/reverse-engineering-methods-1.0.2.1.md:101 (commit 1aba18c). Upstream note: \"Stopping a thread. _REQUEST_THREAD_EXIT sets thread+0x3A8 = 3 and thread+0x39D = 0; the thread leaves at its next IS_THREAD_EXIT_REQUESTED.\" Source: VISE/docs/re-deep/script-engine-and-mission-starts-1.0.2.1.md:13 (commit 1aba18c).",
       "examples": [],

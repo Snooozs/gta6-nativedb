@@ -15,9 +15,9 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "perschar",
           "type": "Entity",
-          "description": ""
+          "description": "A persistent-character handle, from _GET_PERSCHAR_INDEX_FROM_PED_INDEX or _QUERY_PERSCHAR_INDEX_FROM_HASH; nil is the null entity."
         }
       ],
       "builds": {
@@ -27,14 +27,20 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "VISE signature `Live -> Config (*(u32*)(*(void)(pc+0x50)))`; evidence: PERSCHAR::_GET_PERSCHAR_INFO_HASH Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:122 (commit 1aba18c). x64 ABI `h->i32`; evidence: _GET_PERSCHAR_INFO_HASH Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1034 (commit 1aba18c).",
-      "examples": [],
+      "description": "Returns the id hash of a persistent character, for example the joaat hash of 'player_lucia' or 'player_jason', or 0 for a null or unknown handle.",
+      "return_description": "The 32-bit id hash of the character as a signed int, or 0 when the handle is null or unknown.",
+      "notes": "VISE signature `Live -> Config (*(u32*)(*(void)(pc+0x50)))`; evidence: PERSCHAR::_GET_PERSCHAR_INFO_HASH Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:122 (commit 1aba18c). x64 ABI `h->i32`; evidence: _GET_PERSCHAR_INFO_HASH Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1034 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:121916 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-medium. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "local perschar = GetPerscharIndexFromPedIndex(PlayerPedId())\nlocal isLucia = GetPerscharInfoHash(perschar) & 0xFFFFFFFF == joaat('player_lucia')\nprint(isLucia and 'The player ped is Lucia' or 'Another protagonist')"
+        }
+      ],
       "tags": [
         "perschar",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -48,9 +54,9 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "characterHash",
           "type": "uint",
-          "description": ""
+          "description": "The joaat hash of the persistent character's id, for example the hash of 'player_lucia' or 'player_jason'."
         }
       ],
       "builds": {
@@ -60,14 +66,20 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "VISE signature `u32->h (1->2)`; evidence: Exclusive shared callee 0x00BEA090 (fan-in=4, sz=93B) shared with PERSCHAR::_DELETE_PERSCHAR Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.md:139 (commit 1aba18c). evidence: PERSCHAR::_QUERY_PERSCHAR_INDEX_FROM_HASH Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:119 (commit 1aba18c). Upstream note: \"constexpr uint64_t kGetPlayerCharHash = 0x6BB683FC651CCE47ULL; constexpr uint64_t kGetPartnerCharHash = 0xD619914E19AA62DDULL; constexpr uint64_t kGetPartnerPed = 0xDA47D31E9BE29968ULL; constexpr uint64_t kQueryPersCharFromHash = 0xCFF4391AEED220A9ULL; constexpr uint64_t kGetPersCharPedIndex = 0x9351E011CE38F58EULL; constexpr uint64_t kIsPersCharEntityReady =...\" Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:154-161 (commit 1aba18c).",
-      "examples": [],
+      "description": "Looks up a persistent character (the game's long-lived named characters, such as the two protagonists) by the hash of its id and returns its handle, or the null entity when there is none.",
+      "return_description": "The handle of the persistent character, or the null entity if the game has no character with that id.",
+      "notes": "VISE signature `u32->h (1->2)`; evidence: Exclusive shared callee 0x00BEA090 (fan-in=4, sz=93B) shared with PERSCHAR::_DELETE_PERSCHAR Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.md:139 (commit 1aba18c). evidence: PERSCHAR::_QUERY_PERSCHAR_INDEX_FROM_HASH Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:119 (commit 1aba18c). Upstream note: \"constexpr uint64_t kGetPlayerCharHash = 0x6BB683FC651CCE47ULL; constexpr uint64_t kGetPartnerCharHash = 0xD619914E19AA62DDULL; constexpr uint64_t kGetPartnerPed = 0xDA47D31E9BE29968ULL; constexpr uint64_t kQueryPersCharFromHash = 0xCFF4391AEED220A9ULL; constexpr uint64_t kGetPersCharPedIndex = 0x9351E011CE38F58EULL; constexpr uint64_t kIsPersCharEntityReady =...\" Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:154-161 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:121720 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-medium. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "local ped = PlayerPedId()\nlocal current = GetPerscharIndexFromPedIndex(ped)\nlocal lucia = QueryPerscharIndexFromHash('player_lucia')\nlocal jason = QueryPerscharIndexFromHash('player_jason')\nif current == lucia then\n    print('The player ped is Lucia')\nelseif current == jason then\n    print('The player ped is Jason')\nend"
+        }
+      ],
       "tags": [
         "perschar",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -192,7 +204,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Forces spawn of a persistent character (PersChar) ped.",
       "return_description": "",
       "notes": "evidence: Live (forces spawn of PersChar ped) Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:128 (commit 1aba18c). x64 ABI `h->h`; evidence: rage.tools listing-guess Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1025 (commit 1aba18c). Upstream note: \"Every change ran game::rebuildStoryCharacter (despawn + _FORCE_SPAWN_PERSCHAR), and the game spawns a story character where it keeps them.\" Source: Kerosene/research/wardrobe/NOTES.md:71-73 (commit 3b33474).",
       "examples": [],
@@ -215,7 +227,7 @@
         {
           "name": "p0",
           "type": "Entity",
-          "description": ""
+          "description": "The ped to look up, for example PlayerPedId(); nil is the null entity."
         }
       ],
       "builds": {
@@ -225,14 +237,20 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "VISE signature `Live (CPedECS_C30 0x04E23C00 -> 0x052EFD90)`; evidence: PERSCHAR::_GET_PERSCHAR_INDEX_FROM_PED_INDEX Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:120 (commit 1aba18c). x64 ABI `h->h`; evidence: _GET_PERSCHAR_INDEX_FROM_PED_INDEX Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1033 (commit 1aba18c). Upstream note: \"Lucia Wardrobe, Strip-Slot & Object Spawner Hardening: Fixed Lucia protagonist wardrobe detection (PERSCHAR::_GET_PERSCHAR_INDEX_FROM_PED_INDEX -> _GET_PERSCHAR_INFO_HASH), auto-refreshed wardrobe state on protagonist switches, cleared conflicting full-body outfits and story outfit overrides (PERSCHAR_SET_OUTFIT / SET_PRESET_OUTFIT_FOR_PED), wired Strip-Slot to 1.0.2.1...\" Source: VISE/docs/releases/v0.3.1.md:45 (commit 1aba18c).",
-      "examples": [],
+      "description": "Returns the persistent-character handle of a ped, or the null entity when the ped is not a persistent character.",
+      "return_description": "The ped's persistent-character handle, or the null entity if it has none.",
+      "notes": "VISE signature `Live (CPedECS_C30 0x04E23C00 -> 0x052EFD90)`; evidence: PERSCHAR::_GET_PERSCHAR_INDEX_FROM_PED_INDEX Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:120 (commit 1aba18c). x64 ABI `h->h`; evidence: _GET_PERSCHAR_INDEX_FROM_PED_INDEX Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1033 (commit 1aba18c). Upstream note: \"Lucia Wardrobe, Strip-Slot & Object Spawner Hardening: Fixed Lucia protagonist wardrobe detection (PERSCHAR::_GET_PERSCHAR_INDEX_FROM_PED_INDEX -> _GET_PERSCHAR_INFO_HASH), auto-refreshed wardrobe state on protagonist switches, cleared conflicting full-body outfits and story outfit overrides (PERSCHAR_SET_OUTFIT / SET_PRESET_OUTFIT_FOR_PED), wired Strip-Slot to 1.0.2.1...\" Source: VISE/docs/releases/v0.3.1.md:45 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:121557 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-medium. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "local ped = PlayerPedId()\nlocal current = GetPerscharIndexFromPedIndex(ped)\nlocal lucia = QueryPerscharIndexFromHash('player_lucia')\nlocal jason = QueryPerscharIndexFromHash('player_jason')\nif current == lucia then\n    print('The player ped is Lucia')\nelseif current == jason then\n    print('The player ped is Jason')\nend"
+        }
+      ],
       "tags": [
         "perschar",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -279,9 +297,9 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "perscharHash",
           "type": "uint",
-          "description": ""
+          "description": "Hash of the persistent character, such as joaat('cal')."
         }
       ],
       "builds": {
@@ -291,14 +309,20 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "x64 ABI `u32->i32`; evidence: _GET_PERSCHAR_OUTFIT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1039 (commit 1aba18c). Upstream note: \"_SET_PERSCHAR_OUTFIT 0x12E2F421D207632D (character hash, outfit hash) and its getter 0x8213FCAC2369AA2B.\" Source: Kerosene/research/wardrobe/NOTES.md:11-13 (commit 3b33474).",
-      "examples": [],
+      "description": "Returns the outfit hash currently stored for a persistent character by _SET_PERSCHAR_OUTFIT, or 0 when none is stored or the character is unknown.",
+      "return_description": "The outfit hash stored for the character, or 0.",
+      "notes": "x64 ABI `u32->i32`; evidence: _GET_PERSCHAR_OUTFIT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1039 (commit 1aba18c). Upstream note: \"_SET_PERSCHAR_OUTFIT 0x12E2F421D207632D (character hash, outfit hash) and its getter 0x8213FCAC2369AA2B.\" Source: Kerosene/research/wardrobe/NOTES.md:11-13 (commit 3b33474). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:120875 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-medium. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "local character = joaat('cal')\nlocal outfit = 0x12582396\nSetPerscharOutfit(character, outfit)\nlocal current = GetPerscharOutfit(character)\nprint(('Outfit of the character: 0x%08X'):format(current))\nClearPerscharOutfit(character, outfit)"
+        }
+      ],
       "tags": [
         "perschar",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -510,14 +534,14 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "perscharHash",
           "type": "uint",
-          "description": ""
+          "description": "Info hash of the persistent character, as returned by `_GET_PERSCHAR_INFO_HASH` (for example `joaat('marv_carpenter')`)."
         },
         {
-          "name": "p1",
+          "name": "outfit",
           "type": "uint",
-          "description": ""
+          "description": "Hash of one of the outfits listed by the character's definition. Any other value is ignored."
         }
       ],
       "builds": {
@@ -527,14 +551,20 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets the scripted outfit of a persistent character, if the outfit is one that the character's definition lists. A spawned character's ped is refreshed to wear it.",
       "return_description": "",
-      "notes": "evidence: +0x00 u32 persCharHash, +0x08 u32 outfitHash Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:131 (commit 1aba18c). x64 ABI `u32,u32->`; evidence: _SET_PERSCHAR_OUTFIT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1097 (commit 1aba18c). Upstream note: \"_SET_PERSCHAR_OUTFIT 0x12E2F421D207632D (character hash, outfit hash) and its getter 0x8213FCAC2369AA2B.\" Source: Kerosene/research/wardrobe/NOTES.md:11-13 (commit 3b33474).",
-      "examples": [],
+      "notes": "evidence: +0x00 u32 persCharHash, +0x08 u32 outfitHash Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:131 (commit 1aba18c). x64 ABI `u32,u32->`; evidence: _SET_PERSCHAR_OUTFIT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1097 (commit 1aba18c). Upstream note: \"_SET_PERSCHAR_OUTFIT 0x12E2F421D207632D (character hash, outfit hash) and its getter 0x8213FCAC2369AA2B.\" Source: Kerosene/research/wardrobe/NOTES.md:11-13 (commit 3b33474). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:119450 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-medium. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "local perscharHash = joaat('marv_carpenter')\nlocal outfit = 0x0BD8350E\nSetPerscharOutfit(perscharHash, outfit)\nprint(GetPerscharOutfit(perscharHash) == outfit)"
+        }
+      ],
       "tags": [
         "perschar",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {

@@ -234,9 +234,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Creates a scripted camera from a 32-bit JOAAT32 camHash, position, radian rotation, FOV in degrees, active flag and rotation order; returns a 4-byte camera handle.",
       "return_description": "",
-      "notes": "x64 ABI `u32,v3,v3,f32,b,i32->i32`; evidence: 8 arg cells: u32 camHash ([rax]), v3 pos ([rax+8..17h]), v3 rot ([rax+18h..27h]), f32 fov (vmovss [rax+28h]), bool active ([rax+30h]!=0), i32 rotOrder ([rax+38h]); returns cdqe i32 Cam; embedded hash 0xD81D29F467466460 at 0x143CCFF59. Source: VISE/docs/natives-verified-1.0.2.1.md:42 (commit 1aba18c). evidence: (+0x00 u32 camHash (JOAAT32, NOT string), +0x08..+0x17 Vector3_packed_16B pos, +0x18..+0x27 Vector3_packed_16B rotRadians, +0x28 f32 fovDegrees, +0x30 BOOL bActivate, +0x38 i32 rotOrder (0..5)) -> i32 camHandle (4B) Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:85 (commit 1aba18c). Upstream note: \"EulerToMatrix (0x01B3AEA0) — called by SET_CAM_ROT, CREATE_CAMERA_WITH_PARAMS, and SET_CAM_PARAMS: reduces angles via Cody-Waite 2/pi = 0.63661975f (pure radians), dispatches all 6 rotOrder values (0..5) via .rdata jump table 0x06756A04 with a fast-path for rotOrder == 0 (XYZ).\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:29 (commit 1aba18c). Upstream note: \"CAMERA::CREATE_CAMERA and CAMERA::CREATE_CAMERA_WITH_PARAMS take a 32-bit JOAAT32 camHash (u32) resolved via camScriptDirector::CreateCamera (0x05A734C0) -> camFactoryLookup (0x01AB00B0, RTTI camBaseCamera = 0xFE12CE88).\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:37 (commit 1aba18c). Upstream note: \"0x397ED48C = DEFAULT_ANIMATED_CAMERA, -- or the scripted camera metadata hash loaded from RPF camera metadata) local cam = CAMERA.CREATE_CAMERA_WITH_PARAMS(camHash, pos, rotRad, fovDeg, true, 2) CAMERA.SET_CAM_COORD(cam, pos, false) -- 4th cell (BOOL) required in 1.0.2.1!\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:365-370 (commit 1aba18c).",
+      "notes": "x64 ABI `u32,v3,v3,f32,b,i32->i32`; evidence: 8 arg cells: u32 camHash ([rax]), v3 pos ([rax+8..17h]), v3 rot ([rax+18h..27h]), f32 fov (vmovss [rax+28h]), bool active ([rax+30h]!=0), i32 rotOrder ([rax+38h]); returns cdqe i32 Cam; embedded hash 0xD81D29F467466460 at 0x143CCFF59. Source: VISE/docs/natives-verified-1.0.2.1.md:42 (commit 1aba18c). evidence: (+0x00 u32 camHash (JOAAT32, NOT string), +0x08..+0x17 Vector3_packed_16B pos, +0x18..+0x27 Vector3_packed_16B rotRadians, +0x28 f32 fovDegrees, +0x30 BOOL bActivate, +0x38 i32 rotOrder (0..5)) -> i32 camHandle (4B) Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:85 (commit 1aba18c). Upstream note: \"EulerToMatrix (0x01B3AEA0) — called by SET_CAM_ROT, CREATE_CAMERA_WITH_PARAMS, and SET_CAM_PARAMS: reduces angles via Cody-Waite 2/pi = 0.63661975f (pure radians), dispatches all 6 rotOrder values (0..5) via .rdata jump table 0x06756A04 with a fast-path for rotOrder == 0 (XYZ).\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:29 (commit 1aba18c). Upstream note: \"CAMERA::CREATE_CAMERA and CAMERA::CREATE_CAMERA_WITH_PARAMS take a 32-bit JOAAT32 camHash (u32) resolved via camScriptDirector::CreateCamera (0x05A734C0) -> camFactoryLookup (0x01AB00B0, RTTI camBaseCamera = 0xFE12CE88).\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:37 (commit 1aba18c). Upstream note: \"0x397ED48C = DEFAULT_ANIMATED_CAMERA, -- or the scripted camera metadata hash loaded from RPF camera metadata) local cam = CAMERA.CREATE_CAMERA_WITH_PARAMS(camHash, pos, rotRad, fovDeg, true, 2) CAMERA.SET_CAM_COORD(cam, pos, false) -- 4th cell (BOOL) required in 1.0.2.1!\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:365-370 (commit 1aba18c). Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:84 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "cam",
@@ -437,7 +437,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns a scripted camera's field of view in degrees, read from the camera frame.",
       "return_description": "",
       "notes": "x64 ABI `i32->f32`; evidence: Reads i32 cam ([rax]->ecx); calls 0x143CE3160() returning f32 in xmm0, writes vmovss to [rsi+8]; embedded hash 0xF594F09F7EFE2CD5 at 0x143CD0C8C. Source: VISE/docs/natives-verified-1.0.2.1.md:47 (commit 1aba18c). VISE signature `(+0x00 i32 camHandle) -> f32`; evidence: Reads f32 [frame+0x50] (i.e. [cam+0x70] or [cam+0x120]) directly in degrees. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:83 (commit 1aba18c). Upstream note: \"GET_GAMEPLAY_CAM_FOV ([camGameplayDirector + 0x1D0]), GET_FINAL_RENDERED_CAM_FOV (.data:0x0A02CF90), and GET_CAM_FOV ([frame + 0x50]) return the raw degree float.\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:33 (commit 1aba18c).",
       "examples": [],
@@ -475,7 +475,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the scripted camera's Euler rotation in radians for a given rotation order (0..5).",
       "return_description": "",
       "notes": "x64 ABI `i32,i32->v3`; evidence: Reads i32 cam ([rax]->edx) and i32 rotOrder ([rax+8]->r8d); calls 0x145DAD6F0(&outVec, edx, r8d) and writes 16-byte v3 to [rsi+8]; embedded hash 0xDAB18776640694A8 at 0x143CD0CF3. Source: VISE/docs/natives-verified-1.0.2.1.md:48 (commit 1aba18c). VISE signature `(+0x00 i32 camHandle, +0x08 i32 rotOrder (0..5)) -> Vector3_packed_16B`; evidence: Calls MatrixToEuler (0x01B4F1D0) on cam frame. Returns radians. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:82 (commit 1aba18c). Upstream note: \"MatrixToEuler (0x01B4F1D0) — called by GET_GAMEPLAY_CAM_ROT, GET_FINAL_RENDERED_CAM_ROT, and GET_CAM_ROT: extracts Euler angles directly via asinf/atan2f in radians.\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:28 (commit 1aba18c). Upstream note: \"ENTITY::SET_ENTITY_HEADING, CAMERA::GET_GAMEPLAY_CAM_ROT (0xA7D6A859FDAD2D4A), CAMERA::SET_CAM_ROT, CAMERA::GET_CAM_ROT, and PED::_CREATE_PED_OUTFIT (+0x18) all take/return radians.\" Source: VISE/docs/modding-guide.md:444 (commit 1aba18c).",
       "examples": [],
@@ -1248,14 +1248,20 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "x64 ABI `->b`; evidence: 0 args; calls 0x14208DB80(), returns movzx eax,al bool; embedded hash 0x0430B50DC8065BD9 at 0x143CD48FE. Source: VISE/docs/natives-verified-1.0.2.1.md:61 (commit 1aba18c). VISE signature `(*(none)*) -> BOOL`; evidence: Queries global screen fade state. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:101 (commit 1aba18c). Code comment: \"T1: a window picture taken while the screen is faded (a teleport, a model change) is black: wait for it, up to 5 s\" Source: vicehook/menu/menu.cpp:2976-2977 (commit 805f710).",
-      "examples": [],
+      "description": "Returns true when the screen is fully faded in, that is, the world is visible and no fade effect is covering it.",
+      "return_description": "True when the screen is fully faded in (the world is visible), false otherwise.",
+      "notes": "x64 ABI `->b`; evidence: 0 args; calls 0x14208DB80(), returns movzx eax,al bool; embedded hash 0x0430B50DC8065BD9 at 0x143CD48FE. Source: VISE/docs/natives-verified-1.0.2.1.md:61 (commit 1aba18c). VISE signature `(*(none)*) -> BOOL`; evidence: Queries global screen fade state. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:101 (commit 1aba18c). Code comment: \"T1: a window picture taken while the screen is faded (a teleport, a model change) is black: wait for it, up to 5 s\" Source: vicehook/menu/menu.cpp:2976-2977 (commit 805f710). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:9389 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-descriptive. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "local fadedIn = IsScreenFadedIn()\nlocal fadedOut = IsScreenFadedOut()\nlocal fadingIn = IsScreenFadingIn()\nprint(('fadedIn=%s fadedOut=%s fadingIn=%s'):format(tostring(fadedIn), tostring(fadedOut), tostring(fadingIn)))\nif fadedIn and not fadingIn then\n    print('The screen is fully visible')\nend"
+        }
+      ],
       "tags": [
         "cam",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -1275,14 +1281,20 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "x64 ABI `->b`; evidence: 0 args; calls 0x14208DB70(), returns movzx eax,al bool; embedded hash 0x20D007B80AB8D37F at 0x143CD494E. Source: VISE/docs/natives-verified-1.0.2.1.md:62 (commit 1aba18c). VISE signature `(*(none)*) -> BOOL`; evidence: Queries global screen fade state. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:102 (commit 1aba18c).",
-      "examples": [],
+      "description": "Returns true when the screen is fully faded out, that is, the screen is completely black or covered by a fade.",
+      "return_description": "True when the screen is fully faded out, false otherwise.",
+      "notes": "x64 ABI `->b`; evidence: 0 args; calls 0x14208DB70(), returns movzx eax,al bool; embedded hash 0x20D007B80AB8D37F at 0x143CD494E. Source: VISE/docs/natives-verified-1.0.2.1.md:62 (commit 1aba18c). VISE signature `(*(none)*) -> BOOL`; evidence: Queries global screen fade state. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:102 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:9826 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-descriptive. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "local fadedIn = IsScreenFadedIn()\nlocal fadedOut = IsScreenFadedOut()\nlocal fadingIn = IsScreenFadingIn()\nprint(('fadedIn=%s fadedOut=%s fadingIn=%s'):format(tostring(fadedIn), tostring(fadedOut), tostring(fadingIn)))\nif fadedIn and not fadingIn then\n    print('The screen is fully visible')\nend"
+        }
+      ],
       "tags": [
         "cam",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -1302,14 +1314,20 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "VISE signature `(*(none)*) -> BOOL`; evidence: Queries global screen fade state (bit 2 of .data:0x098C1444). Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:103 (commit 1aba18c). x64 ABI `->b`; evidence: Embedded hash 0x005D10DBF313339C at 0x143CD499E; 0 args -> impl 0x145DAD5B0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:853 (commit 1aba18c).",
-      "examples": [],
+      "description": "Returns true while a fade-in is running, that is, the screen is going from black back to the visible world.",
+      "return_description": "True while the screen is fading in, false otherwise.",
+      "notes": "VISE signature `(*(none)*) -> BOOL`; evidence: Queries global screen fade state (bit 2 of .data:0x098C1444). Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:103 (commit 1aba18c). x64 ABI `->b`; evidence: Embedded hash 0x005D10DBF313339C at 0x143CD499E; 0 args -> impl 0x145DAD5B0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:853 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:9336 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-descriptive. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "local fadedIn = IsScreenFadedIn()\nlocal fadedOut = IsScreenFadedOut()\nlocal fadingIn = IsScreenFadingIn()\nprint(('fadedIn=%s fadedOut=%s fadingIn=%s'):format(tostring(fadedIn), tostring(fadedOut), tostring(fadingIn)))\nif fadedIn and not fadingIn then\n    print('The screen is fully visible')\nend"
+        }
+      ],
       "tags": [
         "cam",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -1686,7 +1704,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Activates camTo and interpolates from camFrom, taking a duration in ms plus easeLocation and easeRotation mode integers.",
       "return_description": "",
       "notes": "VISE signature `(+0x00 i32 camTo, +0x08 i32 camFrom, +0x10 i32 durationMs, +0x18 i32 easeLocation, +0x20 i32 easeRotation) -> void`; evidence: Activates camTo and interpolates from camFrom. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:89 (commit 1aba18c). x64 ABI `i32,i32,i32,i32,i32->`; evidence: Embedded hash 0x783E537074EA51D6 at 0x143CD648D; unpacks [rax+0x0]:i32, [rax+0x8]:i32, [rax+0x10]:i32, [rax+0x18]:i32, [rax+0x20]:i32 -> impl 0x143CDEAA0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:868 (commit 1aba18c).",
       "examples": [],
@@ -2121,7 +2139,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Starts a camera shake on a scripted camera; shakeHash is a 32-bit JOAAT32 hash (not a string), followed by amplitude.",
       "return_description": "",
       "notes": "VISE signature `(+0x00 i32 camHandle, +0x08 u32 shakeHash (JOAAT32, NOT string), +0x10 f32 amplitude) -> void`; evidence: Takes 32-bit JOAAT32 shakeHash via 0x0030A660 -> 0x011C5EA0. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:108 (commit 1aba18c). x64 ABI `i32,i32,f32->`; evidence: Embedded hash 0x2FAF2B180658430A at 0x143CD8D91; unpacks [rax+0x0]:i32, [rax+0x8]:i32, [rax+0x10]:f32 -> impl 0x143CDC640, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:893 (commit 1aba18c). Upstream note: \"All camera shake natives take 32-bit JOAAT32 shakeHash (u32), NOT strings: SHAKE_GAMEPLAY_CAM, SHAKE_CAM, CAM::SHAKE_CINEMATIC_CAM, and SHAKE_SCRIPT_GLOBAL resolve shakeHash in camMetadataMgr (0x14AB5D090) via 0x011C5EA0.\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:43 (commit 1aba18c).",
       "examples": [],
@@ -2159,7 +2177,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Shakes the cinematic camera; shakeHash is a 32-bit JOAAT32 hash (not a string), followed by amplitude.",
       "return_description": "",
       "notes": "VISE signature `(+0x00 u32 shakeHash (JOAAT32, NOT string), +0x08 f32 amplitude) -> void`; evidence: Dispatches camCinematicDirector (0x04E76200) vtable+0x58 with u32 shakeHash. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:109 (commit 1aba18c). x64 ABI `i32,f32->`; evidence: Embedded hash 0x5C4C3EF3514BE106 at 0x143CD8DDE; unpacks [rax+0x0]:i32, [rax+0x8]:f32 -> impl 0x143CDC600, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:922 (commit 1aba18c). Upstream note: \"All camera shake natives take 32-bit JOAAT32 shakeHash (u32), NOT strings: SHAKE_GAMEPLAY_CAM, SHAKE_CAM, CAM::SHAKE_CINEMATIC_CAM, and SHAKE_SCRIPT_GLOBAL resolve shakeHash in camMetadataMgr (0x14AB5D090) via 0x011C5EA0.\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:43 (commit 1aba18c).",
       "examples": [],
@@ -2411,9 +2429,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_START_TRACKING_CONTENT_COLLECTION`; confidence `rage.tools iter2-medium`; handler RVA `0x03CD9190`. ragetools research: 142b33ed0: if the hash is a defined collection (0x1492dff80) and has no runtime record yet, creates its 0x50-byte record in 0x1492dff90; scripts call it when !_IS_CONTENT_COLLECTION_AVAILABLE, before BAF8/16BD. Sorts _START_NEW_STORY_MODE < x. Source: VISE/profiles/natives.1.0.2.1.json:13498-13500 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:58008-58032 (commit 96ec79d). gta6master handler table lists image RVA `0x03CD9190` (stub `72` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:1513 (commit c003f0b). openRAGE script scan at RVA `0x03cd9190` records args 1, returns 0, calls 5 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/03cd9190.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x16BDCCE79127C2CE",
@@ -2445,9 +2468,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_SIGNAL_CONTENT_COLLECTION_ITEM`; confidence `rage.tools estimate low`; handler RVA `0x03CD8EF0`. ragetools research: LOW: 142b35930: Guid must be in the definition; marks the runtime record and walks the item's effect lists, adding (item, flag) pairs (142b32e30) and queueing linked Guids. gamemodes: 28DE then this, or when 0x0D22 is false. Verb guessed. Source: VISE/profiles/natives.1.0.2.1.json:13473-13475 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:58655-58684 (commit 96ec79d). gta6master handler table lists image RVA `0x03CD8EF0` (stub `86` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:1506 (commit c003f0b). openRAGE script scan at RVA `0x03cd8ef0` records args 3, returns 0, calls 2 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/03cd8ef0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x19A22EB794602C16",
@@ -2506,9 +2534,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_GET_TEXT_MESSAGE_SLOT_COUNT`; confidence `rage.tools exe-behaviour-medium`; handler RVA `0x03CD3550`. ragetools research: () -> int: DAT_1492dfb80 +4; used only as the length of new TextMessageSaveData[] (type 0xE9D21738E920CF31, names-types) next to 0x6E4F; sorts after 0x6E4F and 0x85CF Source: VISE/profiles/natives.1.0.2.1.json:12003-12005 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:59624-59640 (commit 96ec79d). gta6master handler table lists image RVA `0x03CD3550` (stub `76` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:1272 (commit c003f0b). openRAGE script scan at RVA `0x03cd3550` records args 0, returns 1, calls 2 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/03cd3550.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x20EC7702F599BCE0",
@@ -2521,17 +2554,17 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "door",
           "type": "Any",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "speed",
           "type": "float",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         }
@@ -2545,12 +2578,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "VISE signature `(Any door, float speed, BOOL toggle) -> void`; x64 ABI `u64,f32,b->`; evidence: p0 (door)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:240 (commit 1aba18c). x64 ABI `u64,f32,b->`; evidence: rage.tools exe-ghidra-medium Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:779 (commit 1aba18c).",
+      "notes": "VISE signature `(Any door, float speed, BOOL toggle) -> void`; x64 ABI `u64,f32,b->`; evidence: p0 (door)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:240 (commit 1aba18c). x64 ABI `u64,f32,b->`; evidence: rage.tools exe-ghidra-medium Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:779 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:85821 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
       "examples": [],
       "tags": [
         "cam",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -2578,9 +2612,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_HAS_PENDING_DEEPLINK_FLAG`; confidence `rage.tools estimate low`; handler RVA `0x03CD3840`. ragetools research: LOW: 1/1: looks argName up in the pending deeplink's argument hash map (0x18-byte entries) and returns true only when the key exists with an empty value, i.e. a bare flag; shared.cs boxes a flag for it before trying the typed ARG getters. Source: VISE/profiles/natives.1.0.2.1.json:12138-12140 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:61194-61219 (commit 96ec79d). gta6master handler table lists image RVA `0x03CD3840` (stub `82` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:1280 (commit c003f0b). openRAGE script scan at RVA `0x03cd3840` records args 1, returns 1, calls 1 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/03cd3840.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x2FD87D99797956E1",
@@ -2626,12 +2665,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "location",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         }
@@ -2645,9 +2684,15 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:61767 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3. Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_SET_ACTIVE_CONTENT_LOCATION`; confidence `rage.tools exe-ghidra-consensus-3`; handler RVA `0x03CD63A0`. ragetools research: Registers/unregisters the location for the current script, then sets flags 4/5 on the 0x149e25070 content-location record and refreshes it; scripts clear it (0) beside _STOP_ROUTE_IN_GPS_SLOT. | third blind reading agrees: _SET_ACTIVE_CONTENT_LOCATION Source: VISE/profiles/natives.1.0.2.1.json:12998-13000 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:61767-61796 (commit 96ec79d). gta6master handler table lists image RVA `0x03CD63A0` (stub `79` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:1398 (commit c003f0b). openRAGE script scan at RVA `0x03cd63a0` records args 2, returns 0, calls 158 across 24 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/03cd63a0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ragetools-docs",
+        "cam",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x395269F19E3F424E",
@@ -2660,27 +2705,27 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "door",
           "type": "Any",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "scripted",
           "type": "bool",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "flagsToSet",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p3",
+          "name": "flagsMask",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p4",
+          "name": "flagsExtra",
           "type": "int",
           "description": ""
         }
@@ -2694,12 +2739,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `u64,b,i32,i32,i32->`; evidence: (door, true, mask, value, 0): the scripts' lock/unlock. Unlock = (id, true, 1, 0, 0); lock = mask 1, value 1. On a locked garage door (0x010010C3) it cleared bit 0 at once (0x010010C2). Called from a debug port, 2026-12-10. Source: VISE/docs/re-deep/world-doors-1.0.2.1.md:24 (commit 1aba18c). VISE signature `(Any door, BOOL scripted, int flagsToSet, int flagsMask, int flagsExtra) -> void`; x64 ABI `u64,b,i32,i32,i32->`; evidence: p0 (door)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:226 (commit 1aba18c).",
+      "notes": "x64 ABI `u64,b,i32,i32,i32->`; evidence: (door, true, mask, value, 0): the scripts' lock/unlock. Unlock = (id, true, 1, 0, 0); lock = mask 1, value 1. On a locked garage door (0x010010C3) it cleared bit 0 at once (0x010010C2). Called from a debug port, 2026-12-10. Source: VISE/docs/re-deep/world-doors-1.0.2.1.md:24 (commit 1aba18c). VISE signature `(Any door, BOOL scripted, int flagsToSet, int flagsMask, int flagsExtra) -> void`; x64 ABI `u64,b,i32,i32,i32->`; evidence: p0 (door)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:226 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:86488 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
       "examples": [],
       "tags": [
         "cam",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -2784,17 +2830,17 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "door",
           "type": "Any",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "speed",
           "type": "float",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         }
@@ -2808,12 +2854,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "VISE signature `(Any door, float speed, BOOL toggle) -> void`; x64 ABI `u64,f32,b->`; evidence: p0 (door)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:241 (commit 1aba18c). x64 ABI `u64,f32,b->`; evidence: _START_DOOR_SWING_COUNTERCLOCKWISE Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:780 (commit 1aba18c).",
+      "notes": "VISE signature `(Any door, float speed, BOOL toggle) -> void`; x64 ABI `u64,f32,b->`; evidence: p0 (door)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:241 (commit 1aba18c). x64 ABI `u64,f32,b->`; evidence: _START_DOOR_SWING_COUNTERCLOCKWISE Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:780 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:86686 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
       "examples": [],
       "tags": [
         "cam",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -2835,9 +2882,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_IS_AWAITING_DEEPLINK`; confidence `rage.tools estimate low`; handler RVA `0x03CD3970`. ragetools research: LOW: 0/1: returns byte singleton+0x10, set when a promoted deeplink has type 4/5, cleared by _RELEASE_DEEPLINK(true) and written by _SET_AWAITING_DEEPLINK; every site is if (X) _SET_AWAITING_DEEPLINK(false). Sorts after _INITIATE_SCREEN_FADE_OUT. Source: VISE/profiles/natives.1.0.2.1.json:12228-12230 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:62836-62852 (commit 96ec79d). gta6master handler table lists image RVA `0x03CD3970` (stub `77` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:1283 (commit c003f0b). openRAGE script scan at RVA `0x03cd3970` records args 0, returns 1, calls 7 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/03cd3970.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x4772AFEDF55520CC",
@@ -2858,9 +2910,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_HAS_QUEUED_DEEPLINK`; confidence `rage.tools estimate low`; handler RVA `0x03CD38A0`. ragetools research: LOW: 0/1: returns singleton(14154c9a0)+8 != 0, the second record that _RELEASE_DEEPLINK promotes to pending after freeing the current one. Site then reads _GET_DEEPLINK_CONTEXT. GTA V analogue HAS_PENDING_SCRIPT_ROUTER_LINK (same 0/1 shape). Source: VISE/profiles/natives.1.0.2.1.json:12143-12145 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:63895-63914 (commit 96ec79d). gta6master handler table lists image RVA `0x03CD38A0` (stub `77` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:1281 (commit c003f0b). openRAGE script scan at RVA `0x03cd38a0` records args 0, returns 1, calls 1 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/03cd38a0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x47ED6DBD9052004A",
@@ -3046,22 +3103,22 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "door",
           "type": "Any",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "speed",
           "type": "float",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         },
         {
-          "name": "p3",
+          "name": "coords",
           "type": "Vector3",
           "description": ""
         }
@@ -3075,12 +3132,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "VISE signature `(Any door, float speed, BOOL toggle, Vector3 coords) -> void`; x64 ABI `u64,f32,b,v3->`; evidence: p0 (door)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:242 (commit 1aba18c). x64 ABI `u64,f32,b,v3->`; evidence: _START_DOOR_SWING_TOWARDS_POSITION Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:781 (commit 1aba18c).",
+      "notes": "VISE signature `(Any door, float speed, BOOL toggle, Vector3 coords) -> void`; x64 ABI `u64,f32,b,v3->`; evidence: p0 (door)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:242 (commit 1aba18c). x64 ABI `u64,f32,b,v3->`; evidence: _START_DOOR_SWING_TOWARDS_POSITION Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:781 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:87035 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus.",
       "examples": [],
       "tags": [
         "cam",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -3324,9 +3382,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_GET_TEXT_MESSAGE_DATA_VERSION`; confidence `rage.tools exe-behaviour-medium`; handler RVA `0x03CD34A0`. ragetools research: () -> int: DAT_1492dfb80 [0]; shared.cs stores it beside an array of TextMessageSaveData sized by 0x1E39 and reloads when the value changes (func_5FA883); TEXT sorts between _GET_SECONDS_SINCE_BASE_YEAR and _GET_YEAR_FROM_SECONDS Source: VISE/profiles/natives.1.0.2.1.json:11998-12000 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:67361-67377 (commit 96ec79d). gta6master handler table lists image RVA `0x03CD34A0` (stub `76` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:1270 (commit c003f0b). openRAGE script scan at RVA `0x03cd34a0` records args 0, returns 1, calls 3 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/03cd34a0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x79066333149CF13C",
@@ -3339,24 +3402,24 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "kitHashes",
           "type": "Entity",
-          "description": ""
+          "description": "Script array of kit hashes to load: the address of the 32-bit hashes and their count, two cells in total."
         },
         {
-          "name": "p1",
+          "name": "loadWholeSet",
           "type": "bool",
-          "description": ""
+          "description": "Flag read from the code: it tags the request as a whole. Scripts pass `true` when they load a kit before wearing it."
         },
         {
-          "name": "p2",
+          "name": "loadForKit",
           "type": "bool",
-          "description": ""
+          "description": "Flag read from the code: it selects the internal tag attached to each kit of the list. Scripts pass `true` when they load a kit before wearing it."
         },
         {
-          "name": "p3",
+          "name": "duration",
           "type": "int",
-          "description": ""
+          "description": "Likely how long the request is kept, in milliseconds. Scripts always pass 7500; the game clamps it between two limits."
         }
       ],
       "builds": {
@@ -3366,14 +3429,20 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "evidence: +0x00..+0x0F Ped_16B, +0x10 BOOL p1, +0x18 BOOL p2, +0x20 u32 componentHash32 Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:183 (commit 1aba18c). x64 ABI `h,b,b,i32->u32`; evidence: Embedded hash 0x79066333149CF13C at 0x143CD5FD8; unpacks [rax+0x0]:16B(h), [rax+0x10]:b, [rax+0x18]:b, [rax+0x20]:i32 -> impl 0x143CDF0F0, ret u32 (zero-ext 32->64) -> [rsi+8]. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:203 (commit 1aba18c).",
-      "examples": [],
+      "description": "Asks the game to stream in the assets of a list of clothing and body kits, and returns the number of that request (0 when the list holds no kit).",
+      "return_description": "The request number (0, 1, 2... taken from a shared counter), or 0 when the list holds no kit hash.",
+      "notes": "evidence: +0x00..+0x0F Ped_16B, +0x10 BOOL p1, +0x18 BOOL p2, +0x20 u32 componentHash32 Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:183 (commit 1aba18c). x64 ABI `h,b,b,i32->u32`; evidence: Embedded hash 0x79066333149CF13C at 0x143CD5FD8; unpacks [rax+0x0]:16B(h), [rax+0x10]:b, [rax+0x18]:b, [rax+0x20]:i32 -> impl 0x143CDF0F0, ret u32 (zero-ext 32->64) -> [rsi+8]. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:203 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:105887 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-descriptive. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "local kits = NativeBuffer(8)\nkits:WriteInt(0, 0x144E6EE3)\nlocal list = NativeBuffer(16)\nlist:WriteInt64(0, kits.address)\nlist:WriteInt(8, 1)\nlocal request = RequestMetaPedComponent(Memory.ReadEntity(list), true, true, 7500)\nprint(('Request id %d'):format(request))"
+        }
+      ],
       "tags": [
         "cam",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -3401,9 +3470,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_SET_AWAITING_DEEPLINK`; confidence `rage.tools estimate low`; handler RVA `0x03CD63F0`. ragetools research: LOW: 1/0: writes the bool to byte singleton+0x10, the flag _IS_AWAITING_DEEPLINK reads and _RELEASE_DEEPLINK clears; scripts call it with false only when _IS_AWAITING_DEEPLINK is true. Sorts after _SET_ACTIVE_CONTENT_LOCATION. Source: VISE/profiles/natives.1.0.2.1.json:13053-13055 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:69012-69034 (commit 96ec79d). gta6master handler table lists image RVA `0x03CD63F0` (stub `76` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:1399 (commit c003f0b). openRAGE script scan at RVA `0x03cd63f0` records args 1, returns 0, calls 7 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/03cd63f0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x817B0652BB38D9C2",
@@ -3430,9 +3504,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_REQUEST_UPDATE_CONTENT_LOCATION`; confidence `rage.tools iter2-medium`; handler RVA `0x03CD6060`. ragetools research: Finds the content location by hash (table 0x149e25070) and queues it on the manager's 60-slot update ring (140314900(0x149e24fe0, loc, 0,0,0)), as _CLEAR_EXTRA_LOCATION_TAGS does without its +0x2c reset; introprison passes Hash(\"int_priso\"). Source: VISE/profiles/natives.1.0.2.1.json:12943-12945 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:69120-69144 (commit 96ec79d). gta6master handler table lists image RVA `0x03CD6060` (stub `72` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:1387 (commit c003f0b). openRAGE script scan at RVA `0x03cd6060` records args 1, returns 0, calls 3 across 2 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/03cd6060.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x82206BF62D26A401",
@@ -3478,12 +3557,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "message",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "found",
           "type": "Any",
           "description": ""
         }
@@ -3497,9 +3576,15 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:69638 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-adjudicated. Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_GET_TEXT_MESSAGE_DATA`; confidence `rage.tools exe-ghidra-adjudicated`; handler RVA `0x03CD34F0`. ragetools research: 141027e20: SwissTable of 0x390-byte groups at 0x1492dfb80+0x20/+0x28, the text message data whose version and slot count the neighbours read; sets found, else default 0x1492dfe68; keys come from 0xB33E and 0x8368; 62 sites. | adjudicated (A) Source: VISE/profiles/natives.1.0.2.1.json:11993-11995 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:69638-69667 (commit 96ec79d). gta6master handler table lists image RVA `0x03CD34F0` (stub `83` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:1271 (commit c003f0b). openRAGE script scan at RVA `0x03cd34f0` records args 2, returns 1, calls 62 across 4 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/03cd34f0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ragetools-docs",
+        "cam",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x8F268E053AB28017",
@@ -3596,9 +3681,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_HAS_CONTENT_COLLECTION_ITEM_FLAG`; confidence `rage.tools iter2-medium`; handler RVA `0x03CD3770`. ragetools research: Runtime record 0x1492dff90, 142b32f00 tests the (Guid, flag) pair 0xC9C0 adds; shared.cs maps flags 0x8E75A817|First, 0xC9640383|Second, 0x9D6D8FB4|third to medal 3/2/1. Breaks exec order vs inferred _HAS_CONTENT_LOADED. Source: VISE/profiles/natives.1.0.2.1.json:12118-12120 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:71121-71156 (commit 96ec79d). gta6master handler table lists image RVA `0x03CD3770` (stub `100` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:1278 (commit c003f0b). openRAGE script scan at RVA `0x03cd3770` records args 4, returns 1, calls 15 across 3 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/03cd3770.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x9302CBE369889FFA",
@@ -3663,9 +3753,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_GET_SOCIAL_MEDIA_POST_DATA`; confidence `rage.tools iter2-medium`; handler RVA `0x03CD3320`. ragetools research: (hash,&found) -> 10-cell record from the SwissTable 0x1492dfb90+0x20/+0x28 (0x60-byte entries) whose count 0xE03A returns to size SocialMediaPostSaveData[]; default 0x1492dfed0; scripts then read 0xCF39 with f_4. After _GET_SOCIAL_MEDIA_DATA_VERSION. Source: VISE/profiles/natives.1.0.2.1.json:11928-11930 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:71297-71327 (commit 96ec79d). gta6master handler table lists image RVA `0x03CD3320` (stub `83` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:1266 (commit c003f0b). openRAGE script scan at RVA `0x03cd3320` records args 2, returns 1, calls 43 across 3 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/03cd3320.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x95941094E5DD8264",
@@ -3705,9 +3800,9 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "doorHash",
           "type": "int",
-          "description": ""
+          "description": "Hash under which the door was registered, the same value `_GET_DOOR_FROM_HASH` takes."
         }
       ],
       "builds": {
@@ -3717,14 +3812,15 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "x64 ABI `u32->h`; evidence: Embedded hash 0x99F2649F4A35382E at 0x143CD31AF; unpacks [rax+0x0]:u32 -> impl 0x143CE1980, ret 16B h (vmovups) -> [rsi+8]. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:417 (commit 1aba18c).",
+      "description": "Returns the entity (object) of the door registered under a door hash, or a null entity when the door is not registered or not streamed in near the player.",
+      "return_description": "The door's object entity, or a null entity when the door is not registered or not streamed in.",
+      "notes": "x64 ABI `u32->h`; evidence: Embedded hash 0x99F2649F4A35382E at 0x143CD31AF; unpacks [rax+0x0]:u32 -> impl 0x143CE1980, ret 16B h (vmovups) -> [rsi+8]. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:417 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:88647 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-behaviour-medium.",
       "examples": [],
       "tags": [
         "cam",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -3752,9 +3848,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_GET_STATE_FLAGS_OF_CONTENT_LOCATION`; confidence `rage.tools iter2-medium`; handler RVA `0x03CD33E0`. ragetools research: Content-location record: returns state word +0x10 (bitset read by _IS_STATE_FLAG_OF_CONTENT_LOCATION_SET) ORed with each parent's +0x68 flags; front bar/barber scripts test 0x1000/0x2000/0x20000. Mask twin of IS/SET_STATE_FLAG_OF_CONTENT_LOCATION. Source: VISE/profiles/natives.1.0.2.1.json:11953-11955 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:72315-72340 (commit 96ec79d). gta6master handler table lists image RVA `0x03CD33E0` (stub `81` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:1268 (commit c003f0b). openRAGE script scan at RVA `0x03cd33e0` records args 1, returns 1, calls 39 across 6 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/03cd33e0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xA26E871147659F51",
@@ -3833,7 +3934,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "definition",
           "type": "Any",
           "description": ""
         }
@@ -3847,12 +3948,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `u64->`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:544 (commit 1aba18c).",
+      "notes": "x64 ABI `u64->`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:544 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:110630 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
       "examples": [],
       "tags": [
         "cam",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -3890,9 +3992,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_GET_MESSAGE_FOR_CHARACTER`; confidence `rage.tools iter2-medium`; handler RVA `0x03CD30F0`. ragetools research: type 1/2/3 dispatches to the cores of GET_PACKED_STAT_BOOL_CODE/INT_CODE/0x2942 (0x1492dfb80 indexes), -1 otherwise; gamemodes loops type 1..3 and feeds a non -1 result to _GET_TEXT_MESSAGE_DATA. Window GET_FINAL_RENDERED_CAM_ROT..IS_CAM_ACTIVE. Source: VISE/profiles/natives.1.0.2.1.json:11508-11510 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:74205-74239 (commit 96ec79d). gta6master handler table lists image RVA `0x03CD30F0` (stub `109` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:1260 (commit c003f0b). openRAGE script scan at RVA `0x03cd30f0` records args 3, returns 1, calls 2 across 2 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/03cd30f0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xB7D41A12927A624F",
@@ -3972,9 +4079,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_SIGNAL_CONTENT_COLLECTION_ITEM_WITH_FLAG`; confidence `rage.tools estimate low`; handler RVA `0x03CD8E90`. ragetools research: LOW: 142b36000: clears the collection's pairs (142b35870), adds (Guid, flag) (142b356e0, as 0xC9C0) then runs the 0x16BD propagation; gamemodes calls it after 0x0F64, checks the same triple with 0x91F7. Verb guessed; sorts before 0x16BD. Source: VISE/profiles/natives.1.0.2.1.json:13478-13480 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:75088-75122 (commit 96ec79d). gta6master handler table lists image RVA `0x03CD8E90` (stub `90` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:1505 (commit c003f0b). openRAGE script scan at RVA `0x03cd8e90` records args 4, returns 0, calls 1 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/03cd8e90.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xBCEC04005EA61048",
@@ -4109,9 +4221,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_GET_SOCIAL_MEDIA_POST_DATA_VERSION`; confidence `rage.tools r2-medium`; handler RVA `0x03CD32D0`. ragetools research: Returns dword +4 of social media singleton 0x1492dfb90; scripts rebuild SocialMediaPostSaveData[] on change. SocialPost sorted after next _GET_SOCIAL_MEDIA_POST_DATA; MEDIA form sorts AccountData<x<PostData, like TEXT_MESSAGE pair. Source: VISE/profiles/natives.1.0.2.1.json:11933-11935 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:75997-76015 (commit 96ec79d). gta6master handler table lists image RVA `0x03CD32D0` (stub `76` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:1265 (commit c003f0b). openRAGE script scan at RVA `0x03cd32d0` records args 0, returns 1, calls 2 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/03cd32d0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xCC07BD2C9EB2F4BA",
@@ -4124,7 +4241,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "door",
           "type": "Any",
           "description": ""
         }
@@ -4138,12 +4255,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "VISE signature `(Any door) -> void`; x64 ABI `u64->`; evidence: p0 (door)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:229 (commit 1aba18c). x64 ABI `u64->`; evidence: rage.tools exe-ghidra-adjudicated Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:732 (commit 1aba18c).",
+      "notes": "VISE signature `(Any door) -> void`; x64 ABI `u64->`; evidence: p0 (door)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:229 (commit 1aba18c). x64 ABI `u64->`; evidence: rage.tools exe-ghidra-adjudicated Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:732 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:89612 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-adjudicated.",
       "examples": [],
       "tags": [
         "cam",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -4209,9 +4327,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_GET_SOCIAL_MEDIA_ACCOUNT_DATA`; confidence `rage.tools iter2-medium`; handler RVA `0x03CD3270`. ragetools research: (hash,&found) -> 7-cell record from sorted 0x40-byte entries at 0x1492dfb90+0x10, default 0x1492dfe98; keys come from 0xB7C4 lists and from field f_4 (owner) of 0x9407 post records. Sorts before _GET_SOCIAL_MEDIA_DATA_VERSION. Source: VISE/profiles/natives.1.0.2.1.json:11923-11925 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:76684-76714 (commit 96ec79d). gta6master handler table lists image RVA `0x03CD3270` (stub `83` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:1264 (commit c003f0b). openRAGE script scan at RVA `0x03cd3270` records args 2, returns 1, calls 23 across 3 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/03cd3270.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xD20E6BAF34F4CF18",
@@ -4292,9 +4415,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_HAS_CONTENT_LOADED`; confidence `rage.tools exe-ghidra-consensus-3`; handler RVA `0x03CD3720`. ragetools research: Returns byte +0x61 of manager DAT_1492e0448; gamemodes.story000 returns -2 (not ready) while it is false, right after checking the player character hash. Word guessed. | third blind reading agrees: _HAS_CONTENT_DATA_LOADED Source: VISE/profiles/natives.1.0.2.1.json:12123-12125 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:78184-78200 (commit 96ec79d). gta6master handler table lists image RVA `0x03CD3720` (stub `77` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:1277 (commit c003f0b). openRAGE script scan at RVA `0x03cd3720` records args 0, returns 1, calls 1 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/03cd3720.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xDD4AA653EA2F8271",
@@ -4307,7 +4435,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "doorId",
           "type": "Any",
           "description": ""
         }
@@ -4321,12 +4449,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "VISE signature `(Any doorId) -> BOOL`; x64 ABI `u64->b`; evidence: p0 (doorId)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:218 (commit 1aba18c). x64 ABI `u64->b`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:708 (commit 1aba18c).",
+      "notes": "VISE signature `(Any doorId) -> BOOL`; x64 ABI `u64->b`; evidence: p0 (doorId)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:218 (commit 1aba18c). x64 ABI `u64->b`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:708 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:90046 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
       "examples": [],
       "tags": [
         "cam",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -4387,9 +4516,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_GET_TEXT_MESSAGE_THREAD_PARTICIPANTS`; confidence `rage.tools iter2-medium`; handler RVA `0x03CD35A0`. ragetools research: Text-message system 0x1492dfb80 map +0x78/+0x80 (0x18-byte entries) -> span {ptr,count,stride 4} of hashes; key is f_8 of _GET_MESSAGE_THREAD_DATA's record; scripts compare items with raul/partner hash. Sorts after _GET_TEXT_MESSAGE_SLOT_COUNT. Source: VISE/profiles/natives.1.0.2.1.json:12008-12010 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:79204-79229 (commit 96ec79d). gta6master handler table lists image RVA `0x03CD35A0` (stub `94` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:1273 (commit c003f0b). openRAGE script scan at RVA `0x03cd35a0` records args 1, returns 2, calls 20 across 4 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/03cd35a0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xE785627253B5B4E5",
@@ -4502,9 +4636,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_GET_SPECIAL_TYPE_OF_CONTENT_LOCATION`; confidence `rage.tools estimate low`; handler RVA `0x03CD3380`. ragetools research: LOW: content-location lookup (142f04fe0) -> type definition (+8) -> sub-def +0x10 -> enum +0x34, 0 if absent. _ROBBERY_SET_LOCATION_STATE needs value 3; scripts switch 1/3 and read 0x9F42 flags for 1. Must sort before 0x9F42; noun guessed. Source: VISE/profiles/natives.1.0.2.1.json:11948-11950 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:80628-80653 (commit 96ec79d). gta6master handler table lists image RVA `0x03CD3380` (stub `81` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:1267 (commit c003f0b). openRAGE script scan at RVA `0x03cd3380` records args 1, returns 1, calls 14 across 4 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/03cd3380.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "cam",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xF9D89F596FC8A650",
@@ -4517,42 +4656,42 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "fade_id",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "duration_ms",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "red",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p3",
+          "name": "green",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p4",
+          "name": "blue",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p5",
+          "name": "flag_a",
           "type": "bool",
           "description": ""
         },
         {
-          "name": "p6",
+          "name": "flag_b",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p7",
+          "name": "fade_type",
           "type": "int",
           "description": ""
         }
@@ -4566,12 +4705,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "VISE signature `(+0x00 u32 requestIdHash, +0x08 i32 durationMs, +0x10 i32 p2, +0x18 i32 p3, +0x20 i32 p4, +0x28 BOOL p5, +0x30 i32 p6, +0x38 i32 p7) -> void`; evidence: 8 cells (0x40B). Replaces DO_SCREEN_FADE_OUT. Constructs FadeRequest (0x03CDEF00, vtable 0x06540C58) and submits type=3 into .data:0x0A9EC928 via 0x01DC53D0 ke... Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:105 (commit 1aba18c). x64 ABI `i32,i32,i32,i32,i32,b,i32,i32->`; evidence: Embedded hash 0xF9D89F596FC8A650 at 0x143CD3956; unpacks [rax+0x0]:i32, [rax+0x8]:i32, [rax+0x10]:i32, [rax+0x18]:i32, [rax+0x20]:i32, [rax+0x28]:b, [rax+0x30]:i32, [rax+0x38]:i32 -> impl 0x143CE15F0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:830 (commit 1aba18c).",
+      "notes": "VISE signature `(+0x00 u32 requestIdHash, +0x08 i32 durationMs, +0x10 i32 p2, +0x18 i32 p3, +0x20 i32 p4, +0x28 BOOL p5, +0x30 i32 p6, +0x38 i32 p7) -> void`; evidence: 8 cells (0x40B). Replaces DO_SCREEN_FADE_OUT. Constructs FadeRequest (0x03CDEF00, vtable 0x06540C58) and submits type=3 into .data:0x0A9EC928 via 0x01DC53D0 ke... Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:105 (commit 1aba18c). x64 ABI `i32,i32,i32,i32,i32,b,i32,i32->`; evidence: Embedded hash 0xF9D89F596FC8A650 at 0x143CD3956; unpacks [rax+0x0]:i32, [rax+0x8]:i32, [rax+0x10]:i32, [rax+0x18]:i32, [rax+0x20]:i32, [rax+0x28]:b, [rax+0x30]:i32, [rax+0x38]:i32 -> impl 0x143CE15F0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:830 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:12641 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
       "examples": [],
       "tags": [
         "cam",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -4618,7 +4758,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "doorId",
           "type": "Any",
           "description": ""
         }
@@ -4632,12 +4772,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "VISE signature `(Any doorId) -> BOOL`; x64 ABI `u64->b`; evidence: p0 (doorId)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:215 (commit 1aba18c). x64 ABI `u64->b`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:700 (commit 1aba18c).",
+      "notes": "VISE signature `(Any doorId) -> BOOL`; x64 ABI `u64->b`; evidence: p0 (doorId)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:215 (commit 1aba18c). x64 ABI `u64->b`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:700 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:90818 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
       "examples": [],
       "tags": [
         "cam",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -4651,7 +4792,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "dictHash",
           "type": "int",
           "description": ""
         }
@@ -4665,12 +4806,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `u32->b`; evidence: Embedded hash 0x1A708DE222F483A5 at 0x143CD3CA3; unpacks [rax+0x0]:u32 -> impl 0x143CE1410, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:835 (commit 1aba18c).",
+      "notes": "x64 ABI `u32->b`; evidence: Embedded hash 0x1A708DE222F483A5 at 0x143CD3CA3; unpacks [rax+0x0]:u32 -> impl 0x143CE1410, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:835 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:9699 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra.",
       "examples": [],
       "tags": [
         "cam",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -4760,12 +4902,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "cam",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "params",
           "type": "Any",
           "description": ""
         }
@@ -4779,12 +4921,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `i32,u64->`; evidence: Embedded hash 0x0B0E404D1B486BA1 at 0x143CD6B4D; unpacks [rax+0x0]:i32, [rax+0x8]:u64 -> impl 0x143CDE4F0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:881 (commit 1aba18c).",
+      "notes": "x64 ABI `i32,u64->`; evidence: Embedded hash 0x0B0E404D1B486BA1 at 0x143CD6B4D; unpacks [rax+0x0]:i32, [rax+0x8]:u64 -> impl 0x143CDE4F0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:881 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:9484 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
       "examples": [],
       "tags": [
         "cam",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {

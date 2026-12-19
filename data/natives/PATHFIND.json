@@ -527,7 +527,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the nth-closest vehicle node id for a packed Vector3 (1-based), writing heading in radians to outHeadingRad, lanes and node flags.",
       "return_description": "",
       "notes": "evidence: (+0x00..+0x0F Vector3_packed_16B pos, +0x10 i32 nthClosest (1-based), +0x18 f32* outHeadingRad (RADIANS!), +0x20 i32* outNumLanes, +0x28 i32 nodeFlags) -> i32 nodeId (4B; -1 on fail) Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:128 (commit 1aba18c). VISE signature `(Vector3 p0, int p1, float* p2, int* p3, int p4, float p5, BOOL p6) -> int`; x64 ABI `v3,i32,u64,u64,i32->i32`; evidence: Stub only unpacks 6 cell(s), ignoring 2 trailing cell(s) passed by scripts (handlers.tsv=8 cells, vi-natives=8 cells). Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:115 (commit 1aba18c). Upstream note: \"Packed 16B Vector3 (2 cells): GET_STREET_NAME_AT_COORD, GET_CLOSEST_VEHICLE_NODE_WITH_HEADING, GET_NTH_CLOSEST_VEHICLE_NODE_FAVOUR_DIRECTION, GET_NTH_CLOSEST_VEHICLE_NODE_ID_WITH_HEADING, GET_SAFE_COORD_FOR_PED, GET_RANDOM_VEHICLE_NODE, _GET_RANDOM_WATER_NODE, GET_CLOSEST_ROAD, GET_POSITION_BY_SIDE_OF_ROAD, _GET_POSITION_BY_SIDE_OF_ROAD_USING_HEADING,...\" Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:88 (commit 1aba18c). Upstream note: \"ComputeNodeHeading (0x0104F8D0) (GET_CLOSEST_VEHICLE_NODE_WITH_HEADING, GET_NTH_CLOSEST_VEHICLE_NODE_FAVOUR_DIRECTION, GET_NTH_CLOSEST_VEHICLE_NODE_ID_WITH_HEADING): returns raw atan2f(-dx, dy) in RADIANS ([-pi, +pi]).\" Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:97 (commit 1aba18c).",
       "examples": [],
@@ -724,7 +724,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Writes street and crossing-road JOAAT32 hashes for a packed Vector3 coordinate; queries up to 10 closest road nodes within 40.0 m.",
       "return_description": "",
       "notes": "VISE signature `(+0x00..+0x0F Vector3_packed_16B pos, +0x10 u32* outStreetHash (4B JOAAT32), +0x18 u32* outCrossingRoadHash (4B JOAAT32)) -> void`; evidence: Queries up to 10 closest road nodes within 40.0f (0x42200000) via 0x01810670, resolves CPathNode (stride 0x34) in g_pathFind (.data:0x0A9E88C0, regions 0..0x12BF), reads u32 ... Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:124 (commit 1aba18c). x64 ABI `v3,u64,u64->`; evidence: Embedded hash 0x4B3E1B3FD14BEF8D at 0x14445D94C; unpacks [rax+0x0]:16B(v3), [rax+0x10]:u64, [rax+0x18]:u64 -> impl 0x144486500, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:482 (commit 1aba18c). Upstream note: \"Packed 16B Vector3 (2 cells): GET_STREET_NAME_AT_COORD, GET_CLOSEST_VEHICLE_NODE_WITH_HEADING, GET_NTH_CLOSEST_VEHICLE_NODE_FAVOUR_DIRECTION, GET_NTH_CLOSEST_VEHICLE_NODE_ID_WITH_HEADING, GET_SAFE_COORD_FOR_PED, GET_RANDOM_VEHICLE_NODE, _GET_RANDOM_WATER_NODE, GET_CLOSEST_ROAD, GET_POSITION_BY_SIDE_OF_ROAD, _GET_POSITION_BY_SIDE_OF_ROAD_USING_HEADING,...\" Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:88 (commit 1aba18c).",
       "examples": [],
@@ -790,7 +790,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Hardcoded no-op in 1.0.2.1: ignores all arguments and unconditionally returns 0 (false).",
       "return_description": "",
       "notes": "evidence: HARDCODED NO-OP: Stub writes qword ptr [ctx->result] = 0 without reading ctx->args. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:140 (commit 1aba18c). VISE signature `(int p0) -> int`; x64 ABI `->i32`; evidence: Stub calls NO implementation in 1.0.2.1 (scripts pass 1 cells); writes hardcoded 0 to [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:117 (commit 1aba18c). Upstream note: \"Hardcoded No-Op: PATH::GET_VEHICLE_NODE_IS_SWITCHED_OFF (0x0445F570) ignores all arguments and unconditionally returns 0 (false).\" Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:100 (commit 1aba18c). Upstream note: \"PATH::GET_VEHICLE_NODE_IS_SWITCHED_OFF (0x2083D368D7ACC242, RVA 0x0445F570): calls no impl, writes hardcoded 0 to [rsi+8].\" Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:49 (commit 1aba18c).",
       "examples": [],
@@ -828,7 +828,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Writes a vehicle node's 16-byte position to outPos; outPos must be 16-byte aligned and the handler copies with aligned vmovaps.",
       "return_description": "",
       "notes": "VISE signature `(+0x00 i32 nodeId, +0x08 Vector3_packed_16B* outPos (MUST be alignas(16)!)) -> void`; evidence: Resolves CPathNode* via 0x01490FD0 and copies 16B [node+0x00] to *outPos using ALIGNED vmovaps xmmword ptr [rsi], xmm0 (0x020F3356)! Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:137 (commit 1aba18c). x64 ABI `i32,u64->`; evidence: Embedded hash 0xDB211E0471728D00 at 0x14445F5FD; unpacks [rax+0x0]:i32, [rax+0x8]:u64 -> impl 0x1420F3330, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:485 (commit 1aba18c). Upstream note: \"Every row must hold: each bank lands on base + offset; a decoded position equals the live position native; a road-node id resolves to the road through GET_VEHICLE_NODE_POSITION.\" Source: VISE/docs/re-deep/reverse-engineering-methods-1.0.2.1.md:29 (commit 1aba18c). Upstream note: \"GET_VEHICLE_NODE_POSITION (0x020F3356), GET_CLOSEST_VEHICLE_NODE_WITH_HEADING & GET_NTH_CLOSEST_VEHICLE_NODE_FAVOUR_DIRECTION (0x018102D7), GET_CLOSEST_ROAD (0x04485FEF/0x04485FF8), GET_SPAWN_COORDS_FOR_VEHICLE_NODE (0x035EC4D3/0x035EC6D5), and _GET_POSITION_BY_SIDE_OF_ROAD_USING_HEADING (0x01C87C56) all emit aligned vmovaps xmmword ptr [outPos].\" Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:95 (commit 1aba18c).",
       "examples": [],
@@ -980,7 +980,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns true unless the 16-bit vehicle node id is 0xFFFF.",
       "return_description": "",
       "notes": "VISE signature `(+0x00 i32 nodeId) -> BOOL`; evidence: Returns (uint16_t)nodeId != 0xFFFF (cmp cx, -1; setne al). Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:141 (commit 1aba18c). x64 ABI `i32->b`; evidence: Embedded hash 0x0B0F4C34A7D65FD5 at 0x144460693; unpacks [rax+0x0]:i32 -> impl 0x1402FAD60, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:489 (commit 1aba18c).",
       "examples": [],
@@ -1242,9 +1242,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_GET_ESTATE_OF_GROUP`; confidence `rage.tools estimate low`; handler RVA `0x0445DF00`. ragetools research: LOW: binary-searches the group table 147bd5a40 by key and returns the estate hash at +0x28 (the hash 38C1/2F4A match first, and 142b219d0 resolves in 147bd5be8). Scripts name it via _GET_PROPERTY_INFO and feed it to AC4B Source: VISE/profiles/natives.1.0.2.1.json:11238-11240 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:58485-58509 (commit 96ec79d). gta6master handler table lists image RVA `0x0445DF00` (stub `101` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:2342 (commit c003f0b). openRAGE script scan at RVA `0x0445df00` records args 1, returns 1, calls 10 across 3 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/0445df00.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "pathfind",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x34F86AE695B4F660",
@@ -1257,12 +1262,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "propertyHash",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "outInfo",
           "type": "Any",
           "description": ""
         }
@@ -1276,9 +1281,15 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:61958 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3. Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_GET_PROPERTY_INFO`; confidence `rage.tools exe-ghidra-consensus-3`; handler RVA `0x0445E990`. ragetools research: (hash,&struct): looks the hash up in the estate definition table (1414d9d20), copies +0x30/+0x34/+0x38 and builds two typed arrays into the struct; 93 calls, always beside 0x0BBFCA70F8D303A0 in realestate/gamemodes | third blind reading agrees: _GET_PROPERTY_INFO Source: VISE/profiles/natives.1.0.2.1.json:11703-11705 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:61958-61985 (commit 96ec79d). gta6master handler table lists image RVA `0x0445E990` (stub `76` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:2370 (commit c003f0b). openRAGE script scan at RVA `0x0445e990` records args 2, returns 0, calls 93 across 10 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/0445e990.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ragetools-docs",
+        "pathfind",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x38C1AF6813EE286F",
@@ -1537,12 +1548,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "scenarioPoint",
           "type": "Entity",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "modelHash",
           "type": "Any",
           "description": ""
         }
@@ -1556,12 +1567,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "VISE signature `(Entity scenarioPoint, Hash modelHash) -> Entity (rage.tools exe-ghidra-official)`; x64 ABI `h,u64->h`; evidence: param_width_64bit_mismatch: p1 (Hash modelHash @ +0x10) is loaded as full 64-bit qword (u64 pointer/64-bit hash/ID), not 32-bit Hash. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:126 (commit 1aba18c). VISE signature `(Entity scenarioPoint, Hash modelHash) -> Entity`; x64 ABI `h,u64->h`; evidence: TASK::GET_PROP_FOR_SCENARIO_POINT Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:261 (commit 1aba18c).",
+      "notes": "VISE signature `(Entity scenarioPoint, Hash modelHash) -> Entity (rage.tools exe-ghidra-official)`; x64 ABI `h,u64->h`; evidence: param_width_64bit_mismatch: p1 (Hash modelHash @ +0x10) is loaded as full 64-bit qword (u64 pointer/64-bit hash/ID), not 32-bit Hash. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:126 (commit 1aba18c). VISE signature `(Entity scenarioPoint, Hash modelHash) -> Entity`; x64 ABI `h,u64->h`; evidence: TASK::GET_PROP_FOR_SCENARIO_POINT Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:261 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:161913 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-official.",
       "examples": [],
       "tags": [
         "pathfind",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {

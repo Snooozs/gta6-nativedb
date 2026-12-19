@@ -15,17 +15,17 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "eventType",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "pos",
           "type": "Vector3",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "radius",
           "type": "float",
           "description": ""
         }
@@ -39,9 +39,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x03C0EF50, 120 script call sites, 4 arg cells, 1 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0x9DB47E16060D6354 (IS_SHOCKING_EVENT_IN_SPHERE). sixexplorer signature metadata supplies parameter names: p0=eventType, p1=pos, p2=radius. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:30006-30038 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0xF9F29CAB624B81E9 (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0xD546F23B2B85E973",
@@ -68,9 +70,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x03C10A40, 34 script call sites, 1 arg cells, 0 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0xD47A168C2AB90DC4 (REMOVE_ALL_SHOCKING_EVENTS). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:29742-29764 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0xAC7B6F4BEE778C22",
@@ -83,12 +87,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "eventType",
           "type": "uint",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "scriptCreatedOnly",
           "type": "bool",
           "description": ""
         }
@@ -102,9 +106,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x03C109F0, 85 script call sites, 2 arg cells, 0 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0x118873DD538490B4 (REMOVE_ALL_SHOCKING_EVENTS_OF_TYPE). sixexplorer signature metadata supplies parameter names: p0=eventType, p1=scriptCreatedOnly. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:29528-29555 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0xAC7B6F4BEE778C22 (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0xAC5CBAA61744C33D",
@@ -117,9 +123,9 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "eventId",
           "type": "int",
-          "description": ""
+          "description": "Id of the shocking event to remove."
         }
       ],
       "builds": {
@@ -129,11 +135,19 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "",
-      "examples": [],
-      "tags": []
+      "description": "Removes the shocking event with the given id and returns whether one was removed.",
+      "return_description": "true if the event was found and removed, false if there was no such event.",
+      "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:29489 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-medium. ragetools notes: id comes from CreateShockingEvent or AddShockingEventForEntity; removing an already-gone id returns false and does nothing; only events made with CreateShockingEvent were tested. ragetools ABI/catalog metadata: confidence verified-medium, handler RVA 0x03C11630, 344 script call sites, 1 arg cells, 1 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0xE8BB3CC253A34559 (REMOVE_SHOCKING_EVENT). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:29489-29511 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "local params = NativeBuffer(160)\nparams:WriteInt(0x00, 137)\nfor _, offset in ipairs({0x50, 0x54, 0x58, 0x5C, 0x60, 0x64, 0x68, 0x6C, 0x70, 0x90}) do\n    params:WriteFloat(offset, -1.0)\nend\nparams:WriteFloat(0x74, 180.0)\nparams:WriteInt(0x78, -1)\nparams:WriteInt(0x7C, -1)\nlocal eventId = CreateShockingEvent(params)\nlocal existsBefore = DoesShockingEventExist(eventId)\nlocal removed = RemoveShockingEvent(eventId)\nlocal existsAfter = DoesShockingEventExist(eventId)\nlocal removedAgain = RemoveShockingEvent(eventId)"
+        }
+      ],
+      "tags": [
+        "ragetools-docs",
+        "documented"
+      ]
     },
     {
       "hash": "0x9ADBDF3A24DB6FDE",
@@ -154,9 +168,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x03C115F0, 7 script call sites, 0 arg cells, 0 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0xDB249021652420C5 (REMOVE_SHOCKING_EVENT_SPAWN_BLOCKING_AREAS). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:29391-29407 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0x3224705B751D067E",
@@ -169,12 +185,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "name",
           "type": "uint",
           "description": ""
         }
@@ -188,9 +204,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x03C12DB0, 12 script call sites, 3 arg cells, 0 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0x8AE2F981CDDB8FA4 (SET_DECISION_MAKER). VISE ECS metadata lists this native under component CPedECS_C1A, handler_rva None, impl_rva None. sixexplorer signature metadata supplies parameter names: p0=ped, p1=name. Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:19687 (commit 1aba18c143e96b9eda6b8170456d1e0fcbd5ec4c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:28969-28996 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x3224705B751D067E (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ecs-component"
+      ]
     },
     {
       "hash": "0x7C7049199463A3C7",
@@ -203,7 +221,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": ""
         }
@@ -217,9 +235,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x03C12D40, 2 script call sites, 2 arg cells, 0 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0x6B9C5C38838FB6E6 (SET_DECISION_MAKER_TO_DEFAULT). VISE ECS metadata lists this native under component CPedECS_C1A, handler_rva None, impl_rva None. sixexplorer signature metadata supplies parameter names: p0=ped. Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:18080 (commit 1aba18c143e96b9eda6b8170456d1e0fcbd5ec4c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:29167-29189 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x7C7049199463A3C7 (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ecs-component"
+      ]
     },
     {
       "hash": "0xB1B1B1967B66B052",
@@ -240,9 +260,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x03C17800, 19 script call sites, 0 arg cells, 0 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0x84994FAD4E4E4E69 (SUPPRESS_SHOCKING_EVENTS_NEXT_FRAME). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:29556-29572 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0x9BB568019F752C95",
@@ -298,9 +320,9 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "params",
           "type": "Any",
-          "description": ""
+          "description": "Pointer to the event parameter block (type id at offset 0, entities at 0x04 and 0x14, position at 0x30, see details)."
         }
       ],
       "builds": {
@@ -310,11 +332,19 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "",
-      "examples": [],
-      "tags": []
+      "description": "Creates a shocking event from a parameter block and returns its id, or 0 if the event could not be created. The id can be passed to DoesShockingEventExist and RemoveShockingEvent.",
+      "return_description": "The id of the new shocking event, or 0 if it could not be created.",
+      "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:29674 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-medium. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime. ragetools parameter block: about 0x94 bytes; 0x00 event type id, 0x04/0x14 entity handles, 0x30 position, 0x40 offset, 0x50-0x70 and 0x90 floats (-1.0 default), 0x74 float (180.0 default), 0x78/0x7C ints (-1 default), 0x80-0x86 flag bytes. ragetools test: type 137 with defaults returned a positive id and DoesShockingEventExist was true until RemoveShockingEvent. ragetools ABI/catalog metadata: confidence verified-medium, handler RVA 0x03C06CA0, 286 script call sites, 1 arg cells, 1 return cells. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:29674-29695 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "local params = NativeBuffer(160)\nparams:WriteInt(0x00, 137)\nfor _, offset in ipairs({0x50, 0x54, 0x58, 0x5C, 0x60, 0x64, 0x68, 0x6C, 0x70, 0x90}) do\n    params:WriteFloat(offset, -1.0)\nend\nparams:WriteFloat(0x74, 180.0)\nparams:WriteInt(0x78, -1)\nparams:WriteInt(0x7C, -1)\nlocal eventId = CreateShockingEvent(params)"
+        }
+      ],
+      "tags": [
+        "ragetools-docs",
+        "documented"
+      ]
     },
     {
       "hash": "0x391E1C575270DBDB",
@@ -327,7 +357,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": ""
         }
@@ -341,9 +371,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence rage.tools listing-guess, handler RVA 0x03C08350, 35 script call sites, 2 arg cells, 0 return cells. VISE ECS metadata lists this native under component CPedECS_C1A, handler_rva None, impl_rva None. sixexplorer signature metadata supplies parameter names: p0=ped. Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:19735 (commit 1aba18c143e96b9eda6b8170456d1e0fcbd5ec4c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:28997-29018 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x391E1C575270DBDB (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ecs-component"
+      ]
     },
     {
       "hash": "0x315A427E7DD5FFE4",
@@ -356,12 +388,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "entity",
           "type": "Entity",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "eventType",
           "type": "uint",
           "description": ""
         },
@@ -385,9 +417,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence rage.tools listing-guess, handler RVA 0x03C084B0, 4 script call sites, 5 arg cells, 2 return cells. VISE ECS metadata lists this native under component CPedECS_C1A, handler_rva 0x03C084B0, impl_rva 0x03C32B20. sixexplorer signature metadata supplies parameter names: p0=entity, p1=eventType. Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:19759 (commit 1aba18c143e96b9eda6b8170456d1e0fcbd5ec4c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:28932-28968 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x315A427E7DD5FFE4 (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ecs-component"
+      ]
     },
     {
       "hash": "0x916B012A395823AB",
@@ -400,12 +434,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "entity",
           "type": "Entity",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "eventType",
           "type": "uint",
           "description": ""
         },
@@ -429,9 +463,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence rage.tools listing-guess, handler RVA 0x03C08560, 3 script call sites, 5 arg cells, 1 return cells. VISE ECS metadata lists this native under component CPedECS_C1A, handler_rva 0x03C08560, impl_rva 0x03C32AC0. sixexplorer signature metadata supplies parameter names: p0=entity, p1=eventType. Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:19767 (commit 1aba18c143e96b9eda6b8170456d1e0fcbd5ec4c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:29308-29344 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x916B012A395823AB (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ecs-component"
+      ]
     },
     {
       "hash": "0xC2C39DAF44E1BE22",
@@ -444,12 +480,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "eventName",
           "type": "int",
           "description": ""
         },
@@ -468,9 +504,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence rage.tools listing-guess, handler RVA 0x03C150D0, 9 script call sites, 4 arg cells, 0 return cells. sixexplorer signature metadata supplies parameter names: p0=ped, p1=eventName. sixexplorer signature notes: eventName: RDR3 takes a string; GTA VI passes its hash. VISE ECS metadata lists this native under component CPedECS_C1A, handler_rva None, impl_rva None. Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:19783 (commit 1aba18c143e96b9eda6b8170456d1e0fcbd5ec4c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:29619-29650 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0xC2C39DAF44E1BE22 (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ecs-component"
+      ]
     }
   ]
 }

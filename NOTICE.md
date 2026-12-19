@@ -17,8 +17,11 @@ is imported and transformed by `scripts/import_vicehook.py` from:
 - [ragetools/vi-natives](https://github.com/ragetools/vi-natives) — referenced for comparison only; no prose or files are redistributed here.
 - [OnlyMoisties/gta6-native-db](https://github.com/OnlyMoisties/gta6-native-db) — referenced for PS5 build context only; no files are redistributed here.
 - [ACDevkit/Kerosene](https://github.com/ACDevkit/Kerosene) & [0x000NULL/vicehook](https://github.com/0x000NULL/vicehook) — MIT-licensed modding ecosystem referencing `ViceHook` C++/Lua plugin conventions.
+- [VantaGTA6/natives](https://github.com/VantaGTA6/natives) — MIT-licensed GTA VI catalog that vendors `ragetools/vi-natives` a8b3491 metadata; referenced with permission noted in its NOTICE.
+- [openRAGE-org/gta6-natives](https://github.com/openRAGE-org/gta6-natives) — script-scan metadata; README declares data CC0 1.0 and tools GPL-3.0-only; only short factual counts used.
+- [SixExplorer native pages](https://sixexplorer.com/natives/) — public per-hash signature metadata referenced by URL; no explicit license, only short factual parameter/signature details used.
 
-## Behavioral Notes & Examples (MIT Sources, Not Vendored)
+## Behavioral Notes & Examples (Public Sources, Not Vendored)
 
 Enriched `description`, `return_description`, `notes`, parameter names/descriptions, and code examples in `data/natives/*.json` are summarized from hand-written documentation, source comments, test logs, and disassembly reports in:
 
@@ -28,5 +31,8 @@ Enriched `description`, `return_description`, `notes`, parameter names/descripti
 - **oakboat/gta6master** (MIT), commit `c003f0b8ef4bc71f987f0e8abea27a083e6603df`
 - **KillianG/gta6-mod-sdk** (MIT), commit `f2386b29371d018e0b5a1eb479a899b830a5a404`
 - **KillianG/gta6-cheat-menu** (MIT), commit `d2a34454860794560922e46b10cd19ef25a64946`
+- **VantaGTA6/natives** (MIT), commit `96ec79da846e5d998b2756c4adfb2469f3d01db7` — includes `ragetools/vi-natives` commit `a8b3491` metadata (Vanta's NOTICE states permission obtained from ragetools authors; upstream repo has no LICENSE file)
+- **openRAGE-org/gta6-natives** (script-scan data under CC0 1.0 per README/LICENSE), commit `1dbb94f3017eab03ec659878f9919cd479289e15` — only short factual script-scan counts (`args`, `returns`, `calls`, `scripts`) used
+- **SixExplorer** per-native pages (`https://sixexplorer.com/natives/<hash>`, accessed 2026-12-19) — only short factual signature/parameter metadata used; no code or prose copied
 
-Each enriched entry cites the exact upstream file and line range in its `notes` field (`Source: <repo>/<path>:<line> (commit <short-sha>).`). Short code excerpts remain under their upstream MIT license and are attributed by those citations. No upstream repository files are vendored here, and no confidence rating or `verified_in_game` flag was changed by this enrichment.
+Each enriched entry cites the exact upstream file and line range in its `notes` field (`Source: <repo>/<path>:<line> (commit <short-sha>).`) or the source URL (`Source: <url> (accessed 2026-12-19).`). Short code excerpts remain under their upstream MIT license and are attributed by those citations. No upstream repository files are vendored here, and no confidence rating or `verified_in_game` flag was changed by this enrichment.

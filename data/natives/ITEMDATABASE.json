@@ -58,19 +58,19 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "effectKey",
           "type": "uint",
-          "description": ""
+          "description": "Hash key of an item effect, as found in the array returned by `_ITEMDATABASE_FILLOUT_ITEM_EFFECT_IDS` for an item."
         },
         {
-          "name": "p1",
+          "name": "info",
           "type": "Any",
-          "description": ""
+          "description": "Buffer of at least 28 bytes that receives the effect record. Left untouched when the key does not exist."
         },
         {
           "name": "p2",
           "type": "int",
-          "description": ""
+          "description": "Always 0 in scripts; the game ignores it."
         }
       ],
       "builds": {
@@ -80,14 +80,20 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "x64 ABI `u32,u64,i32->b`; evidence: ITEMDATABASE_FILLOUT_ITEM_EFFECT_ID_INFO Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1119 (commit 1aba18c).",
-      "examples": [],
+      "description": "Looks up an item effect by its key in the item database and copies its 28-byte record to a buffer. Returns true when the effect exists, false otherwise.",
+      "return_description": "True when the effect exists and the buffer was filled, false otherwise.",
+      "notes": "x64 ABI `u32,u64,i32->b`; evidence: ITEMDATABASE_FILLOUT_ITEM_EFFECT_ID_INFO Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1119 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:49117 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: corroborated. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "local function hasEffectOfType(effectKeys, effectType)\n    local info = NativeBuffer(28)\n    for _, effectKey in ipairs(effectKeys) do\n        if (ItemdatabaseFilloutItemEffectIdInfo(effectKey, info, 0) and info:ReadUInt(4) == effectType) then\n            return true\n        end\n    end\n    return false\nend"
+        }
+      ],
       "tags": [
         "itemdatabase",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -101,19 +107,19 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "itemKey",
           "type": "uint",
-          "description": ""
+          "description": "Hash key of the item in the item database, for example 0xD74179C5."
         },
         {
-          "name": "p1",
+          "name": "info",
           "type": "Any",
-          "description": ""
+          "description": "Buffer of at least 36 bytes that receives the item record. Left untouched when the key does not exist."
         },
         {
           "name": "p2",
           "type": "int",
-          "description": ""
+          "description": "Always 0 in scripts; the game ignores it."
         }
       ],
       "builds": {
@@ -123,14 +129,20 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "x64 ABI `u32,u64,i32->b`; evidence: ITEMDATABASE_FILLOUT_ITEM_INFO Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1120 (commit 1aba18c).",
-      "examples": [],
+      "description": "Looks up an item in the game's item database by its key (a hash) and copies its 0x24-byte info record to a buffer. Returns true when the key exists, false otherwise.",
+      "return_description": "True when the item exists and the buffer was filled, false when the key is not in the database.",
+      "notes": "x64 ABI `u32,u64,i32->b`; evidence: ITEMDATABASE_FILLOUT_ITEM_INFO Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1120 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:47341 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-medium. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "local itemKey = 0xD74179C5\nlocal info = NativeBuffer(36)\nif (ItemdatabaseIsKeyValid(itemKey, 0) and ItemdatabaseFilloutItemInfo(itemKey, info, 0)) then\n    local category = info:ReadUInt(4)\n    local itemType = info:ReadUInt(8)\n    print(('category 0x%08X, type 0x%08X'):format(category, itemType))\nend"
+        }
+      ],
       "tags": [
         "itemdatabase",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -339,12 +351,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "award",
           "type": "uint",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "items",
           "type": "Any",
           "description": ""
         },
@@ -363,12 +375,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `u32,u64,i32->b`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1155 (commit 1aba18c).",
+      "notes": "x64 ABI `u32,u64,i32->b`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1155 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:47426 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
       "examples": [],
       "tags": [
         "itemdatabase",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -468,12 +481,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "pool",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "index",
           "type": "int",
           "description": ""
         },
@@ -492,12 +505,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `u32,i32,i32->i32`; evidence: _ITEMDATABASE_GET_AWARD_POOL_ITEM_AT_INDEX Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1157 (commit 1aba18c).",
+      "notes": "x64 ABI `u32,i32,i32->i32`; evidence: _ITEMDATABASE_GET_AWARD_POOL_ITEM_AT_INDEX Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1157 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:48143 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
       "examples": [],
       "tags": [
         "itemdatabase",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -511,17 +525,17 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "bundle",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "index",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "outData",
           "type": "Any",
           "description": ""
         },
@@ -540,12 +554,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "VISE signature `u32,i32,u64,i32->b (4->1)`; evidence: Exclusive shared callee 0x033397F0 (fan-in=4, sz=99B) shared with ITEMDATABASE::_ITEMDATABASE_IS_BUNDLE_VALID Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.md:223 (commit 1aba18c). x64 ABI `u32,i32,u64,i32->b`; evidence: Exclusive shared callee 0x033397F0 (fan-in=4, sz=99B) shared with ITEMDATABASE::_ITEMDATABASE_IS_BUNDLE_VALID Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:303 (commit 1aba18c).",
+      "notes": "VISE signature `u32,i32,u64,i32->b (4->1)`; evidence: Exclusive shared callee 0x033397F0 (fan-in=4, sz=99B) shared with ITEMDATABASE::_ITEMDATABASE_IS_BUNDLE_VALID Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.md:223 (commit 1aba18c). x64 ABI `u32,i32,u64,i32->b`; evidence: Exclusive shared callee 0x033397F0 (fan-in=4, sz=99B) shared with ITEMDATABASE::_ITEMDATABASE_IS_BUNDLE_VALID Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:303 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:48349 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
       "examples": [],
       "tags": [
         "itemdatabase",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -602,7 +617,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "pool",
           "type": "int",
           "description": ""
         },
@@ -621,12 +636,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `u32,i32->u32`; evidence: _ITEMDATABASE_GET_AWARD_POOL_ITEM_COUNT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1158 (commit 1aba18c).",
+      "notes": "x64 ABI `u32,i32->u32`; evidence: _ITEMDATABASE_GET_AWARD_POOL_ITEM_COUNT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1158 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:48808 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
       "examples": [],
       "tags": [
         "itemdatabase",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -1092,24 +1108,24 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "awardKey",
           "type": "uint",
-          "description": ""
+          "description": "Hash key of the award, for example 0xAD2B0057, 0xF02040BE or 0x2364C62B."
         },
         {
-          "name": "p1",
+          "name": "index",
           "type": "int",
-          "description": ""
+          "description": "Zero-based index of the entry in the award. A negative index or one past the last entry makes the call return false."
         },
         {
-          "name": "p2",
+          "name": "entry",
           "type": "Any",
-          "description": ""
+          "description": "Buffer of at least 12 bytes that receives the entry: item key, amount, and another hash. Left untouched when the call returns false."
         },
         {
           "name": "p3",
           "type": "int",
-          "description": ""
+          "description": "Always 0 in scripts; the game ignores it."
         }
       ],
       "builds": {
@@ -1119,14 +1135,20 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "x64 ABI `u32,i32,u64,i32->b`; evidence: _ITEMDATABASE_FILLOUT_AWARD_ITEM_INFO Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1145 (commit 1aba18c).",
-      "examples": [],
+      "description": "Reads one entry of an award (a reward bundle in the item database): the item given, its amount and a third hash. Returns false when the award key or the index does not exist.",
+      "return_description": "True when the entry exists and the buffer was filled, false otherwise.",
+      "notes": "x64 ABI `u32,i32,u64,i32->b`; evidence: _ITEMDATABASE_FILLOUT_AWARD_ITEM_INFO Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1145 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:46848 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-medium. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "local awardKey = 0x2364C62B\nlocal entry = NativeBuffer(12)\nlocal index = 0\nwhile (ItemdatabaseFilloutAwardItemInfo(awardKey, index, entry, 0)) do\n    local itemKey = entry:ReadUInt(0)\n    local amount = entry:ReadInt(4)\n    print(('entry %d: item 0x%08X x%d'):format(index, itemKey, amount))\n    index = index + 1\nend"
+        }
+      ],
       "tags": [
         "itemdatabase",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -1382,7 +1404,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Calls its implementation but ignores the return register and unconditionally writes hardcoded 1 to the result slot; it is not a catalog iterator.",
       "return_description": "",
       "notes": "VISE signature `(Hash p0, Any* p1, int p2) -> int`; evidence: Calls impl 0x141A87A70, ignores return register, and unconditionally writes hardcoded 1 (mov qword ptr [rax], 1) to [rsi+8] (vi-natives declares -> int). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:131 (commit 1aba18c). VISE signature `u32,u64,i32->const(1)`; evidence: _ITEMDATABASE_FILLOUT_UI_DATA Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1152 (commit 1aba18c). Upstream note: \"Traced with arguments while getting out and back in (30 s): - _ITEMDATABASE_IS_KEY_VALID(0x74C07A41, 0) -> true, then _ITEMDATABASE_FILLOUT_UI_DATA(0x74C07A41, ...): the prompt's item.\" Source: Kerosene/research/vehicles/NOTES.md:165-169 (commit 3b33474). Upstream note: \"_ITEMDATABASE_FILLOUT_UI_DATA (0x03E8CF70) calls 0x01A87A70 and forces return 1; it is not a catalog iterator.\" Source: VISE/docs/re-deep/gunshop-catalog-1.0.2.1.md:54 (commit 1aba18c). Upstream note: \"3 Hardcoded Constant-1 Return Stubs (all dumpbin-verified): ITEMDATABASE::_ITEMDATABASE_FILLOUT_UI_DATA (0x2398539F4790833D @ 0x03E8CF70), ITEMDATABASE::_ITEMDATABASE_FILLOUT_BUNDLE_UI_DATA (0xC8D72D9C8B3C4EF6 @ 0x03E8CC70), and OBJECT::_SET_ENABLE_EXTRA_OBJECT_FLAGS (0x2F6158CF3B9BB53C @ 0x03CD7050) call their impl_va, ignore the return register, and execute mov qword ptr...\" Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:82 (commit 1aba18c).",
       "examples": [],
@@ -1494,12 +1516,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "award",
           "type": "uint",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "outModifiers",
           "type": "Any",
           "description": ""
         },
@@ -1518,12 +1540,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `u32,u64,i32->b`; evidence: _ITEMDATABASE_GET_AWARD_PRICE_MODIFIERS Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1159 (commit 1aba18c).",
+      "notes": "x64 ABI `u32,u64,i32->b`; evidence: _ITEMDATABASE_GET_AWARD_PRICE_MODIFIERS Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1159 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:47579 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
       "examples": [],
       "tags": [
         "itemdatabase",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -1537,7 +1560,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "award",
           "type": "int",
           "description": ""
         },
@@ -1556,12 +1579,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `u32,i32->u32`; evidence: _ITEMDATABASE_GET_AWARD_ITEM_COUNT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1156 (commit 1aba18c).",
+      "notes": "x64 ABI `u32,i32->u32`; evidence: _ITEMDATABASE_GET_AWARD_ITEM_COUNT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1156 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:47986 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
       "examples": [],
       "tags": [
         "itemdatabase",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -2465,7 +2489,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Releases an item collection slot by writing dword [slot+0x78] = -1 while leaving the atArray buffer intact for reuse.",
       "return_description": "",
       "notes": "x64 ABI `i32->b`; evidence: ITEMDATABASE::_ITEMDATABASE_RELEASE_ITEM_COLLECTION Source: VISE/docs/re-deep/gunshop-catalog-1.0.2.1.md:111 (commit 1aba18c). x64 ABI `i32->b`; evidence: _ITEMDATABASE_RELEASE_ITEM_COLLECTION Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1201 (commit 1aba18c). Upstream note: \"_ITEMDATABASE_RELEASE_ITEM_COLLECTION (0x03E8E280 -> impl 0x03E9AF30) only writes dword [slot + 0x78] = -1 and leaves the atArray<u32> buffer intact for reuse on the next create.\" Source: VISE/docs/re-deep/gunshop-catalog-1.0.2.1.md:68 (commit 1aba18c).",
       "examples": [],

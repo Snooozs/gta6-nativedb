@@ -15,7 +15,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "value",
           "type": "bool",
           "description": ""
         }
@@ -29,9 +29,12 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:16595 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. ragetools ABI/catalog metadata: confidence rage.tools exe-ghidra-medium, handler RVA 0x03CCFC80, 0 script call sites, 1 arg cells, 0 return cells. ragetools canonical name: _PRINTBOOL. ragetools aliases: PRINTBOOL. ragetools research evidence: Converts the cell to bool and writes it with \"%d;\" into the debug print stream; between the other PRINT* handlers. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:16595-16619 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ragetools-docs",
+        "disassembly-evidence"
+      ]
     },
     {
       "hash": "0x9610EA9C780FFA36",
@@ -44,7 +47,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "value",
           "type": "float",
           "description": ""
         }
@@ -58,9 +61,12 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:16645 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-medium. ragetools ABI/catalog metadata: confidence verified-medium, handler RVA 0x03CCFCD0, 0 script call sites, 1 arg cells, 0 return cells. ragetools research evidence: Writes the float with \"%f;\" into the debug print stream; sits just before PRINTINT. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:16645-16667 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ragetools-docs",
+        "disassembly-evidence"
+      ]
     },
     {
       "hash": "0xCF25848518D1DCB4",
@@ -87,9 +93,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence verified-medium, handler RVA 0x03CCFD20, 6 script call sites, 1 arg cells, 0 return cells. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:16718-16739 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0x5B0F1F5A271C2DD5",
@@ -102,7 +110,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "text",
           "type": "Any",
           "description": ""
         }
@@ -116,9 +124,12 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:16570 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. ragetools ABI/catalog metadata: confidence rage.tools exe-ghidra-medium, handler RVA 0x03CCFDD0, 0 script call sites, 1 arg cells, 0 return cells. ragetools canonical name: _PRINTSTRING. ragetools aliases: PRINTSTRING. ragetools research evidence: Writes the string with \"%s;\" into the debug print stream; follows PRINTVECTOR. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:16570-16594 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ragetools-docs",
+        "disassembly-evidence"
+      ]
     },
     {
       "hash": "0xBF463411DC335470",
@@ -145,9 +156,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence rage.tools exe-ghidra-medium, handler RVA 0x03CCFD70, 0 script call sites, 2 arg cells, 0 return cells. ragetools canonical name: _PRINTVECTOR. ragetools aliases: PRINTVECTOR. ragetools research evidence: Writes the Vector3 with \"<%f, %f, %f>;\" into the debug print stream; follows PRINTINT. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:16693-16717 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "disassembly-evidence"
+      ]
     },
     {
       "hash": "0x8FF02DDB3D89C6BE",
@@ -193,7 +206,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "message",
           "type": "Any",
           "description": ""
         }
@@ -207,12 +220,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "Tested in-game upstream and confirmed NOT to match the proposed name. VISE signature `u64-> (1->0)`; evidence: Binary strings: d0@0x03CE99E0:\"CrashNow: %s\\n\" Source: VISE/docs/re-deep/discovered-unnamed-natives.md:352 (commit 1aba18c). x64 ABI `u64->`; evidence: Binary strings: d0@0x03CE99E0:\"CrashNow: %s\\n\" Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:369 (commit 1aba18c).",
+      "notes": "Tested in-game upstream and confirmed NOT to match the proposed name. VISE signature `u64-> (1->0)`; evidence: Binary strings: d0@0x03CE99E0:\"CrashNow: %s\\n\" Source: VISE/docs/re-deep/discovered-unnamed-natives.md:352 (commit 1aba18c). x64 ABI `u64->`; evidence: Binary strings: d0@0x03CE99E0:\"CrashNow: %s\\n\" Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:369 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:61381 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
       "examples": [],
       "tags": [
         "debug",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     }
   ]

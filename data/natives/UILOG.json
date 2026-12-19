@@ -21,14 +21,20 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Clears the cached objective text and removes it from the HUD if it is being displayed.",
       "return_description": "",
-      "notes": "x64 ABI `->`; evidence: 0 args, void return; calls 0x145809FA0(); embedded hash 0xD884BE07200F2BE8 at 0x1444BC7CF (handlers.tsv named, 2893 script calls). Source: VISE/docs/natives-verified-1.0.2.1.md:90 (commit 1aba18c). x64 ABI `->`; evidence: Embedded hash 0xD884BE07200F2BE8 at 0x1444BC7CF; 0 args -> impl 0x145809FA0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:508 (commit 1aba18c). Upstream note: \"hooks.objective_text.locate finds every address by pattern: the UILOG_SET_CACHED_OBJECTIVE handler by its embedded hash 0xBB8C275AF34A2E1E and the _CLEAR_CACHED_OBJECTIVE handler by 0xD884BE07200F2BE8, which must reference the same lock.\" Source: VISE/docs/objective-text.md:31 (commit 1aba18c).",
-      "examples": [],
+      "notes": "x64 ABI `->`; evidence: 0 args, void return; calls 0x145809FA0(); embedded hash 0xD884BE07200F2BE8 at 0x1444BC7CF (handlers.tsv named, 2893 script calls). Source: VISE/docs/natives-verified-1.0.2.1.md:90 (commit 1aba18c). x64 ABI `->`; evidence: Embedded hash 0xD884BE07200F2BE8 at 0x1444BC7CF; 0 args -> impl 0x145809FA0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:508 (commit 1aba18c). Upstream note: \"hooks.objective_text.locate finds every address by pattern: the UILOG_SET_CACHED_OBJECTIVE handler by its embedded hash 0xBB8C275AF34A2E1E and the _CLEAR_CACHED_OBJECTIVE handler by 0xD884BE07200F2BE8, which must reference the same lock.\" Source: VISE/docs/objective-text.md:31 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:172407 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-medium. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "UilogSetCachedObjective(CreateLocalizedText(0, 0xAD12E456, nil))\nUilogPrintCachedObjective(-1)\nWait(1500)\nClearCachedObjective()"
+        }
+      ],
       "tags": [
         "uilog",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -42,9 +48,9 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "durationMs",
           "type": "int",
-          "description": ""
+          "description": "How long to display the objective, in milliseconds. -1 keeps it displayed until it is cleared."
         }
       ],
       "builds": {
@@ -54,14 +60,20 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Displays the cached objective text (set with UILOG_SET_CACHED_OBJECTIVE) on the HUD for the given duration in milliseconds, or until cleared when the duration is -1.",
       "return_description": "",
-      "notes": "x64 ABI `i32->`; evidence: Reads i32 arg ([rax]->ecx); calls 0x1444D10B0(), void; embedded hash 0x2138E9FF1666FAAD at 0x1444CCCD9 (handlers.tsv named, 602 script calls). Source: VISE/docs/natives-verified-1.0.2.1.md:91 (commit 1aba18c). x64 ABI `i32->`; evidence: Embedded hash 0x2138E9FF1666FAAD at 0x1444CCCD9; unpacks [rax+0x0]:i32 -> impl 0x1444D10B0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:510 (commit 1aba18c). Upstream note: \"VISE::_SHOW_OBJECTIVE and VISE::_CLEAR_OBJECTIVE put a mod's own words on the game's mission objective line, the same line UILOG::UILOG_SET_CACHED_OBJECTIVE and UILOG::_UILOG_PRINT_CACHED_OBJECTIVE fill for story missions.\" Source: VISE/docs/objective-text.md:3 (commit 1aba18c).",
-      "examples": [],
+      "notes": "x64 ABI `i32->`; evidence: Reads i32 arg ([rax]->ecx); calls 0x1444D10B0(), void; embedded hash 0x2138E9FF1666FAAD at 0x1444CCCD9 (handlers.tsv named, 602 script calls). Source: VISE/docs/natives-verified-1.0.2.1.md:91 (commit 1aba18c). x64 ABI `i32->`; evidence: Embedded hash 0x2138E9FF1666FAAD at 0x1444CCCD9; unpacks [rax+0x0]:i32 -> impl 0x1444D10B0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:510 (commit 1aba18c). Upstream note: \"VISE::_SHOW_OBJECTIVE and VISE::_CLEAR_OBJECTIVE put a mod's own words on the game's mission objective line, the same line UILOG::UILOG_SET_CACHED_OBJECTIVE and UILOG::_UILOG_PRINT_CACHED_OBJECTIVE fill for story missions.\" Source: VISE/docs/objective-text.md:3 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:172324 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-medium. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "UilogSetCachedObjective(CreateLocalizedText(0, 0xAD12E456, nil))\nUilogPrintCachedObjective(2000)"
+        }
+      ],
       "tags": [
         "uilog",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     }
   ]

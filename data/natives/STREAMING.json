@@ -278,7 +278,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether a 64-bit model hash is loaded; 1.0.2.1 identifies this hash as the real HAS_MODEL_LOADED at RVA 0x044695E0.",
       "return_description": "",
       "notes": "VISE signature `3-arg u64 getter (real HAS_MODEL_LOADED is 0x622A2E49ED7C4747 @ 0x044695E0, u64->b)`; evidence: STREAMING::HAS_MODEL_LOADED Source: VISE/docs/natives-verified-1.0.2.1.md:24 (commit 1aba18c). x64 ABI `u64->b`; evidence: CRITICAL CORRECTION vs natives.1.0.2.1.json (which erroneously mapped 0x8D3BF9249A7145EE at 0x04461000, a 3-arg u64-returning native). Real HAS_MODEL_LOADED at 0x044695E0 reads 64-bit model key mov rcx, qword ptr [rax], calls 0x141B95E00 (0x1400BF810 lookup + 0x144F16110 loaded check), and... Source: VISE/docs/natives-verified-1.0.2.1.md:378 (commit 1aba18c). Upstream note: \"Vehicle models (CBaseModelInfo+0x99 & 7 == 5) automatically trigger recursive REQUEST_MODEL / HAS_MODEL_LOADED / SET_MODEL_AS_NO_LONGER_NEEDED for linked sub-models via [modelInfo+0x3C8] (0x01B95ED0).\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:254 (commit 1aba18c). Upstream note: \"64-bit Model Hash Width (MM3-64): STREAMING::REQUEST_MODEL, HAS_MODEL_LOADED, IS_MODEL_VALID, IS_MODEL_IN_CDIMAGE, _IS_THIS_MODEL_AN_OBJECT, SET_MODEL_AS_NO_LONGER_NEEDED, OBJECT::CREATE_OBJECT, and OBJECT::CREATE_OBJECT_NO_OFFSET all take 64-bit MM3-64 hashes (CBaseModelInfo+0x60).\" Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:262 (commit 1aba18c). Upstream note: \"-- Always hash prop model names with MM3-64 (0x144F66DE0), NOT JOAAT32! local model = mm3_64('Prop_Am_CS_Construction_Lift_01a_Anim') -- 0x2C99CD370F6D3C78 STREAMING.REQUEST_MODEL(model) while not STREAMING.HAS_MODEL_LOADED(model) do wait(0) end\" Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:340-343 (commit 1aba18c). Upstream note: \"Run inside an active scrThread (state != 7, TLS valid), stream the 64-bit model via STREAMING::REQUEST_MODEL / HAS_MODEL_LOADED, and spawn via...",
       "examples": [],
@@ -340,9 +340,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence rage.tools exe-ghidra-consensus-3, handler RVA 0x0445F7F0, 1 script call sites, 0 arg cells, 1 return cells. ragetools canonical name: _IS_AUTOSAVE_QUEUED. ragetools aliases: IPL_GROUP_SWAP_IS_ACTIVE, IS_AUTO_SAVE_IN_PROGRESS. ragetools research evidence: Scans a 24-slot ring queue for an entry of kind 0x10; script returns early from the autosave path when true | third blind reading agrees: _IS_AUTOSAVE_QUEUED. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:57988-58007 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "disassembly-evidence"
+      ]
     },
     {
       "hash": "0xEF42C48328864646",
@@ -367,7 +369,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether a 64-bit IPL hash is active; probes the IPL Swiss table and returns state != 3.",
       "return_description": "",
       "notes": "Upstream flag: third-party name contradicts binary layout ordering. evidence: (+0x00 u64 iplHash64) -> BOOL — Replaces GTA V string IS_IPL_ACTIVE. Calls 0x023D7400 on Swiss table @ 0x149DF7928; returns stateByte != 3. Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:186 (commit 1aba18c). VISE signature `(Any* p0) -> BOOL`; x64 ABI `u64->b`; evidence: vi-natives declares 32-bit Hash/int/const char*/Any* for a 64-bit asset/model/IPL/navmesh hash, but x64 stub loads full 64-bit qword via mov r64, qword ptr [rax+off]: arg@+0x0: disasm=u64 64-bit hash (mov rcx, qword ptr [rax]) vs vn=Any* p0. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:92 (commit 1aba18c). Upstream note: \"STREAMING::IS_IPL_ACTIVE_HASH (0xEF42C48328864646, impl 0x14243CB70 -> 0x1423D7400) probes a SIMD SwissTable (vpbroadcastb/vpcmpeqb + cmp qword ptr [r11+rdi], rcx) and returns state != 3.\" Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:32 (commit 1aba18c).",
       "examples": [],
@@ -454,7 +456,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns true when the model's type is ped ((byte[modelInfo+0x99] & 7) == 6); takes a 64-bit model hash.",
       "return_description": "",
       "notes": "x64 ABI `u64->b`; evidence: Reads 64-bit model key mov rcx, qword ptr [rax]; inner 0x1420F31C0 calls 0x1400BF810 and checks (byte [rax+0x99] & 7) == 6 (ped model type), returns bool; embedded hash at 0x144460524. Source: VISE/docs/natives-verified-1.0.2.1.md:380 (commit 1aba18c). VISE signature `(+0x00 u64 modelHash64 (MM3-64)) -> BOOL`; evidence: Returns (byte[modelInfo+0x99] & 7) == 6. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:292 (commit 1aba18c). Upstream note: \"A numbered family with a gap (bald eagle _00 and _03) gets the missing numbers too; the plugin checks every name in game (IS_MODEL_A_PED) and hides the ones the game rejects, so the count in game can be lower.\" Source: Kerosene/research/animals/NOTES.md:10-13 (commit 3b33474). Upstream note: \"STREAMING::IS_MODEL_A_PED (0x292E82253C0F6216 @ 0x044604E0 -> 0x020F31C0) calls CModelInfo::GetBaseModelInfoFromHashKey(u64 modelHash, nullptr, 0) (0x000BF810) and returns:\" Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:512 (commit 1aba18c). Upstream note: \"Iterates every entry in the CItemCatalogIndex at *(uintptr_t*)(gameBase + 0x0A922F30) (count at +0x14, u32* offsets at +0x18, entry = g_ItemDatabaseBase + off, entry+0x19 == 1, u64 modelHash = *(u64*)(entry + 0x20)), and filters each modelHash through CModelInfo::GetBaseModelInfoFromHashKey (0x000BF810) + MI_TYPE_PED == 6 (or STREAMING::IS_MODEL_A_PED 0x292E82253C0F6216).\" Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:535 (commit 1aba18c). Upstream note: \"// MI_TYPE_PED == 6 (verified in STREAMING::IS_MODEL_A_PED @ 0x020F31C0) if ((info[0x99] & 0x07u) != 6u) continue;\" Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:570-572 (commit 1aba18c).",
       "examples": [],
@@ -487,7 +489,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns true when the model's type is vehicle ((byte[modelInfo+0x99] & 7) == 5); takes a 64-bit model hash.",
       "return_description": "",
       "notes": "x64 ABI `u64->b`; evidence: Reads 64-bit model key mov rcx, qword ptr [rax]; inner 0x145E523C0 calls 0x1400BF810 and checks (byte [rax+0x99] & 7) == 5 (vehicle model type), returns bool; embedded hash at 0x144460584. Source: VISE/docs/natives-verified-1.0.2.1.md:381 (commit 1aba18c). VISE signature `(+0x00 u64 modelHash64 (MM3-64)) -> BOOL`; evidence: Returns (byte[modelInfo+0x99] & 7) == 5. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:291 (commit 1aba18c). Upstream note: \"for _, addon in ipairs(vise.vehicle_addons.list()) do local model = \"0x\" .. addon.hash local valid = vise.native.call(\"STREAMING::IS_MODEL_VALID\", \"u64->b\", model) local is_vehicle = vise.native.call(\"STREAMING::IS_MODEL_A_VEHICLE\", \"u64->b\", model) if valid and is_vehicle then vise.log(addon.id ..\" Source: VISE/docs/vehicle-addons.md:104-112 (commit 1aba18c).",
       "examples": [],
@@ -553,7 +555,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether a 64-bit model hash resolves to valid model info (not 0x3FFFFF, with CD-image fallback).",
       "return_description": "",
       "notes": "x64 ABI `u64->b`; evidence: Embedded hash 0xF848F103C6D37271 at 0x14445F9F4; loads 64-bit modelHash qword [rax] -> calls impl 0x14166AE10 (CModelInfo::GetModelInfo 0x1400BF810 full 64-bit hash bucket lookup), stores movzx bool at [rsi+8]. Source: VISE/docs/natives-verified-1.0.2.1.md:198 (commit 1aba18c). VISE signature `(+0x00 u64 modelHash64 (MM3-64)) -> BOOL`; evidence: Checks CModelInfo::GetBaseModelInfoFromHashKey (0x000BF810) != 0x3FFFFF, falling back to CD image index 0x00E2A370 != 0x3FFFFF. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:289 (commit 1aba18c). Upstream note: \"STREAMING::IS_MODEL_VALID (0x0445F9B0) and STREAMING::IS_MODEL_IN_CDIMAGE (0x044699E0) jump to the EXACT SAME implementation (0x0166AE10).\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:251 (commit 1aba18c). Upstream note: \"64-bit Model Hash Width (MM3-64): STREAMING::REQUEST_MODEL, HAS_MODEL_LOADED, IS_MODEL_VALID, IS_MODEL_IN_CDIMAGE, _IS_THIS_MODEL_AN_OBJECT, SET_MODEL_AS_NO_LONGER_NEEDED, OBJECT::CREATE_OBJECT, and OBJECT::CREATE_OBJECT_NO_OFFSET all take 64-bit MM3-64 hashes (CBaseModelInfo+0x60).\" Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:262 (commit 1aba18c). Upstream note: \"Loading happens asynchronously. - STREAMING::IS_MODEL_VALID (u64->b) with vise.mm3_64(\"my_cam\") is true once the game knows the model.\" Source: VISE/docs/custom-props.md:192-194 (commit 1aba18c). Upstream note: \"reported = true for _, addon in ipairs(vise.vehicle_addons.list()) do local model = \"0x\" .. addon.hash local valid = vise.native.call(\"STREAMING::IS_MODEL_VALID\", \"u64->b\", model) local is_vehicle = vise.native.call(\"STREAMING::IS_MODEL_A_VEHICLE\", \"u64->b\", model) if valid and is_vehicle then vise.log(addon.id ..\" Source: VISE/docs/vehicle-addons.md:103-111...",
       "examples": [],
@@ -580,14 +582,20 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "x64 ABI `->b`; evidence: Embedded hash 0xAD6886E212DF34E0 at 0x14445FE3E; unpacks 0 args -> impl 0x1420F3230 -> 0x1451ED070, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:250 (commit 1aba18c). Upstream note: \"Ensure execution inside a live RAGE scrThread / script fiber (never a render thread) and verify !STREAMING::IS_PLAYER_SWITCH_IN_PROGRESS() (otherwise 0x051ED070 blocks focus & load-scene calls).\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:315 (commit 1aba18c). Upstream note: \"-- Must run inside a live RAGE scrThread / script fiber (never a render thread) if MAP.IS_WAYPOINT_ACTIVE() and not STREAMING.IS_PLAYER_SWITCH_IN_PROGRESS() then local wp = MAP._GET_WAYPOINT_COORDS() -- packed 16B Vector3; Z may be 0.0 local ent = get_player_or_vehicle_entity()\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:327-330 (commit 1aba18c).",
-      "examples": [],
+      "description": "Returns true while a player switch (the camera transition that swaps the controlled character) is running, false otherwise.",
+      "return_description": "True while a player switch is in progress, false when none is running.",
+      "notes": "x64 ABI `->b`; evidence: Embedded hash 0xAD6886E212DF34E0 at 0x14445FE3E; unpacks 0 args -> impl 0x1420F3230 -> 0x1451ED070, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:250 (commit 1aba18c). Upstream note: \"Ensure execution inside a live RAGE scrThread / script fiber (never a render thread) and verify !STREAMING::IS_PLAYER_SWITCH_IN_PROGRESS() (otherwise 0x051ED070 blocks focus & load-scene calls).\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:315 (commit 1aba18c). Upstream note: \"-- Must run inside a live RAGE scrThread / script fiber (never a render thread) if MAP.IS_WAYPOINT_ACTIVE() and not STREAMING.IS_PLAYER_SWITCH_IN_PROGRESS() then local wp = MAP._GET_WAYPOINT_COORDS() -- packed 16B Vector3; Z may be 0.0 local ent = get_player_or_vehicle_entity()\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:327-330 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:152742 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-descriptive. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "local inProgress = IsPlayerSwitchInProgress()\nprint(('Player switch in progress: %s'):format(tostring(inProgress)))"
+        }
+      ],
       "tags": [
         "streaming",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -671,7 +679,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Starts a spherical load scene at packed Vector3 pos with radius and flags; blocked during player switch and recommended for teleports.",
       "return_description": "",
       "notes": "x64 ABI `v3,f32,i32->b`; evidence: Unpacks 4 cells: 16-byte v3 pos ([rax..rax+0Fh]), f32 radius ([rax+10h]), i32 flags ([rax+18h]); calls 0x144482200, returns movzx eax, al bool; embedded hash at 0x144460897. Source: VISE/docs/natives-verified-1.0.2.1.md:383 (commit 1aba18c). VISE signature `(+0x00..+0x0F Vector3_packed_16B pos, +0x10 f32 radius, +0x18 i32 flags) -> BOOL`; evidence: 4 cells (0x20B). Spherical load scene (bIsFrustum=0, dir={0,0,0}). Blocked when 0x051ED070()!=0. Recommended for teleports. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:297 (commit 1aba18c).",
       "examples": [],
@@ -698,7 +706,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Despite its name, does NOT stop the load scene in 1.0.2.1; use STREAMING::LOAD_SCENE_STOP instead.",
       "return_description": "",
       "notes": "x64 ABI `->`; evidence: 0 args, void return; calls 0x1444821E0; embedded hash at 0x1444608DF. Source: VISE/docs/natives-verified-1.0.2.1.md:384 (commit 1aba18c). VISE signature `(*(none)*) -> void`; evidence: ACTUAL load-scene stop! Calls 0x02761170(0), unpinning interior/entities and clearing .data:0x09DD7D4D = 0. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:298 (commit 1aba18c). Upstream note: \"CRITICAL UPSTREAM MISNAMING: STREAMING::NEW_LOAD_SCENE_STOP (0x0027EED4D15D9B32 @ 0x044608F0 -> 0x02761320) DOES NOT STOP THE LOAD SCENE!\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:250 (commit 1aba18c). Upstream note: \"Because classic blocking STREAMING::LOAD_SCENE and HUD::GET_FIRST_BLIP_INFO_ID(8) are removed in 1.0.2.1 — and because NEW_LOAD_SCENE_STOP does not actually stop the load scene — a safe teleport fiber must follow this exact sequence:\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:313 (commit 1aba18c). Upstream note: \"Always clean up: call STREAMING::LOAD_SCENE_STOP() (NEVER NEW_LOAD_SCENE_STOP!), STREAMING::CLEAR_FOCUS(), and ENTITY::FREEZE_ENTITY_POSITION(ent, false).\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:322 (commit 1aba18c). Upstream note: \"if STREAMING.IS_LOAD_SCENE_ACTIVE() then STREAMING.LOAD_SCENE_STOP() -- NEVER NEW_LOAD_SCENE_STOP! end STREAMING.LOAD_SCENE_START_SPHERE(wp, 60.0, 0)\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:336-339 (commit 1aba18c).",
       "examples": [],
@@ -830,7 +838,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Removes/unloads a 64-bit IPL hash by setting its Swiss-table state to 3 (replaces GTA V string REMOVE_IPL).",
       "return_description": "",
       "notes": "evidence: (+0x00 u64 iplHash64) -> void — Replaces GTA V string REMOVE_IPL. Calls 0x0446BF60 -> 0x023D75C0(u64, dl=3) on Swiss table @ 0x149DF7928. Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:183 (commit 1aba18c). VISE signature `(const char* p0) -> void`; x64 ABI `u64->`; evidence: vi-natives declares 32-bit Hash/int/const char*/Any* for a 64-bit asset/model/IPL/navmesh hash, but x64 stub loads full 64-bit qword via mov r64, qword ptr [rax+off]: arg@+0x0: disasm=u64 64-bit hash (mov rcx, qword ptr [rax]) vs vn=const char* p0. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:97 (commit 1aba18c). Upstream note: \"Classic string REQUEST_IPL / REMOVE_IPL / IS_IPL_ACTIVE do not exist.\" Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:166 (commit 1aba18c). Upstream note: \"state = 3 (0x1423D75C0, mov dl, 3): called by STREAMING::REMOVE_IPL_HASH (0x4BFEB469A5C1A308, wrongly typed const char* in vi-natives) and STREAMING::_UNLOAD_IPL_HASH (0x7719EC1FF42C12B8).\" Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:36 (commit 1aba18c).",
       "examples": [],
@@ -1099,7 +1107,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Requests a 64-bit model hash (MM3-64); registers script resource 0x0F and recursively requests linked vehicle sub-models.",
       "return_description": "",
       "notes": "x64 ABI `u64->`; evidence: Stub reads 64-bit model key via mov rcx, qword ptr [rax] (only slot 0 consumed; 32-bit joaat zero-extends cleanly) and calls 0x1419477F0 -> 0x141947800(rcx, 0) -> CModelInfo lookup 0x1400BF810 (full 64-bit div + cmp qword ptr [r11], rcx against 0x1476D5CD0); embedded hash at 0x14446109A. Source: VISE/docs/natives-verified-1.0.2.1.md:386 (commit 1aba18c). VISE signature `(+0x00 u64 modelHash64 (MM3-64)) -> void`; evidence: Calls 0x01947800(modelHash64, dl=0). Registers script resource 0x0F and recursively requests linked vehicle sub-models ([modelInfo+0x3C8]). Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:285 (commit 1aba18c). Upstream note: \"Ped creation (0x0075F310 -> 0x0075E940 -> 0x02794750) and DefaultLook 0x05B56080 build them; REQUEST_MODEL doesn't load a kit, and no native loads one by name.\" Source: Kerosene/research/wardrobe/NOTES.md:440-443 (commit 3b33474). Upstream note: \"Vehicle models (CBaseModelInfo+0x99 & 7 == 5) automatically trigger recursive REQUEST_MODEL / HAS_MODEL_LOADED / SET_MODEL_AS_NO_LONGER_NEEDED for linked sub-models via [modelInfo+0x3C8] (0x01B95ED0).\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:254 (commit 1aba18c). Upstream note: \"64-bit Model Hash Width (MM3-64): STREAMING::REQUEST_MODEL, HAS_MODEL_LOADED, IS_MODEL_VALID, IS_MODEL_IN_CDIMAGE, _IS_THIS_MODEL_AN_OBJECT, SET_MODEL_AS_NO_LONGER_NEEDED, OBJECT::CREATE_OBJECT, and OBJECT::CREATE_OBJECT_NO_OFFSET all take 64-bit MM3-64 hashes (CBaseModelInfo+0x60).\" Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:262 (commit 1aba18c). Upstream note: \"-- Must run inside a game script thread / fiber (never a render thread). -- Always hash prop model names with MM3-64 (0x144F66DE0), NOT JOAAT32! local model =...",
       "examples": [],
@@ -1165,7 +1173,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets streaming focus to an entity; sets focusMode=1 and writes the entity pool handle when the player-switch check is 0.",
       "return_description": "",
       "notes": "VISE signature `(+0x00..+0x0F Entity_16B entity) -> void`; evidence: 2 cells (0x10B). Blocked if 0x051ED070()!=0; sets focusMode=1 and writes entity pool handle to .data:0x0AB56F24. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:303 (commit 1aba18c). x64 ABI `h->`; evidence: Embedded hash 0x70B42CF66AA5122A at 0x14446A204; unpacks [rax+0x0]:16B(h) -> impl 0x14446B500 (CEntity* resolve (0x140350170)), void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:272 (commit 1aba18c). Upstream note: \"LOAD_SCENE_START, LOAD_SCENE_START_SPHERE, SET_FOCUS_POS_AND_VEL, and SET_FOCUS_ENTITY all early-exit / fail when PlayerSwitch is active (0x051ED070() != 0).\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:253 (commit 1aba18c).",
       "examples": [],
@@ -1203,7 +1211,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets streaming focus position and velocity from two packed Vector3 values; sets focusMode=2 when the player-switch check is 0.",
       "return_description": "",
       "notes": "VISE signature `(+0x00..+0x0F Vector3_packed_16B pos, +0x10..+0x1F Vector3_packed_16B vel) -> void`; evidence: 4 cells (0x20B). Blocked if 0x051ED070()!=0; otherwise sets focusMode=2 (.data:0x0AB56F20) and writes pos/vel to +0x10/+0x20. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:302 (commit 1aba18c). x64 ABI `v3,v3->`; evidence: Embedded hash 0x99BABF1DDA091077 at 0x14446A272; unpacks [rax+0x0]:16B(v3), [rax+0x10]:16B(v3) -> impl 0x14446B4C0, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:273 (commit 1aba18c). Upstream note: \"100% packed 16-byte Vector3 for all coordinate args: ALL coordinate-taking STREAMING:: natives (REQUEST_COLLISION_AT_COORD, REQUEST_ADDITIONAL_COLLISION_AT_COORD, LOAD_SCENE_START, LOAD_SCENE_START_SPHERE, SET_FOCUS_POS_AND_VEL, SET_HD_AREA) take packed 16-byte Vector3 (2 script cells per vector), NOT 3 separate floats.\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:247 (commit 1aba18c). Upstream note: \"LOAD_SCENE_START, LOAD_SCENE_START_SPHERE, SET_FOCUS_POS_AND_VEL, and SET_FOCUS_ENTITY all early-exit / fail when PlayerSwitch is active (0x051ED070() != 0).\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:253 (commit 1aba18c). Upstream note: \"Set streaming focus at destination: STREAMING::SET_FOCUS_POS_AND_VEL(vec3(x,y,z), vec3(0,0,0)) and call STREAMING::REQUEST_COLLISION_AT_COORD(vec3(x,y,z)).\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:317 (commit 1aba18c). Upstream note: \"ENTITY.FREEZE_ENTITY_POSITION(ent, true) STREAMING.SET_FOCUS_POS_AND_VEL(wp, vec3(0.0, 0.0, 0.0)) STREAMING.REQUEST_COLLISION_AT_COORD(wp)\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:332-334 (commit 1aba18c).",
       "examples": [],
@@ -1274,7 +1282,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Releases a 64-bit model hash: unregisters script resource 0x0F, recursively releases linked vehicle sub-models and clears the streaming entry.",
       "return_description": "",
       "notes": "x64 ABI `u64->`; evidence: Reads 64-bit model key mov rcx, qword ptr [rax]; inner 0x144482280 looks up via 0x1400BF810 and releases script streaming ref via 0x14548F2D0/0x1429E97A0; embedded hash at 0x1444607AA. Source: VISE/docs/natives-verified-1.0.2.1.md:387 (commit 1aba18c). VISE signature `(+0x00 u64 modelHash64 (MM3-64)) -> void`; evidence: Unregisters script resource 0x0F, recursively releases linked vehicle sub-model, and clears .data:0x09DD7D10 entry. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:288 (commit 1aba18c). Upstream note: \"Vehicle models (CBaseModelInfo+0x99 & 7 == 5) automatically trigger recursive REQUEST_MODEL / HAS_MODEL_LOADED / SET_MODEL_AS_NO_LONGER_NEEDED for linked sub-models via [modelInfo+0x3C8] (0x01B95ED0).\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:254 (commit 1aba18c). Upstream note: \"64-bit Model Hash Width (MM3-64): STREAMING::REQUEST_MODEL, HAS_MODEL_LOADED, IS_MODEL_VALID, IS_MODEL_IN_CDIMAGE, _IS_THIS_MODEL_AN_OBJECT, SET_MODEL_AS_NO_LONGER_NEEDED, OBJECT::CREATE_OBJECT, and OBJECT::CREATE_OBJECT_NO_OFFSET all take 64-bit MM3-64 hashes (CBaseModelInfo+0x60).\" Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:262 (commit 1aba18c). Upstream note: \"-- Note the mandatory dummy 0 in slot 5 (+0x28) for CREATE_OBJECT / CREATE_OBJECT_NO_OFFSET! -- CREATE_OBJECT(model64, vec3_16B, bNet, bScriptHost, 0 --[[+0x28 unused]], bForceObj, 0, 0, 0) local obj = OBJECT.CREATE_OBJECT(model, x, y, z, false, false, 0, true, 0, 0, 0) STREAMING.SET_MODEL_AS_NO_LONGER_NEEDED(model)\" Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:345-348 (commit 1aba18c). Upstream note: \"// Verified 1.0.2.1 Native Hashes constexpr uint64_t kRequestModel = 0x9DB903CF05D701C5ULL; constexpr uint64_t kHasModelLoaded =...",
       "examples": [],
@@ -1588,9 +1596,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `SCRIPT::_SET_FIXTURE_ROBBERY_INFO`; confidence `rage.tools exe-behaviour-medium`; handler RVA `0x0446A160`. ragetools research: 14446b550: site by hash in DAT_14ab76980, item by (class kind, index) via 14055d640, then the same writers as D987 (142e04d50...); scripts pass the randomised safe/till info (f_20 = Random) with the site and index Source: VISE/profiles/natives.1.0.2.1.json:24776-24778 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:139995-140027 (commit 96ec79d). gta6master handler table lists image RVA `0x0446A160` (stub `89` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:2863 (commit c003f0b). openRAGE script scan at RVA `0x0446a160` records args 3, returns 1, calls 71 across 19 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/0446a160.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x307E2A711E175731",
@@ -1665,9 +1678,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `SCRIPT::_HAS_PED_ROBBERY_SITE_FLAG`; confidence `rage.tools exe-behaviour-medium`; handler RVA `0x044696A0`. ragetools research: 1420f2f90: site by hash in DAT_14ab76980, finds the ped's entry in site +0xf0/+0xf8 (1406e5ea0) and tests bit arg3 of its bitset +0x18; robberbankjob passes the site hash from 9166 and bit 3 Source: VISE/profiles/natives.1.0.2.1.json:24526-24528 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:140286-140318 (commit 96ec79d). gta6master handler table lists image RVA `0x044696A0` (stub `133` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:2834 (commit c003f0b). openRAGE script scan at RVA `0x044696a0` records args 4, returns 1, calls 42 across 8 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/044696a0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x36EB3900A8A0EB2F",
@@ -1866,9 +1884,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_CLEAR_FORCED_EVENT_PED`; confidence `rage.tools estimate low`; handler RVA `0x0445C790`. ragetools research: LOW: builds a ped filter (vtable 146622fc0, pool handle) and removes it from the hash's list in map 14ab76cf8, dropping the entry when empty; remove twin of _CLAIM_FORCED_EVENT_PERSCHAR, test twin 0xAF22. Robbery cleanup with player ped. Source: VISE/profiles/natives.1.0.2.1.json:10358-10360 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:66778-66805 (commit 96ec79d). gta6master handler table lists image RVA `0x0445C790` (stub `114` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:2274 (commit c003f0b). openRAGE script scan at RVA `0x0445c790` records args 3, returns 0, calls 13 across 5 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/0445c790.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x6935E212F470F8EE",
@@ -1886,7 +1909,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "flagMask",
           "type": "int",
           "description": ""
         }
@@ -1900,9 +1923,15 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:141942 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3. Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `SCRIPT::_HAS_PED_ROBBERY_SITE_ROLE_FLAG_ANY_SITE`; confidence `rage.tools exe-ghidra-consensus-3`; handler RVA `0x04469730`. ragetools research: 142e00840 loops every loaded robbery site DAT_14ab767f0, finds the ped in the site entity list (+0xf0/+0xf8, 1406e5ea0) and tests entry +0x18 & mask; scripts suppress a conversation when true for the player | third blind reading agrees: _HAS_PED_ROBBERY_STATUS_IN_ANY_SITE Source: VISE/profiles/natives.1.0.2.1.json:24536-24538 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:141942-141969 (commit 96ec79d). gta6master handler table lists image RVA `0x04469730` (stub `125` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:2835 (commit c003f0b). openRAGE script scan at RVA `0x04469730` records args 3, returns 1, calls 2 across 2 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04469730.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ragetools-docs",
+        "streaming",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x7DE5578A4424564E",
@@ -2079,9 +2108,15 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_CLEAR_HANDOFF_PARKED_VEHICLE`; confidence `rage.tools estimate low`; handler RVA `0x0445CD60`. ragetools research: LOW: estate id (0 = every owned estate of the local player) + entity: non-vehicle sets out=1; else stored-vehicle id and vehicle class (142b227f0) feed the estate lot lookup 142b21d30 shared with 89DB. Bound ClearHalt*..ClearHd; noun guessed Source: VISE/profiles/natives.1.0.2.1.json:10373-10375 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:71562-71601 (commit 96ec79d). gta6master handler table lists image RVA `0x0445CD60` (stub `108` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:2293 (commit c003f0b). VISE ECS component analysis links this handler to ECS component(s) `CPedECS_C30` (handler RVA `0x0445CD60`, impl RVA `0x04487A90`, call_depth 1, source `catalog`). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:27737 (commit 1aba18c). openRAGE script scan at RVA `0x0445cd60` records args 5, returns 1, calls 7 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/0445cd60.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "ragetools-research",
+        "vise-ecs",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x96C6E47F52783B96",
@@ -2394,9 +2429,15 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `SCRIPT::_SET_ENTITY_ROBBERY_INFO`; confidence `rage.tools exe-behaviour-medium`; handler RVA `0x0446A0F0`. ragetools research: 14446b7d0: same class dispatch as 0x42781B0042461BAD (RobberySafeInfo 0x5678D12F, RobberyTillInfo 0x4DA0B18B...) but writes the script object back (142e04d50, 142e04d10, 142ddd8d0); scripts get with 42781, change f_20, set with this Source: VISE/profiles/natives.1.0.2.1.json:24771-24773 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:145473-145500 (commit 96ec79d). gta6master handler table lists image RVA `0x0446A0F0` (stub `105` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:2862 (commit c003f0b). VISE ECS component analysis links this handler to ECS component(s) `CObjectECS_C11` (handler RVA `0x0446A0F0`, impl RVA `0x0446B7D0`, call_depth 1, source `catalog`). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:46013 (commit 1aba18c). openRAGE script scan at RVA `0x0446a0f0` records args 3, returns 1, calls 10 across 4 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/0446a0f0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "ragetools-research",
+        "vise-ecs",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xD9EAEE483BF333D0",
@@ -2423,9 +2464,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_CLEAR_FORCED_EVENT`; confidence `rage.tools iter2-medium`; handler RVA `0x0445C860`. ragetools research: Removes the hash's entry from map 14ab76ad0 (filled by 0xD66C) and its record map (145ecb9a0), then re-queues the watching map-state requests like 0xD66C. 43 cleanup calls beside _FORCE_RESET_ROBBERY_SITE. Window forces ClearFo..ClearForcedInterior. Source: VISE/profiles/natives.1.0.2.1.json:10353-10355 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:78000-78022 (commit 96ec79d). gta6master handler table lists image RVA `0x0445C860` (stub `72` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:2276 (commit c003f0b). openRAGE script scan at RVA `0x0445c860` records args 1, returns 0, calls 43 across 12 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/0445c860.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "streaming",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xE1B0BCC79A07F917",
@@ -2438,12 +2484,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "volume",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "flag",
           "type": "int",
           "description": ""
         },
@@ -2467,12 +2513,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `i32,i32,_,b->u32`; evidence: Internal arg slot(s) completely unread by 1.0.2.1 stub while later slots ARE read: +0x10 (Any unused). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:218 (commit 1aba18c).",
+      "notes": "x64 ABI `i32,i32,_,b->u32`; evidence: Internal arg slot(s) completely unread by 1.0.2.1 stub while later slots ARE read: +0x10 (Any unused). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:218 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:193645 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
       "examples": [],
       "tags": [
         "streaming",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {

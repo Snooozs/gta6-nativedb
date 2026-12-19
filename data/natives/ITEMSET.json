@@ -17,7 +17,7 @@
         {
           "name": "p0",
           "type": "bool",
-          "description": ""
+          "description": "Boolean stored in the new itemset object; scripts almost always pass true. Its exact effect is unknown."
         }
       ],
       "builds": {
@@ -27,13 +27,14 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "Upstream note: \"Trace in the car (count 10): the game polls the inventory (CREATE_ITEMSET / INVENTORY_GET_INVENTORY_ITEM ...).\" Source: Kerosene/research/vehicles/NOTES.md:165-167 (commit 3b33474). Upstream note: \"Added the optional hooks.script_context profile entry (rva + prologue or locate code pattern) so due live ticks wait for a game script with a valid resource container, preventing null-dereference faults and native-lock hangs in container-dependent natives such as ITEMSETS::CREATE_ITEMSET (PR #13).\" Source: VISE/docs/releases/v0.3.1.md:14 (commit 1aba18c).",
+      "description": "Creates a new, empty itemset registered with the calling game script thread and returns its handle; the handle is then passed to the other ITEMSETS natives and released with DESTROY_ITEMSET.",
+      "return_description": "Handle of the new itemset, to pass to the other ITEMSETS natives.",
+      "notes": "Upstream note: \"Trace in the car (count 10): the game polls the inventory (CREATE_ITEMSET / INVENTORY_GET_INVENTORY_ITEM ...).\" Source: Kerosene/research/vehicles/NOTES.md:165-167 (commit 3b33474). Upstream note: \"Added the optional hooks.script_context profile entry (rva + prologue or locate code pattern) so due live ticks wait for a game script with a valid resource container, preventing null-dereference faults and native-lock hangs in container-dependent natives such as ITEMSETS::CREATE_ITEMSET (PR #13).\" Source: VISE/docs/releases/v0.3.1.md:14 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:49446 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: corroborated.",
       "examples": [],
       "tags": [
         "itemset",
-        "upstream-evidence"
+        "upstream-evidence",
+        "ragetools-docs"
       ]
     },
     {
@@ -47,9 +48,9 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "itemset",
           "type": "int",
-          "description": ""
+          "description": "Handle returned by CREATE_ITEMSET."
         }
       ],
       "builds": {
@@ -59,11 +60,14 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Releases an itemset created with CREATE_ITEMSET, asking the current game script thread's itemset manager to free it; scripts call it once they are done with the set, usually right after _CLEAR_ITEMSET.",
       "return_description": "",
-      "notes": "",
+      "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:49469 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: corroborated. ragetools code/scripts read: handler passes the handle to the current game script thread itemset manager (offset 0x378); it needs a current game script thread and was not run. Scripts zero the handle after the call; common sequence is _CLEAR_ITEMSET then DESTROY_ITEMSET. ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x03E83B00, 1448 script call sites, 1 arg cells, 0 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0x712BC69F10549B92 (DESTROY_ITEMSET). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:49469-49491 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ragetools-docs",
+        "documented"
+      ]
     },
     {
       "hash": "0xF05489EDD8A5D1D3",
@@ -76,12 +80,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "index",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "itemset",
           "type": "int",
           "description": ""
         }
@@ -95,9 +99,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x03E85C20, 386 script call sites, 2 arg cells, 1 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0x275A2E2C0FAB7612 (GET_INDEXED_ITEM_IN_ITEMSET). sixexplorer signature metadata supplies parameter names: p0=index, p1=itemset. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:49492-49519 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0xF05489EDD8A5D1D3 (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0x539FE756AA0D1C8A",
@@ -110,7 +116,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "itemset",
           "type": "int",
           "description": ""
         }
@@ -124,9 +130,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x03E85FE0, 304 script call sites, 1 arg cells, 1 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0x55F2E375AC6018A9 (GET_ITEMSET_SIZE). sixexplorer signature metadata supplies parameter names: p0=itemset. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:49400-49422 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x539FE756AA0D1C8A (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0xAC10A3892CF89A2E",
@@ -139,7 +147,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "itemset",
           "type": "int",
           "description": ""
         }
@@ -153,9 +161,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x03E8BEB0, 443 script call sites, 1 arg cells, 1 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0xD30765D153EF5C76 (IS_ITEMSET_VALID). sixexplorer signature metadata supplies parameter names: p0=itemset. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:49423-49445 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0xAC10A3892CF89A2E (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0x4BD623DB3A455BCD",
@@ -168,7 +178,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "itemset",
           "type": "int",
           "description": ""
         },
@@ -187,9 +197,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x03E8F000, 1 script call sites, 2 arg cells, 0 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0xC5BAA432B429DC24 (REMOVE_FROM_ITEMSET). sixexplorer signature metadata supplies parameter names: p0=itemset. sixexplorer signature notes: Names from RDR3; types from the game code, which differs from RDR3's signature: entity, in RDR3's signature, is not passed in GTA VI. p1 is not in RDR3's signature; the game reads it as a 32-bit integer. This lines up with RDR3's signature in more than one way; it takes the one that keeps RDR3's arguments first and puts the new ones after them. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:49372-49399 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x4BD623DB3A455BCD (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0xF6411EB9DF5B40F1",
@@ -202,9 +214,9 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "itemset",
           "type": "int",
-          "description": ""
+          "description": "Handle of the itemset to empty, as returned by CREATE_ITEMSET."
         }
       ],
       "builds": {
@@ -214,11 +226,18 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Empties an itemset: every item it holds is released and its size becomes 0, while the handle stays valid for refilling or for DESTROY_ITEMSET.",
       "return_description": "",
-      "notes": "",
-      "examples": [],
-      "tags": []
+      "notes": "ragetools code/scripts read: handle looked up in a handle pool; 0 and -1 rejected, stale or unknown ignored; releases entries last-to-first and sets entry count at +0x2C to 0. Not run because itemset handles cannot be created outside a game script thread. ragetools ABI/catalog metadata: confidence rage.tools listing-guess, handler RVA 0x03E83020, 65 script call sites, 1 arg cells, 0 return cells. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:49520-49541 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "ClearItemset(itemset)\nlocal size = GetItemsetSize(itemset)\nprint(size)"
+        }
+      ],
+      "tags": [
+        "documented"
+      ]
     }
   ]
 }

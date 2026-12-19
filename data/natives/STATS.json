@@ -129,17 +129,17 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "statId",
           "type": "Any",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "outValue",
           "type": "Any",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "numFields",
           "type": "int",
           "description": ""
         }
@@ -153,12 +153,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `u64,u64,i32->b`; evidence: Embedded hash 0x870F945DF6893C47 at 0x144463D6C (cmp [rcx+10h],0 + js); unpacks +0x0 u64(q64), +0x8 u64(q64), +0x10 i32(d32) -> calls 0x14447C990, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:397 (commit 1aba18c).",
+      "notes": "x64 ABI `u64,u64,i32->b`; evidence: Embedded hash 0x870F945DF6893C47 at 0x144463D6C (cmp [rcx+10h],0 + js); unpacks +0x0 u64(q64), +0x8 u64(q64), +0x10 i32(d32) -> calls 0x14447C990, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:397 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:149082 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-official.",
       "examples": [],
       "tags": [
         "stats",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -403,9 +404,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence rage.tools estimate low, handler RVA 0x03CD4810, 8 script call sites, 0 arg cells, 1 return cells. ragetools canonical name: _IS_PENDING_DEEPLINK. ragetools aliases: STAT_IS_PLAYER_VEHICLE_ABOVE_OCEAN. ragetools research evidence: LOW: 0/1: returns 14154c980 = deeplink singleton current record non-null (the record every ARG getter and _GET_DEEPLINK_CONTEXT read); shared.cs follows true with _RELEASE_DEEPLINK(1). Window IsPedIncapacitated<X<IsScreenFadedIn, span 3.. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:73072-73090 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "disassembly-evidence"
+      ]
     },
     {
       "hash": "0xA2198AE3A7ABEE4B",
@@ -456,12 +459,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "statId",
           "type": "Any",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "label",
           "type": "int",
           "description": ""
         }
@@ -475,12 +478,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "VISE signature `u64,u32-> (2->0)`; evidence: Exclusive shared callee 0x00CA36D0 (fan-in=4, sz=108B) shared with STATS::_STAT_ID_INCREMENT_INT, STATS::_STAT_ID_INCREMENT_FLOAT Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.md:160 (commit 1aba18c). x64 ABI `u64,u32->`; evidence: Exclusive shared callee 0x00CA36D0 (fan-in=4, sz=108B) shared with STATS::_STAT_ID_INCREMENT_INT, STATS::_STAT_ID_INCREMENT_FLOAT Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:737 (commit 1aba18c).",
+      "notes": "VISE signature `u64,u32-> (2->0)`; evidence: Exclusive shared callee 0x00CA36D0 (fan-in=4, sz=108B) shared with STATS::_STAT_ID_INCREMENT_INT, STATS::_STAT_ID_INCREMENT_FLOAT Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.md:160 (commit 1aba18c). x64 ABI `u64,u32->`; evidence: Exclusive shared callee 0x00CA36D0 (fan-in=4, sz=108B) shared with STATS::_STAT_ID_INCREMENT_INT, STATS::_STAT_ID_INCREMENT_FLOAT Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:737 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:150565 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools iter1-medium.",
       "examples": [],
       "tags": [
         "stats",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {

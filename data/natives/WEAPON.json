@@ -118,7 +118,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns a weapon hash (or 0) for a ped; it can return 0 even for an owned weapon the ped draws in combat, so re-check what the ped holds.",
       "return_description": "",
       "notes": "x64 ABI `h,b,b->u32`; evidence: Embedded hash 0x7477751D7B7C1671 at 0x144A8221B; resolves CPed* via 0x14526E340 + bool [rax+10h] + bool [rax+18h] -> calls 0x145E8C190, returns weapon hash (cdqe) at [rsi+8]. Source: VISE/docs/natives-verified-1.0.2.1.md:305 (commit 1aba18c). evidence: (ped, loadout hash, reason hash). With lo_police_officer (0xADBC0C67) and LoadOut (0x066532DD) the ped was armed and GET_BEST_PED_WEAPON (0x7477751D7B7C1671) then returned 0x5875B5DC. The set arrives a frame or more later: re-check what the ped holds on each use. [called] early sessions Source: VISE/docs/re-deep/outfits-and-peds-tasks-1.0.2.1.md:73 (commit 1aba18c). Upstream note: \"武器页新增参考 trainer 的优选武器弹匣补满操作，沿用 GET_BEST_PED_WEAPON(ped, false, true)、GET_MAX_AMMO_IN_CLIP 和 SET_AMMO_IN_CLIP 的源码调用顺序。\" Source: gta6master/analysis/menu-feature-comparison.md:89 (commit c003f0b). Upstream note: \"WEAPON::GET_BEST_PED_WEAPON can still return 0 for an item given this way, even when the ped owns it and draws it in combat.\" Source: VISE/docs/luau-cookbook.md:1573 (commit 1aba18c).",
       "examples": [],
@@ -187,12 +187,12 @@
           "description": "Output Hash pointer (16-byte aligned in Kerosene)"
         },
         {
-          "name": "p2",
+          "name": "slot",
           "type": "int",
           "description": "Passed as 0 in Kerosene's calls"
         },
         {
-          "name": "p3",
+          "name": "unknown4",
           "type": "bool",
           "description": "Passed as FALSE in Kerosene's calls"
         }
@@ -205,17 +205,22 @@
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Reads the ped's current weapon hash through an output pointer; returns bool.",
-      "return_description": "",
-      "notes": "Call sites use GET_CURRENT_PED_WEAPON(ped, Hash*, int, bool) with the Hash* written through a 16-byte-aligned buffer and 0, FALSE for the last two args. Source: Kerosene/src/weapons.cpp:145-149 (commit 3b33474). Source: Kerosene/src/weaponmods.cpp:374-377 (commit 3b33474).",
+      "return_description": "True when the ped and slot could be read, false for an invalid ped. The weapon hash itself comes back through the pointer.",
+      "notes": "Call sites use GET_CURRENT_PED_WEAPON(ped, Hash*, int, bool) with the Hash* written through a 16-byte-aligned buffer and 0, FALSE for the last two args. Source: Kerosene/src/weapons.cpp:145-149 (commit 3b33474). Source: Kerosene/src/weaponmods.cpp:374-377 (commit 3b33474). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:195792 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-medium. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
       "examples": [
         {
           "lang": "cpp",
           "code": "alignas(16) uint64_t out[2] = {};\nvh::invoke<uint64_t>(0x465FE2ABC5781BB4ull, p, out, 0, FALSE);  // GET_CURRENT_PED_WEAPON(ped, Hash*, int, bool)"
+        },
+        {
+          "lang": "lua",
+          "code": "local ped = PlayerPedId()\nlocal ok, weapon = GetCurrentPedWeapon(ped, nil, 0, false)\nlocal armed = ok and weapon ~= 0x5595784F\nprint(ok, armed, weapon)"
         }
       ],
       "tags": [
         "weapon",
-        "read-only"
+        "read-only",
+        "ragetools-docs"
       ]
     },
     {
@@ -331,7 +336,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the max ammo in clip for a ped and weapon hash (ped handle, u32 weaponHash -> i32 max clip size).",
       "return_description": "",
       "notes": "x64 ABI `h,u32->i32`; evidence: Embedded hash 0x15769D055C723003 at 0x144A842D0; unpacks vmovups ped handle [rax] + u32 weaponHash [rax+10h] -> calls 0x145E8BF40, returns i32 max clip size (cdqe) at [rsi+8]. Source: VISE/docs/natives-verified-1.0.2.1.md:308 (commit 1aba18c). evidence: 3 cells (0x18B): +0x00 Ped ped (16B handle), +0x10 u32 weaponHash (JOAAT32) Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:428 (commit 1aba18c). Upstream note: \"武器页新增参考 trainer 的优选武器弹匣补满操作，沿用 GET_BEST_PED_WEAPON(ped, false, true)、GET_MAX_AMMO_IN_CLIP 和 SET_AMMO_IN_CLIP 的源码调用顺序。\" Source: gta6master/analysis/menu-feature-comparison.md:89 (commit c003f0b).",
       "examples": [],
@@ -1171,7 +1176,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Makes a ped reload; checks 0x050AA7C0 and sets bit 3 (0x08) at CPedECS+0x44.",
       "return_description": "",
       "notes": "x64 ABI `h->b`; evidence: Embedded hash 0x008104EC861E1AEE at 0x144A8BE07; resolves CPed* via 0x14526E340 -> calls 0x144AA6150, returns bool at [rsi+8]. Source: VISE/docs/natives-verified-1.0.2.1.md:323 (commit 1aba18c). evidence: Checks 0x050AA7C0 and sets bit 3 (0x08) at [CPedECS+0x44] Source: VISE/docs/re-deep/inventory-weapons-combat-1.0.2.1.md:272 (commit 1aba18c).",
       "examples": [],
@@ -1276,12 +1281,12 @@
         {
           "name": "p0",
           "type": "Entity",
-          "description": ""
+          "description": "The ped, normally the driver or a seated crew member of the vehicle whose weapon is selected."
         },
         {
-          "name": "p1",
+          "name": "weaponHash",
           "type": "uint",
-          "description": ""
+          "description": "Hash of the vehicle weapon to select; scripts pass 0x9F8BDBF9 (searchlight), 0x5AAE9333, 0x0555971D, 0x59AF43D5 and 0x85E41350."
         }
       ],
       "builds": {
@@ -1291,14 +1296,15 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "x64 ABI `h,u32->b`; evidence: SET_CURRENT_PED_VEHICLE_WEAPON Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:813 (commit 1aba18c).",
+      "description": "Selects the weapon a ped uses from its vehicle (searchlight, mounted guns, rockets), by weapon hash. Returns false when the ped has no such vehicle weapon.",
+      "return_description": "True if the weapon was selected, false otherwise (ped not in a vehicle that has it, or invalid ped). Only the false case was observed.",
+      "notes": "x64 ABI `h,u32->b`; evidence: SET_CURRENT_PED_VEHICLE_WEAPON Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:813 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:195687 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: corroborated.",
       "examples": [],
       "tags": [
         "weapon",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -1314,37 +1320,37 @@
         {
           "name": "p0",
           "type": "Entity",
-          "description": ""
+          "description": "The ped whose current weapon changes."
         },
         {
-          "name": "p1",
+          "name": "weaponHash",
           "type": "uint",
-          "description": ""
+          "description": "Joaat hash of the weapon to hold; it must be in the ped's inventory. 0x5595784F is unarmed. GET_BEST_PED_WEAPON returns a suitable hash."
         },
         {
-          "name": "p2",
+          "name": "equipNow",
           "type": "bool",
-          "description": ""
+          "description": "True to switch immediately; false to play the draw animation first (the new weapon was reported after about 100 to 400 ms)."
         },
         {
-          "name": "p3",
+          "name": "unknown3",
           "type": "int",
-          "description": ""
+          "description": "Unknown. Scripts pass 0 in almost every call, rarely 1."
         },
         {
-          "name": "p4",
+          "name": "unknown4",
           "type": "bool",
-          "description": ""
+          "description": "Unknown. Scripts pass 0 in almost every call, rarely 1."
         },
         {
-          "name": "p5",
+          "name": "unknown5",
           "type": "bool",
-          "description": ""
+          "description": "Unknown. Scripts pass 0 in almost every call, rarely 1."
         },
         {
-          "name": "p6",
+          "name": "unknown6",
           "type": "int",
-          "description": ""
+          "description": "Unknown. Scripts pass 4 in most calls and 0 in the others."
         }
       ],
       "builds": {
@@ -1356,17 +1362,22 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Equips a weapon into the ped's hands. Some weapons (e.g. the Metal Detector) are given and owned but the game refuses to put them in hand, leaving the ped unarmed.",
       "return_description": "",
-      "notes": "Kerosene weapons.cpp gives a weapon, then calls SET_CURRENT_PED_WEAPON(p, w, TRUE, 0, FALSE, FALSE, 0) and waits up to 30 frames for GET_CURRENT_PED_WEAPON to match. 0.13.0 note: the Metal Detector (0xD17E2826) is given, carried and in the inventory, yet SET_CURRENT_PED_WEAPON and SET_CURRENT_PED_WEAPON_BY_GUID both leave you unarmed (checked in game 15 Dec). Source: Kerosene/src/weapons.cpp:203-214,1009-1011 (commit 3b33474). Source: Kerosene/docs/KNOWN-LIMITS.md:148-150 (commit 3b33474).",
+      "notes": "Kerosene weapons.cpp gives a weapon, then calls SET_CURRENT_PED_WEAPON(p, w, TRUE, 0, FALSE, FALSE, 0) and waits up to 30 frames for GET_CURRENT_PED_WEAPON to match. 0.13.0 note: the Metal Detector (0xD17E2826) is given, carried and in the inventory, yet SET_CURRENT_PED_WEAPON and SET_CURRENT_PED_WEAPON_BY_GUID both leave you unarmed (checked in game 15 Dec). Source: Kerosene/src/weapons.cpp:203-214,1009-1011 (commit 3b33474). Source: Kerosene/docs/KNOWN-LIMITS.md:148-150 (commit 3b33474). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:197555 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-medium. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
       "examples": [
         {
           "lang": "cpp",
           "code": "WEAPON::SET_CURRENT_PED_WEAPON(p, w, TRUE, 0, FALSE, FALSE, 0);"
+        },
+        {
+          "lang": "lua",
+          "code": "local ped = PlayerPedId()\nlocal weapon = GetBestPedWeapon(ped, false, true)\nSetCurrentPedWeapon(ped, weapon, true, 0, false, false, 4)\nWait(500)\nlocal ok, current = GetCurrentPedWeapon(ped, nil, 0, false)\nprint(ok, current == weapon)"
         }
       ],
       "tags": [
         "weapon",
         "quirk",
-        "tested-in-game"
+        "tested-in-game",
+        "ragetools-docs"
       ]
     },
     {
@@ -1854,7 +1865,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "options",
           "type": "Any",
           "description": ""
         },
@@ -1889,7 +1900,7 @@
           "description": ""
         },
         {
-          "name": "p8",
+          "name": "typeHandle",
           "type": "int",
           "description": ""
         }
@@ -1903,13 +1914,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Gives an item (including weapons) to a ped asynchronously via the game's task/inventory system. In this build weapons are inventory items; there is no plain give-weapon native.",
       "return_description": "",
-      "notes": "MONEY-LOOKS-MOVEMENT: game weapon cheats call VI_GIVE_ITEM_TO_PED_ASYNC with a 48-byte request; +0x10 weapon key, +0x18 mode (2 = usual quantity, 1 = exact amount), +0x1C amount, +0x24 reason joaat(\"Default\"), +0x28 equip flag, +0x2C 0 or 2. Kerosene weapons.cpp (0.13.0): the give's last cell picks landing: 0 = equip if room, 1 = pickup behaviour (swap, dropping what was in that place), 2 = skip room check and don't equip; high half = on no room: 0 refuse, 1 drop as world pickup, 2 remove. Carry places are fixed at 2 long guns, 2 handguns, 1 melee plus throwable; raising carry-limit numbers adds no places. Source: vicehook/docs/MONEY-LOOKS-MOVEMENT.md:72-78 (commit 805f710). Source: Kerosene/src/weapons.cpp:16-26 (commit 3b33474). Source: Kerosene/research/weapons/NOTES.md:28-38 (commit 3b33474).",
+      "notes": "MONEY-LOOKS-MOVEMENT: game weapon cheats call VI_GIVE_ITEM_TO_PED_ASYNC with a 48-byte request; +0x10 weapon key, +0x18 mode (2 = usual quantity, 1 = exact amount), +0x1C amount, +0x24 reason joaat(\"Default\"), +0x28 equip flag, +0x2C 0 or 2. Kerosene weapons.cpp (0.13.0): the give's last cell picks landing: 0 = equip if room, 1 = pickup behaviour (swap, dropping what was in that place), 2 = skip room check and don't equip; high half = on no room: 0 refuse, 1 drop as world pickup, 2 remove. Carry places are fixed at 2 long guns, 2 handguns, 1 melee plus throwable; raising carry-limit numbers adds no places. Source: vicehook/docs/MONEY-LOOKS-MOVEMENT.md:72-78 (commit 805f710). Source: Kerosene/src/weapons.cpp:16-26 (commit 3b33474). Source: Kerosene/research/weapons/NOTES.md:28-38 (commit 3b33474). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:199034 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools iter1-medium.",
       "examples": [],
       "tags": [
         "weapon",
         "inventory",
         "quirk",
-        "tested-in-game"
+        "tested-in-game",
+        "ragetools-docs"
       ]
     },
     {
@@ -2222,7 +2234,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "instantlyLower",
           "type": "bool",
           "description": ""
         }
@@ -2236,12 +2248,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "evidence: +0x00 Vehicle (16B), +0x10 BOOL instantly Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:284 (commit 1aba18c). x64 ABI `h,b->`; evidence: Embedded hash 0x2B04D92D74EB602D at 0x144A8BB3B; unpacks [rax+0x0]:16B(h), [rax+0x10]:b -> impl 0x145AD67A0 (CVehicle* resolve (0x140D35050)), void. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:270 (commit 1aba18c).",
+      "notes": "evidence: +0x00 Vehicle (16B), +0x10 BOOL instantly Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:284 (commit 1aba18c). x64 ABI `h,b->`; evidence: Embedded hash 0x2B04D92D74EB602D at 0x144A8BB3B; unpacks [rax+0x0]:16B(h), [rax+0x10]:b -> impl 0x145AD67A0 (CVehicle* resolve (0x140D35050)), void. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:270 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:176895 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-official.",
       "examples": [],
       "tags": [
         "weapon",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -2293,12 +2306,12 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "outGuid",
           "type": "Any",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "weaponGroup",
           "type": "uint",
           "description": ""
         },
@@ -2322,12 +2335,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "VISE signature `h,u64,u32,b,b-> (6->0)`; evidence: Exclusive shared callee 0x02563AB0 (fan-in=2, sz=566B) shared with WEAPON::_GET_BEST_PED_WEAPON_IN_GROUP Source: VISE/docs/re-deep/discovered-unnamed-natives.md:220 (commit 1aba18c). x64 ABI `h,u64,u32,b,b->`; evidence: Exclusive shared callee 0x02563AB0 (fan-in=2, sz=566B) shared with WEAPON::_GET_BEST_PED_WEAPON_IN_GROUP Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:946 (commit 1aba18c).",
+      "notes": "VISE signature `h,u64,u32,b,b-> (6->0)`; evidence: Exclusive shared callee 0x02563AB0 (fan-in=2, sz=566B) shared with WEAPON::_GET_BEST_PED_WEAPON_IN_GROUP Source: VISE/docs/re-deep/discovered-unnamed-natives.md:220 (commit 1aba18c). x64 ABI `h,u64,u32,b,b->`; evidence: Exclusive shared callee 0x02563AB0 (fan-in=2, sz=566B) shared with WEAPON::_GET_BEST_PED_WEAPON_IN_GROUP Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:946 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:196026 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
       "examples": [],
       "tags": [
         "weapon",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -2341,7 +2355,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "weaponHash",
           "type": "int",
           "description": ""
         }
@@ -2355,12 +2369,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `i32->b`; evidence: Embedded hash 0x62B352DAB29E44CC at 0x144A8B353 (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32) -> calls 0x144AA6890, returns movzx bool to [rsi+8]. callee tests CWeaponInfo flag 0xE6 via 0x1450E1330. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:239 (commit 1aba18c).",
+      "notes": "x64 ABI `i32->b`; evidence: Embedded hash 0x62B352DAB29E44CC at 0x144A8B353 (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32) -> calls 0x144AA6890, returns movzx bool to [rsi+8]. callee tests CWeaponInfo flag 0xE6 via 0x1450E1330. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:239 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:196069 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
       "examples": [],
       "tags": [
         "weapon",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -2734,7 +2749,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "weaponHash",
           "type": "int",
           "description": ""
         }
@@ -2748,12 +2763,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `i32->b`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:859 (commit 1aba18c).",
+      "notes": "x64 ABI `i32->b`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:859 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:198437 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
       "examples": [],
       "tags": [
         "weapon",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -2767,7 +2783,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "weaponHash",
           "type": "int",
           "description": ""
         }
@@ -2781,12 +2797,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `u32->b`; evidence: rage.tools exe-ghidra-consensus Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:863 (commit 1aba18c).",
+      "notes": "x64 ABI `u32->b`; evidence: rage.tools exe-ghidra-consensus Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:863 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:198576 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus.",
       "examples": [],
       "tags": [
         "weapon",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -2997,7 +3014,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the reserve ammo count for a specific ped weapon inventory GUID.",
       "return_description": "",
       "notes": "evidence: Returns reserve ammo count for a specific ped weapon inventory GUID. Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:415 (commit 1aba18c). x64 ABI `h,u64->i32`; evidence: Embedded hash 0xDE0AE69BB7DC0EC5 at 0x144A81CAF (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B->resolve(0x14526E340)), +0x10 u64(q64) -> calls 0x1412E8440, returns cdqe 32-bit i32 to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:214 (commit 1aba18c).",
       "examples": [],
@@ -3190,7 +3207,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "weaponObject",
           "type": "Entity",
           "description": ""
         }
@@ -3204,12 +3221,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `h,h->i32`; evidence: _GET_CURRENT_AMMO_TYPE_OF_PED_WEAPON_OBJECT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:828 (commit 1aba18c).",
+      "notes": "x64 ABI `h,h->i32`; evidence: _GET_CURRENT_AMMO_TYPE_OF_PED_WEAPON_OBJECT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:828 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:198230 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
       "examples": [],
       "tags": [
         "weapon",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -3342,7 +3360,7 @@
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "immediately",
           "type": "bool",
           "description": ""
         }
@@ -3356,12 +3374,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `h,i32,b->`; evidence: Embedded hash 0x21C39C1303337791 at 0x144A885EB; unpacks vmovups ped handle [rax], skips unused slot [rax+10h], reads bool [rax+18h] -> calls 0x145E8BCA0, void. Source: VISE/docs/natives-verified-1.0.2.1.md:322 (commit 1aba18c). Upstream note: \"载具页新增拆下全部车门操作，按参考回调遍历 0–5 并调用 SET_VEHICLE_DOOR_BROKEN(vehicle, door, false)。武器页新增隐藏携带武器按钮，调用参考回调指定的 _HIDE_PED_WEAPONS(ped, 2, true)。\" Source: gta6master/analysis/menu-feature-comparison.md:69 (commit c003f0b).",
+      "notes": "x64 ABI `h,i32,b->`; evidence: Embedded hash 0x21C39C1303337791 at 0x144A885EB; unpacks vmovups ped handle [rax], skips unused slot [rax+10h], reads bool [rax+18h] -> calls 0x145E8BCA0, void. Source: VISE/docs/natives-verified-1.0.2.1.md:322 (commit 1aba18c). Upstream note: \"载具页新增拆下全部车门操作，按参考回调遍历 0–5 并调用 SET_VEHICLE_DOOR_BROKEN(vehicle, door, false)。武器页新增隐藏携带武器按钮，调用参考回调指定的 _HIDE_PED_WEAPONS(ped, 2, true)。\" Source: gta6master/analysis/menu-feature-comparison.md:69 (commit c003f0b). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:195013 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
       "examples": [],
       "tags": [
         "weapon",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -3519,7 +3538,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether a weapon is a knife; the handler tests CWeaponInfo flag 0xD9.",
       "return_description": "",
       "notes": "x64 ABI `u32->b`; evidence: Embedded hash 0x936EE6A686D1C108 at 0x144A8B1D3 (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32) -> calls 0x144AA6920, returns movzx bool to [rsi+8]. callee tests CWeaponInfo flag 0xD9 via 0x1450E1330. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:238 (commit 1aba18c).",
       "examples": [],
@@ -3552,7 +3571,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether a weapon is one-handed; checks (CWeaponInfo+0x348 & 0x410) == 0x10.",
       "return_description": "",
       "notes": "x64 ABI `u32->b`; evidence: Embedded hash 0x478505F826AA011B at 0x144A8B533 (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32) -> calls 0x144AA67B0, returns movzx bool to [rsi+8]. callee checks (CWeaponInfo+0x348 & 0x410) == 0x10. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:241 (commit 1aba18c).",
       "examples": [],
@@ -3651,7 +3670,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether a weapon is throwable; checks CWeaponInfo+0x2C == 0x5C4C5883 (GROUP_THROWN).",
       "return_description": "",
       "notes": "x64 ABI `u32->b`; evidence: Embedded hash 0xED257DEECF183E94 at 0x144A8BA13 (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32) -> calls 0x140FA3030, returns movzx bool to [rsi+8]. callee checks CWeaponInfo+0x2C == 0x5C4C5883 (GROUP_THROWN) via 0x140FA3040. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:246 (commit 1aba18c).",
       "examples": [],

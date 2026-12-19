@@ -171,7 +171,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "args",
           "type": "Any",
           "description": ""
         }
@@ -185,9 +185,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x03E84560, 151 script call sites, 1 arg cells, 0 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0xCBC9A21F6A2A679C (FIRE_SINGLE_BULLET). VISE ECS metadata lists this native under component CPedECS_C47, handler_rva None, impl_rva None. sixexplorer signature metadata supplies parameter names: p0=args. Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:40502 (commit 1aba18c143e96b9eda6b8170456d1e0fcbd5ec4c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:71508-71530 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x95D5986334365DE0 (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ecs-component"
+      ]
     },
     {
       "hash": "0xAEF05F7FC9624A4D",
@@ -227,22 +229,22 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "x1",
           "type": "float",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "y1",
           "type": "float",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "x2",
           "type": "float",
           "description": ""
         },
         {
-          "name": "p3",
+          "name": "y2",
           "type": "float",
           "description": ""
         }
@@ -256,9 +258,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x03E84B50, 4 script call sites, 4 arg cells, 1 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0xD0DFE1C486097BBB (GET_ANGLE_BETWEEN_2D_VECTORS). sixexplorer signature metadata supplies parameter names: p0=x1, p1=y1, p2=x2, p3=y2. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:68341-68378 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x79F684442F201E3B (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0x026AE368712401DA",
@@ -346,22 +350,22 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "weaponHash",
           "type": "uint",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "distance",
           "type": "float",
           "description": ""
         },
         {
-          "name": "p3",
+          "name": "outCoords",
           "type": "Any",
           "description": ""
         },
@@ -371,7 +375,7 @@
           "description": ""
         },
         {
-          "name": "p5",
+          "name": "mustBeOwnedByThisPed",
           "type": "bool",
           "description": ""
         }
@@ -385,9 +389,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x03E84E80, 2 script call sites, 7 arg cells, 1 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0xD73C960A681052DF (GET_COORDS_OF_PROJECTILE_TYPE_WITHIN_DISTANCE). VISE ECS metadata lists this native under component GlobalECS_G2E, handler_rva 0x03E84E80, impl_rva 0x03EB2EE0. sixexplorer signature metadata supplies parameter names: p0=ped, p1=weaponHash, p2=distance, p3=outCoords, p5=mustBeOwnedByThisPed. Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:57060 (commit 1aba18c143e96b9eda6b8170456d1e0fcbd5ec4c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:71655-71702 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x97EFAD2028C369F5 (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ecs-component"
+      ]
     },
     {
       "hash": "0xCBD0EB0DF539864D",
@@ -449,7 +455,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the game's frame counter as a 32-bit integer; it advances once per game frame.",
       "return_description": "",
       "notes": "x64 ABI `->i32`; evidence: Lockless 0-arg stub (5,041 calls); inner 0x143EB1EF0 reads mov eax, dword ptr [0x14ABBEF44] (adjacent to game timer), sign-extends via cdqe to [rsi+8]; embedded hash at 0x143E85725. Source: VISE/docs/natives-verified-1.0.2.1.md:353 (commit 1aba18c). Upstream note: \"Without PLAYER_PED_ID, GET_FRAME_COUNT and GET_ID_OF_THIS_THREAD ViceHook stays off.\" Source: vicehook/docs/NEW-BUILD.md:32-34 (commit 805f710). Upstream note: \"Redesigned VISE Menu Header & Real Game FPS (plugins/vise-menu/): Replaces the header with a clean framed editorial banner across all 5 themes, fixes Telemetry & Perf HUD FPS to sample MISC::GET_FRAME_COUNT (0x030EFF3E882056A7) instead of the external D3D11 overlay thread's ~57–60 Hz loop, adds Temporary/Always/Off Save Warning HUD mode (#321), fixes God Mode latching...\" Source: VISE/docs/releases/v0.9.0.md:34 (commit 1aba18c). Code comment: \"scripts there once per game frame (GET_FRAME_COUNT changes): on the game's\" Source: vicehook/src/core.cpp:688 (commit 805f710). Code comment: \"cleared under that script. The thread elected is the one that calls PLAYER_PED_ID on the most frames; if it stops (its script ended) a new one is elected. Plugin scripts wait while an election runs (~2 s).\" Source: vicehook/src/core.cpp:695-698 (commit 805f710).",
       "examples": [],
@@ -503,14 +509,20 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "x64 ABI `->i32`; evidence: Lockless 0-arg stub (13,957 calls); inner 0x1405F2EF0 reads mov eax, dword ptr [0x14ABBEF40], sign-extends via cdqe to [rsi+8]; embedded hash at 0x143E85835. Source: VISE/docs/natives-verified-1.0.2.1.md:355 (commit 1aba18c). evidence: The signalled lights run off this timer (below). read and one write test, 2026-12-08 Source: VISE/docs/re-deep/vehicles-driving-traffic-1.0.2.1.md:118 (commit 1aba18c). Upstream note: \"Signalled junctions follow GET_GAME_TIMER.\" Source: VISE/docs/re-deep/vehicles-driving-traffic-1.0.2.1.md:131 (commit 1aba18c). Code comment: \"MISC::GET_GAME_TIMER\" Source: vicehook/menu/luahost.cpp:911 (commit 805f710). Code comment: \"nativeWatch on GET_GAME_TIMER: my own calls must not show; how often the game's scripts call it is only reported.\" Source: vicehook/tests/vhtest.cpp:1051 (commit 805f710).",
-      "examples": [],
+      "description": "Returns the game timer as a 32-bit integer (the handler sign-extends a global dword).",
+      "return_description": "The current game time in milliseconds (signed 32-bit integer), scaled by the time scale.",
+      "notes": "x64 ABI `->i32`; evidence: Lockless 0-arg stub (13,957 calls); inner 0x1405F2EF0 reads mov eax, dword ptr [0x14ABBEF40], sign-extends via cdqe to [rsi+8]; embedded hash at 0x143E85835. Source: VISE/docs/natives-verified-1.0.2.1.md:355 (commit 1aba18c). evidence: The signalled lights run off this timer (below). read and one write test, 2026-12-08 Source: VISE/docs/re-deep/vehicles-driving-traffic-1.0.2.1.md:118 (commit 1aba18c). Upstream note: \"Signalled junctions follow GET_GAME_TIMER.\" Source: VISE/docs/re-deep/vehicles-driving-traffic-1.0.2.1.md:131 (commit 1aba18c). Code comment: \"MISC::GET_GAME_TIMER\" Source: vicehook/menu/luahost.cpp:911 (commit 805f710). Code comment: \"nativeWatch on GET_GAME_TIMER: my own calls must not show; how often the game's scripts call it is only reported.\" Source: vicehook/tests/vhtest.cpp:1051 (commit 805f710). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:65406 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-high. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "local startTime = GetGameTimer()\nlocal deadline = startTime + 500\nwhile GetGameTimer() < deadline do\n    Wait(0)\nend\nlocal elapsed = GetGameTimer() - startTime\nprint(('Waited %d ms of game time'):format(elapsed))"
+        }
+      ],
       "tags": [
         "misc",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -672,9 +684,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x03E82560, 1 script call sites, 9 arg cells, 1 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0xAB6A04CEC428258B (GET_LINE_PLANE_INTERSECTION). sixexplorer signature notes: p0, p1 and p2 in RDR3 are one Vector3 in GTA VI. p3, p4 and p5 in RDR3 are one Vector3 in GTA VI. p6, p7 and p8 in RDR3 are one Vector3 in GTA VI. p9, p10 and p11 in RDR3 are one Vector3 in GTA VI. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:62693-62735 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x3BD7DA745495FB31 (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0x2FAB58182347222A",
@@ -687,19 +701,19 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "model",
           "type": "uint",
-          "description": ""
+          "description": "The model. Pass the full 64-bit model key."
         },
         {
-          "name": "p1",
+          "name": "minimum",
           "type": "Any",
-          "description": ""
+          "description": "Receives the lowest corner (x, y, z, padding). 16 bytes, 16-byte aligned."
         },
         {
-          "name": "p2",
+          "name": "maximum",
           "type": "Any",
-          "description": ""
+          "description": "Receives the highest corner (x, y, z, padding). 16 bytes, 16-byte aligned."
         }
       ],
       "builds": {
@@ -711,12 +725,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "GET_MODEL_DIMENSIONS would give real sizes (the game's scripts call it) but takes a model argument whose width (32 vs 64-bit key) isn't checked: test with native 0x2FAB58182347222A <key> &0 &1 before using it.",
       "return_description": "",
-      "notes": "VISE signature `(Hash p0, Vector3* p1, Vector3* p2) -> void (corroborated)`; x64 ABI `u64,u64,u64->`; evidence: param_width_64bit_mismatch: p0 (Hash p0 @ +0x0) is loaded as full 64-bit qword (u64 pointer/64-bit hash/ID), not 32-bit Hash. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:117 (commit 1aba18c). x64 ABI `u64,u64,u64->`; evidence: MISC::GET_MODEL_DIMENSIONS Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:359 (commit 1aba18c). Upstream note: \"GET_MODEL_DIMENSIONS would give real sizes (the game's scripts call it) but takes a model argument whose width (32 vs 64-bit key) isn't checked: test with native 0x2FAB58182347222A <key> &0 &1 before using it.\" Source: Kerosene/research/visuals/NOTES.md:45-46 (commit 3b33474). Code comment: \"a block's top above its origin: GET_MODEL_DIMENSIONS reads 0, so it is\" Source: vicehook/menu/menu.cpp:1137 (commit 805f710).",
+      "notes": "VISE signature `(Hash p0, Vector3* p1, Vector3* p2) -> void (corroborated)`; x64 ABI `u64,u64,u64->`; evidence: param_width_64bit_mismatch: p0 (Hash p0 @ +0x0) is loaded as full 64-bit qword (u64 pointer/64-bit hash/ID), not 32-bit Hash. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:117 (commit 1aba18c). x64 ABI `u64,u64,u64->`; evidence: MISC::GET_MODEL_DIMENSIONS Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:359 (commit 1aba18c). Upstream note: \"GET_MODEL_DIMENSIONS would give real sizes (the game's scripts call it) but takes a model argument whose width (32 vs 64-bit key) isn't checked: test with native 0x2FAB58182347222A <key> &0 &1 before using it.\" Source: Kerosene/research/visuals/NOTES.md:45-46 (commit 3b33474). Code comment: \"a block's top above its origin: GET_MODEL_DIMENSIONS reads 0, so it is\" Source: vicehook/menu/menu.cpp:1137 (commit 805f710). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:61467 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-medium.",
       "examples": [],
       "tags": [
         "misc",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -828,9 +843,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence rage.tools hash-proven, handler RVA 0x03E86F10, 5 script call sites, 8 arg cells, 1 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0x9578986A6105A6AD (GET_PROJECTILE_OF_PROJECTILE_TYPE_WITHIN_DISTANCE). sixexplorer signature notes: Possibly RDR3's MISC::GET_PROJECTILE_OF_PROJECTILE_TYPE_WITHIN_DISTANCE (BOOL GET_PROJECTILE_OF_PROJECTILE_TYPE_WITHIN_DISTANCE(Ped ped, eWeaponHash weaponHash, float distance, Vector3* outCoords, Object* outProjectile, BOOL p5, BOOL mustBeOwnedByThisPed)): the handler sits between those of _GET_PREV_WEATHER_TYPE_HASH_NAME and GET_RAIN_LEVEL, where RDR3 lists it, and fits its arguments and result exactly. Of names suggested this way for natives whose name is known, 93% were right. p0: the game looks it up as a ped. p1: hash constants. p3: the scripts pass an address; what it points to isn't known. p4: the scripts pass an address; what it points to isn't known. VISE ECS metadata lists this native under component GlobalECS_G2E, handler_rva 0x03E86F10, impl_rva 0x03EB0380. Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:57068 (commit 1aba18c143e96b9eda6b8170456d1e0fcbd5ec4c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:72212-72264 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x9EFA59526A876795 (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ecs-component"
+      ]
     },
     {
       "hash": "0x3ECFDDB46CE4A0B3",
@@ -905,9 +922,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x03E87A70, 10 script call sites, 0 arg cells, 1 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0x63219768C586667C (GET_SCRIPT_TIME_WITHIN_FRAME_IN_MICROSECONDS). sixexplorer signature notes: Names from RDR3; types from the game code, which differs from RDR3's signature: The result: RDR3 says int; the game writes a float. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:62545-62561 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x3A7999839CDE6897 (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0xBE41E8F6E1A28D8F",
@@ -926,7 +945,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the current snow level as a float; the value is written every frame to 0xAB46208 from the weather blend/override.",
       "return_description": "",
       "notes": "x64 ABI `->f32`; evidence: 0 args; inner 0x143EAF750 reads vmovss xmm0, dword ptr [0x14AB46208] (adjacent to g_rainLevel 0x0AB46204) and writes f32 to [rsi+8]; embedded hash at 0x143E87C17. Source: VISE/docs/natives-verified-1.0.2.1.md:358 (commit 1aba18c). VISE signature `(*(none)*) -> f32`; evidence: MISC::GET_SNOW_LEVEL Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:139 (commit 1aba18c). Upstream note: \"The level is worked out every frame in 0x1F6D020: override (float at 0xAB46408) >= 0 ? override : blend(prev.Snow, next.Snow) (type data +0x1C), written to 0xAB46208, which GET_SNOW_LEVEL returns and ~20 systems read (particles, a shader variable 0x2812DA7A, ground deformation, audio).\" Source: Kerosene/research/weather/NOTES.md:48-55 (commit 3b33474).",
       "examples": [],
@@ -1028,7 +1047,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "pos",
           "type": "Vector3",
           "description": ""
         },
@@ -1057,9 +1076,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x03E88DD0, 12 script call sites, 5 arg cells, 1 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0xC153E5BCCF411814 (HAS_BULLET_IMPACTED_IN_AREA). sixexplorer signature metadata supplies parameter names: p0=pos. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:61586-61623 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x30BEE7EB3EAC1A43 (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0x788D286139AD02CF",
@@ -1096,9 +1117,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x03E8BB80, 157 script call sites, 4 arg cells, 1 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0xC652FD308772D79E (IS_BULLET_IN_AREA). sixexplorer signature notes: p0, p1 and p2 in RDR3 are one Vector3 in GTA VI. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:68181-68213 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x788D286139AD02CF (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0x2BEDDB95C60D4E45",
@@ -1221,17 +1244,17 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "pos1",
           "type": "Vector3",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "pos2",
           "type": "Vector3",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "ownedByPlayer",
           "type": "bool",
           "description": ""
         }
@@ -1245,9 +1268,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x03E8C350, 5 script call sites, 5 arg cells, 1 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0x05B0061EFDFC8941 (IS_PROJECTILE_IN_AREA). sixexplorer signature metadata supplies parameter names: p0=pos1, p1=pos2, p2=ownedByPlayer. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:56838-56870 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x020376BEFA4FF9E1 (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0x1EBDCA38FB69A046",
@@ -1260,22 +1285,22 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "min",
           "type": "Vector3",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "max",
           "type": "Vector3",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "weaponType",
           "type": "uint",
           "description": ""
         },
         {
-          "name": "p3",
+          "name": "isPlayer",
           "type": "bool",
           "description": ""
         }
@@ -1289,9 +1314,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x03E8C430, 2 script call sites, 6 arg cells, 1 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0x04965FB9E14235C7 (IS_PROJECTILE_TYPE_IN_AREA). VISE ECS metadata lists this native under component CObjectECS_C0D, handler_rva None, impl_rva None. sixexplorer signature metadata supplies parameter names: p0=min, p1=max, p2=weaponType, p3=isPlayer. Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:45480 (commit 1aba18c143e96b9eda6b8170456d1e0fcbd5ec4c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:59641-59678 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x1EBDCA38FB69A046 (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ecs-component"
+      ]
     },
     {
       "hash": "0x26129B3B0AE36455",
@@ -1333,9 +1360,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x03E8C510, 16 script call sites, 5 arg cells, 1 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0xF51C9BAAD9ED64C4 (IS_PROJECTILE_TYPE_WITHIN_DISTANCE). sixexplorer signature notes: p0, p1 and p2 in RDR3 are one Vector3 in GTA VI. p3: RDR3 doesn't give a type; hash constants. VISE ECS metadata lists this native under component CObjectECS_C0D, handler_rva None, impl_rva None. Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:45488 (commit 1aba18c143e96b9eda6b8170456d1e0fcbd5ec4c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:60410-60447 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x26129B3B0AE36455 (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ecs-component"
+      ]
     },
     {
       "hash": "0x7A229EFFC2F1539C",
@@ -1356,9 +1385,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x03E92930, 1 script call sites, 0 arg cells, 0 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0x3D0EAC6385DD6100 (NETWORK_SET_SCRIPT_IS_SAFE_FOR_NETWORK_GAME). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:68440-68456 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0x797223A4B608AE09",
@@ -1452,9 +1483,9 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "paused",
           "type": "bool",
-          "description": ""
+          "description": "True to pause the game, false to resume it. Any non-zero value counts as true."
         }
       ],
       "builds": {
@@ -1464,14 +1495,15 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Pauses or unpauses the game; 1.0.2.1 dispatches pause/unpause handlers from a boolean toggle.",
       "return_description": "",
-      "notes": "x64 ABI `b->`; evidence: Unpacks bool toggle ([rax]) via cmp/setne cl; inner 0x143E96360 dispatches pause (0x142226A50/0x1429D5E60) or unpause (0x142226A60/0x1429D5EB0); embedded hash at 0x143E9071D. Source: VISE/docs/natives-verified-1.0.2.1.md:361 (commit 1aba18c). Upstream note: \"世界页新增整局暂停开关，按参考 trainer 的 SET_GAME_PAUSED(toggle) 回调执行，卸载时请求解除暂停。\" Source: gta6master/analysis/menu-feature-comparison.md:78 (commit c003f0b).",
+      "notes": "x64 ABI `b->`; evidence: Unpacks bool toggle ([rax]) via cmp/setne cl; inner 0x143E96360 dispatches pause (0x142226A50/0x1429D5E60) or unpause (0x142226A60/0x1429D5EB0); embedded hash at 0x143E9071D. Source: VISE/docs/natives-verified-1.0.2.1.md:361 (commit 1aba18c). Upstream note: \"世界页新增整局暂停开关，按参考 trainer 的 SET_GAME_PAUSED(toggle) 回调执行，卸载时请求解除暂停。\" Source: gta6master/analysis/menu-feature-comparison.md:78 (commit c003f0b). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:77725 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: corroborated.",
       "examples": [],
       "tags": [
         "misc",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -1636,9 +1668,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence rage.tools r1-official, handler RVA 0x03E82920, 4 script call sites, 1 arg cells, 0 return cells. ragetools aliases: _SET_DISPATCH_PAUSED. ragetools research evidence: Stores bool at +0x760 of manager 0x1498f84c0 whose +0x764 state IS_STUNT_JUMP_IN_PROGRESS reads (scripts gate it with vehicle IS_ENTITY_IN_AIR). Getaway passes !IS_PED_EXITING_TRANSPORT, cleanup passes 1. GTA V sig; fits ..SET_THIS_SCRIPT_CAN_BE_PAUSED.. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:65476-65500 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "disassembly-evidence"
+      ]
     },
     {
       "hash": "0x860915E7CDEAC891",
@@ -1651,7 +1685,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         }
@@ -1665,9 +1699,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x03E82970, 4 script call sites, 1 arg cells, 0 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0x3215376E79F6EA18 (SET_THIS_SCRIPT_CAN_BE_PAUSED). sixexplorer signature metadata supplies parameter names: p0=toggle. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:69668-69690 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x860915E7CDEAC891 (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0xAF7AB7A9697D509F",
@@ -1692,7 +1728,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets the script time-scale multiplier; the worker writes the requested float to 0x06DD88F4 and aggregates time-scale channels.",
       "return_description": "",
       "notes": "x64 ABI `f32->`; evidence: Unpacks f32 scale via vmovss xmm0, dword ptr [rax]; inner 0x143E957B0 writes [0x146DD88F4] and folds min/max across time-scale stack [0x146DD88F0..0x146DD8908] (198 calls); embedded hash at 0x143E9175B. Source: VISE/docs/natives-verified-1.0.2.1.md:364 (commit 1aba18c). evidence: Writes g_ScriptTimeScale (0x06DD88F4); aggregates 7 channels (0x06DD88F0..0x06DD8908, defaults 1.0f) via vminss into g_EffectiveTimeScale (0x06DF5B80) when [0x0AB778B0]==0 (effective upper cap 1.0f; vmaxss when !=0). Blocked when g_TimeScaleLocked (0x098F8278) != 0 (triggered... Source: VISE/docs/re-deep/law-peds-world-1.0.2.1.md:225 (commit 1aba18c). Upstream note: \"SET_TIME_SCALE does not write one global.\" Source: VISE/docs/re-deep/world-time-density-1.0.2.1.md:10 (commit 1aba18c). Upstream note: \"Our live notes called the wheel's channel (image+0x6DD88F8) channel 1 and said the wheel is a script-style SET_TIME_SCALE(0.1), while the native's code writes image+0x6DD88F4.\" Source: VISE/docs/re-deep/world-time-density-1.0.2.1.md:132 (commit 1aba18c). Upstream note: \"SET_TIME_SCALE reads a float, and its worker at RVA 0x03E957B0 writes the requested multiplier to RVA 0x06DD88F4.\" Source: gta6master/analysis/native-analysis-scarlett-1.0.2.1.md:209 (commit c003f0b). Upstream note: \"Time-scale hash 0xAF7AB7A9697D509F has handler RVA 0x03E91720.\" Source: gta6master/analysis/native-analysis-scarlett-1.0.2.1.md:311 (commit c003f0b). Code comment: \"the game resets its speed each frame\" Source: vicehook/examples/ports/after/menu-demo.cpp:51 (commit 805f710).",
       "examples": [],
@@ -1788,7 +1824,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Despite its name, does not touch wind direction at all in 1.0.2.1.",
       "return_description": "",
       "notes": "x64 ABI `f32->`; evidence: Unlabeled weather sibling alphabetically between SET_WEATHER_TYPE (0x03E920D0) and SET_WIND_SPEED (0x03E921A0); unpacks f32 [rax], inner 0x143E950E0 writes directly to weather override block float [0x14AB46410] (12 bytes after SET_RAIN 0x0AB46404); embedded hash at 0x143E9218B. Source: VISE/docs/natives-verified-1.0.2.1.md:377 (commit 1aba18c). VISE signature `(+0x00 f32 wetnessOverride) -> void`; evidence: MISC::SET_WIND_DIRECTION Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:142 (commit 1aba18c). Upstream note: \"SET_RAIN(level) stores 0xAB46404; SET_WIND_SPEED(v >= 0) stores an override and sets its flag, v < 0 clears it; SET_WIND_DIRECTION stores 0xAB46410.\" Source: Kerosene/research/weather/NOTES.md:35-38 (commit 3b33474). Upstream note: \"MISC::SET_WIND_DIRECTION (0xA0A82DD5D52BBF6E) & MISC::_CLEAR_WIND_DIRECTION (0xA117AF47CF2C2E11) Are MISNAMED Upstream: They do not touch wind direction at all!\" Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:14 (commit 1aba18c). Upstream note: \"世界页新增“跟随系统时间”周期开关和风向角控件，分别按参考 trainer 回调调用 SET_CLOCK_TIME(hour, minute, second, false) 与 SET_WIND_DIRECTION(direction)。系统时间同步周期和 trainer 默认 interval 一致，均为 750 毫秒。风向范围 0–6.28 弧度取自参考菜单，SDK wrapper confidence 为 inferred-medium。\" Source: gta6master/analysis/menu-feature-comparison.md:79 (commit c003f0b). Upstream note: \"The validator catches unknown/hallucinated 64-bit native hashes, typoed NAMESPACE::NAME identifiers (with suggestions), known crash/overflow ABI hazards and NOOP stubs, dead PLAYER::SET_PLAYER_MODEL calls, Wave 4/5 scale & misnaming traps (SET_VEHICLE_ENGINE_HEALTH/DIRT_LEVEL > 1.0, SET_PED_ARMOUR timer trap, NEW_LOAD_SCENE_STOP, SET_RAIN/SET_WIND_DIRECTION),...\" Source: VISE/docs/modding-guide.md:71 (commit 1aba18c).",
       "examples": [],
@@ -1821,7 +1857,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets the wind speed override; a negative speed clears the override byte at 0x149E70E08, otherwise the override is applied.",
       "return_description": "",
       "notes": "x64 ABI `f32->`; evidence: Unpacks f32 speed via vmovss xmm0, dword ptr [rax]; inner 0x143E950C0 clears override byte [0x149E70E08] when speed < 0.0f, otherwise tail-calls 0x142372400(xmm0, 0); embedded hash at 0x143E921DB. Source: VISE/docs/natives-verified-1.0.2.1.md:366 (commit 1aba18c). VISE signature `(+0x00 f32 speed) -> void`; evidence: MISC::SET_WIND_SPEED Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:140 (commit 1aba18c). Upstream note: \"SET_RAIN(level) stores 0xAB46404; SET_WIND_SPEED(v >= 0) stores an override and sets its flag, v < 0 clears it; SET_WIND_DIRECTION stores 0xAB46410.\" Source: Kerosene/research/weather/NOTES.md:35-38 (commit 3b33474). Upstream note: \"MISC::SET_WIND_SPEED (0x23FB56602FF3D27D): Passing speed < 0.0f clears 0x149E70E08 = 0.\" Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:186 (commit 1aba18c).",
       "examples": [],
@@ -1894,7 +1930,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Fires a single bullet between two coordinates; a test bullet with damage took 16 health, while damage 0 showed a shot without hurting the target.",
       "return_description": "",
       "notes": "evidence: A bullet owned by a ped copy is never fired (no hit, no impact). Owned by nobody (a null two-cell reference) it is fired: a test bullet with damage took 16 health. With damage 0, fired from about 0.8 m outside the body, it shows a shot without hurting the target. [seen] early sessions Source: VISE/docs/re-deep/outfits-and-peds-tasks-1.0.2.1.md:72 (commit 1aba18c). x64 ABI `v3,v3,i32,b,u32,h,b,f32,b->`; evidence: Embedded hash 0x389F90D37989AB34 at 0x143E84545; unpacks [rax+0x0]:16B(v3), [rax+0x10]:16B(v3), [rax+0x20]:i32, [rax+0x28]:b, [rax+0x30]:u32, [rax+0x38]:16B(h), [rax+0x48]:b, [rax+0x50]:f32, [rax+0x58]:b -> impl 0x143EB4010, void. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:486 (commit 1aba18c). Upstream note: \"Vehicle Rockets: SHOOT_SINGLE_BULLET_BETWEEN_COORDS (untested) needs a rocket weapon hash.\" Source: Kerosene/research/sandbox/NOTES.md:101 (commit 3b33474).",
       "examples": [],
@@ -1979,9 +2015,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x03E843B0, 1 script call sites, 16 arg cells, 0 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted gta5 hash 0xE3A7742E0B7A2F8B (SHOOT_SINGLE_BULLET_BETWEEN_COORDS_IGNORE_ENTITY). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:80743-80815 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0x8BF8F9B5401A8A91",
@@ -2068,9 +2106,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x03E842A0, 2 script call sites, 18 arg cells, 0 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted gta5 hash 0xBFE5756E7407064A (SHOOT_SINGLE_BULLET_BETWEEN_COORDS_IGNORE_ENTITY_NEW). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:70318-70400 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0xFCB571B66B36854D",
@@ -2237,9 +2277,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_GET_BALL_FIRST_CONTACT_EVENT`; confidence `rage.tools iter1-high`; handler RVA `0x03E84D40`. ragetools research: 0x03E84D40->0x143eb3080 scans pool ball record (stride 0xbb90) for first event with contact+0x1340!=-1, writes table-matrix-transformed world pos to outPosition, returns event index or -1; 0x9EDAAB12.cs:80345 passes index to _GET_NUMBER_OF_CUSHIONS_HIT_BEFORE_BALL_CONTACT Source: VISE/profiles/natives.1.0.2.1.json:10948-10950 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:57117-57151 (commit 96ec79d). gta6master handler table lists image RVA `0x03E84D40` (stub `88` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:1688 (commit c003f0b). openRAGE script scan at RVA `0x03e84d40` records args 3, returns 1, calls 1 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/03e84d40.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x075570F6E288FDC5",
@@ -2285,7 +2330,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "callback",
           "type": "Any",
           "description": ""
         }
@@ -2299,12 +2344,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `u64->`; evidence: Embedded hash 0x0A448C7BE12A8065 at 0x143E91570; unpacks [rax+0x0]:u64 -> impl 0x145C20B00, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:919 (commit 1aba18c).",
+      "notes": "x64 ABI `u64->`; evidence: Embedded hash 0x0A448C7BE12A8065 at 0x143E91570; unpacks [rax+0x0]:u64 -> impl 0x145C20B00, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:919 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:138924 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-adjudicated.",
       "examples": [],
       "tags": [
         "misc",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -2337,9 +2383,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_GET_SLOTTED_CHARACTER_ITEM_INDEX`; confidence `rage.tools iter2-medium`; handler RVA `0x03E87B00`. ragetools research: Perschar table 1478aba10 (stored character items) by character hash, then sub-table by slot hash, returns entry +0xC: copy number of the item; scripts show it as 'item N+1' and pick the lowest free index. Twin of 0xD8FB (+0x8). Sorts GetSetLocation..GetSnowLevel. Source: VISE/profiles/natives.1.0.2.1.json:11918-11920 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:57651-57680 (commit 96ec79d). gta6master handler table lists image RVA `0x03E87B00` (stub `84` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:1802 (commit c003f0b). openRAGE script scan at RVA `0x03e87b00` records args 2, returns 1, calls 4 across 2 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/03e87b00.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x0E21C2761D0FB0EB",
@@ -2352,14 +2403,14 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "perschar",
           "type": "uint",
-          "description": ""
+          "description": "Hash of the persistent character, such as joaat('player_lucia')."
         },
         {
-          "name": "p1",
+          "name": "outfit",
           "type": "int",
-          "description": ""
+          "description": "Hash under which the character stores the outfit, such as the value returned by _GET_ACTIVE_PERSCHAR_OUTFIT_HASH."
         }
       ],
       "builds": {
@@ -2369,14 +2420,20 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "VISE signature `(Hash perschar, Hash outfit) -> int`; x64 ABI `u32,u32->u32`; evidence: Stub stores 32-bit out-struct result via mov dword ptr [rcx], eax WITHOUT zero-clearing upper 32 bits of [rsi+8] (unlike all 9 sibling out-u32 stubs). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:156 (commit 1aba18c). x64 ABI `u32,u32->u32`; evidence: _GET_HANDLE_OF_PERSCHAR_OUTFIT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1029 (commit 1aba18c). Upstream note: \"Dirty Upper-32-Bit Out-Struct Return: PERSCHAR::_GET_HANDLE_OF_PERSCHAR_OUTFIT (0x0E21C2761D0FB0EB @ 0x03E85A00) stores mov dword ptr [rcx], eax without zero-clearing [rsi+8] first (unlike all 9 sibling out-struct u32 stubs).\" Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:97 (commit 1aba18c).",
-      "examples": [],
+      "description": "Returns the handle of the outfit collection a persistent character stores under a given outfit hash, or 0xFFFF when the character has none under that hash.",
+      "return_description": "The handle of the outfit collection, or 0xFFFF (65535) when the character has no outfit stored under that hash.",
+      "notes": "VISE signature `(Hash perschar, Hash outfit) -> int`; x64 ABI `u32,u32->u32`; evidence: Stub stores 32-bit out-struct result via mov dword ptr [rcx], eax WITHOUT zero-clearing upper 32 bits of [rsi+8] (unlike all 9 sibling out-u32 stubs). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:156 (commit 1aba18c). x64 ABI `u32,u32->u32`; evidence: _GET_HANDLE_OF_PERSCHAR_OUTFIT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1029 (commit 1aba18c). Upstream note: \"Dirty Upper-32-Bit Out-Struct Return: PERSCHAR::_GET_HANDLE_OF_PERSCHAR_OUTFIT (0x0E21C2761D0FB0EB @ 0x03E85A00) stores mov dword ptr [rcx], eax without zero-clearing [rsi+8] first (unlike all 9 sibling out-struct u32 stubs).\" Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:97 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:119394 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-medium. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "local lucia = joaat('player_lucia')\nlocal outfit = GetActivePerscharOutfitHash(lucia, false)\nlocal handle = GetHandleOfPerscharOutfit(lucia, outfit)\nlocal buffer = NativeBuffer(64)\nif (handle ~= 0xFFFF and GetElementsOfOutfit(handle, buffer, 0)) then\n    local count, first, size = Memory.ReadScriptArray(buffer:ReadInt64(0))\n    for index = 0, count - 1 do\n        print(('0x%08X'):format(Memory.ReadUInt(first + index * size)))\n    end\nend"
+        }
+      ],
       "tags": [
         "misc",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -2553,7 +2610,7 @@
         {
           "name": "p0",
           "type": "Entity",
-          "description": ""
+          "description": "The ped whose worn item kits are listed."
         }
       ],
       "builds": {
@@ -2563,14 +2620,15 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "VISE signature `h->u64 (2->1)`; evidence: Deep 3-hop ECS/bitmask match (R/R) on CPedECS_C07->+0x160 [DWORD] with PED::_GET_ITEMSLOT_KIT_FOR_PED Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:126 (commit 1aba18c). VISE signature `Deep 3-hop ECS/bitmask match (R/R) on CPedECS_C07->+0x160 [DWORD] with PED::_GET_ITEMSLOT_KIT_FOR_PED`; x64 ABI `h->u64`; evidence: PED::_GET_EQUIPPED_ITEM_KIT_DATA_FOR_PED Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:558 (commit 1aba18c).",
+      "description": "Returns the list of item kits a ped currently wears (body, head, hair, skin, clothing...) as a script array of 16-byte elements.",
+      "return_description": "A script array of the kits the ped wears, 16 bytes per element. Read it with `Memory.ReadScriptArray` right after the call.",
+      "notes": "VISE signature `h->u64 (2->1)`; evidence: Deep 3-hop ECS/bitmask match (R/R) on CPedECS_C07->+0x160 [DWORD] with PED::_GET_ITEMSLOT_KIT_FOR_PED Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:126 (commit 1aba18c). VISE signature `Deep 3-hop ECS/bitmask match (R/R) on CPedECS_C07->+0x160 [DWORD] with PED::_GET_ITEMSLOT_KIT_FOR_PED`; x64 ABI `h->u64`; evidence: PED::_GET_EQUIPPED_ITEM_KIT_DATA_FOR_PED Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:558 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:97359 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-medium.",
       "examples": [],
       "tags": [
         "misc",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -2646,9 +2704,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::HAS_BULLET_IMPACTED_ENTITY`; confidence `rage.tools context+layout`; handler RVA `0x03E88CB0`. ragetools research fields: rva `0x03E88CB0`, calls `35`, arg_cells `4`, return_cells `1` (no evidence note attached). Source: VISE/profiles/natives.1.0.2.1.json:9988-9990 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:60025-60056 (commit 96ec79d). gta6master handler table lists image RVA `0x03E88CB0` (stub `136` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:1846 (commit c003f0b). openRAGE script scan at RVA `0x03e88cb0` records args 4, returns 1, calls 35 across 11 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/03e88cb0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x279EBA5C6B88DD2F",
@@ -2661,19 +2724,19 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "outfit",
           "type": "int",
-          "description": ""
+          "description": "Handle of an outfit collection, from `_REQUEST_OUTFIT_COLLECTION` or `_GET_HANDLE_OF_PERSCHAR_OUTFIT`."
         },
         {
-          "name": "p1",
+          "name": "outArray",
           "type": "Any",
-          "description": ""
+          "description": "Receives the address of a script array of 8-byte elements (kit hash and state hash). Pass a `NativeBuffer` of at least 24 bytes."
         },
         {
-          "name": "p2",
+          "name": "flags",
           "type": "int",
-          "description": ""
+          "description": "Bit 0: 1 copies every kit of the outfit, 0 leaves out the kits the game's filter rejects."
         }
       ],
       "builds": {
@@ -2683,14 +2746,15 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "evidence: (collection, out, flags) -> bool. The out argument receives a three-cell (24-byte) value. A smaller buffer is overrun and the game crashes a few seconds later; 32 bytes was safe for 30 reads in a row [crash, called]. The first 8 bytes hold a pointer to a script array: count at +0x08, element... Source: VISE/docs/re-deep/outfits-and-peds-tasks-1.0.2.1.md:20 (commit 1aba18c). evidence: LIVE (RAGE 9 GC HEAP!). Bit 0 of filterFlags includes restricted items. Allocates managed scrArray via 0x04F61F00/0x04F61F30. Prefer reading collection+0x48 directly. Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:176 (commit 1aba18c).",
+      "description": "Reads the kits held by an outfit collection into a script array and returns whether it found any.",
+      "return_description": "`true` if the array holds at least one kit, `false` otherwise.",
+      "notes": "evidence: (collection, out, flags) -> bool. The out argument receives a three-cell (24-byte) value. A smaller buffer is overrun and the game crashes a few seconds later; 32 bytes was safe for 30 reads in a row [crash, called]. The first 8 bytes hold a pointer to a script array: count at +0x08, element... Source: VISE/docs/re-deep/outfits-and-peds-tasks-1.0.2.1.md:20 (commit 1aba18c). evidence: LIVE (RAGE 9 GC HEAP!). Bit 0 of filterFlags includes restricted items. Allocates managed scrArray via 0x04F61F00/0x04F61F30. Prefer reading collection+0x48 directly. Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:176 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:60547 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-high.",
       "examples": [],
       "tags": [
         "misc",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -2794,9 +2858,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_IS_PROJECTILE_IN_SCRIPT_AREA`; confidence `rage.tools exe-behaviour`; handler RVA `0x03E8C3D0`. ragetools research: (scriptAreaId, BOOL byLocalPlayer) -> bool: 144f1f810(id) script area, optional local player, 142568c30 walks the projectile manager 0x1499aaf70; sits between IS_PROJECTILE_IN_AREA and IS_PROJECTILE_TYPE_IN_AREA, the script-area twin like 0x765C/0x7A04 Source: VISE/profiles/natives.1.0.2.1.json:12363-12365 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:61220-61247 (commit 96ec79d). gta6master handler table lists image RVA `0x03E8C3D0` (stub `89` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:1960 (commit c003f0b). openRAGE script scan at RVA `0x03e8c3d0` records args 2, returns 1, calls 15 across 9 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/03e8c3d0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x2E89A454BD6A8373",
@@ -2921,14 +2990,15 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "Call site: \"| 0x38363B4EA1F48A64 | 0x03E85240 | MISC::_GET_DIRT_TYPE_HASHES | () -> Any | ->u64 | 0x143EB2BD0 |\" Source: VISE/docs/ragetools-prs/phase3-medium-cleanup.md:633 (commit 1aba18c).",
+      "description": "Returns the list of dirt zone hashes that the local player's character can get dirty in: the lower body, the upper body, the head and the hands.",
+      "return_description": "The address of a script array of `Hash` values (four bytes each), one per dirt zone of the local player's character; `0` when there is none.",
+      "notes": "Call site: \"| 0x38363B4EA1F48A64 | 0x03E85240 | MISC::_GET_DIRT_TYPE_HASHES | () -> Any | ->u64 | 0x143EB2BD0 |\" Source: VISE/docs/ragetools-prs/phase3-medium-cleanup.md:633 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:62269 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-high.",
       "examples": [],
       "tags": [
         "misc",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -2942,19 +3012,19 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "collection",
           "type": "int",
-          "description": ""
+          "description": "Handle of an outfit collection, from RequestOutfitCollection."
         },
         {
-          "name": "p1",
+          "name": "name",
           "type": "int",
-          "description": ""
+          "description": "Hash of the named outfit to insert."
         },
         {
-          "name": "p2",
+          "name": "model",
           "type": "Any",
-          "description": ""
+          "description": "Full 64-bit model key of the character the outfit is built for (a 32-bit model hash is refused)."
         }
       ],
       "builds": {
@@ -2964,14 +3034,20 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "VISE signature `i32,i32,u64->b (3->1)`; evidence: Exclusive terminal callee 0x01D8E120 (fan-in=3, sz=477B) shared with MISC::_COPY_OUTFIT_COLLECTION_TO_PERSCHAR_OUTFIT Source: VISE/docs/re-deep/discovered-unnamed-natives.md:360 (commit 1aba18c). x64 ABI `i32,i32,u64->b`; evidence: Exclusive terminal callee 0x01D8E120 (fan-in=3, sz=477B) shared with MISC::_COPY_OUTFIT_COLLECTION_TO_PERSCHAR_OUTFIT Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:377 (commit 1aba18c).",
-      "examples": [],
+      "description": "Adds a named outfit to an outfit collection, expanded for a given model: every item the outfit holds for that model is inserted. Returns true when items were added.",
+      "return_description": "True when the outfit's items were added to the collection; false when the name or the model is not known or the outfit is already in it.",
+      "notes": "VISE signature `i32,i32,u64->b (3->1)`; evidence: Exclusive terminal callee 0x01D8E120 (fan-in=3, sz=477B) shared with MISC::_COPY_OUTFIT_COLLECTION_TO_PERSCHAR_OUTFIT Source: VISE/docs/re-deep/discovered-unnamed-natives.md:360 (commit 1aba18c). x64 ABI `i32,i32,u64->b`; evidence: Exclusive terminal callee 0x01D8E120 (fan-in=3, sz=477B) shared with MISC::_COPY_OUTFIT_COLLECTION_TO_PERSCHAR_OUTFIT Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:377 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:62962 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-medium. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "local lucia = 0x6B13B6B43F959856\nlocal collection = RequestOutfitCollection()\nprint(InsertOutfitCollectionNamedItem(collection, 0xAE903C7C, lucia))\nlocal buffer = NativeBuffer(32)\nGetElementsOfOutfit(collection, buffer, 1)\nlocal count = Memory.ReadScriptArray(buffer:ReadInt64(0))\nprint(('%d items in the collection'):format(count))\nReleaseOutfitCollection(collection)"
+        }
+      ],
       "tags": [
         "misc",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -3012,7 +3088,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "area",
           "type": "int",
           "description": ""
         }
@@ -3026,12 +3102,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "VISE signature `i32->i32 (1->1)`; evidence: Exact ECS/bitmask match (R/R) on GLB_098f8368->+0x0 [BIT mask=0x1] with MISC::_INSERT_DISPATCH_BLOCKING_VOLUME Source: VISE/docs/re-deep/discovered-unnamed-natives.md:357 (commit 1aba18c). VISE signature `Exact ECS/bitmask match (R/R) on GLB_098f8368->+0x0 [BIT mask=0x1] with MISC::_INSERT_DISPATCH_BLOCKING_VOLUME`; x64 ABI `i32->i32`; evidence: MISC::_INSERT_DISPATCH_BLOCKING_SCRIPT_AREA Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:374 (commit 1aba18c).",
+      "notes": "VISE signature `i32->i32 (1->1)`; evidence: Exact ECS/bitmask match (R/R) on GLB_098f8368->+0x0 [BIT mask=0x1] with MISC::_INSERT_DISPATCH_BLOCKING_VOLUME Source: VISE/docs/re-deep/discovered-unnamed-natives.md:357 (commit 1aba18c). VISE signature `Exact ECS/bitmask match (R/R) on GLB_098f8368->+0x0 [BIT mask=0x1] with MISC::_INSERT_DISPATCH_BLOCKING_VOLUME`; x64 ABI `i32->i32`; evidence: MISC::_INSERT_DISPATCH_BLOCKING_SCRIPT_AREA Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:374 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:63335 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
       "examples": [],
       "tags": [
         "misc",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -3078,24 +3155,24 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "collection",
           "type": "int",
-          "description": ""
+          "description": "Handle of the outfit collection to edit, as returned by `_REQUEST_OUTFIT_COLLECTION`. -1 makes the call return false."
         },
         {
-          "name": "p1",
+          "name": "outfit",
           "type": "Any",
-          "description": ""
+          "description": "The item to add: the kit hash in the low 32 bits and its state in the high 32 bits (0 for the kit's default state). 0 adds nothing."
         },
         {
           "name": "p2",
           "type": "Entity",
-          "description": ""
+          "description": "The ped the item is resolved for. An entity that does not exist makes the call return false."
         },
         {
-          "name": "p3",
+          "name": "flags",
           "type": "int",
-          "description": ""
+          "description": "Option bits. Scripts pass 0, 64, 128 or 142; none of them changed the result of a kit added in the game."
         }
       ],
       "builds": {
@@ -3105,14 +3182,15 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "evidence: Returned true for the player but did not change what the ped wore in most tests; one run changed head and hair. Inconsistent, not usable to dress a ped. [called] Source: VISE/docs/re-deep/outfits-and-peds-tasks-1.0.2.1.md:25 (commit 1aba18c). evidence: LIVE. Immediately applies collectionHandle (plus optional extra itemOrKitPair, pass 0 for none) to Ped. Pass flags = 0 (bit 7 controls 0x80 int... Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:169 (commit 1aba18c). Upstream note: \"Style 0 is the item's default (0x02776D40 falls back to the item's +0x18). - Script entry: _0x445E49C55E96BD9E (int inventory, u64 {item, style}, Ped, int flags) -> BOOL, handler 0x03E84630 -> 0x03EB3960: resolves the ped (0x0526E340) and calls 0x02772770(inventory, ped, &{item, style}, 0, 0, flags).\" Source: Kerosene/research/wardrobe/NOTES.md:80-85 (commit 3b33474). Upstream note: \"In game, wardrobe: dress Jason: 5 pieces sent, 5 accepted, clothing 3 -> 0, FAILED: the game took _0x445E49C55E96BD9E and nothing changed, so the fallback respawn ran (undressed, then respawned dressed).\" Source: Kerosene/research/wardrobe/NOTES.md:106-112 (commit 3b33474).",
+      "description": "Adds an item (a kit and its state) to an outfit collection on behalf of a ped, and returns true when both the collection and the ped are valid. It edits the collection, not the ped: the ped's own outfit does not change.",
+      "return_description": "True when the collection and the ped are valid, even when no item was added; false otherwise.",
+      "notes": "evidence: Returned true for the player but did not change what the ped wore in most tests; one run changed head and hair. Inconsistent, not usable to dress a ped. [called] Source: VISE/docs/re-deep/outfits-and-peds-tasks-1.0.2.1.md:25 (commit 1aba18c). evidence: LIVE. Immediately applies collectionHandle (plus optional extra itemOrKitPair, pass 0 for none) to Ped. Pass flags = 0 (bit 7 controls 0x80 int... Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:169 (commit 1aba18c). Upstream note: \"Style 0 is the item's default (0x02776D40 falls back to the item's +0x18). - Script entry: _0x445E49C55E96BD9E (int inventory, u64 {item, style}, Ped, int flags) -> BOOL, handler 0x03E84630 -> 0x03EB3960: resolves the ped (0x0526E340) and calls 0x02772770(inventory, ped, &{item, style}, 0, 0, flags).\" Source: Kerosene/research/wardrobe/NOTES.md:80-85 (commit 3b33474). Upstream note: \"In game, wardrobe: dress Jason: 5 pieces sent, 5 accepted, clothing 3 -> 0, FAILED: the game took _0x445E49C55E96BD9E and nothing changed, so the fallback respawn ran (undressed, then respawned dressed).\" Source: Kerosene/research/wardrobe/NOTES.md:106-112 (commit 3b33474). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:63532 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-medium.",
       "examples": [],
       "tags": [
         "misc",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -3178,9 +3256,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_GET_STATUS_OF_SAVEGAME_OPERATION_WITH_PARAM`; confidence `rage.tools iter2-high`; handler RVA `0x03E87CA0`. ragetools research: slot>1 -> 2; else state of op records 1478b2730/48 that _PLM_QUEUE_SAVEGAME_OPERATION_WITH_PARAM fills; twin _GET_STATUS_OF_SAVEGAME_OPERATION reads 1478b26c0/e0 same way. Longer form sorts before it: _GET_STAT_HASH_KEY < x < that twin. Source: VISE/profiles/natives.1.0.2.1.json:11963-11965 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:64749-64774 (commit 96ec79d). gta6master handler table lists image RVA `0x03E87CA0` (stub `81` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:1806 (commit c003f0b). openRAGE script scan at RVA `0x03e87ca0` records args 1, returns 1, calls 8 across 3 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/03e87ca0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x53E6F24E5FE3AEE7",
@@ -3207,9 +3290,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_IS_ENVIRONMENT_PRESET_LOADED`; confidence `rage.tools iter2-medium`; handler RVA `0x03E8BC50`. ragetools research: Looks the hash up in the map of the environment preset singleton (shared with SET_SNOW) and returns whether its +0x48 data pointer is set; scripts wait on it after _REQUEST_ENVIRONMENT_PRESET and release with 0x3CFD. Window IsBullet < x < IsIncident. Source: VISE/profiles/natives.1.0.2.1.json:12278-12280 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:65071-65095 (commit 96ec79d). gta6master handler table lists image RVA `0x03E8BC50` (stub `82` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:1942 (commit c003f0b). openRAGE script scan at RVA `0x03e8bc50` records args 1, returns 1, calls 6 across 4 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/03e8bc50.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x549A950E5103428F",
@@ -3222,7 +3310,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "hours",
           "type": "float",
           "description": ""
         }
@@ -3236,12 +3324,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "VISE signature `f32->f32 (1->1)`; evidence: Exclusive terminal callee 0x04344230 (fan-in=3, sz=210B) shared with MISC::_GET_WEATHER_TYPE_TEMPERATURE Source: VISE/docs/re-deep/discovered-unnamed-natives.md:382 (commit 1aba18c). x64 ABI `f32->f32`; evidence: Exclusive terminal callee 0x04344230 (fan-in=3, sz=210B) shared with MISC::_GET_WEATHER_TYPE_TEMPERATURE Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:417 (commit 1aba18c).",
+      "notes": "VISE signature `f32->f32 (1->1)`; evidence: Exclusive terminal callee 0x04344230 (fan-in=3, sz=210B) shared with MISC::_GET_WEATHER_TYPE_TEMPERATURE Source: VISE/docs/re-deep/discovered-unnamed-natives.md:382 (commit 1aba18c). x64 ABI `f32->f32`; evidence: Exclusive terminal callee 0x04344230 (fan-in=3, sz=210B) shared with MISC::_GET_WEATHER_TYPE_TEMPERATURE Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:417 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:65096 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
       "examples": [],
       "tags": [
         "misc",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -3326,19 +3415,19 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "perscharHash",
           "type": "int",
-          "description": ""
+          "description": "Info hash of the playable character, as returned by `_GET_PERSCHAR_INFO_HASH` (for example `joaat('player_lucia')`)."
         },
         {
-          "name": "p1",
+          "name": "outfit",
           "type": "int",
-          "description": ""
+          "description": "Hash of one of the character's outfits, such as the one returned by `_GET_ACTIVE_PERSCHAR_OUTFIT_HASH`. An outfit that is not in the character's list is ignored."
         },
         {
-          "name": "p2",
+          "name": "source",
           "type": "int",
-          "description": ""
+          "description": "New source number of the outfit: 0 to reset it, or a number that no other outfit of the same type uses."
         }
       ],
       "builds": {
@@ -3348,14 +3437,20 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets the source number stored on one of a playable character's saved outfits.",
       "return_description": "",
-      "notes": "x64 ABI `u32,u32,i32->`; evidence: _SET_SAVED_PERSCHAR_OUTFIT_SOURCE Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1106 (commit 1aba18c).",
-      "examples": [],
+      "notes": "x64 ABI `u32,u32,i32->`; evidence: _SET_SAVED_PERSCHAR_OUTFIT_SOURCE Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1106 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:120468 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-medium. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "local perscharHash = GetPerscharInfoHash(GetPerscharIndexFromPedIndex(PlayerPedId()))\nlocal outfit = GetActivePerscharOutfitHash(perscharHash, false)\nSetSavedPerscharOutfitSource(perscharHash, outfit, 3)"
+        }
+      ],
       "tags": [
         "misc",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -3445,9 +3540,9 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "threadId",
           "type": "int",
-          "description": ""
+          "description": "Script thread id, as returned by GetIdOfThisThread or ScriptThreadIteratorGetNextThreadId. Ids of threads that do not exist (including 0) give 0."
         }
       ],
       "builds": {
@@ -3457,14 +3552,15 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "x64 ABI `i32->i32`; evidence: Embedded hash 0x6B56EBD5447CE98C at 0x143E88C96 (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32) -> calls 0x143EAEE70, returns zero-ext 32-bit i32 to [rsi+8]. callee 0x143EAEE70 resolves script thread and returns dword [thread+0x424] zero-extended to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:420 (commit 1aba18c). VISE signature `(int threadId) -> int`; x64 ABI `i32->u32`; evidence: vi-natives declares signed int return, but x64 stub zero-extends 32-bit JOAAT/unsigned hash via mov qword [rcx], 0; mov dword [rcx], eax (impl 0x143EAEE70). Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:90 (commit 1aba18c).",
+      "description": "Despite its name, this does not query text loading: it returns the tag scope that a script thread registered with _SETUP_SCRIPT_THREAD_TAG_SCOPE, or 0 when the thread has none or is not valid.",
+      "return_description": "The tag scope id registered for that script thread (signed 32-bit), or 0 if there is none or the thread is not valid.",
+      "notes": "x64 ABI `i32->i32`; evidence: Embedded hash 0x6B56EBD5447CE98C at 0x143E88C96 (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32) -> calls 0x143EAEE70, returns zero-ext 32-bit i32 to [rsi+8]. callee 0x143EAEE70 resolves script thread and returns dword [thread+0x424] zero-extended to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:420 (commit 1aba18c). VISE signature `(int threadId) -> int`; x64 ABI `i32->u32`; evidence: vi-natives declares signed int return, but x64 stub zero-extends 32-bit JOAAT/unsigned hash via mov qword [rcx], 0; mov dword [rcx], eax (impl 0x143EAEE70). Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:90 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:39817 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-medium.",
       "examples": [],
       "tags": [
         "misc",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -3512,9 +3608,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_GET_BALL_ALONG_POOL_CUE_DIRECTION`; confidence `rage.tools iter2-medium`; handler RVA `0x03E84CD0`. ragetools research: Pool manager 149dc5d20 (peers _SET_POOL_BALL_POSITION, _HIT_POOL_CUE_BALL): heading deg->rad, sweeps along table transform; script passes cue heading, cue model length*1.2, 0.025 and &dist, accepts index!=-1 && dist<0.2. Window GetBallsHit..<x. Source: VISE/profiles/natives.1.0.2.1.json:10943-10945 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:67140-67184 (commit 96ec79d). gta6master handler table lists image RVA `0x03E84CD0` (stub `105` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:1687 (commit c003f0b). openRAGE script scan at RVA `0x03e84cd0` records args 5, returns 1, calls 2 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/03e84cd0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x6CD3654A4EA32D06",
@@ -3598,14 +3699,14 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "collection",
           "type": "int",
-          "description": ""
+          "description": "Handle of an outfit collection, from RequestOutfitCollection."
         },
         {
-          "name": "p1",
+          "name": "item",
           "type": "Any",
-          "description": ""
+          "description": "The item key: a kit hash in the low 32 bits and a state hash in the high 32 bits."
         }
       ],
       "builds": {
@@ -3615,14 +3716,15 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "VISE signature `i32,u64->b (2->1)`; evidence: Exclusive terminal callee 0x01D8E120 (fan-in=3, sz=477B) shared with MISC::_COPY_OUTFIT_COLLECTION_TO_PERSCHAR_OUTFIT Source: VISE/docs/re-deep/discovered-unnamed-natives.md:359 (commit 1aba18c). evidence: (collection, item). The item is a value, not a pointer: kit hash in the low 32 bits, state hash in the high 32 bits (state base is 0x44E21C90). An unknown state is refused; inserting the same item twice leaves one. [called] Source: VISE/docs/re-deep/outfits-and-peds-tasks-1.0.2.1.md:19 (commit 1aba18c).",
+      "description": "Adds one item to an outfit collection: the item key packs a kit hash in its low 32 bits and a state hash in its high 32 bits. Returns true when the item was added.",
+      "return_description": "True when the item was added to the collection; false when it was refused or is already in it.",
+      "notes": "VISE signature `i32,u64->b (2->1)`; evidence: Exclusive terminal callee 0x01D8E120 (fan-in=3, sz=477B) shared with MISC::_COPY_OUTFIT_COLLECTION_TO_PERSCHAR_OUTFIT Source: VISE/docs/re-deep/discovered-unnamed-natives.md:359 (commit 1aba18c). evidence: (collection, item). The item is a value, not a pointer: kit hash in the low 32 bits, state hash in the high 32 bits (state base is 0x44E21C90). An unknown state is refused; inserting the same item twice leaves one. [called] Source: VISE/docs/re-deep/outfits-and-peds-tasks-1.0.2.1.md:19 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:67431 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-medium.",
       "examples": [],
       "tags": [
         "misc",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -3682,9 +3784,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_IS_BULLET_IN_SCRIPT_AREA`; confidence `rage.tools exe-behaviour`; handler RVA `0x03E8BBF0`. ragetools research: (scriptAreaId, BOOL byLocalPlayer) -> bool: 144f1f810(id) script area, optional local player ped, 14253cfa0 walks the bullet table 0x1495871d8 (count 0x1495874f8) with 14253cb80; IS_BULLET_IN_AREA (0x3e8bb80, the handler just before) walks the same table via 14253d000 Source: VISE/profiles/natives.1.0.2.1.json:12233-12235 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:67974-68001 (commit 96ec79d). gta6master handler table lists image RVA `0x03E8BBF0` (stub `89` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:1941 (commit c003f0b). openRAGE script scan at RVA `0x03e8bbf0` records args 2, returns 1, calls 22 across 8 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/03e8bbf0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x767DF28F7ACBEBBB",
@@ -3764,9 +3871,15 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_IS_PROJECTILE_TYPE_IN_SCRIPT_AREA`; confidence `rage.tools exe-behaviour`; handler RVA `0x03E8C4B0`. ragetools research: (scriptAreaId, weaponHash, BOOL byLocalPlayer) -> bool: 143e9fb80 resolves the area (144f1f810), matches projectile type through 1401a1810, owner against DAT_14ab56e38; literals are weapon hashes; between IS_PROJECTILE_TYPE_IN_AREA and IS_PROJECTILE_TYPE_WITHIN_DISTANCE Source: VISE/profiles/natives.1.0.2.1.json:12368-12370 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:68067-68099 (commit 96ec79d). gta6master handler table lists image RVA `0x03E8C4B0` (stub `93` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:1962 (commit c003f0b). VISE ECS component analysis links this handler to ECS component(s) `CObjectECS_C0D` (handler RVA `0x03E8C4B0`, impl RVA `0x03E9FB60`, call_depth 1, source `catalog`). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:45496 (commit 1aba18c). openRAGE script scan at RVA `0x03e8c4b0` records args 3, returns 1, calls 26 across 3 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/03e8c4b0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "ragetools-research",
+        "vise-ecs",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x7E79460914D3E425",
@@ -3860,7 +3973,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "itemset",
           "type": "int",
           "description": ""
         }
@@ -3874,12 +3987,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `h,i32->`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:907 (commit 1aba18c).",
+      "notes": "x64 ABI `h,i32->`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:907 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:51755 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
       "examples": [],
       "tags": [
         "misc",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -3955,9 +4069,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_GET_BALLS_HIT_FIRST_BY_BALL`; confidence `rage.tools iter1-high`; handler RVA `0x03E84DA0`. ragetools research: 0x03E84DA0->0x143eb2f60 shares 0x143900ce0 with _GET_NUMBER_OF_BALLS_HIT_FIRST_BY_BALL, fills outBalls via 0x143900b60 with balls hit in ballIndex's first ball-ball contact event, returns count; 0x9EDAAB12.cs:34752 checks first-hit black/stripe/suit fouls Source: VISE/profiles/natives.1.0.2.1.json:10938-10940 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:69499-69533 (commit 96ec79d). gta6master handler table lists image RVA `0x03E84DA0` (stub `88` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:1689 (commit c003f0b). openRAGE script scan at RVA `0x03e84da0` records args 3, returns 1, calls 4 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/03e84da0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x8575899695989DB0",
@@ -3970,12 +4089,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "incident",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "location",
           "type": "Any",
           "description": ""
         }
@@ -3989,12 +4108,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `i32,u64->u32`; evidence: rage.tools exe-ghidra-adjudicated Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:948 (commit 1aba18c).",
+      "notes": "x64 ABI `i32,u64->u32`; evidence: rage.tools exe-ghidra-adjudicated Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:948 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:51841 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-adjudicated.",
       "examples": [],
       "tags": [
         "misc",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -4035,14 +4155,14 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "kitTable",
           "type": "int",
-          "description": ""
+          "description": "Which kit table to search. Every call in the game scripts passes 0."
         },
         {
-          "name": "p1",
+          "name": "kit",
           "type": "int",
-          "description": ""
+          "description": "Hash of the kit, as returned by `GetEquippedItemKitDataForPed` or read from an outfit."
         }
       ],
       "builds": {
@@ -4052,14 +4172,15 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "VISE signature `u8,i32->u64 (2->1)`; evidence: 2-hop exclusive callee 0x03E46150 via 0x03E46030 (2hop_fanin=4, sz=452B) shared with MISC::_GET_KIT_PROPERTY_VALUES, MISC::_GET_IDENTIFIERS_OF_KIT_ATTRIBUTE Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:274 (commit 1aba18c). x64 ABI `u8,i32->u64`; evidence: 2-hop exclusive callee 0x03E46150 via 0x03E46030 (2hop_fanin=4, sz=452B) shared with MISC::_GET_KIT_PROPERTY_VALUES, MISC::_GET_IDENTIFIERS_OF_KIT_ATTRIBUTE Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:422 (commit 1aba18c).",
+      "description": "Returns the list of state hashes a clothing or appearance kit offers, as a script array of hashes, or 0 when the kit has none or does not exist.",
+      "return_description": "The address of a script array of state hashes, or 0 when the kit is unknown or offers none.",
+      "notes": "VISE signature `u8,i32->u64 (2->1)`; evidence: 2-hop exclusive callee 0x03E46150 via 0x03E46030 (2hop_fanin=4, sz=452B) shared with MISC::_GET_KIT_PROPERTY_VALUES, MISC::_GET_IDENTIFIERS_OF_KIT_ATTRIBUTE Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:274 (commit 1aba18c). x64 ABI `u8,i32->u64`; evidence: 2-hop exclusive callee 0x03E46150 via 0x03E46030 (2hop_fanin=4, sz=452B) shared with MISC::_GET_KIT_PROPERTY_VALUES, MISC::_GET_IDENTIFIERS_OF_KIT_ATTRIBUTE Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:422 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:69992 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-medium.",
       "examples": [],
       "tags": [
         "misc",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -4209,19 +4330,19 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "perschar",
           "type": "int",
-          "description": ""
+          "description": "Hash of the persistent character, for example `joaat('player_lucia')` or `joaat('player_jason')`."
         },
         {
-          "name": "p1",
+          "name": "outfit",
           "type": "int",
-          "description": ""
+          "description": "Hash of the outfit whose default is wanted. `0x3DB5F65A` gives a character's base appearance."
         },
         {
-          "name": "p2",
+          "name": "outEntryHash",
           "type": "Any",
-          "description": ""
+          "description": "Pointer to a 4-byte buffer that receives a 32-bit hash chosen from the current game mode's entries (0xE4DF46D5 when none matches)."
         }
       ],
       "builds": {
@@ -4231,14 +4352,15 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "evidence: LIVE. Looks up g_PersCharDefaultOutfits (0x0AB569C8/0x0AB569D0). Writes active context hash (or fallback 0xE4DF46D5) to *outZoneOrContextHash — MUST... Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:171 (commit 1aba18c). VISE signature `(Hash perschar, Hash outfit, Any* outEntryHash) -> int`; x64 ABI `u32,u32,u64->u32`; evidence: return_unzeroed_sub64: Return executes mov dword ptr [ret], eax (32-bit store) WITHOUT zero-clearing upper 32 bits of [ctx+8]; vi-natives declares int. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:84 (commit 1aba18c).",
+      "description": "Creates a new outfit collection holding the default (factory) outfit of a persistent character for the given outfit hash, and returns its handle. The collection must be released with _RELEASE_OUTFIT_COLLECTION.",
+      "return_description": "A handle to a new outfit collection with the default outfit, to release with _RELEASE_OUTFIT_COLLECTION; 65535 when the character has no default for that outfit.",
+      "notes": "evidence: LIVE. Looks up g_PersCharDefaultOutfits (0x0AB569C8/0x0AB569D0). Writes active context hash (or fallback 0xE4DF46D5) to *outZoneOrContextHash — MUST... Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:171 (commit 1aba18c). VISE signature `(Hash perschar, Hash outfit, Any* outEntryHash) -> int`; x64 ABI `u32,u32,u64->u32`; evidence: return_unzeroed_sub64: Return executes mov dword ptr [ret], eax (32-bit store) WITHOUT zero-clearing upper 32 bits of [ctx+8]; vi-natives declares int. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:84 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:72341 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-medium.",
       "examples": [],
       "tags": [
         "misc",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -4429,9 +4551,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_SET_TRANSITION_PRESET_VARIATION`; confidence `rage.tools estimate low`; handler RVA `0x03E91770`. ragetools research: LOW: current script's environment preset entry: if the hash is in its data's variation map (+0x28) or equals the default (+4), stores it at entry+0x10 (what 0x7F5A returns). Scripts restore a saved id with it. Window SetTimeScale < x < SetUse.. Source: VISE/profiles/natives.1.0.2.1.json:13393-13395 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:73417-73441 (commit 96ec79d). gta6master handler table lists image RVA `0x03E91770` (stub `72` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:2179 (commit c003f0b). openRAGE script scan at RVA `0x03e91770` records args 1, returns 0, calls 2 across 2 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/03e91770.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xAFA09F8BEEEE7FB7",
@@ -4510,17 +4637,17 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "weatherType",
           "type": "uint",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "time",
           "type": "float",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "duration",
           "type": "float",
           "description": ""
         }
@@ -4534,12 +4661,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `u32,f32,f32->`; evidence: Unlabeled weather manager sibling immediately before SET_WEATHER_TYPE (54 script calls; cell 0 confirmed Hash in names-native-hash-slots.tsv). Unpacks u32 weatherHash ([rax]), f32 duration ([rax+8]), f32 param2 ([rax+10h]); inner 0x143E951A0 resolves hash via 0x141CD5210 (< [0x14AB45E80]), calls... Source: VISE/docs/natives-verified-1.0.2.1.md:376 (commit 1aba18c). VISE signature `u32,f32,f32-> (3->0)`; evidence: Exclusive terminal callee 0x02370EB0 (fan-in=2, sz=68B) shared with MISC::SET_WEATHER_TYPE Source: VISE/docs/re-deep/discovered-unnamed-natives.md:374 (commit 1aba18c).",
+      "notes": "x64 ABI `u32,f32,f32->`; evidence: Unlabeled weather manager sibling immediately before SET_WEATHER_TYPE (54 script calls; cell 0 confirmed Hash in names-native-hash-slots.tsv). Unpacks u32 weatherHash ([rax]), f32 duration ([rax+8]), f32 param2 ([rax+10h]); inner 0x143E951A0 resolves hash via 0x141CD5210 (< [0x14AB45E80]), calls... Source: VISE/docs/natives-verified-1.0.2.1.md:376 (commit 1aba18c). VISE signature `u32,f32,f32-> (3->0)`; evidence: Exclusive terminal callee 0x02370EB0 (fan-in=2, sz=68B) shared with MISC::SET_WEATHER_TYPE Source: VISE/docs/re-deep/discovered-unnamed-natives.md:374 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:74038 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
       "examples": [],
       "tags": [
         "misc",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -4606,7 +4734,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         }
@@ -4620,12 +4748,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: Embedded hash 0xB6D3463D3684A7C8 at 0x143E91945 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B->resolve(0x14526E340)), +0x10 b(setne) -> calls 0x143E956B0, returns void. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:307 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b->`; evidence: Embedded hash 0xB6D3463D3684A7C8 at 0x143E91945 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B->resolve(0x14526E340)), +0x10 b(setne) -> calls 0x143E956B0, returns void. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:307 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:52788 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
       "examples": [],
       "tags": [
         "misc",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -4724,9 +4853,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_SET_SCRIPTED_ENVIRONMENT_ATMOSPHERE_BLEND`; confidence `rage.tools iter2-medium`; handler RVA `0x03E91630`. ragetools research: Script's env-preset stage: for each listed param calls the _SET_ATMOSPHERE_TIMECYCLE_PARAM helper (144343870) with lerp(from,to,t). Scripts feed a 0..1 lerp beside SET_SNOW. Window SET_RANDOM_WEATHER_TYPE..SET_SNOW. Source: VISE/profiles/natives.1.0.2.1.json:13298-13300 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:74907-74931 (commit 96ec79d). gta6master handler table lists image RVA `0x03E91630` (stub `74` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:2175 (commit c003f0b). openRAGE script scan at RVA `0x03e91630` records args 1, returns 0, calls 4 across 2 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/03e91630.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xBD9503EBA72EEA97",
@@ -4739,7 +4873,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "item",
           "type": "int",
           "description": ""
         }
@@ -4753,12 +4887,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "VISE signature `i32->h (1->2)`; evidence: Rare 32-bit constant 0x830B8272 (fan-in=3) @0x0266D670 shared with MISC::_GET_ITEM_TYPE Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:275 (commit 1aba18c). x64 ABI `i32->h`; evidence: Rare 32-bit constant 0x830B8272 (fan-in=3) @0x0266D670 shared with MISC::_GET_ITEM_TYPE Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:423 (commit 1aba18c).",
+      "notes": "VISE signature `i32->h (1->2)`; evidence: Rare 32-bit constant 0x830B8272 (fan-in=3) @0x0266D670 shared with MISC::_GET_ITEM_TYPE Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:275 (commit 1aba18c). x64 ABI `i32->h`; evidence: Rare 32-bit constant 0x830B8272 (fan-in=3) @0x0266D670 shared with MISC::_GET_ITEM_TYPE Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:423 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:75360 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
       "examples": [],
       "tags": [
         "misc",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -4843,12 +4978,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "incidentId",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "style",
           "type": "int",
           "description": ""
         }
@@ -4862,12 +4997,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `i32,u32->`; evidence: _SET_WANTED_AI_COMBAT_INFO Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:988 (commit 1aba18c).",
+      "notes": "x64 ABI `i32,u32->`; evidence: _SET_WANTED_AI_COMBAT_INFO Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:988 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:53044 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools r1-medium.",
       "examples": [],
       "tags": [
         "misc",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -4895,9 +5031,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_GET_GUID_HASH`; confidence `rage.tools exe-ghidra-medium`; handler RVA `0x03E859B0`. ragetools research: 2-cell System.Guid: 14011bcf0/144fcb220 format the GUID into a 256-byte string, 144fc21d0 (GET_HASH_KEY's hasher) hashes it; scripts cast Cells2 guid fields and use the uint. Sorts before GET_HASH_KEY so not GET_HASH_OF_GUID. Source: VISE/profiles/natives.1.0.2.1.json:11343-11345 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:75972-75996 (commit 96ec79d). gta6master handler table lists image RVA `0x03E859B0` (stub `68` bytes; database confidence `not_in_native_db`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:1721 (commit c003f0b). openRAGE script scan at RVA `0x03e859b0` records args 2, returns 1, calls 5 across 2 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/03e859b0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xC876053467457493",
@@ -4912,7 +5053,7 @@
         {
           "name": "p0",
           "type": "Entity",
-          "description": ""
+          "description": "The ped whose outfit is read."
         }
       ],
       "builds": {
@@ -4922,14 +5063,20 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "evidence: LIVE. Reads ped ECS comp (0x050A16E0 + 0x158) via 0x03997EA0; returns 0 if none. Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:165 (commit 1aba18c). x64 ABI `h->u32`; evidence: Embedded hash 0xC876053467457493 at 0x143E85601; unpacks [rax+0x0]:16B(h) -> impl 0x143EB2130, ret u32 (zero-ext 32->64) -> [rsi+8]. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:221 (commit 1aba18c).",
-      "examples": [],
+      "description": "Returns the hash of the outfit a ped was given when it was created or dressed, or 0 when the ped has no outfit layer.",
+      "return_description": "The outfit hash of the ped, or 0 when it has none. The value is sign-extended, so mask it with `0xFFFFFFFF`.",
+      "notes": "evidence: LIVE. Reads ped ECS comp (0x050A16E0 + 0x158) via 0x03997EA0; returns 0 if none. Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:165 (commit 1aba18c). x64 ABI `h->u32`; evidence: Embedded hash 0xC876053467457493 at 0x143E85601; unpacks [rax+0x0]:16B(h) -> impl 0x143EB2130, ret u32 (zero-ext 32->64) -> [rsi+8]. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:221 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:113386 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-medium. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "local playerOutfit = GetEquippedOutfitForPed(PlayerPedId()) & 0xFFFFFFFF\nprint(('Player outfit: 0x%08X'):format(playerOutfit))\n\nlocal out = GetPedNearbyPeds(PlayerPedId(), nil, 0)\nlocal count, first, size = Memory.ReadScriptArray(out:ReadInt64(0))\nlocal outfits = {}\nfor i = 0, (count or 0) - 1 do\n    local ped = Memory.ReadEntity(first + i * size)\n    outfits[#outfits + 1] = { model = GetEntityModel(ped), outfit = GetEquippedOutfitForPed(ped) & 0xFFFFFFFF }\n    print(('Ped model 0x%X wears outfit 0x%08X'):format(outfits[#outfits].model, outfits[#outfits].outfit))\nend"
+        }
+      ],
       "tags": [
         "misc",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -4957,9 +5104,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_GET_PROPERTY_LABEL_HASH`; confidence `rage.tools estimate low`; handler RVA `0x03E86FE0`. ragetools research: LOW: reads a hash through the pointer and maps ~10 fixed hashes to others (two keep 0xA7EF53B4, unknown -> 0). shared.cs feeds each item effect from _PLAYER_GET_ITEM_EFFECTS and passes the results to HUD::_CREATE_LOCALIZED_TEXT. Source: VISE/profiles/natives.1.0.2.1.json:11708-11710 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:76801-76826 (commit 96ec79d). gta6master handler table lists image RVA `0x03E86FE0` (stub `105` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:1778 (commit c003f0b). openRAGE script scan at RVA `0x03e86fe0` records args 1, returns 1, calls 6 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/03e86fe0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xD3772573BB676DDD",
@@ -4972,9 +5124,9 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "perscharHash",
           "type": "int",
-          "description": ""
+          "description": "Hash of the persistent character, such as the value returned by _GET_PLAYER_CHARACTER_HASH."
         }
       ],
       "builds": {
@@ -4984,14 +5136,20 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "x64 ABI `i32->f32`; evidence: _GET_PLAYER_PERSCHAR_DIRT_INTENSITY Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1046 (commit 1aba18c).",
-      "examples": [],
+      "description": "Returns how strongly the dirt of a persistent character shows, from 1.0 (unchanged, the default) down to 0.0 (hidden).",
+      "return_description": "The dirt intensity of the character as a float, 1.0 by default.",
+      "notes": "x64 ABI `i32->f32`; evidence: _GET_PLAYER_PERSCHAR_DIRT_INTENSITY Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1046 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:121745 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-high. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "local perschar = GetPlayerCharacterHash(GetPlayerIndex())\nlocal intensity = GetPlayerPerscharDirtIntensity(perschar)\nprint(('Dirt intensity of the player character: %.2f'):format(intensity))"
+        }
+      ],
       "tags": [
         "misc",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -5013,9 +5171,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_GET_DEFAULT_SELECTED_LOCATION_HASH`; confidence `rage.tools estimate low`; handler RVA `0x03E851E0`. ragetools research: LOW: active location set 1498f80b8 (_TRY_SET_ACTIVE_LOCATION_SET): sub-record at +8 returns +0x20 else first of its list +0x18, else 0. story000 matches it against _GET_ROOT_LOCATION_HASHES list to pick the initial index. Source: VISE/profiles/natives.1.0.2.1.json:11108-11110 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:77326-77345 (commit 96ec79d). gta6master handler table lists image RVA `0x03E851E0` (stub `96` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:1699 (commit c003f0b). openRAGE script scan at RVA `0x03e851e0` records args 0, returns 1, calls 1 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/03e851e0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xD542F43AAF6245E2",
@@ -5052,9 +5215,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_GET_POCKET_POSITION_ON_POOL_TABLE`; confidence `rage.tools exe-behaviour-medium`; handler RVA `0x03E86E60`. ragetools research: 143eb05a0: index > 5 rejected (6 pockets), table from pool manager 0x149dc5d20, 14390a190 writes the position; pool script loops 0..5 and adds 0.5 z; after GET_PED_FROM_INDEXED_ITEM, before GET_PREV_WEATHER_TYPE_HASH_NAME Source: VISE/profiles/natives.1.0.2.1.json:11688-11690 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:77371-77403 (commit 96ec79d). gta6master handler table lists image RVA `0x03E86E60` (stub `89` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:1775 (commit c003f0b). openRAGE script scan at RVA `0x03e86e60` records args 3, returns 1, calls 4 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/03e86e60.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xD5D7B19505934E00",
@@ -5075,9 +5243,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_CLEAR_LOCATION_SET`; confidence `rage.tools iter2-medium`; handler RVA `0x03E83070`. ragetools research: Restores the active location-set pointer 0x1498f80b8 to its inline default 0x1498f80c0; _TRY_SET_ACTIVE_LOCATION_SET writes the same pointer and the location getters read it. Window CLEAR_ITEMSET..CLEAR_OVERRIDE_WEATHER forbids ACTIVE_. Source: VISE/profiles/natives.1.0.2.1.json:10378-10380 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:77462-77481 (commit 96ec79d). gta6master handler table lists image RVA `0x03E83070` (stub `62` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:1616 (commit c003f0b). openRAGE script scan at RVA `0x03e83070` records args 0, returns 0, calls 3 across 2 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/03e83070.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xD68498E65D4DEE16",
@@ -5104,9 +5277,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_SET_USE_RESPAWN_FLAG`; confidence `rage.tools iter1-medium`; handler RVA `0x03E91810`. ragetools research: 0x03E91810->0x05EFF090 writes global byte 0x146c6994c=(toggle!=0). Only caller shared.cs func_232B06 clears it in state 1 of player respawn state machine (arrest/death/manual/initial). No HUD/island-map link; not SET_USE_ISLAND_MAP. Window SET_TIME_SCALE..SET_WEATHER_TYPE. Source: VISE/profiles/natives.1.0.2.1.json:13408-13410 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:77570-77595 (commit 96ec79d). gta6master handler table lists image RVA `0x03E91810` (stub `76` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:2181 (commit c003f0b). openRAGE script scan at RVA `0x03e91810` records args 1, returns 0, calls 1 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/03e91810.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xD7387DCE9FF752DA",
@@ -5214,9 +5392,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_GET_SLOTTED_CHARACTER_ITEM`; confidence `rage.tools iter2-medium`; handler RVA `0x03E87B60`. ragetools research: Same character/slot-hash lookup in perschar table 1478aba10 as 0x0ACC, returns entry +0x8, the item hash; scripts pass _GET_PLAYER_CHARACTER_HASH and compare it with item hashes. Shorter name sorts after the _INDEX twin, before GET_SNOW_LEVEL. Source: VISE/profiles/natives.1.0.2.1.json:11913-11915 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:77922-77951 (commit 96ec79d). gta6master handler table lists image RVA `0x03E87B60` (stub `105` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:1803 (commit c003f0b). openRAGE script scan at RVA `0x03e87b60` records args 2, returns 1, calls 5 across 2 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/03e87b60.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "misc",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xD92913E9176047D0",
@@ -5473,34 +5656,34 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "collection",
           "type": "int",
-          "description": ""
+          "description": "Handle of the outfit collection to edit, as returned by `_REQUEST_OUTFIT_COLLECTION`. -1 makes the call return false."
         },
         {
-          "name": "p1",
+          "name": "outfit",
           "type": "Any",
-          "description": ""
+          "description": "The item to add: the kit hash in the low 32 bits and its state in the high 32 bits (0 for the kit's default state). 0 adds nothing."
         },
         {
           "name": "p2",
           "type": "Entity",
-          "description": ""
+          "description": "The ped the item is resolved for. An entity that does not exist makes the call return false."
         },
         {
-          "name": "p3",
+          "name": "override1",
           "type": "Any",
-          "description": ""
+          "description": "First extra kit value, a kit with its state; scripts pass the kit stored in the ped's configuration, or 0. No effect on the collection was observed."
         },
         {
-          "name": "p4",
+          "name": "override2",
           "type": "Any",
-          "description": ""
+          "description": "Second extra kit value, same form as `override1`. No effect on the collection was observed."
         },
         {
-          "name": "p5",
+          "name": "flags",
           "type": "int",
-          "description": ""
+          "description": "Option bits. Scripts pass 128, or 160 when one of the extra kits carries a `pedappearance` tag."
         }
       ],
       "builds": {
@@ -5510,14 +5693,15 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "evidence: +0x00 u32 collectionHandle, +0x08 u64 basePair, +0x10..+0x1F Ped_16B, +0x20 u64 overridePair1, +0x28 u64 overridePair2, +0x30 u32 flags Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:170 (commit 1aba18c). Upstream note: \"Flags with bit 7 clear add 0x80 (pass 0). _0xE8D8030504D180D3 (inv, ref, ped, any, any, int) is the longer form (0x03EB39E0).\" Source: Kerosene/research/wardrobe/NOTES.md:84-85 (commit 3b33474).",
+      "description": "Adds an item (a kit and its state) to an outfit collection on behalf of a ped, like `_FORCE_APPLY_OUTFIT_FROM_COLLECTION_TO_PED`, with two extra kit values that scripts take from the ped's configuration. It edits the collection, not the ped.",
+      "return_description": "True when the collection and the ped are valid, even when no item was added; false otherwise.",
+      "notes": "evidence: +0x00 u32 collectionHandle, +0x08 u64 basePair, +0x10..+0x1F Ped_16B, +0x20 u64 overridePair1, +0x28 u64 overridePair2, +0x30 u32 flags Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:170 (commit 1aba18c). Upstream note: \"Flags with bit 7 clear add 0x80 (pass 0). _0xE8D8030504D180D3 (inv, ref, ped, any, any, int) is the longer form (0x03EB39E0).\" Source: Kerosene/research/wardrobe/NOTES.md:84-85 (commit 3b33474). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:79484 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-medium.",
       "examples": [],
       "tags": [
         "misc",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -5531,14 +5715,14 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "interior",
           "type": "int",
-          "description": ""
+          "description": "Interior handle, as returned by GetInteriorAtCoords."
         },
         {
-          "name": "p1",
+          "name": "entitySetHash",
           "type": "int",
-          "description": ""
+          "description": "Hash of the entity set whose entities are wanted."
         }
       ],
       "builds": {
@@ -5548,14 +5732,20 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "VISE signature `(+0x00 i32 interiorId, +0x08 u32 entitySetHash) -> u64`; evidence: INTERIOR::_GET_ENTITIES_OF_INTERIOR_ENTITY_SET Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:208 (commit 1aba18c). VISE signature `(int interior, Hash entitySetHash) -> Any`; x64 ABI `i32,u32->u64`; evidence: Upgrades vi-natives Any slot(s) to concrete x64 types: return: Any -> u64 (mov qword ptr [rcx], rax). Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:181 (commit 1aba18c).",
-      "examples": [],
+      "description": "Returns the entities that belong to an active entity set of an interior, as a script array of entity handles, or 0 when the set is not active in that interior.",
+      "return_description": "A script array of entity handles, or 0 if the set is not active in the interior.",
+      "notes": "VISE signature `(+0x00 i32 interiorId, +0x08 u32 entitySetHash) -> u64`; evidence: INTERIOR::_GET_ENTITIES_OF_INTERIOR_ENTITY_SET Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:208 (commit 1aba18c). VISE signature `(int interior, Hash entitySetHash) -> Any`; x64 ABI `i32,u32->u64`; evidence: Upgrades vi-natives Any slot(s) to concrete x64 types: return: Any -> u64 (mov qword ptr [rcx], rax). Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:181 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:43537 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "local interior = GetInteriorAtCoords(GetEntityCoords(PlayerPedId(), false))\nlocal entities = GetEntitiesOfInteriorEntitySet(interior, 0xB6942B0C)\nif entities == 0 then\n    print('Entity set is not active')\nend"
+        }
+      ],
       "tags": [
         "misc",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -5602,9 +5792,9 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "tagHash",
           "type": "int",
-          "description": ""
+          "description": "Hash of an outfit or clothing tag. 0 gives no array."
         }
       ],
       "builds": {
@@ -5614,14 +5804,20 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "evidence: LIVE (RAGE 9 GC HEAP). Queries g_OutfitTagSwissTable (0x098F8130/0x098F8138). Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:179 (commit 1aba18c).",
-      "examples": [],
+      "description": "Takes a tag hash and returns a script array of 32-bit hashes: the tag itself, followed by the tags it inherits from when the game's tag tree has a parent for it. Returns no array for 0.",
+      "return_description": "A script array of 32-bit hashes (4 bytes per element) starting with tagHash, or 0 when tagHash is 0.",
+      "notes": "evidence: LIVE (RAGE 9 GC HEAP). Queries g_OutfitTagSwissTable (0x098F8130/0x098F8138). Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:179 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:80012 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-medium. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "local tagHash = 0x3F50F104\nlocal result = GetOutfitTagHashes(tagHash)\nlocal count, first, size = Memory.ReadScriptArray(result)\nlocal hashes = {}\nfor i = 0, (count or 0) - 1 do\n    hashes[#hashes + 1] = ('0x%08X'):format(string.unpack('<I4', Memory.ReadBytes(first + i * size, 4)))\nend\nprint(table.concat(hashes, ' '))"
+        }
+      ],
       "tags": [
         "misc",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -5668,17 +5864,17 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "incident",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "timeMs",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "force",
           "type": "bool",
           "description": ""
         }
@@ -5692,12 +5888,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `i32,i32,b->`; evidence: Embedded hash 0xF1DA91BC5BD3E664 at 0x143E91CB4 (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32), +0x8 i32(d32), +0x10 b(setne) -> calls 0x143E95370, returns void. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:311 (commit 1aba18c).",
+      "notes": "x64 ABI `i32,i32,b->`; evidence: Embedded hash 0xF1DA91BC5BD3E664 at 0x143E91CB4 (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32), +0x8 i32(d32), +0x10 b(setne) -> calls 0x143E95370, returns void. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:311 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:54188 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
       "examples": [],
       "tags": [
         "misc",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -5711,19 +5908,19 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "perschar",
           "type": "int",
-          "description": ""
+          "description": "Hash of the persistent character, such as `player_lucia` or `player_jason`. An unknown character makes the call do nothing."
         },
         {
-          "name": "p1",
+          "name": "outfit",
           "type": "int",
-          "description": ""
+          "description": "Hash of the outfit entry of that character to change (for example `0x3DB5F65A`). An outfit the character does not have makes the call do nothing."
         },
         {
-          "name": "p2",
+          "name": "savedType",
           "type": "int",
-          "description": ""
+          "description": "The 32-bit value to store as the saved type of that outfit; scripts pass 0 to reset it or a hash."
         }
       ],
       "builds": {
@@ -5733,14 +5930,20 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Stores a 32-bit value, the saved type, on one outfit of a persistent character (Lucia or Jason). A call with an outfit or character the game does not know does nothing.",
       "return_description": "",
-      "notes": "x64 ABI `u32,u32,i32->`; evidence: _SET_SAVED_PERSCHAR_OUTFIT_TYPE Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1107 (commit 1aba18c).",
-      "examples": [],
+      "notes": "x64 ABI `u32,u32,i32->`; evidence: _SET_SAVED_PERSCHAR_OUTFIT_TYPE Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1107 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:122003 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-high. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "local perschar = 'player_lucia'\nlocal outfit = 0x3DB5F65A\nSetSavedPerscharOutfitType(perschar, outfit, 0xCBE62F7C)"
+        }
+      ],
       "tags": [
         "misc",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -5754,14 +5957,14 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "outfitCollection",
           "type": "int",
-          "description": ""
+          "description": "Handle of the outfit collection, as returned by `RequestOutfitCollection`. The collection's kits must already be loaded."
         },
         {
-          "name": "p1",
+          "name": "entries",
           "type": "Any",
-          "description": ""
+          "description": "Where the array of `ItemKitData` entries is written. Scripts pass a new empty array."
         }
       ],
       "builds": {
@@ -5771,11 +5974,17 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "",
+      "description": "Fills a script array of kit entries (kit, state, category and a value) from an outfit collection whose kits have been loaded, and returns true when the collection has entries. Returns false and writes nothing for a collection that was not loaded.",
+      "return_description": "True when the collection holds loaded entries and the array was filled, false otherwise.",
+      "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:80954 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools iter2-medium. Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_GET_EQUIPPED_ITEM_KIT_DATA_FOR_OUTFIT_COLLECTION`; confidence `rage.tools iter2-medium`; handler RVA `0x03E854E0`. ragetools research: Resolves id via the outfit-collection lookup shared with _RELEASE_OUTFIT_COLLECTION (loaded flags +0x7c/+0x7d), fills a ItemKitData[] (class 0x6DDABCF4A2420781) like its ped twin _GET_EQUIPPED_ITEM_KIT_DATA_FOR_PED, sorts just before it. Source: VISE/profiles/natives.1.0.2.1.json:11203-11205 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:80954-80984 (commit 96ec79d). gta6master handler table lists image RVA `0x03E854E0` (stub `86` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:1707 (commit c003f0b). openRAGE script scan at RVA `0x03e854e0` records args 2, returns 1, calls 1 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/03e854e0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ragetools-docs",
+        "misc",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xF7A9FC33FE08B0FA",
@@ -5826,7 +6035,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "id",
           "type": "int",
           "description": ""
         }
@@ -5840,12 +6049,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "Call site: \"| 0xFE58E801D3E689E1 | 0x03E85960 | MISC::_GET_GROUP_MEMBER_HASHES | (int id) -> Any | i32->u64 | 0x143EB1990 |\" Source: VISE/docs/ragetools-prs/phase3-medium-cleanup.md:641 (commit 1aba18c).",
+      "notes": "Call site: \"| 0xFE58E801D3E689E1 | 0x03E85960 | MISC::_GET_GROUP_MEMBER_HASHES | (int id) -> Any | i32->u64 | 0x143EB1990 |\" Source: VISE/docs/ragetools-prs/phase3-medium-cleanup.md:641 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:81451 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus.",
       "examples": [],
       "tags": [
         "misc",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -5892,7 +6102,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "volume",
           "type": "int",
           "description": ""
         }
@@ -5906,9 +6116,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence rage.tools exe-ghidra-medium, handler RVA 0x03E82750, 8 script call sites, 1 arg cells, 1 return cells. ragetools canonical name: _INSERT_DISPATCH_BLOCKING_VOLUME. ragetools aliases: _ADD_DISPATCH_SPAWN_BLOCKING_AREA. ragetools research evidence: volume form of 0x55DF: same 16-slot pool at 0x1498f8290 (freed by REMOVE_DISPATCH_SPAWN_BLOCKING_AREA), fills the free slot from a resolved volume and returns index or -1; ADD_ sorts before GET_LINE_PLANE_INTERSECTION, so the dump name breaks the order. sixexplorer signature metadata supplies parameter names: p0=volume. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:81090-81114 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0xF7BDEBD95D2A5D9D (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "disassembly-evidence"
+      ]
     },
     {
       "hash": "0xC681A377D032AD75",
@@ -6102,14 +6314,20 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "x64 ABI `->i32`; evidence: Lockless 0-arg stub (5,485 calls); calls 0x1400708D0, sign-extends via cdqe to [rsi+8]; embedded hash at 0x143E857F5. Source: VISE/docs/natives-verified-1.0.2.1.md:369 (commit 1aba18c). VISE signature `(*(none)*) -> i32`; evidence: MISC::_GET_GAME_TIMER_NON_SCALED_CLIPPED Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:178 (commit 1aba18c).",
-      "examples": [],
+      "description": "Returns a millisecond timer as a signed 32-bit integer that keeps running at real speed when the game's time scale is changed.",
+      "return_description": "The current non-scaled game time in milliseconds (signed 32-bit integer).",
+      "notes": "x64 ABI `->i32`; evidence: Lockless 0-arg stub (5,485 calls); calls 0x1400708D0, sign-extends via cdqe to [rsi+8]; embedded hash at 0x143E857F5. Source: VISE/docs/natives-verified-1.0.2.1.md:369 (commit 1aba18c). VISE signature `(*(none)*) -> i32`; evidence: MISC::_GET_GAME_TIMER_NON_SCALED_CLIPPED Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:178 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:78392 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-high. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "local startTime = GetGameTimerNonScaledClipped()\nlocal deadline = startTime + 500\nwhile GetGameTimerNonScaledClipped() < deadline do\n    Wait(0)\nend\nlocal elapsed = GetGameTimerNonScaledClipped() - startTime\nprint(('Waited %d ms of real game time'):format(elapsed))"
+        }
+      ],
       "tags": [
         "misc",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -6428,7 +6646,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Freezes or unfreezes the weather type by toggling the freeze flag byte at 0x14AB461D0.",
       "return_description": "",
       "notes": "x64 ABI `b->`; evidence: Unpacks bool toggle ([rax]) via cmp/setne cl; inner 0x143E95250 tail-calls 0x1423721A0 toggling freeze flag byte ptr [0x14AB461D0]; embedded hash at 0x143E91FFD. Source: VISE/docs/natives-verified-1.0.2.1.md:375 (commit 1aba18c). VISE signature `(+0x00 BOOL frozen) -> void`; evidence: MISC::_SET_WEATHER_TYPE_FROZEN Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:128 (commit 1aba18c). Upstream note: \"Skipped entirely while _SET_WEATHER_TYPE_FROZEN (0x247EEB5028B53208, byte 0xAB461D0) is set.\" Source: Kerosene/research/weather/NOTES.md:24-26 (commit 3b33474). Upstream note: \"pcall(vise.native.call, \"CLOCK::PAUSE_CLOCK\", \"b->\", false) pcall(vise.native.call, \"MISC::CLEAR_OVERRIDE_WEATHER\", \"->\") pcall(vise.native.call, \"MISC::CLEAR_WEATHER_TYPE_PERSIST\", \"->\") pcall(vise.native.call, \"MISC::_SET_WEATHER_TYPE_FROZEN\", \"b->\", false)\" Source: VISE/docs/luau-cookbook.md:496-499 (commit 1aba18c).",
       "examples": [],
@@ -6484,9 +6702,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence rage.tools exe-ghidra-official, handler RVA 0x03E923D0, 5 script call sites, 0 arg cells, 1 return cells. ragetools canonical name: SHOULD_USE_METRIC_MEASUREMENTS. ragetools aliases: _SHOULD_USE_METRIC_MEASUREMENTS_2. ragetools research evidence: returns setting 0x148fdc7f4 == 1; script multiplies a distance by 1.09361 (metres to yards) when false and picks the metric/imperial text label when true; official GTA V name, 0/1 cells, sorts between _SHOULD_USE_24_HOUR_CLOCK and _SHOULD_USE_METRIC_TEMPERATURE. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:63683-63701 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "disassembly-evidence"
+      ]
     },
     {
       "hash": "0x8A4554B000B550CD",

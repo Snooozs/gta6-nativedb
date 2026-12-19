@@ -21,7 +21,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the i32 network clock; returns identical values to GET_NETWORK_TIME_ACCURATE in 1.0.2.1.",
       "return_description": "",
       "notes": "Call site: \"| 0x1421469C0 | NETWORK::GET_NETWORK_TIME (0x605594B785AB7801 @ 0x04C13730), NETWORK::GET_NETWORK_TIME_ACCURATE (0x06DFF16076FDC044 @ 0x04C136E0) |\" Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:326 (commit 1aba18c). Call site: \"| 0x1421469C0 | NETWORK::GET_NETWORK_TIME (0x605594B785AB7801)<br>NETWORK::GET_NETWORK_TIME_ACCURATE (0x06DFF16076FDC044) | Both return identical i32 network clock |\" Source: VISE/docs/ragetools-diff-report.md:228 (commit 1aba18c).",
       "examples": [],
@@ -69,12 +69,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "timeA",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "timeB",
           "type": "int",
           "description": ""
         }
@@ -88,9 +88,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x04C13D70, 11 script call sites, 2 arg cells, 1 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted gta5 hash 0xA2C6FC031D46FFF0 (GET_TIME_DIFFERENCE). sixexplorer signature metadata supplies parameter names: p0=timeA, p1=timeB. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:84552-84579 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0xE2B9000F5D3903FC (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0x1EEF0DE8A8245FB6",
@@ -103,12 +105,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "gamerHandle1",
           "type": "Any",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "gamerHandle2",
           "type": "Any",
           "description": ""
         }
@@ -122,9 +124,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x04C147A0, 3 script call sites, 2 arg cells, 1 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted gta5 hash 0x57DBA049E110F217 (NETWORK_ARE_HANDLES_THE_SAME). sixexplorer signature metadata supplies parameter names: p0=gamerHandle1, p1=gamerHandle2. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:82654-82681 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x1EEF0DE8A8245FB6 (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0x7B86339EA7F31BBC",
@@ -143,7 +147,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Hardcoded stub in 1.0.2.1: makes no implementation call and writes hardcoded 0.",
       "return_description": "",
       "notes": "VISE signature `() -> int`; x64 ABI `->i32`; evidence: 1.0.2.1 handler (73B) makes no impl call and writes hardcoded constant 0 directly to [ctx+8]. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:163 (commit 1aba18c). Upstream note: \"[19:36:27.119] selftest: drill: in story mode NETWORK_CAN_BAIL answers 0\" Source: vicehook/docs/compat/larp-20261216-drill.txt:25 (commit 805f710). Upstream note: \"[19:34:30.119] selftest: drill: in story mode NETWORK_CAN_BAIL answers 0\" Source: vicehook/docs/compat/victory-nvidia-20261216-drill.txt:25 (commit 805f710).",
       "examples": [],
@@ -290,7 +294,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": ""
         }
@@ -304,9 +308,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x04C14C00, 157 script call sites, 2 arg cells, 1 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted gta5 hash 0x6C0E2E0125610278 (NETWORK_GET_PLAYER_INDEX_FROM_PED). sixexplorer signature metadata supplies parameter names: p0=ped. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:84423-84445 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0xDA9EFD8793F1D1FE (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0x9616ACA1D6EF9966",
@@ -498,7 +504,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "gamerHandle",
           "type": "Any",
           "description": ""
         }
@@ -512,9 +518,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x04C14F30, 43 script call sites, 1 arg cells, 1 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted gta5 hash 0x58575AC3CF2CA8EC (NETWORK_HASH_FROM_GAMER_HANDLE). sixexplorer signature metadata supplies parameter names: p0=gamerHandle. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:82883-82905 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x30D35713A7A8A53C (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0x766B9DF8ECAC0781",
@@ -535,9 +543,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x04C13E40, 1 script call sites, 0 arg cells, 1 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted gta5 hash 0x1353F87E89946207 (NETWORK_HAS_AGE_RESTRICTIONS). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:83581-83597 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0x1FDEAE79B2C9F8F0",
@@ -562,7 +572,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Hardcoded stub in 1.0.2.1: makes no implementation call and writes hardcoded 1.",
       "return_description": "",
       "notes": "VISE signature `(Entity p0) -> int`; x64 ABI `h->i32`; evidence: 1.0.2.1 handler (73B) makes no impl call and writes hardcoded constant 1 directly to [ctx+8]. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:168 (commit 1aba18c).",
       "examples": [],
@@ -583,7 +593,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "gamerHandle",
           "type": "Any",
           "description": ""
         }
@@ -597,9 +607,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x04C14FE0, 32 script call sites, 1 arg cells, 1 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted gta5 hash 0x6F79B93B0A8E4133 (NETWORK_IS_HANDLE_VALID). sixexplorer signature metadata supplies parameter names: p0=gamerHandle. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:84756-84778 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0xF571BECC908646C4 (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0x19F9E54A7C32665E",
@@ -618,7 +630,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Hardcoded stub in 1.0.2.1: makes no implementation call and writes hardcoded 1.",
       "return_description": "",
       "notes": "VISE signature `() -> int`; x64 ABI `->i32`; evidence: 1.0.2.1 handler (73B) makes no impl call and writes hardcoded constant 1 directly to [ctx+8]. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:169 (commit 1aba18c). Upstream note: \"[19:36:27.119] selftest: drill: in story mode NETWORK_IS_HOST_OF_THIS_SCRIPT answers 1\" Source: vicehook/docs/compat/larp-20261216-drill.txt:27 (commit 805f710). Upstream note: \"[19:34:30.119] selftest: drill: in story mode NETWORK_IS_HOST_OF_THIS_SCRIPT answers 1\" Source: vicehook/docs/compat/victory-nvidia-20261216-drill.txt:27 (commit 805f710).",
       "examples": [],
@@ -829,7 +841,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         }
@@ -843,9 +855,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x04C15470, 1 script call sites, 1 arg cells, 0 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted gta5 hash 0x7AC752103856FB20 (NETWORK_SET_SCRIPT_READY_FOR_EVENTS). sixexplorer signature metadata supplies parameter names: p0=toggle. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:84344-84366 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0xC7A904DF8538ADEF (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0xDABC8A2006B5F2A4",
@@ -858,7 +872,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "flags",
           "type": "int",
           "description": ""
         }
@@ -872,9 +886,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x04C15800, 1 script call sites, 1 arg cells, 0 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0xF94A0D5B254375DF (NETWORK_SPAWN_CONFIG_SET_FLAGS). sixexplorer signature metadata supplies parameter names: p0=flags. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:84446-84468 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0xDABC8A2006B5F2A4 (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0x0951D0CBA6A88866",
@@ -887,7 +903,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "offset",
           "type": "float",
           "description": ""
         }
@@ -901,9 +917,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x04C15850, 1 script call sites, 1 arg cells, 0 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0x59577799F6AE2F34 (NETWORK_SPAWN_CONFIG_SET_GROUND_TO_ROOT_OFFSET). sixexplorer signature metadata supplies parameter names: p0=offset. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:82471-82493 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x0951D0CBA6A88866 (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0x84673F72F9F7CD90",
@@ -935,9 +953,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x04C15B50, 1 script call sites, 2 arg cells, 0 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0x0608326F7B98C08D (NETWORK_SPAWN_CONFIG_SET_TUNING_FLOAT). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:83719-83746 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0x5662B4D94D52A2D6",
@@ -950,17 +970,17 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "tunableContext",
           "type": "uint",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "tunableName",
           "type": "uint",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "defaultValue",
           "type": "bool",
           "description": ""
         }
@@ -974,9 +994,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "Upstream flag: third-party name contradicts binary layout ordering.",
+      "notes": "Upstream flag: third-party name contradicts binary layout ordering. ragetools ABI/catalog metadata: confidence rage.tools hash-proven, handler RVA 0x04C17F00, 9 script call sites, 3 arg cells, 1 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0xB2AD5D29A99D4B26 (NETWORK_TRY_ACCESS_TUNABLE_BOOL_HASH). sixexplorer signature metadata supplies parameter names: p0=tunableContext, p1=tunableName, p2=defaultValue. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:83246-83278 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x5662B4D94D52A2D6 (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0xC98E688B5DA1FF94",
@@ -989,17 +1011,17 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "tunableContext",
           "type": "uint",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "tunableName",
           "type": "uint",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "defaultValue",
           "type": "int",
           "description": ""
         }
@@ -1013,9 +1035,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "Upstream flag: third-party name contradicts binary layout ordering.",
+      "notes": "Upstream flag: third-party name contradicts binary layout ordering. ragetools ABI/catalog metadata: confidence rage.tools hash-proven, handler RVA 0x04C18020, 12 script call sites, 3 arg cells, 1 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0xA25E006B36719774 (NETWORK_TRY_ACCESS_TUNABLE_INT_HASH). sixexplorer signature metadata supplies parameter names: p0=tunableContext, p1=tunableName, p2=defaultValue. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:84367-84399 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0xC98E688B5DA1FF94 (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0x446FC7298C97197C",
@@ -1211,9 +1235,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `NETWORK::_NETWORK_SPAWN_CONFIG_SET_HEADING_FIXED`; confidence `rage.tools exe-behaviour-medium`; handler RVA `0x04C15910`. ragetools research: (float) -> target +0x28160 reset to type 5 (145118560) and the float stored at +0x281a0, the slot the entity and coords setters fill with -1; the script sets it when its heading field is non-zero Source: VISE/profiles/natives.1.0.2.1.json:14703-14705 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:82339-82361 (commit 96ec79d). gta6master handler table lists image RVA `0x04C15910` (stub `74` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6674 (commit c003f0b). openRAGE script scan at RVA `0x04c15910` records args 1, returns 0, calls 1 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04c15910.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x075D4E7737AA2C14",
@@ -1234,9 +1263,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `NETWORK::_NETWORK_SPAWN_CONFIG_CLEAR_LIMIT_VOLUME`; confidence `rage.tools iter2-high`; handler RVA `0x04C15730`. ragetools research: 0/0; destroys the volume at spawn config +0x28110 and resets +0x28118, the holder at +0x28108 that _NETWORK_SPAWN_CONFIG_SET_LIMIT_VOLUME fills. shared.cs calls it after _RESET and _SPAWN_POINTS_CLEAR. Sorts ADD_VOLUME < x < RESET. Source: VISE/profiles/natives.1.0.2.1.json:14683-14685 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:82379-82397 (commit 96ec79d). gta6master handler table lists image RVA `0x04C15730` (stub `62` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6668 (commit c003f0b). openRAGE script scan at RVA `0x04c15730` records args 0, returns 0, calls 1 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04c15730.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x07B414C1EA578383",
@@ -1329,9 +1363,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `NETWORK::_NETWORK_SPAWN_CONFIG_SET_HEADING_FACE_ENTITY`; confidence `rage.tools exe-behaviour-medium`; handler RVA `0x04C158A0`. ragetools research: (entity) -> generic target at config +0x28160 set to the entity (145224ba0) and +0x281a0 = -1.0; 0x9949 sets the same target to coords and 0x0434 to a fixed value, so a facing target (inference); sorts after SET_GROUND_TO_ROOT_OFFSET Source: VISE/profiles/natives.1.0.2.1.json:14698-14700 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:82547-82569 (commit 96ec79d). gta6master handler table lists image RVA `0x04C158A0` (stub `108` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6673 (commit c003f0b). openRAGE script scan at RVA `0x04c158a0` records args 2, returns 0, calls 1 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04c158a0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x12B59CE98E74147F",
@@ -1382,7 +1421,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "gamerHandle",
           "type": "Any",
           "description": ""
         }
@@ -1396,9 +1435,15 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:82593 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium-official. Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `NETWORK::NETWORK_HANDLE_FROM_STRING`; confidence `rage.tools exe-ghidra-medium-official`; handler RVA `0x04C14E00`. ragetools research: (string, handle*) -> parses \"%I64X %u\"/\"%I64d %u\"/\"%I64X\"/\"%I64d\" into a gamer handle and exports it to the script handle; sits between NETWORK_HANDLE_FROM_PLAYER and NETWORK_HANDLE_FROM_USER_ID. Source: VISE/profiles/natives.1.0.2.1.json:14398-14400 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:82593-82620 (commit 96ec79d). gta6master handler table lists image RVA `0x04C14E00` (stub `98` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6642 (commit c003f0b). openRAGE script scan at RVA `0x04c14e00` records args 2, returns 0, calls 1 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04c14e00.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ragetools-docs",
+        "network",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x1BBE0783347BF462",
@@ -1419,9 +1464,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `NETWORK::NETWORK_HAVE_ONLINE_PRIVILEGES`; confidence `rage.tools model-verified-medium`; handler RVA `0x04C14F90`. ragetools research fields: rva `0x04C14F90`, calls `2`, arg_cells `0`, return_cells `1` (no evidence note attached). Source: VISE/profiles/natives.1.0.2.1.json:14428-14430 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:82638-82653 (commit 96ec79d). gta6master handler table lists image RVA `0x04C14F90` (stub `77` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6646 (commit c003f0b). openRAGE script scan at RVA `0x04c14f90` records args 0, returns 1, calls 2 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04c14f90.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x2B84C7B230DC54A4",
@@ -1448,9 +1498,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `NETWORK::_NETWORK_SPAWN_CONFIG_SET_VEHICLE`; confidence `rage.tools exe-behaviour-medium`; handler RVA `0x04C15BF0`. ragetools research: (vehicle) -> FUN_140d35050 (CVehicle) stored by reference at spawn config +0x27950; 0xFCD1 transforms results by that vehicle's matrix when it is set; sorts after SET_TUNING_FLOAT Source: VISE/profiles/natives.1.0.2.1.json:14743-14745 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:82807-82829 (commit 96ec79d). gta6master handler table lists image RVA `0x04C15BF0` (stub `83` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6683 (commit c003f0b). openRAGE script scan at RVA `0x04c15bf0` records args 2, returns 0, calls 1 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04c15bf0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x2C2F8EDD73C80E8F",
@@ -1463,7 +1518,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "width",
           "type": "float",
           "description": ""
         }
@@ -1477,9 +1532,15 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:82830 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `NETWORK::_NETWORK_SPAWN_CONFIG_SET_SIZE_WIDTH`; confidence `rage.tools exe-ghidra-medium`; handler RVA `0x04C15B00`. ragetools research: Writes the same float to spawn config +0x28120 and +0x28124 (x and y of the size vector 0x086F fills from model bounds; 0xE7D5 sets z); the script sets it only when > 0. Source: VISE/profiles/natives.1.0.2.1.json:14733-14735 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:82830-82854 (commit 96ec79d). gta6master handler table lists image RVA `0x04C15B00` (stub `74` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6680 (commit c003f0b). openRAGE script scan at RVA `0x04c15b00` records args 1, returns 0, calls 1 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04c15b00.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ragetools-docs",
+        "network",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x3BCD389ECE902BE9",
@@ -1519,12 +1580,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "gamerHandle",
           "type": "Any",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "outData",
           "type": "Any",
           "description": ""
         }
@@ -1538,9 +1599,15 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:83045 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3. Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `NETWORK::_NETWORK_GET_PROFILE_DATA_FROM_HANDLE`; confidence `rage.tools exe-ghidra-consensus-3`; handler RVA `0x04C14C60`. ragetools research: (gamer handle*, 56-byte out) -> 141759120: imports handle, fills +0xc/+0x10 ids, +0x14..+0x20 values keyed 0xd983a829/0x1942dd0e/0x133d3539/0x8141e5e4, +0x28 a string, +0x30 a flag; scripts pass NETWORK_GET_LOCAL_HANDLE. | third blind reading agrees: _NETWORK_GET_PROFILE_INFO_FROM_HANDLE Source: VISE/profiles/natives.1.0.2.1.json:14633-14635 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:83045-83072 (commit 96ec79d). gta6master handler table lists image RVA `0x04C14C60` (stub `77` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6637 (commit c003f0b). openRAGE script scan at RVA `0x04c14c60` records args 2, returns 0, calls 3 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04c14c60.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ragetools-docs",
+        "network",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x528F0329465B2DE0",
@@ -1567,9 +1634,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `NETWORK::_NETWORK_SPAWN_SEARCH_IS_ACTIVE`; confidence `rage.tools exe-behaviour-medium`; handler RVA `0x04C15DF0`. ragetools research: (search id) -> 143245810 -> 143242cc0, the same running test 0x865E makes before cancelling; scripts call it before every cancel Source: VISE/profiles/natives.1.0.2.1.json:14773-14775 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:83175-83197 (commit 96ec79d). gta6master handler table lists image RVA `0x04C15DF0` (stub `82` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6689 (commit c003f0b). openRAGE script scan at RVA `0x04c15df0` records args 1, returns 1, calls 6 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04c15df0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x5A73D8FC1A9CBB6E",
@@ -1582,7 +1654,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "distance",
           "type": "float",
           "description": ""
         }
@@ -1596,9 +1668,15 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:83317 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `NETWORK::_NETWORK_SPAWN_CONFIG_SET_DISTANCE`; confidence `rage.tools exe-ghidra-medium`; handler RVA `0x04C157B0`. ragetools research: (float) -> spawn config +0x27958 when the config exists; the script sets it only when its field is > 0, beside _NETWORK_SPAWN_CONFIG_SET_VEHICLE and SET_GROUND_TO_ROOT_OFFSET; which distance is not identified. Source: VISE/profiles/natives.1.0.2.1.json:14693-14695 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:83317-83339 (commit 96ec79d). gta6master handler table lists image RVA `0x04C157B0` (stub `74` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6670 (commit c003f0b). openRAGE script scan at RVA `0x04c157b0` records args 1, returns 0, calls 1 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04c157b0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ragetools-docs",
+        "network",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x5FC24D5E36ADEC2C",
@@ -1728,9 +1806,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `NETWORK::_NETWORK_SPAWN_SEARCH_START`; confidence `rage.tools exe-behaviour-medium`; handler RVA `0x04C15E50`. ragetools research: (random seed) -> 143245860 on the spawn manager returns the new search id (stored in f_28) that every other SPAWN_SEARCH native takes; called right after the config is built, with System.Random.Next Source: VISE/profiles/natives.1.0.2.1.json:14778-14780 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:83558-83580 (commit 96ec79d). gta6master handler table lists image RVA `0x04C15E50` (stub `101` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6690 (commit c003f0b). openRAGE script scan at RVA `0x04c15e50` records args 1, returns 1, calls 1 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04c15e50.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x7CA254F9DFD62ED1",
@@ -1781,7 +1864,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "volume",
           "type": "int",
           "description": ""
         }
@@ -1795,9 +1878,15 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:83696 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus. Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `NETWORK::_NETWORK_SPAWN_CONFIG_SET_LIMIT_VOLUME`; confidence `rage.tools exe-ghidra-consensus`; handler RVA `0x04C15A10`. ragetools research: Resolves the volume (class 0x2a72c62b), builds a volume entry with flag byte 1 and stores it at spawn config +0x28108; shares the volume-entry helpers with _NETWORK_SPAWN_CONFIG_ADD_VOLUME; script passes its last config field f_94. The role (limit) is a guess. | blind second reading: _NETWORK_SPAWN_CONFIG_SET_MAIN_VOLUME Source: VISE/profiles/natives.1.0.2.1.json:14718-14720 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:83696-83718 (commit 96ec79d). gta6master handler table lists image RVA `0x04C15A10` (stub `72` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6677 (commit c003f0b). openRAGE script scan at RVA `0x04c15a10` records args 1, returns 0, calls 1 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04c15a10.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ragetools-docs",
+        "network",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x865ECCD833FB256E",
@@ -1824,9 +1913,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `NETWORK::_NETWORK_SPAWN_SEARCH_CANCEL`; confidence `rage.tools exe-behaviour-medium`; handler RVA `0x04C15C90`. ragetools research: (search id) -> 143245640: find the search (1432454c0), if running (143242cc0) stop it (143242820), assert 0x46c05f75 otherwise; scripts call it on cancellation and after state 4 when 0x528F says it is still active Source: VISE/profiles/natives.1.0.2.1.json:14753-14755 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:83747-83769 (commit 96ec79d). gta6master handler table lists image RVA `0x04C15C90` (stub `72` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6685 (commit c003f0b). openRAGE script scan at RVA `0x04c15c90` records args 1, returns 0, calls 5 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04c15c90.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x8DA7CBB0391AC350",
@@ -1853,9 +1947,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `NETWORK::_NETWORK_SPAWN_SEARCH_GET_NUM_RESULTS`; confidence `rage.tools exe-behaviour-medium`; handler RVA `0x04C15CE0`. ragetools research: (search id) -> int via 143245720(list +0x40, count +0x48, id); the loop bound for 0xFCD1 in the state-3 branch Source: VISE/profiles/natives.1.0.2.1.json:14758-14760 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:83804-83826 (commit 96ec79d). gta6master handler table lists image RVA `0x04C15CE0` (stub `81` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6686 (commit c003f0b). openRAGE script scan at RVA `0x04c15ce0` records args 1, returns 1, calls 1 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04c15ce0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x948D6884F406F344",
@@ -1876,9 +1975,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `NETWORK::_NETWORK_SPAWN_CONFIG_RESET`; confidence `rage.tools exe-behaviour-medium`; handler RVA `0x04C15770`. ragetools research: () -> 141d20660 on spawn config +0x27940 (the whole config); the first of the three resets the script makes before configuring and starting a search Source: VISE/profiles/natives.1.0.2.1.json:14688-14690 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:83914-83930 (commit 96ec79d). gta6master handler table lists image RVA `0x04C15770` (stub `62` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6669 (commit c003f0b). openRAGE script scan at RVA `0x04c15770` records args 0, returns 0, calls 1 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04c15770.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x98DD817C6CDB3EDC",
@@ -1905,9 +2009,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `NETWORK::_NETWORK_SPAWN_SEARCH_GET_STATE`; confidence `rage.tools exe-behaviour-medium`; handler RVA `0x04C15D90`. ragetools research: (search id) -> 1432457b0 -> 143242ce0 state byte; scripts switch on it: 3 results ready, 4 failed Source: VISE/profiles/natives.1.0.2.1.json:14768-14770 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:83994-84016 (commit 96ec79d). gta6master handler table lists image RVA `0x04C15D90` (stub `81` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6688 (commit c003f0b). openRAGE script scan at RVA `0x04c15d90` records args 1, returns 1, calls 1 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04c15d90.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x9949A125D979426A",
@@ -1934,9 +2043,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `NETWORK::_NETWORK_SPAWN_CONFIG_SET_HEADING_TOWARDS_COORDS`; confidence `rage.tools exe-behaviour-medium`; handler RVA `0x04C15960`. ragetools research: (Vector3) -> target +0x28160 set to a position (145338810, type 4) and +0x281a0 = -1.0; the script calls it when its vector field is non-zero Source: VISE/profiles/natives.1.0.2.1.json:14708-14710 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:84017-84039 (commit 96ec79d). gta6master handler table lists image RVA `0x04C15960` (stub `83` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6675 (commit c003f0b). openRAGE script scan at RVA `0x04c15960` records args 2, returns 0, calls 1 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04c15960.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xA080DE528DD57632",
@@ -2039,9 +2153,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `NETWORK::_NETWORK_SPAWN_CONFIG_ADD_PROPERTY_SCRIPTED`; confidence `rage.tools exe-behaviour-medium`; handler RVA `0x04C155C0`. ragetools research: (int property<26, bool, float weight) -> 143243cd0 stores byte +0x1d0 and float +0x1d8, stride 0x18, assert 0xe56a2564 if >=26; the RDR2 guess name of the 3-argument property native; sorts before 0xC045 (PROPERTY_ < PROPERTY) Source: VISE/profiles/natives.1.0.2.1.json:14668-14670 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:84136-84168 (commit 96ec79d). gta6master handler table lists image RVA `0x04C155C0` (stub `80` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6664 (commit c003f0b). openRAGE script scan at RVA `0x04c155c0` records args 3, returns 0, calls 2 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04c155c0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xB84489C0821288C7",
@@ -2059,12 +2178,12 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "flag1",
           "type": "Any",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "flag2",
           "type": "Any",
           "description": ""
         }
@@ -2078,12 +2197,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "VISE signature `(Any p0, BOOL flag1, BOOL flag2) -> void`; x64 ABI `_,_,_->`; evidence: 1.0.2.1 handler (57B) is a pure NOOP (profiler lock/unlock only, zero impl call, all 3 arg cell(s) ignored). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:156 (commit 1aba18c).",
+      "notes": "VISE signature `(Any p0, BOOL flag1, BOOL flag2) -> void`; x64 ABI `_,_,_->`; evidence: 1.0.2.1 handler (57B) is a pure NOOP (profiler lock/unlock only, zero impl call, all 3 arg cell(s) ignored). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:156 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:84169 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
       "examples": [],
       "tags": [
         "network",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -2116,9 +2236,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `NETWORK::_NETWORK_SPAWN_CONFIG_ADD_PROPERTY`; confidence `rage.tools exe-behaviour-medium`; handler RVA `0x04C15610`. ragetools research: (int property<26, bool) -> 143243d10 stores a byte at +0x30 + 16*property in spawn config +0x27940; the 2-argument twin of 0xB29A, after it in handler order Source: VISE/profiles/natives.1.0.2.1.json:14663-14665 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:84250-84277 (commit 96ec79d). gta6master handler table lists image RVA `0x04C15610` (stub `75` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6665 (commit c003f0b). openRAGE script scan at RVA `0x04c15610` records args 2, returns 0, calls 2 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04c15610.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xC40F157BEC0A6D03",
@@ -2232,12 +2357,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "area",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "outCode",
           "type": "Any",
           "description": ""
         }
@@ -2251,9 +2376,15 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:84580 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3. Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `NETWORK::_NETWORK_IS_SIGNED_IN_FOR_ACCESS_AREA`; confidence `rage.tools exe-ghidra-consensus-3`; handler RVA `0x04C15200`. ragetools research: (int area, int* code) -> 145ab6390: local user index (>=4 -> true code 1), per-user sign-in state (code 7), privilege vfunc +0x40(user,0xd) (code 0xb), area 6 extra checks; gamemodes pairs it with _NETWORK_CAN_ACCESS_AREA. | third blind reading agrees: _NETWORK_IS_PRIVILEGED_TO_ACCESS_AREA Source: VISE/profiles/natives.1.0.2.1.json:14638-14640 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:84580-84607 (commit 96ec79d). gta6master handler table lists image RVA `0x04C15200` (stub `86` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6653 (commit c003f0b). openRAGE script scan at RVA `0x04c15200` records args 2, returns 1, calls 3 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04c15200.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ragetools-docs",
+        "network",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xE469432E8083F500",
@@ -2266,12 +2397,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "gamerHandle",
           "type": "Any",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "outName",
           "type": "Any",
           "description": ""
         }
@@ -2285,12 +2416,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "VISE signature `(Any* gamerHandle, Any* outName) -> int`; x64 ABI `u64,u64->i32`; evidence: 1.0.2.1 handler calls impl 0x144C1DF70, discards its return value, and unconditionally writes hardcoded constant 0 to [ctx+8]. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:186 (commit 1aba18c).",
+      "notes": "VISE signature `(Any* gamerHandle, Any* outName) -> int`; x64 ABI `u64,u64->i32`; evidence: 1.0.2.1 handler calls impl 0x144C1DF70, discards its return value, and unconditionally writes hardcoded constant 0 to [ctx+8]. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:186 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:84608 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus.",
       "examples": [],
       "tags": [
         "network",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -2304,7 +2436,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "height",
           "type": "float",
           "description": ""
         }
@@ -2318,9 +2450,15 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:84664 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `NETWORK::_NETWORK_SPAWN_CONFIG_SET_SIZE_HEIGHT`; confidence `rage.tools exe-ghidra-medium`; handler RVA `0x04C15AB0`. ragetools research: Writes the float to spawn config +0x28128, the z of the size vector at +0x28120 that 0x086F fills from a model's bounds (max-min) and 0x2C2F fills x/y; the script sets it only when > 0, right after 0x2C2F. Source: VISE/profiles/natives.1.0.2.1.json:14728-14730 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:84664-84688 (commit 96ec79d). gta6master handler table lists image RVA `0x04C15AB0` (stub `74` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6679 (commit c003f0b). openRAGE script scan at RVA `0x04c15ab0` records args 1, returns 0, calls 1 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04c15ab0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ragetools-docs",
+        "network",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xEADE61AC0844F396",
@@ -2333,7 +2471,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "productHash",
           "type": "int",
           "description": ""
         }
@@ -2347,9 +2485,15 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:84689 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3. Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `NETWORK::_NETWORK_SHOW_STORE_UI`; confidence `rage.tools exe-ghidra-consensus-3`; handler RVA `0x04C15500`. ragetools research: (int) -> picks a string by 0 or 0xEA8A6B21 (14220ef80), needs a local user index < 4 and a non-empty string, then 143dcc900 issues a system UI request with it; returns whether it was issued; script boxes error 3 on false. | third blind reading agrees: _NETWORK_SHOW_PLATFORM_UI Source: VISE/profiles/natives.1.0.2.1.json:14653-14655 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:84689-84713 (commit 96ec79d). gta6master handler table lists image RVA `0x04C15500` (stub `82` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6662 (commit c003f0b). openRAGE script scan at RVA `0x04c15500` records args 1, returns 1, calls 1 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04c15500.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ragetools-docs",
+        "network",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xF0DFFDE059C1B0FA",
@@ -2370,9 +2514,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `NETWORK::_NETWORK_SPAWN_POINTS_CLEAR`; confidence `rage.tools exe-behaviour-medium`; handler RVA `0x04C15C50`. ragetools research: () -> 143242f90 zeroes spawn config +0x27920, the count of the point list 0xF790 appends to; called with the two config resets before a search; must sort after SPAWN_CONFIG_SET_VEHICLE and before SPAWN_SEARCH_ Source: VISE/profiles/natives.1.0.2.1.json:14748-14750 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:84714-84730 (commit 96ec79d). gta6master handler table lists image RVA `0x04C15C50` (stub `62` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6684 (commit c003f0b). openRAGE script scan at RVA `0x04c15c50` records args 0, returns 0, calls 1 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04c15c50.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xF790D5CA9BC464E8",
@@ -2409,9 +2558,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `NETWORK::_NETWORK_SPAWN_CONFIG_ADD_POINT`; confidence `rage.tools exe-behaviour-medium`; handler RVA `0x04C15560`. ragetools research: (Vector3, float heading, float) -> spawn config [0x14aae3818]: 143242d70 appends to a 128-entry point list at +0x27120 (count +0x27920, assert when full), heading cleaned by 144c1da90, flag 0x40000 set; must sort before ADD_PROPERTY_SCRIPTED so not ADD_SPAWN_POINT; 0xF0DF clears the same count Source: VISE/profiles/natives.1.0.2.1.json:14658-14660 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:84779-84811 (commit 96ec79d). gta6master handler table lists image RVA `0x04C15560` (stub `93` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6663 (commit c003f0b). openRAGE script scan at RVA `0x04c15560` records args 4, returns 0, calls 1 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04c15560.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xF97551FBB528A0AE",
@@ -2443,9 +2597,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `NETWORK::_NETWORK_CAN_ACCESS_AREA`; confidence `rage.tools exe-behaviour-medium`; handler RVA `0x04C14840`. ragetools research: (int area, int* code) -> 145ab63a0 -> 14093cdc0(area<9, &code, 0): the network access check that walks feature bits 144ead300(1,0x10,0x15..) and returns true only when code==0 (14220d920); scripts pass areas 0 and 3 and fail when 0xE3A8 passed but this did not; GTA V NETWORK_CAN_ACCESS_MULTIPLAYER takes only int*, so a new name; sorts between ARE_HANDLES_THE_SAME and CAN_BAIL Source: VISE/profiles/natives.1.0.2.1.json:14603-14605 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:84812-84839 (commit 96ec79d). gta6master handler table lists image RVA `0x04C14840` (stub `86` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6625 (commit c003f0b). openRAGE script scan at RVA `0x04c14840` records args 2, returns 1, calls 5 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04c14840.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xFABC43C22287F902",
@@ -2509,9 +2668,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `NETWORK::_NETWORK_SPAWN_SEARCH_GET_RESULT`; confidence `rage.tools exe-behaviour-medium`; handler RVA `0x04C15D40`. ragetools research: (search id, index, out struct) -> 143245760 result entry; position copied and, when the search's config has a vehicle (+0x27950), transformed into that vehicle's space; the caller reads a vector and a float per result Source: VISE/profiles/natives.1.0.2.1.json:14763-14765 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:84859-84891 (commit 96ec79d). gta6master handler table lists image RVA `0x04C15D40` (stub `79` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6687 (commit c003f0b). openRAGE script scan at RVA `0x04c15d40` records args 3, returns 0, calls 1 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04c15d40.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "network",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xBC36A7C1593F878B",
@@ -2645,7 +2809,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "waterDepthLevel",
           "type": "int",
           "description": ""
         }
@@ -2659,9 +2823,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence rage.tools listing-guess, handler RVA 0x04C159C0, 1 script call sites, 1 arg cells, 0 return cells. sixexplorer signature metadata supplies parameter names: p0=waterDepthLevel. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:83536-83557 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x6EEFBF06423398E4 (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     }
   ]
 }

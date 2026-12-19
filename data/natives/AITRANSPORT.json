@@ -15,14 +15,14 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "entity",
           "type": "Entity",
-          "description": ""
+          "description": "The vehicle or ped whose transport flag is read."
         },
         {
-          "name": "p1",
+          "name": "flagIndex",
           "type": "int",
-          "description": ""
+          "description": "Index of the transport flag, as set by SET_TRANSPORT_CONFIG_FLAG."
         }
       ],
       "builds": {
@@ -32,11 +32,20 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "",
-      "examples": [],
-      "tags": []
+      "description": "Returns whether one numbered transport configuration flag is set on an entity (see SET_TRANSPORT_CONFIG_FLAG).",
+      "return_description": "True if the flag is set on the entity, false otherwise.",
+      "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:210 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-medium. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime. ragetools behavior (tested): result is a Lua boolean; on a parked vehicle flags 18, 43, 48, 49, 67 and 77 read true (0-95 scanned once) and flag 3 read false; on the player ped flag 77 read false; scripts read flag 77 most often. ragetools ABI/catalog metadata: confidence verified-medium, handler RVA 0x04BF4F60, 42 script call sites, 3 arg cells, 1 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0xF382C92CCC1CCDBC (GET_TRANSPORT_CONFIG_FLAG). sixexplorer signature notes: Names from RDR3; types from the game code, which differs from RDR3's signature: p2, in RDR3's signature, is not passed in GTA VI. This lines up with RDR3's signature in more than one way; it takes the one that keeps RDR3's arguments first and puts the new ones after them. VISE ECS metadata lists this native under component GlobalECS_G3F (known component name CVehicleLockComponent), handler_rva 0x04BF4F60, impl_rva 0x05E8FE70. Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:59464 (commit 1aba18c143e96b9eda6b8170456d1e0fcbd5ec4c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:210-237 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x33E332430C7D36D3 (accessed 2026-12-19).",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "local ped = PlayerPedId()\nlocal vehicle = GetClosestVehicle(GetEntityCoords(ped, false), 60.0, 0, 70)\nlocal vehicleFlag = GetTransportConfigFlag(vehicle, 77)\nlocal pedFlag = GetTransportConfigFlag(ped, 77)\nprint(('flag 77: vehicle %s, ped %s'):format(tostring(vehicleFlag), tostring(pedFlag)))"
+        }
+      ],
+      "tags": [
+        "ragetools-docs",
+        "documented",
+        "ecs-component"
+      ]
     },
     {
       "hash": "0xF403FF699E619C67",
@@ -92,12 +101,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "transportEntity",
           "type": "Entity",
           "description": ""
         }
@@ -111,9 +120,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x04BF5B00, 224 script call sites, 4 arg cells, 1 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0x660639BC60157048 (IS_PED_EXITING_TRANSPORT). VISE ECS metadata lists this native under component CPedECS_C47, handler_rva None, impl_rva None. sixexplorer signature metadata supplies parameter names: p0=ped, p1=transportEntity. Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:40342 (commit 1aba18c143e96b9eda6b8170456d1e0fcbd5ec4c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:328-355 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x9FEA8FB799F9C643 (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ecs-component"
+      ]
     },
     {
       "hash": "0xBCFAC802777927C5",
@@ -164,19 +175,19 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "entity",
           "type": "Entity",
-          "description": ""
+          "description": "The vehicle or ped whose transport flag is changed."
         },
         {
-          "name": "p1",
+          "name": "flagIndex",
           "type": "int",
-          "description": ""
+          "description": "Index of the transport flag (scripts use values from 3 up to at least 77)."
         },
         {
-          "name": "p2",
+          "name": "value",
           "type": "bool",
-          "description": ""
+          "description": "True to set the flag, false to clear it."
         }
       ],
       "builds": {
@@ -186,11 +197,20 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets or clears one numbered transport configuration flag on an entity; GET_TRANSPORT_CONFIG_FLAG reads it back.",
       "return_description": "",
-      "notes": "",
-      "examples": [],
-      "tags": []
+      "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:472 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-medium. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime. ragetools behavior (tested): each entity carries a bitset; the second argument indexes the bit, third true sets and false clears it; setting twice keeps it set and neighbouring flags are untouched; flags 67, 68 and 77 run an extra unexamined routine; flag 3 effect was not observed; flag 77 appears to mark script-created vehicles. ragetools ABI/catalog metadata: confidence verified-medium, handler RVA 0x04BF95F0, 1724 script call sites, 4 arg cells, 0 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0xBA8818212633500A (SET_TRANSPORT_CONFIG_FLAG). VISE ECS metadata lists this native under component GlobalECS_G3F (known component name CVehicleLockComponent), handler_rva 0x04BF95F0, impl_rva 0x02146120. Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:59488 (commit 1aba18c143e96b9eda6b8170456d1e0fcbd5ec4c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:472-504 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "local ped = PlayerPedId()\nlocal vehicle = GetClosestVehicle(GetEntityCoords(ped, false), 60.0, 0, 70)\nlocal flag = 3\nlocal before = GetTransportConfigFlag(vehicle, flag)\nSetTransportConfigFlag(vehicle, flag, not before)\nlocal toggled = GetTransportConfigFlag(vehicle, flag)\nSetTransportConfigFlag(vehicle, flag, before)\nlocal restored = GetTransportConfigFlag(vehicle, flag)\nprint(('flag %d: %s -> %s -> %s'):format(flag, tostring(before), tostring(toggled), tostring(restored)))"
+        }
+      ],
+      "tags": [
+        "ragetools-docs",
+        "documented",
+        "ecs-component"
+      ]
     },
     {
       "hash": "0x77D63490511C522F",
@@ -203,7 +223,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "args",
           "type": "Any",
           "description": ""
         }
@@ -217,9 +237,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x04BF9FD0, 37 script call sites, 1 arg cells, 0 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0xAEE3ADD08829CB6F (TASK_ENTER_TRANSPORT). VISE ECS metadata lists this native under component GlobalECS_G3F (known component name CVehicleLockComponent), handler_rva 0x04BF9FD0, impl_rva 0x05803780. sixexplorer signature metadata supplies parameter names: p0=args. Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:59496 (commit 1aba18c143e96b9eda6b8170456d1e0fcbd5ec4c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:260-282 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x77D63490511C522F (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ecs-component"
+      ]
     },
     {
       "hash": "0xB77087C73D8C5A47",
@@ -265,7 +287,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": ""
         }
@@ -279,9 +301,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence rage.tools listing-guess, handler RVA 0x04BF2890, 238 script call sites, 2 arg cells, 0 return cells. VISE ECS metadata lists this native under component CPedECS_C47, handler_rva None, impl_rva None. sixexplorer signature metadata supplies parameter names: p0=ped. Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:40358 (commit 1aba18c143e96b9eda6b8170456d1e0fcbd5ec4c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:238-259 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x6DD87725A9C60415 (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ecs-component"
+      ]
     },
     {
       "hash": "0xE5C12AEA0013B4F5",
@@ -294,12 +318,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "transportEntity",
           "type": "Entity",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "seatIndex",
           "type": "int",
           "description": ""
         }
@@ -313,9 +337,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence rage.tools listing-guess, handler RVA 0x04BF46E0, 12 script call sites, 3 arg cells, 2 return cells. VISE ECS metadata lists this native under component GlobalECS_G3F (known component name CVehicleLockComponent), handler_rva 0x04BF46E0, impl_rva 0x04C07FC0. sixexplorer signature metadata supplies parameter names: p0=transportEntity, p1=seatIndex. Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:9111 (commit 1aba18c143e96b9eda6b8170456d1e0fcbd5ec4c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:505-531 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0xE5C12AEA0013B4F5 (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ecs-component"
+      ]
     },
     {
       "hash": "0x1231FF17EA610A49",
@@ -328,12 +354,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "transportEntity",
           "type": "Entity",
           "description": ""
         }
@@ -347,9 +373,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence rage.tools listing-guess, handler RVA 0x04BF6150, 1 script call sites, 4 arg cells, 1 return cells. VISE ECS metadata lists this native under component CPedECS_C47, handler_rva None, impl_rva None. sixexplorer signature metadata supplies parameter names: p0=ped, p1=transportEntity. Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:37667 (commit 1aba18c143e96b9eda6b8170456d1e0fcbd5ec4c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:134-160 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x1231FF17EA610A49 (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ecs-component"
+      ]
     },
     {
       "hash": "0xC2F89CE1D1D1F9FD",
@@ -362,12 +390,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "transportEntity",
           "type": "Entity",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "seatIndex",
           "type": "int",
           "description": ""
         }
@@ -381,9 +409,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence rage.tools listing-guess, handler RVA 0x04BF6BF0, 2 script call sites, 3 arg cells, 1 return cells. VISE ECS metadata lists this native under component GlobalECS_G3F (known component name CVehicleLockComponent), handler_rva None, impl_rva None. sixexplorer signature metadata supplies parameter names: p0=transportEntity, p1=seatIndex. Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:9119 (commit 1aba18c143e96b9eda6b8170456d1e0fcbd5ec4c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:407-433 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0xC2F89CE1D1D1F9FD (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ecs-component"
+      ]
     },
     {
       "hash": "0x8D7698A948F860B3",
@@ -396,27 +426,27 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "transport",
           "type": "Entity",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "slot",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p3",
+          "name": "flags",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p4",
+          "name": "priority",
           "type": "int",
           "description": ""
         }
@@ -430,9 +460,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:283 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. ragetools ABI/catalog metadata: confidence rage.tools exe-ghidra-medium, handler RVA 0x04BF9090, 293 script call sites, 7 arg cells, 0 return cells. ragetools canonical name: _SET_PLAYER_ENTER_TRANSPORT_SEAT_PREFERENCE. ragetools aliases: _SET_PED_USE_TRANSPORT_SEAT_PREFERENCE. ragetools research evidence: ped transport component: slot < 3 gets (flags, transport entity, priority+1) via 142dbc990, freed if _CLEAR_ALL_SEAT_PREFERENCE_SLOTS state; scripts clear slots then call it on PLAYER_PED_ID with a vehicle; modpapi name sorts outside window. VISE ECS metadata lists this native under component CPedECS_C47, handler_rva 0x04BF9090, impl_rva 0x05E8FA00. sixexplorer signature metadata supplies parameter names: p0=ped. Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:40374 (commit 1aba18c143e96b9eda6b8170456d1e0fcbd5ec4c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:283-327 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x8D7698A948F860B3 (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ragetools-docs",
+        "disassembly-evidence",
+        "ecs-component"
+      ]
     }
   ]
 }

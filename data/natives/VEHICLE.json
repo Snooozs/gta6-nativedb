@@ -330,7 +330,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Deletes a vehicle; crashes (0xC0000005) on world/ambient vehicles, fine on script-created vehicles. Workaround: SET_ENTITY_AS_MISSION_ENTITY first and delete occupants first.",
       "return_description": "",
       "notes": "x64 ABI `u64->`; evidence: disasm confirms embedded hash 0x73B58F071DF56F62; unpacks 64-bit pointer-to-handle [rax] via mov rcx,qword ptr [rax] (by-reference Vehicle* like GTA V) -> calls impl 0x144AB70F0, void return (1 arg slot) Source: VISE/docs/natives-verified-1.0.2.1.md:219 (commit 1aba18c). evidence: Crashes (0xC0000005) on world/ambient vehicles, fine on vehicles a script created. What worked on world vehicles: SET_ENTITY_AS_MISSION_ENTITY(e, true, true) first, and delete the occupants first. Afterwards the vehicle is gone from the nearby lists at once while DOES_ENTITY_EXIST still returns... Source: VISE/docs/re-deep/entity-lifecycle-1.0.2.1.md:123 (commit 1aba18c).",
       "examples": [],
@@ -843,7 +843,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns vehicle body health normalized to [0..1], adjusted by the installed C1E armor mod factor (max 0.2, armorMod).",
       "return_description": "",
       "notes": "x64 ABI `h->f32`; evidence: disasm confirms embedded hash 0x81CC3E91BDEEC47A; unpacks 16B handle [rax] -> calls impl 0x141A9C9C0, writes f32 via vmovss to [rsi+8] Source: VISE/docs/natives-verified-1.0.2.1.md:226 (commit 1aba18c). evidence: ACTIVE — BREAKING: Normalized [0..1] adjusted by installed CVehicleECS_C1E armor mod factor (max(0.2f, armorMod)). Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:107 (commit 1aba18c).",
       "examples": [],
@@ -990,7 +990,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns vehicle engine health as 1.0 minus relative damage, normalized to [0.0, 1.0], for G15 part group 0xC647B0E0.",
       "return_description": "",
       "notes": "x64 ABI `h->f32`; evidence: disasm confirms embedded hash 0xBC4DDF7E6F240053; unpacks 16B handle [rax] -> calls impl 0x141733D60, writes f32 via vmovss to [rsi+8] Source: VISE/docs/natives-verified-1.0.2.1.md:228 (commit 1aba18c). evidence: ACTIVE — BREAKING: Returns 1.0f - relativeDamage ([0.0f..1.0f]) for G15 part group 0xC647B0E0. Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:105 (commit 1aba18c).",
       "examples": [],
@@ -1023,7 +1023,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Misnamed: actually returns average engine RPM computed from CVehicleECS_C12 rad/s * 9.549296, or -1.0 on failure.",
       "return_description": "",
       "notes": "evidence: MISNAMED: Returns average engine RPM (rad/s * 9.549296f) from CVehicleECS_C12, -1.0f on failure! Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:200 (commit 1aba18c). x64 ABI `h->f32`; evidence: GET_VEHICLE_ENVEFF_SCALE Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:294 (commit 1aba18c). Upstream note: \"VEHICLE::GET_VEHICLE_ENVEFF_SCALE (0xC69FD0AC27EBDCDC @ 0x04A86640) IS ACTUALLY ENGINE RPM: 0x04AABE50 resolves CVehicleECS_C12 (0x050572A0, Powertrain) and calls 0x0506CCF0 averaging lambda 0x02E237D0 (float[engine+0x34] * 9.549296f, i.e., 60 / (2*pi) rad/s -> RPM) across C12+0xEC engine units (stride 0x120 at C12+0xF0), returning -1.0f on error.\" Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:19 (commit 1aba18c).",
       "examples": [],
@@ -1226,7 +1226,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the number of seats for a vehicle model; takes a 64-bit MurmurHash3 model hash, checks MI_TYPE_VEHICLE, and reads the seat count.",
       "return_description": "",
       "notes": "evidence: ACTIVE — BREAKING: Takes 64-bit MurmurHash3 model hash. Checks MI_TYPE_VEHICLE == 5 (+0x99 & 7), reads [[info+0xF8]+0x845]. Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:149 (commit 1aba18c). VISE signature `(Hash p0) -> int`; x64 ABI `u64->i32`; evidence: vi-natives declares 32-bit Hash/int for model/asset hash, but x64 stub loads full 64-bit qword (MurmurHash3_x64_128) via mov r64, qword ptr [rax+off]: arg@+0x0: disasm=u64 vs vn=Hash p0. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:106 (commit 1aba18c). Upstream note: \"GET_VEHICLE_MODEL_NUMBER_OF_SEATS and GET_VEHICLE_CLASS_FROM_NAME take 64-bit MurmurHash3 (u64) model hashes (0x000BF810), NOT 32-bit JOAAT.\" Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:22 (commit 1aba18c).",
       "examples": [],
@@ -1358,7 +1358,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns petrol tank health as 1.0 minus relative damage in [0.0, 1.0] for G15 part group 0x1A5B72CC.",
       "return_description": "",
       "notes": "evidence: ACTIVE — BREAKING: Returns 1.0f - relativeDamage ([0.0f..1.0f]) for G15 part group 0x1A5B72CC. Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:92 (commit 1aba18c). x64 ABI `h->f32`; evidence: Embedded hash 0x92AF6741E1A564CA at 0x144A87077; unpacks [rax+0x0]:16B(h) -> impl 0x144AAA890, ret f32 -> [rsi+8]. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:353 (commit 1aba18c).",
       "examples": [],
@@ -1886,17 +1886,17 @@
         {
           "name": "p0",
           "type": "Entity",
-          "description": ""
+          "description": "The vehicle to check. A null handle or a non-vehicle entity makes the call return false."
         },
         {
-          "name": "p1",
+          "name": "fireCheck",
           "type": "bool",
-          "description": ""
+          "description": "When true, a vehicle that is on fire is reported as not driveable (inferred from the code, not observed)."
         },
         {
-          "name": "p2",
+          "name": "waterCheck",
           "type": "bool",
-          "description": ""
+          "description": "When true, a submerged vehicle is reported as not driveable (inferred from the code, not observed)."
         }
       ],
       "builds": {
@@ -1906,14 +1906,20 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "x64 ABI `h,b,b->b`; evidence: disasm confirms embedded hash 0xF09D8C864792D64E; unpacks 16B handle [rax] + 2 bools [rax+10h/18h] -> calls impl 0x144AA7C20, writes bool via movzx eax,al to [rsi+8] (4 arg slots; 2,669 script calls) Source: VISE/docs/natives-verified-1.0.2.1.md:232 (commit 1aba18c).",
-      "examples": [],
+      "description": "Returns whether a vehicle is still usable: false for a null or non-vehicle handle and for a wrecked vehicle, true for an intact one. Two flags add extra conditions that make it return false.",
+      "return_description": "True if the vehicle can still be driven, false otherwise.",
+      "notes": "x64 ABI `h,b,b->b`; evidence: disasm confirms embedded hash 0xF09D8C864792D64E; unpacks 16B handle [rax] + 2 bools [rax+10h/18h] -> calls impl 0x144AA7C20, writes bool via movzx eax,al to [rsi+8] (4 arg slots; 2,669 script calls) Source: VISE/docs/natives-verified-1.0.2.1.md:232 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:191464 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-medium. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "local ped = PlayerPedId()\nlocal vehicle = GetClosestVehicle(GetEntityCoords(ped, false), 60.0, 0, 70)\nlocal usable = DoesEntityExist(vehicle) and IsVehicleDriveable(vehicle, false, false)\nprint(('Nearby vehicle usable: %s'):format(tostring(usable)))"
+        }
+      ],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -2119,7 +2125,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns true if the vehicle's siren audio (not just the lights) is playing.",
       "return_description": "",
       "notes": "evidence: Returns true if siren audio (not just lights) is playing. Source: VISE/docs/re-deep/scarlett-1.0.2.1-assets.md:633 (commit 1aba18c). x64 ABI `h->b`; evidence: Embedded hash 0xC32047AEEAF9E21B at 0x144A8A7CE; unpacks [rax+0x0]:16B(h) -> impl 0x144AA6EC0 (CVehicle* resolve (0x140D35050)), ret b -> [rsi+8]. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:309 (commit 1aba18c). Upstream note: \"siren natives left are IS_VEHICLE_SIREN_ON, IS_VEHICLE_SIREN_AUDIO_ON, SET_VEHICLE_ACT_AS_IF_HAS_SIREN_ON (did nothing for the siren), SET_SIREN_WITH_NO_DRIVER, SET_VEHICLE_HAS_MUTED_SIRENS, SET_SIREN_BYPASS_MP_DRIVER_CHECK.\" Source: Kerosene/research/vehicles/NOTES.md:213-214 (commit 3b33474).",
       "examples": [],
@@ -2632,7 +2638,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "stateId",
           "type": "int",
           "description": ""
         }
@@ -2646,12 +2652,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `i32->`; evidence: rage.tools exe-ghidra-adjudicated Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:540 (commit 1aba18c).",
+      "notes": "x64 ABI `i32->`; evidence: rage.tools exe-ghidra-adjudicated Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:540 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:187518 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-adjudicated.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -3084,7 +3091,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Misnamed: writes the persistent global 0x0A4A7D1C (random vehicle density cap) instead of a per-frame range multiplier.",
       "return_description": "",
       "notes": "evidence: MISNAMED: Sets persistent 0x0A4A7D1C (random veh density cap) Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:438 (commit 1aba18c). x64 ABI `f32->`; evidence: Embedded hash 0xFA3FF61B2CBDA50C at 0x144A8E1AB; unpacks [rax+0x0]:f32 -> impl 0x144AA4180 -> 0x143109200, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:642 (commit 1aba18c). Upstream note: \"Upstream misnaming: VEHICLE::SET_AMBIENT_VEHICLE_RANGE_MULTIPLIER_THIS_FRAME (0xFA3FF61B2CBDA50C) actually writes the persistent cap 0x0A4A7D1C (not range, not per-frame).\" Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:35 (commit 1aba18c).",
       "examples": [],
@@ -3186,7 +3193,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         }
@@ -3200,12 +3207,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: rage.tools exe-ghidra-official Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:340 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b->`; evidence: rage.tools exe-ghidra-official Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:340 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:180375 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-official.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -4116,12 +4124,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "train",
           "type": "Entity",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "time",
           "type": "float",
           "description": ""
         }
@@ -4135,12 +4143,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `h,f32->`; evidence: rage.tools exe-ghidra-consensus Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:575 (commit 1aba18c).",
+      "notes": "x64 ABI `h,f32->`; evidence: rage.tools exe-ghidra-consensus Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:575 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:184900 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -4426,7 +4435,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         }
@@ -4438,14 +4447,15 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Misnamed: despite the name this is a hazard-lights toggle, calling the indicator-light helper on both indicator hashes.",
       "return_description": "",
-      "notes": "evidence: +0x00 Vehicle (16B handle), +0x10 BOOL toggle Source: VISE/docs/re-deep/scarlett-1.0.2.1-assets.md:643 (commit 1aba18c). evidence: HAZARD LIGHTS: Calls 0x0006BE10 on BOTH 0xE91D4563 & 0xF9C8D7FC. Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:215 (commit 1aba18c). Upstream note: \"VEHICLE::_SET_VEHICLE_ALL_LIGHTS_ON (0x330984446DA4D737 @ 0x04A91C00) IS HAZARD LIGHTS (NOT ALL LIGHTS): 0x05BB2A30 calls 0x0006BE10 exclusively on 0xE91D4563 (.rdata:0x06700B84) and 0xF9C8D7FC (.rdata:0x066CEA30) — the exact two indicator hashes used by SET_VEHICLE_INDICATOR_LIGHTS (0x04A9D340).\" Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:20 (commit 1aba18c). Upstream note: \"Use VEHICLE::_SET_VEHICLE_ALL_LIGHTS_ON (0x330984446DA4D737) for forced all-lights-on.\" Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:15 (commit 1aba18c). Upstream note: \"SET_VEHICLE_LIGHTS (0x58E0259) rejects 0, 3, and 4: Only mode = 1 (off) and mode = 2 (on) are accepted; use VEHICLE::_SET_VEHICLE_ALL_LIGHTS_ON (0x330984446DA4D737) for forced all-lights-on.\" Source: VISE/docs/modding-guide.md:495 (commit 1aba18c).",
+      "notes": "evidence: +0x00 Vehicle (16B handle), +0x10 BOOL toggle Source: VISE/docs/re-deep/scarlett-1.0.2.1-assets.md:643 (commit 1aba18c). evidence: HAZARD LIGHTS: Calls 0x0006BE10 on BOTH 0xE91D4563 & 0xF9C8D7FC. Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:215 (commit 1aba18c). Upstream note: \"VEHICLE::_SET_VEHICLE_ALL_LIGHTS_ON (0x330984446DA4D737 @ 0x04A91C00) IS HAZARD LIGHTS (NOT ALL LIGHTS): 0x05BB2A30 calls 0x0006BE10 exclusively on 0xE91D4563 (.rdata:0x06700B84) and 0xF9C8D7FC (.rdata:0x066CEA30) — the exact two indicator hashes used by SET_VEHICLE_INDICATOR_LIGHTS (0x04A9D340).\" Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:20 (commit 1aba18c). Upstream note: \"Use VEHICLE::_SET_VEHICLE_ALL_LIGHTS_ON (0x330984446DA4D737) for forced all-lights-on.\" Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:15 (commit 1aba18c). Upstream note: \"SET_VEHICLE_LIGHTS (0x58E0259) rejects 0, 3, and 4: Only mode = 1 (off) and mode = 2 (on) are accepted; use VEHICLE::_SET_VEHICLE_ALL_LIGHTS_ON (0x330984446DA4D737) for forced all-lights-on.\" Source: VISE/docs/modding-guide.md:495 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:177412 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -4709,7 +4719,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Toggles whether a vehicle's own body can break; it only sets the vehicle's own fragment instance, not attached parts such as a light bar.",
       "return_description": "",
       "notes": "evidence: With false the light bar still fell off: it sets the vehicle's own fragment instance only. called, seen on screen, 2026-12-17 Source: VISE/docs/re-deep/vehicles-driving-traffic-1.0.2.1.md:107 (commit 1aba18c). x64 ABI `h,b->`; evidence: SET_VEHICLE_CAN_BREAK Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:373 (commit 1aba18c). Upstream note: \"The game's own switches (PHYSICS::SET_DISABLE_BREAKING, PHYSICS::SET_DISABLE_FRAG_DAMAGE, OBJECT::_SET_OBJECT_FRAG_BREAK_SCALE) work on objects only, and VEHICLE::SET_VEHICLE_CAN_BREAK leaves out the parts fitted to a vehicle, which break by switches of their own.\" Source: VISE/docs/luau-cookbook.md:1313 (commit 1aba18c).",
       "examples": [],
@@ -4735,7 +4745,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "value",
           "type": "float",
           "description": ""
         }
@@ -4749,12 +4759,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "evidence: ACTIVE: Copies 32B block (float[0]=powerMult) to CVehicleECS_C0C + 0xB8..+0xD7 and sets C0C + 0xD9 = 1. Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:66 (commit 1aba18c). x64 ABI `h,f32->`; evidence: SET_VEHICLE_CHEAT_POWER_INCREASE Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:374 (commit 1aba18c). Upstream note: \"Speed Boost / Top Speed: Use VEHICLE::SET_VEHICLE_FORWARD_SPEED(veh, speedMps, 0) (include the mandatory 3rd BOOL cell!), VEHICLE::MODIFY_VEHICLE_TOP_SPEED(veh, 100.0f) (clamped [-99.0f, +100.0f]), and VEHICLE::SET_VEHICLE_CHEAT_POWER_INCREASE(veh, mult).\" Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:312 (commit 1aba18c). Upstream note: \"周期 worker 0x18016D910 由车辆总控 0x1801601E0 调用。它先验证 PC 路由 0x180165FA0，解析当前车辆 type-12 记录并检查 vehicle 归属，读取 record+176/+180/+184 与 record+120 的状态。若进入时游戏已自行控制动力则让出；boost flags 非零时等待；配置倍率限制为 [1,5]，实际写入的内部增量为 倍率-1。变化后通过 0xAD41E5E73182066B 请求游戏重新应用，并从响应中检查结果；连续三次未获确认后停用该版本功能。原值、车辆 identity 和当前写入值都纳入会话状态。\" Source: gta6master/analysis/pc-modifier-review.md:404 (commit c003f0b). Upstream note: \"Scarlett handler 清单将 0xAD41E5E73182066B 记为 _0xAD41E5E73182066B / UNKNOWN / unnamed。对目标 handler RVA 0x04A92630 与 worker 0x04A9E620 的 IDALib 反编译确认：正常参数路径解包 16-byte Vehicle 与 float，Vehicle 先经 0x140D35050 类型校验，随后 0x144EC2D10(handle) 按 Scarlett 通用动态组件表解析 component type 12。worker 构造 32-byte 更新 payload，将输入 float 放在首字段，经过组件更新 helper 后写到目标 component +0x78（组件内偏移 +120），并将 +0xD9 标为...\" Source: gta6master/analysis/pc-modifier-review.md:406 (commit c003f0b). Upstream note: \"2026-12-04 额外以 IDALib 只读核对 Scarlett 通用组件 getter 的直接调用点。0x144E681D0 在当前 IDB 中有 48 个代码引用、分属 46 个函数，调用点前 24 条指令范围内未找到 immediate component index 23；0x1450572A0 有 386 个代码引用、分属 371 个函数，调用点前 18 条指令范围内未找到 immediate index 12（唯一 0x0C 命中是 and...",
+      "notes": "evidence: ACTIVE: Copies 32B block (float[0]=powerMult) to CVehicleECS_C0C + 0xB8..+0xD7 and sets C0C + 0xD9 = 1. Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:66 (commit 1aba18c). x64 ABI `h,f32->`; evidence: SET_VEHICLE_CHEAT_POWER_INCREASE Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:374 (commit 1aba18c). Upstream note: \"Speed Boost / Top Speed: Use VEHICLE::SET_VEHICLE_FORWARD_SPEED(veh, speedMps, 0) (include the mandatory 3rd BOOL cell!), VEHICLE::MODIFY_VEHICLE_TOP_SPEED(veh, 100.0f) (clamped [-99.0f, +100.0f]), and VEHICLE::SET_VEHICLE_CHEAT_POWER_INCREASE(veh, mult).\" Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:312 (commit 1aba18c). Upstream note: \"周期 worker 0x18016D910 由车辆总控 0x1801601E0 调用。它先验证 PC 路由 0x180165FA0，解析当前车辆 type-12 记录并检查 vehicle 归属，读取 record+176/+180/+184 与 record+120 的状态。若进入时游戏已自行控制动力则让出；boost flags 非零时等待；配置倍率限制为 [1,5]，实际写入的内部增量为 倍率-1。变化后通过 0xAD41E5E73182066B 请求游戏重新应用，并从响应中检查结果；连续三次未获确认后停用该版本功能。原值、车辆 identity 和当前写入值都纳入会话状态。\" Source: gta6master/analysis/pc-modifier-review.md:404 (commit c003f0b). Upstream note: \"Scarlett handler 清单将 0xAD41E5E73182066B 记为 _0xAD41E5E73182066B / UNKNOWN / unnamed。对目标 handler RVA 0x04A92630 与 worker 0x04A9E620 的 IDALib 反编译确认：正常参数路径解包 16-byte Vehicle 与 float，Vehicle 先经 0x140D35050 类型校验，随后 0x144EC2D10(handle) 按 Scarlett 通用动态组件表解析 component type 12。worker 构造 32-byte 更新 payload，将输入 float 放在首字段，经过组件更新 helper 后写到目标 component +0x78（组件内偏移 +120），并将 +0xD9 标为...\" Source: gta6master/analysis/pc-modifier-review.md:406 (commit c003f0b). Upstream note: \"2026-12-04 额外以 IDALib 只读核对 Scarlett 通用组件 getter 的直接调用点。0x144E681D0 在当前 IDB 中有 48 个代码引用、分属 46 个函数，调用点前 24 条指令范围内未找到 immediate component index 23；0x1450572A0 有 386 个代码引用、分属 371 个函数，调用点前 18 条指令范围内未找到 immediate index 12（唯一 0x0C 命中是 and... Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:186250 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools iter1-official.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -4903,7 +4914,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Stubbed no-op in 1.0.2.1: lock/unlock returns immediately; use SET_VEHICLE_DOORS_LOCKED instead.",
       "return_description": "",
       "notes": "evidence: STUBBED NO-OP: Lock + unlock immediate return (sz=0x39). Use SET_VEHICLE_DOORS_LOCKED. Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:126 (commit 1aba18c). evidence: VEHICLE::SET_VEHICLE_DOORS_LOCKED_FOR_ALL_PLAYERS Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:183 (commit 1aba18c). Upstream note: \"Exhaustive Stubbed No-Op Audit Across All 699 VEHICLE:: Natives: Exactly 5 natives are pure lock/unlock no-ops — notably SET_VEHICLE_DOORS_LOCKED_FOR_ALL_PLAYERS (0x04A92EF0) and SET_VEHICLE_DOORS_LOCKED_FOR_PLAYER (0x04A92FA0, replaced by live _SET_VEHICLE_DOORS_LOCKED_FOR_PED 0x04A92F30).\" Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:24 (commit 1aba18c).",
       "examples": [],
@@ -4951,7 +4962,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Stubbed no-op in 1.0.2.1: lock/unlock returns immediately; replaced by _SET_VEHICLE_DOORS_LOCKED_FOR_PED.",
       "return_description": "",
       "notes": "evidence: STUBBED NO-OP: Lock + unlock immediate return (sz=0x39). Replaced by _SET_VEHICLE_DOORS_LOCKED_FOR_PED. Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:127 (commit 1aba18c). evidence: _SET_VEHICLE_DOORS_LOCKED_FOR_PED (0x88EA2F09E464074E) Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:184 (commit 1aba18c). Upstream note: \"Exhaustive Stubbed No-Op Audit Across All 699 VEHICLE:: Natives: Exactly 5 natives are pure lock/unlock no-ops — notably SET_VEHICLE_DOORS_LOCKED_FOR_ALL_PLAYERS (0x04A92EF0) and SET_VEHICLE_DOORS_LOCKED_FOR_PLAYER (0x04A92FA0, replaced by live _SET_VEHICLE_DOORS_LOCKED_FOR_PED 0x04A92F30).\" Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:24 (commit 1aba18c).",
       "examples": [],
@@ -5156,12 +5167,12 @@
         {
           "name": "p0",
           "type": "Entity",
-          "description": ""
+          "description": "The vehicle."
         },
         {
-          "name": "p1",
+          "name": "doorIndex",
           "type": "int",
-          "description": ""
+          "description": "The door: 0 front left, 1 rear left, 2 front right, 3 rear right, 4 hood, 5 trunk."
         },
         {
           "name": "p2",
@@ -5181,14 +5192,15 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Opens one door of a vehicle.",
       "return_description": "",
-      "notes": "x64 ABI `h,i32,b,b->`; evidence: disasm confirms embedded hash 0x5B98DBEDAAF31C6D; unpacks 16B handle [rax] + i32 doorIdx [rax+10h] + 2 bools [rax+18h/20h] -> calls impl 0x144A9DAD0, void return Source: VISE/docs/natives-verified-1.0.2.1.md:243 (commit 1aba18c). evidence: ACTIVE: Matches CVehicleDoor + 0x60 (0..5, NOT eDoorId 0..11). Opens via 0x005D2E20 / 0x01ABA480. Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:129 (commit 1aba18c).",
+      "notes": "x64 ABI `h,i32,b,b->`; evidence: disasm confirms embedded hash 0x5B98DBEDAAF31C6D; unpacks 16B handle [rax] + i32 doorIdx [rax+10h] + 2 bools [rax+18h/20h] -> calls impl 0x144A9DAD0, void return Source: VISE/docs/natives-verified-1.0.2.1.md:243 (commit 1aba18c). evidence: ACTIVE: Matches CVehicleDoor + 0x60 (0..5, NOT eDoorId 0..11). Opens via 0x005D2E20 / 0x01ABA480. Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:129 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:180287 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-medium.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -5204,12 +5216,12 @@
         {
           "name": "p0",
           "type": "Entity",
-          "description": ""
+          "description": "The vehicle."
         },
         {
-          "name": "p1",
+          "name": "doorIndex",
           "type": "int",
-          "description": ""
+          "description": "The door: 0 front left, 1 rear left, 2 front right, 3 rear right, 4 hood, 5 trunk."
         },
         {
           "name": "p2",
@@ -5224,14 +5236,15 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Shuts one door of a vehicle. The door index is the same as for `SET_VEHICLE_DOOR_OPEN`.",
       "return_description": "",
-      "notes": "x64 ABI `h,i32,b->`; evidence: disasm confirms embedded hash 0xE02F15F695C3DB46; unpacks 16B handle [rax] + i32 doorIdx [rax+10h] + bool closeInstantly [rax+18h] -> calls impl 0x144A9D9C0, void return Source: VISE/docs/natives-verified-1.0.2.1.md:244 (commit 1aba18c). VISE signature `ACTIVE: Skips broken doors ([door+0x58]&0x40000 or [door->+8+0x18]&1); shuts via 0x005D4080 or 0x01ABA480.`; evidence: +0x00 Vehicle (16B), +0x10 i32 doorIdx (0..5), +0x18 BOOL instant Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:130 (commit 1aba18c).",
+      "notes": "x64 ABI `h,i32,b->`; evidence: disasm confirms embedded hash 0xE02F15F695C3DB46; unpacks 16B handle [rax] + i32 doorIdx [rax+10h] + bool closeInstantly [rax+18h] -> calls impl 0x144A9D9C0, void return Source: VISE/docs/natives-verified-1.0.2.1.md:244 (commit 1aba18c). VISE signature `ACTIVE: Skips broken doors ([door+0x58]&0x40000 or [door->+8+0x18]&1); shuts via 0x005D4080 or 0x01ABA480.`; evidence: +0x00 Vehicle (16B), +0x10 i32 doorIdx (0..5), +0x18 BOOL instant Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:130 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:190184 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-medium.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -5670,7 +5683,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets or releases the vehicle handbrake by applying control input modifier 0x281E61A5 (1.0/0.0) on CVehicleECS_C0C.",
       "return_description": "",
       "notes": "x64 ABI `h,b->`; evidence: disasm confirms embedded hash 0x3B1668EF6E41AE51; unpacks 16B handle [rax] + bool [rax+10h] -> calls impl 0x145E8B6B0, void return Source: VISE/docs/natives-verified-1.0.2.1.md:249 (commit 1aba18c). evidence: ACTIVE: Applies control input modifier 0x281E61A5 (1.0f/0.0f) on CVehicleECS_C0C. Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:75 (commit 1aba18c).",
       "examples": [],
@@ -5751,7 +5764,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Mutes or unmutes vehicle siren audio while keeping the lightbar active.",
       "return_description": "",
       "notes": "evidence: Mutes/unmutes siren audio while keeping lightbar active. Source: VISE/docs/re-deep/scarlett-1.0.2.1-assets.md:634 (commit 1aba18c). VISE signature `ACTIVE: Atomically toggles bit 35 (0x23 -> C09+0x1C bit 3) in CVehicleECS_C09.`; evidence: +0x00 Vehicle (16B), +0x10 BOOL muted Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:159 (commit 1aba18c). Upstream note: \"siren natives left are IS_VEHICLE_SIREN_ON, IS_VEHICLE_SIREN_AUDIO_ON, SET_VEHICLE_ACT_AS_IF_HAS_SIREN_ON (did nothing for the siren), SET_SIREN_WITH_NO_DRIVER, SET_VEHICLE_HAS_MUTED_SIRENS, SET_SIREN_BYPASS_MP_DRIVER_CHECK.\" Source: Kerosene/research/vehicles/NOTES.md:213-214 (commit 3b33474).",
       "examples": [],
@@ -5850,7 +5863,7 @@
         {
           "name": "p0",
           "type": "Entity",
-          "description": ""
+          "description": "The vehicle."
         },
         {
           "name": "p1",
@@ -5858,9 +5871,9 @@
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "toggle",
           "type": "bool",
-          "description": ""
+          "description": "true turns the signal on, false turns it off."
         }
       ],
       "builds": {
@@ -5870,14 +5883,20 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets a vehicle's indicator/turn signal: takes a vehicle handle, turnSignal (0=right, non-zero=left), and a toggle bool.",
       "return_description": "",
-      "notes": "evidence: +0x00 Vehicle (16B handle), +0x10 BOOL turnSignal (0=right, non-zero=left), +0x18 BOOL toggle Source: VISE/docs/re-deep/scarlett-1.0.2.1-assets.md:646 (commit 1aba18c). evidence: +0x00 Vehicle (16B), +0x10 i32 turnSignal (0=right, !=0=left), +0x18 BOOL on Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:214 (commit 1aba18c). Upstream note: \"VEHICLE::_SET_VEHICLE_ALL_LIGHTS_ON (0x330984446DA4D737 @ 0x04A91C00) IS HAZARD LIGHTS (NOT ALL LIGHTS): 0x05BB2A30 calls 0x0006BE10 exclusively on 0xE91D4563 (.rdata:0x06700B84) and 0xF9C8D7FC (.rdata:0x066CEA30) — the exact two indicator hashes used by SET_VEHICLE_INDICATOR_LIGHTS (0x04A9D340).\" Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:20 (commit 1aba18c).",
-      "examples": [],
+      "notes": "evidence: +0x00 Vehicle (16B handle), +0x10 BOOL turnSignal (0=right, non-zero=left), +0x18 BOOL toggle Source: VISE/docs/re-deep/scarlett-1.0.2.1-assets.md:646 (commit 1aba18c). evidence: +0x00 Vehicle (16B), +0x10 i32 turnSignal (0=right, !=0=left), +0x18 BOOL on Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:214 (commit 1aba18c). Upstream note: \"VEHICLE::_SET_VEHICLE_ALL_LIGHTS_ON (0x330984446DA4D737 @ 0x04A91C00) IS HAZARD LIGHTS (NOT ALL LIGHTS): 0x05BB2A30 calls 0x0006BE10 exclusively on 0xE91D4563 (.rdata:0x06700B84) and 0xF9C8D7FC (.rdata:0x066CEA30) — the exact two indicator hashes used by SET_VEHICLE_INDICATOR_LIGHTS (0x04A9D340).\" Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:20 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:175039 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-medium. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "local vehicle = GetVehiclePedIsIn(PlayerPedId(), false)\nSetVehicleIndicatorLights(vehicle, 1, true)"
+        }
+      ],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -6179,7 +6198,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets vehicle headlight mode; only modes 1 (off) and 2 (on) are accepted in 1.0.2.1, while 0, 3 and 4 are rejected.",
       "return_description": "",
       "notes": "x64 ABI `h,i32->`; evidence: disasm confirms embedded hash 0x6AD351829D60F5F1; unpacks 16B handle [rax] + i32 state [rax+10h] -> calls impl 0x1458E01F0, void return (603 script calls) Source: VISE/docs/natives-verified-1.0.2.1.md:251 (commit 1aba18c). evidence: Sets headlight mode (0=auto, 1=off, 2=on, 3=force on, 4=force off). Source: VISE/docs/re-deep/scarlett-1.0.2.1-assets.md:637 (commit 1aba18c). Upstream note: \"SET_VEHICLE_LIGHTS Rejects Modes 3 & 4 (Corrects Prior 0..4 Assumption): 0x058E0259 checks cmp edi, 3; setae al and exits on mode >= 3 or mode == 0.\" Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:15 (commit 1aba18c). Upstream note: \"SET_VEHICLE_LIGHTS (0x58E0259) rejects 0, 3, and 4: Only mode = 1 (off) and mode = 2 (on) are accepted; use VEHICLE::_SET_VEHICLE_ALL_LIGHTS_ON (0x330984446DA4D737) for forced all-lights-on.\" Source: VISE/docs/modding-guide.md:495 (commit 1aba18c). Upstream note: \"vehicle-physics-controls-1.0.2.1.md — 90 audited VEHICLE:: natives, normalized [0..1] engine/body/petrol health & dirt level, SET_VEHICLE_LIGHTS 1/2 only, multi-tank fuel & CVehicleECS_C12 nitrous, and 10 extracted parEnumData tables.\" Source: VISE/docs/releases/v0.2.0.md:47 (commit 1aba18c).",
       "examples": [],
@@ -6205,7 +6224,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         }
@@ -6219,12 +6238,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "evidence: +0x00 Vehicle (16B), +0x10 BOOL forcedOff Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:232 (commit 1aba18c). x64 ABI `h,b->`; evidence: Embedded hash 0xD5CB7CBD91099B78 at 0x144A93BFB; unpacks [rax+0x0]:16B(h), [rax+0x10]:b -> impl 0x144A9CEF0 (CVehicle* resolve (0x140D35050)), void. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:339 (commit 1aba18c).",
+      "notes": "evidence: +0x00 Vehicle (16B), +0x10 BOOL forcedOff Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:232 (commit 1aba18c). x64 ABI `h,b->`; evidence: Embedded hash 0xD5CB7CBD91099B78 at 0x144A93BFB; unpacks [rax+0x0]:16B(h), [rax+0x10]:b -> impl 0x144A9CEF0 (CVehicle* resolve (0x140D35050)), void. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:339 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:189478 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -6524,17 +6544,17 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "killDriver",
           "type": "bool",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "explodeOnImpact",
           "type": "bool",
           "description": ""
         },
         {
-          "name": "p3",
+          "name": "culprit",
           "type": "Entity",
           "description": ""
         }
@@ -6548,12 +6568,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "SET_VEHICLE_OUT_OF_CONTROL adds a 4th parameter: +0x20 Ped culprit (16B scrGuid).",
       "return_description": "",
-      "notes": "evidence: ACTIVE — BREAKING: Adds 4th arg Ped culprit (16B scrGuid) (pass {0,0} if none). Sets G15+0x10 bit 14 (0x0E). Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:68 (commit 1aba18c). x64 ABI `h,b,b,h->`; evidence: rage.tools exe-ghidra-official Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:400 (commit 1aba18c). Upstream note: \"SET_VEHICLE_OUT_OF_CONTROL adds a 4th parameter: +0x20 Ped culprit (16B scrGuid).\" Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:19 (commit 1aba18c).",
+      "notes": "evidence: ACTIVE — BREAKING: Adds 4th arg Ped culprit (16B scrGuid) (pass {0,0} if none). Sets G15+0x10 bit 14 (0x0E). Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:68 (commit 1aba18c). x64 ABI `h,b,b,h->`; evidence: rage.tools exe-ghidra-official Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:400 (commit 1aba18c). Upstream note: \"SET_VEHICLE_OUT_OF_CONTROL adds a 4th parameter: +0x20 Ped culprit (16B scrGuid).\" Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:19 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:182170 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-official.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -6832,7 +6853,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets bit 20 (mask 0x100000) of GlobalECS_G15+0x10 for the vehicle's strong/damage-resistance flag.",
       "return_description": "",
       "notes": "x64 ABI `h,b->`; evidence: disasm confirms embedded hash 0x36077FC254CEAAEA; unpacks 16B handle [rax] + bool [rax+10h] -> calls impl 0x141B2C450, void return Source: VISE/docs/natives-verified-1.0.2.1.md:253 (commit 1aba18c). evidence: ACTIVE: Sets bit 20 (0x14, mask 0x100000) of GlobalECS_G15 + 0x10. Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:113 (commit 1aba18c). Upstream note: \"God-Mode / Indestructible Vehicle: Call VEHICLE::SET_VEHICLE_STRONG(veh, true), VEHICLE::SET_VEHICLE_CAN_BE_VISIBLY_DAMAGED(veh, false), VEHICLE::_SET_VEHICLE_DEFORMATION_DISABLED(veh, true), VEHICLE::SET_VEHICLE_TYRES_CAN_BURST(veh, false), and VEHICLE::_SHIELD_VEHICLE_PROOFS(veh, false) (inverted flag — false sets bit 13!).\" Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:309 (commit 1aba18c). Upstream note: \"载具无敌按 trainer veh.god 回调组合调用 SET_ENTITY_INVINCIBLE、SET_VEHICLE_STRONG、SET_VEHICLE_TYRES_CAN_BURST 和 SET_VEHICLE_CAN_BE_VISIBLY_DAMAGED。重应用按其 interval 机制限频，关闭时采用参考源码明确写出的默认参数。\" Source: gta6master/analysis/pc-modifier-review.md:609 (commit c003f0b).",
       "examples": [],
@@ -6994,7 +7015,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets whether a vehicle is undriveable; updates bit 1 of GlobalECS_G3F+0xF74 when the gate byte at +0xF80 equals 1.",
       "return_description": "",
       "notes": "x64 ABI `h,b->`; evidence: disasm confirms embedded hash 0x8EC5D56B9177B454; unpacks 16B handle [rax] + bool [rax+10h] -> calls impl 0x1458F61C0, void return Source: VISE/docs/natives-verified-1.0.2.1.md:255 (commit 1aba18c). evidence: ACTIVE: Updates bit 1 of GlobalECS_G3F + 0xF74 (gated by byte [G3F + 0xF80] == 1). Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:109 (commit 1aba18c). Upstream note: \"载具维修增加 Lab 回调的 SET_VEHICLE_UNDRIVEABLE(vehicle, false) 复位，避免维修后车辆仍保持不可驾驶状态。\" Source: gta6master/analysis/menu-feature-comparison.md:61 (commit c003f0b). Upstream note: \"0x562E51A9867EED7D 是修复 Native。PC DLL 还把 1.0f 传给 0x27AF2B2CB362AC7B，但 Scarlett 端只确认 {Vehicle,float} ABI、[0,1] 范围和 type-18 记录更新，字段语义没有确认。该标量调用不属于手动或自动维修。按 gta6-menu-base Lab 菜单的明确 Refuel、Empty fuel 和 Infinite fuel 回调，gta6master 单独提供同 hash 的请求入口，保留 SDK 未命名状态，不将其标为已验证燃油接口或读回确认。Lab 全车维修回调另调用 SET_VEHICLE_UNDRIVEABLE(vehicle, false)，gta6master 维修现在也按该调用复位；PC trainer 回调没有此项，来源差异保留。\" Source: gta6master/analysis/pc-modifier-review.md:35 (commit c003f0b).",
       "examples": [],
@@ -7238,7 +7259,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "stopHorn",
           "type": "bool",
           "description": ""
         }
@@ -7252,13 +7273,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Name is inferred and may be wrong: scripts mostly call this near alarm natives, so it may not be about neons at all (low confidence).",
       "return_description": "",
-      "notes": "MONEY-LOOKS-MOVEMENT: 0x2D3301DFFC5A2B99 is named SUPPRESS_NEONS_ON_VEHICLE in some lists (an inferred name); scripts mostly call it next to the alarm natives, so it may not be about neons at all. Low confidence; the neon colour itself looks like a recipe in a 'Neon' group. Source: vicehook/docs/MONEY-LOOKS-MOVEMENT.md:99-105 (commit 805f710).",
+      "notes": "MONEY-LOOKS-MOVEMENT: 0x2D3301DFFC5A2B99 is named SUPPRESS_NEONS_ON_VEHICLE in some lists (an inferred name); scripts mostly call it next to the alarm natives, so it may not be about neons at all. Low confidence; the neon colour itself looks like a recipe in a 'Neon' group. Source: vicehook/docs/MONEY-LOOKS-MOVEMENT.md:99-105 (commit 805f710). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:177031 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
       "examples": [],
       "tags": [
         "vehicle",
         "inferred-name",
         "low-confidence",
-        "quirk"
+        "quirk",
+        "ragetools-docs"
       ]
     },
     {
@@ -7954,12 +7976,12 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "flags",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         }
@@ -7973,12 +7995,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `h,i32,b->`; evidence: _SET_FISHING_ROD_STATE_FLAGS Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:755 (commit 1aba18c).",
+      "notes": "x64 ABI `h,i32,b->`; evidence: _SET_FISHING_ROD_STATE_FLAGS Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:755 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:85288 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -8006,9 +8029,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_IS_VALID_GUID`; confidence `rage.tools exe-behaviour-medium`; handler RVA `0x04A89B40`. ragetools research: (System.Guid) -> 14213bb90: key 145258940, lookup in GUID map DAT_14a922c08/c10 (0x110-byte groups), true when found; scripts guard 0xC2FB115B1654CE7E(guid) flag reads with it, guids from _GET_INVENTORY_ITEM_GUID 0xCF9E; between IS_TURRET_SEAT and IS_VEHICLE_A_CONVERTIBLE (IS_VEHICLE_DRIVEABLE at 0x4a89b90 sorts out of place) Source: VISE/profiles/natives.1.0.2.1.json:12448-12450 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:58058-58080 (commit 96ec79d). gta6master handler table lists image RVA `0x04A89B40` (stub `69` bytes; database confidence `not_in_native_db`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:4731 (commit c003f0b). openRAGE script scan at RVA `0x04a89b40` records args 2, returns 1, calls 4 across 2 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04a89b40.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "vehicle",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x0FF237CD046BCD0F",
@@ -8339,7 +8367,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         }
@@ -8353,12 +8381,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:574 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b->`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:574 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:174879 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -8377,12 +8406,12 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "doorIndex",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         }
@@ -8396,12 +8425,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `h,i32,b->`; evidence: rage.tools exe-ghidra-consensus Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:593 (commit 1aba18c).",
+      "notes": "x64 ABI `h,i32,b->`; evidence: rage.tools exe-ghidra-consensus Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:593 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:174909 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -8529,7 +8559,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ammoType",
           "type": "int",
           "description": ""
         }
@@ -8543,12 +8573,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `i32->b`; evidence: Embedded hash 0x15E60C8CAACBDB32 at 0x144A88C33 (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32) -> calls 0x1418AB5F0, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:232 (commit 1aba18c).",
+      "notes": "x64 ABI `i32->b`; evidence: Embedded hash 0x15E60C8CAACBDB32 at 0x144A88C33 (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32) -> calls 0x1418AB5F0, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:232 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:194798 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -8567,7 +8598,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "includeAll",
           "type": "bool",
           "description": ""
         }
@@ -8581,12 +8612,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "evidence: ACTIVE (NEW): Aggregates G15+0x14C/+0x150 part-damage records (stride 0x20). Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:108 (commit 1aba18c). x64 ABI `h,b->f32`; evidence: Embedded hash 0x1721E2C44D50D142 at 0x144A86F3E; unpacks [rax+0x0]:16B(h), [rax+0x10]:b -> impl 0x145B94DF0 (CVehicle* resolve (0x140D35050)), ret f32 -> [rsi+8]. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:384 (commit 1aba18c).",
+      "notes": "evidence: ACTIVE (NEW): Aggregates G15+0x14C/+0x150 part-damage records (stride 0x20). Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:108 (commit 1aba18c). x64 ABI `h,b->f32`; evidence: Embedded hash 0x1721E2C44D50D142 at 0x144A86F3E; unpacks [rax+0x0]:16B(h), [rax+0x10]:b -> impl 0x145B94DF0 (CVehicle* resolve (0x140D35050)), ret f32 -> [rsi+8]. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:384 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:175291 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -8795,7 +8827,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         }
@@ -8809,12 +8841,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "evidence: Calls siren controller 0x019B8100 (mode=4). NOT neon. Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:233 (commit 1aba18c). x64 ABI `h,b->`; evidence: rage.tools exe-ghidra-consensus Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:606 (commit 1aba18c). Upstream note: \"VEHICLE::_SET_VEHICLE_SPECIAL_LIGHTS (0x1B9107B9A2DDFF65 @ 0x04A94780) IS EMERGENCY SIREN MODE 4 (NOT NEON): 0x01CD18D0 -> 0x019B8030 -> 0x019B8100 (same core as _SET_EMERGENCY_VEHICLE_SIREN_STATE) with dl=4, r8d=toggle, r9b=1.\" Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:24 (commit 1aba18c). Code comment: \"bool) native 1B9107B9A2DDFF65, found between SET_VEHICLE_SHOOT_AT_TARGET and SET_VEHICLE_STAYS_FROZEN_WHEN_CLEANED_UP in\" Source: vicehook/menu/menu.cpp:1278 (commit 805f710).",
+      "notes": "evidence: Calls siren controller 0x019B8100 (mode=4). NOT neon. Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:233 (commit 1aba18c). x64 ABI `h,b->`; evidence: rage.tools exe-ghidra-consensus Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:606 (commit 1aba18c). Upstream note: \"VEHICLE::_SET_VEHICLE_SPECIAL_LIGHTS (0x1B9107B9A2DDFF65 @ 0x04A94780) IS EMERGENCY SIREN MODE 4 (NOT NEON): 0x01CD18D0 -> 0x019B8030 -> 0x019B8100 (same core as _SET_EMERGENCY_VEHICLE_SIREN_STATE) with dl=4, r8d=toggle, r9b=1.\" Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:24 (commit 1aba18c). Code comment: \"bool) native 1B9107B9A2DDFF65, found between SET_VEHICLE_SHOOT_AT_TARGET and SET_VEHICLE_STAYS_FROZEN_WHEN_CLEANED_UP in\" Source: vicehook/menu/menu.cpp:1278 (commit 805f710). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:175780 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -8871,7 +8904,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         }
@@ -8885,12 +8918,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:556 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b->`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:556 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:176235 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -9051,7 +9085,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "model",
           "type": "Any",
           "description": ""
         }
@@ -9065,12 +9099,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "VISE signature `(Hash model) -> Any`; x64 ABI `u64->u64`; evidence: vi-natives declares 32-bit Hash/int for model/asset hash, but x64 stub loads full 64-bit qword (MurmurHash3_x64_128) via mov r64, qword ptr [rax+off]: arg@+0x0: disasm=u64 vs vn=Hash model. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:97 (commit 1aba18c). x64 ABI `u64->u64`; evidence: Embedded hash 0x23ABD12A62A2B452 at 0x144A86891; unpacks [rax+0x0]:u64 -> impl 0x144AABA80, ret u64 -> [rsi+8]. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:177 (commit 1aba18c).",
+      "notes": "VISE signature `(Hash model) -> Any`; x64 ABI `u64->u64`; evidence: vi-natives declares 32-bit Hash/int for model/asset hash, but x64 stub loads full 64-bit qword (MurmurHash3_x64_128) via mov r64, qword ptr [rax+off]: arg@+0x0: disasm=u64 vs vn=Hash model. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:97 (commit 1aba18c). x64 ABI `u64->u64`; evidence: Embedded hash 0x23ABD12A62A2B452 at 0x144A86891; unpacks [rax+0x0]:u64 -> impl 0x144AABA80, ret u64 -> [rsi+8]. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:177 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:176397 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -9089,17 +9124,17 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "state",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "mode",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p3",
+          "name": "time",
           "type": "int",
           "description": ""
         }
@@ -9113,12 +9148,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "VISE signature `h,i32,i32,i32-> (5->0)`; evidence: Exact W<->R twin on CVehicleECS_C1C->+0x60 [BYTE] with VEHICLE::IS_VEHICLE_SIREN_AUDIO_ON (h->b) Source: VISE/docs/re-deep/discovered-unnamed-natives.md:185 (commit 1aba18c). VISE signature `Exact W<->R twin on CVehicleECS_C1C->+0x60 [BYTE] with VEHICLE::IS_VEHICLE_SIREN_AUDIO_ON (h->b)`; x64 ABI `h,i32,i32,i32->`; evidence: VEHICLE::_SET_EMERGENCY_VEHICLE_SIREN_STATE Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:856 (commit 1aba18c).",
+      "notes": "VISE signature `h,i32,i32,i32-> (5->0)`; evidence: Exact W<->R twin on CVehicleECS_C1C->+0x60 [BYTE] with VEHICLE::IS_VEHICLE_SIREN_AUDIO_ON (h->b) Source: VISE/docs/re-deep/discovered-unnamed-natives.md:185 (commit 1aba18c). VISE signature `Exact W<->R twin on CVehicleECS_C1C->+0x60 [BYTE] with VEHICLE::IS_VEHICLE_SIREN_AUDIO_ON (h->b)`; x64 ABI `h,i32,i32,i32->`; evidence: VEHICLE::_SET_EMERGENCY_VEHICLE_SIREN_STATE Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:856 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:176422 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -9213,7 +9249,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         }
@@ -9227,12 +9263,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "evidence: (veh, true) takes the inputs over; a vehicle with no input is then held still. called, 2026-12-06/08 Source: VISE/docs/re-deep/vehicles-driving-traffic-1.0.2.1.md:49 (commit 1aba18c). x64 ABI `h,b->`; evidence: _SET_VEHICLE_OVERRIDE_CONTROL_INPUTS Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:596 (commit 1aba18c).",
+      "notes": "evidence: (veh, true) takes the inputs over; a vehicle with no input is then held still. called, 2026-12-06/08 Source: VISE/docs/re-deep/vehicles-driving-traffic-1.0.2.1.md:49 (commit 1aba18c). x64 ABI `h,b->`; evidence: _SET_VEHICLE_OVERRIDE_CONTROL_INPUTS Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:596 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:176514 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -9388,7 +9425,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "mode",
           "type": "int",
           "description": ""
         }
@@ -9402,12 +9439,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `h,i32->`; evidence: rage.tools exe-ghidra-consensus Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:832 (commit 1aba18c).",
+      "notes": "x64 ABI `h,i32->`; evidence: rage.tools exe-ghidra-consensus Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:832 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:98446 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -9468,9 +9506,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_SET_GLOBAL_ENTITY_LIMIT`; confidence `rage.tools estimate low`; handler RVA `0x04A8FA50`. ragetools research: LOW: global 146bce960 = min(n,256), 24 when negative; 141a442b0 lets a per-frame counter run up to it before activating (vfunc +0x180). Heist sets 32, cleanup -1; _SET_GLOBAL_RACE_MODE calls the same setter with 32/-1. Noun guessed. Source: VISE/profiles/natives.1.0.2.1.json:13128-13130 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:61088-61110 (commit 96ec79d). gta6master handler table lists image RVA `0x04A8FA50` (stub `72` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:4979 (commit c003f0b). openRAGE script scan at RVA `0x04a8fa50` records args 1, returns 0, calls 6 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04a8fa50.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "vehicle",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x2CA2B25AA4F2F072",
@@ -9797,7 +9840,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         }
@@ -9811,12 +9854,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:607 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b->`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:607 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:178184 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -9863,7 +9907,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "modItem",
           "type": "int",
           "description": ""
         }
@@ -9877,12 +9921,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "evidence: VEHICLE::_GET_VEHICLE_MOD_CATEGORY_FROM_ITEM Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:296 (commit 1aba18c).",
+      "notes": "evidence: VEHICLE::_GET_VEHICLE_MOD_CATEGORY_FROM_ITEM Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:296 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:178352 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -9948,9 +9993,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_SET_INSTANCE_ATTRIBUTE`; confidence `rage.tools iter1-medium`; handler RVA `0x04A8FD80`. ragetools research: 0x04A8FD80 (2/0): validates handle (index>>8, gen) in pool 0x14a922ec8, sets record+0x18=value unless state +0==2 (_GET_INSTANCE_ITEM_DATABASE_KEY reads +0x18). gamemodes.cs passes f_50 handle then invokes callback event 3; fits SET_HELI..SET_MISSION_TRAIN. Source: VISE/profiles/natives.1.0.2.1.json:13158-13160 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:63305-63334 (commit 96ec79d). gta6master handler table lists image RVA `0x04A8FD80` (stub `75` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:4988 (commit c003f0b). openRAGE script scan at RVA `0x04a8fd80` records args 2, returns 0, calls 1 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04a8fd80.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "vehicle",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x44910DF88ADCA835",
@@ -10077,7 +10127,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "multiplier",
           "type": "float",
           "description": ""
         }
@@ -10091,12 +10141,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "evidence: VEHICLE::_SET_VEHICLE_DENSITY_MULTIPLIER_ON_ROADS_THIS_FRAME Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:435 (commit 1aba18c). x64 ABI `f32->`; evidence: Embedded hash 0x48E24B3273B0167D at 0x144A9297B; unpacks [rax+0x0]:f32 -> impl 0x144A9E390 -> 0x1431091C0, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:652 (commit 1aba18c). Upstream note: \"namespace gta6_population { constexpr uint64_t kSetVehDensityThisFrame = 0x03D84ECC9F9C8B14ULL; constexpr uint64_t kSetVehDensityOnRoadsThisFrame = 0x48E24B3273B0167DULL; constexpr uint64_t kSetVehDensityCap = 0x5500241FDEFFE663ULL; constexpr uint64_t kClearAmbientVehPop = 0xDDC1721536129101ULL; constexpr uint64_t kInstantlyFillVehPop = 0xCFD94ED0E00FF24BULL; constexpr...\" Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:465-472 (commit 1aba18c).",
+      "notes": "evidence: VEHICLE::_SET_VEHICLE_DENSITY_MULTIPLIER_ON_ROADS_THIS_FRAME Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:435 (commit 1aba18c). x64 ABI `f32->`; evidence: Embedded hash 0x48E24B3273B0167D at 0x144A9297B; unpacks [rax+0x0]:f32 -> impl 0x144A9E390 -> 0x1431091C0, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:652 (commit 1aba18c). Upstream note: \"namespace gta6_population { constexpr uint64_t kSetVehDensityThisFrame = 0x03D84ECC9F9C8B14ULL; constexpr uint64_t kSetVehDensityOnRoadsThisFrame = 0x48E24B3273B0167DULL; constexpr uint64_t kSetVehDensityCap = 0x5500241FDEFFE663ULL; constexpr uint64_t kClearAmbientVehPop = 0xDDC1721536129101ULL; constexpr uint64_t kInstantlyFillVehPop = 0xCFD94ED0E00FF24BULL; constexpr...\" Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:465-472 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:178977 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -10153,7 +10204,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "outVehicle",
           "type": "Any",
           "description": ""
         }
@@ -10167,12 +10218,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `h,u64->b`; evidence: Embedded hash 0x4A445400B6B64704 at 0x144A87222; unpacks [rax+0x0]:16B(h), [rax+0x10]:u64 -> impl 0x145E8BDA0 (CVehicle* resolve (0x140D35050)), ret b -> [rsi+8]. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:387 (commit 1aba18c).",
+      "notes": "x64 ABI `h,u64->b`; evidence: Embedded hash 0x4A445400B6B64704 at 0x144A87222; unpacks [rax+0x0]:16B(h), [rax+0x10]:u64 -> impl 0x145E8BDA0 (CVehicle* resolve (0x140D35050)), ret b -> [rsi+8]. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:387 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:179028 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -10186,7 +10238,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "area",
           "type": "int",
           "description": ""
         }
@@ -10200,9 +10252,15 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:193073 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `VOLUME::_REMOVE_VEHICLE_DRIVING_SETTINGS_FROM_VOLUME`; confidence `rage.tools exe-ghidra-medium`; handler RVA `0x04A8D1B0`. ragetools research: (area) -> bool: finds the script area, removes its last type-0xC2 extension when flag +0x6C&4 is set and refreshes it; 0xC2 is the extension _ADD_VEHICLE_DRIVING_SETTINGS_TO_VOLUME adds; 602 cleanup calls with _TAG_GET_AREA Source: VISE/profiles/natives.1.0.2.1.json:33201-33203 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:193073-193095 (commit 96ec79d). gta6master handler table lists image RVA `0x04A8D1B0` (stub `82` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:4874 (commit c003f0b). openRAGE script scan at RVA `0x04a8d1b0` records args 1, returns 1, calls 603 across 122 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04a8d1b0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ragetools-docs",
+        "vehicle",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x4B9F42360C260690",
@@ -10215,7 +10273,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         }
@@ -10229,12 +10287,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `b->`; evidence: Embedded hash 0x4B9F42360C260690 at 0x144A8F0ED; unpacks [rax+0x0]:b -> impl 0x144AA2990, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:916 (commit 1aba18c).",
+      "notes": "x64 ABI `b->`; evidence: Embedded hash 0x4B9F42360C260690 at 0x144A8F0ED; unpacks [rax+0x0]:b -> impl 0x144AA2990, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:916 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:140977 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -10300,9 +10359,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_IS_ELIGIBLE_TO_SPAWN_FOR_GUID`; confidence `rage.tools iter2-medium`; handler RVA `0x04A88C50`. ragetools research: GUID record in map 14a922c08: true when no live instance holds the GUID (map 14a922d08) and its location (+0x64, bytes +0x68/+0x69) has no active restriction set by 0xF93F/0x664F/0x2FD5. Callers then start a new GUID instance. Source: VISE/profiles/natives.1.0.2.1.json:12263-12265 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:64350-64375 (commit 96ec79d). gta6master handler table lists image RVA `0x04A88C50` (stub `69` bytes; database confidence `not_in_native_db`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:4693 (commit c003f0b). openRAGE script scan at RVA `0x04a88c50` records args 2, returns 1, calls 17 across 7 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04a88c50.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "vehicle",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x4F5D183C846CFE99",
@@ -10401,7 +10465,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         }
@@ -10415,12 +10479,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:588 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b->`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:588 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:179318 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -10505,7 +10570,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "index",
           "type": "int",
           "description": ""
         }
@@ -10519,12 +10584,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "VISE signature `(int index) -> Any`; x64 ABI `i32->u64`; evidence: Upgrades vi-natives Any slot(s) to concrete x64 types: return: Any -> u64. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:95 (commit 1aba18c). x64 ABI `i32->u64`; evidence: Embedded hash 0x5339989DC27B1523 at 0x144A86060; unpacks [rax+0x0]:i32 -> impl 0x144AAC670, ret u64 -> [rsi+8]. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:452 (commit 1aba18c).",
+      "notes": "VISE signature `(int index) -> Any`; x64 ABI `i32->u64`; evidence: Upgrades vi-natives Any slot(s) to concrete x64 types: return: Any -> u64. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:95 (commit 1aba18c). x64 ABI `i32->u64`; evidence: Embedded hash 0x5339989DC27B1523 at 0x144A86060; unpacks [rax+0x0]:i32 -> impl 0x144AAC670, ret u64 -> [rsi+8]. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:452 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:179528 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -10571,7 +10637,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "model",
           "type": "Any",
           "description": ""
         }
@@ -10585,12 +10651,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "VISE signature `(Hash model) -> BOOL`; x64 ABI `u64->b`; evidence: vi-natives declares 32-bit Hash/int for model/asset hash, but x64 stub loads full 64-bit qword (MurmurHash3_x64_128) via mov r64, qword ptr [rax+off]: arg@+0x0: disasm=u64 vs vn=Hash model. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:113 (commit 1aba18c). x64 ABI `u64->b`; evidence: Embedded hash 0x53852E42645E00E9 at 0x144A89884; unpacks [rax+0x0]:u64 -> impl 0x14213BDB0 (CModelInfo::GetBaseModelInfoFromHashKey (0x1400BF810)), ret b -> [rsi+8]. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:457 (commit 1aba18c).",
+      "notes": "VISE signature `(Hash model) -> BOOL`; x64 ABI `u64->b`; evidence: vi-natives declares 32-bit Hash/int for model/asset hash, but x64 stub loads full 64-bit qword (MurmurHash3_x64_128) via mov r64, qword ptr [rax+off]: arg@+0x0: disasm=u64 vs vn=Hash model. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:113 (commit 1aba18c). x64 ABI `u64->b`; evidence: Embedded hash 0x53852E42645E00E9 at 0x144A89884; unpacks [rax+0x0]:u64 -> impl 0x14213BDB0 (CModelInfo::GetBaseModelInfoFromHashKey (0x1400BF810)), ret b -> [rsi+8]. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:457 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:179575 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -10609,7 +10676,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "offset",
           "type": "float",
           "description": ""
         }
@@ -10623,12 +10690,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `h,f32->`; evidence: _SET_DRIVING_WAYPOINT_FORWARD_OFFSET Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:550 (commit 1aba18c).",
+      "notes": "x64 ABI `h,f32->`; evidence: _SET_DRIVING_WAYPOINT_FORWARD_OFFSET Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:550 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:179623 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -10680,7 +10748,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "level",
           "type": "float",
           "description": ""
         }
@@ -10694,12 +10762,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "VISE signature `h,f32-> (3->0)`; evidence: Exclusive terminal callee 0x00967B90 (fan-in=3, sz=369B) shared with VEHICLE::SET_VEHICLE_DIRT_LEVEL Source: VISE/docs/re-deep/discovered-unnamed-natives.md:188 (commit 1aba18c). x64 ABI `h,f32->`; evidence: Exclusive terminal callee 0x00967B90 (fan-in=3, sz=369B) shared with VEHICLE::SET_VEHICLE_DIRT_LEVEL Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:859 (commit 1aba18c).",
+      "notes": "VISE signature `h,f32-> (3->0)`; evidence: Exclusive terminal callee 0x00967B90 (fan-in=3, sz=369B) shared with VEHICLE::SET_VEHICLE_DIRT_LEVEL Source: VISE/docs/re-deep/discovered-unnamed-natives.md:188 (commit 1aba18c). x64 ABI `h,f32->`; evidence: Exclusive terminal callee 0x00967B90 (fan-in=3, sz=369B) shared with VEHICLE::SET_VEHICLE_DIRT_LEVEL Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:859 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:179784 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -10789,7 +10858,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         }
@@ -10803,12 +10872,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: rage.tools exe-ghidra-consensus Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:599 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b->`; evidence: rage.tools exe-ghidra-consensus Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:599 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:180259 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -11436,7 +11506,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         }
@@ -11450,12 +11520,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "evidence: Tests whether vehicle is in specified siren state. Source: VISE/docs/re-deep/scarlett-1.0.2.1-assets.md:636 (commit 1aba18c). x64 ABI `h,b->b`; evidence: Embedded hash 0x72108D977846C5D0 at 0x144A8A2D5; unpacks [rax+0x0]:16B(h), [rax+0x10]:b -> impl 0x144AA7640 (CVehicle* resolve (0x140D35050)), ret b -> [rsi+8]. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:325 (commit 1aba18c).",
+      "notes": "evidence: Tests whether vehicle is in specified siren state. Source: VISE/docs/re-deep/scarlett-1.0.2.1-assets.md:636 (commit 1aba18c). x64 ABI `h,b->b`; evidence: Embedded hash 0x72108D977846C5D0 at 0x144A8A2D5; unpacks [rax+0x0]:16B(h), [rax+0x10]:b -> impl 0x144AA7640 (CVehicle* resolve (0x140D35050)), ret b -> [rsi+8]. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:325 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:182335 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -11555,7 +11626,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "tension",
           "type": "float",
           "description": ""
         }
@@ -11569,12 +11640,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `h,f32->`; evidence: _SET_FISHING_ROD_LINE_TENSION Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:754 (commit 1aba18c).",
+      "notes": "x64 ABI `h,f32->`; evidence: _SET_FISHING_ROD_LINE_TENSION Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:754 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:87860 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -11692,12 +11764,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "handle",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         }
@@ -11711,9 +11783,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:68037 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools iter1-medium. Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_SET_INSTANCE_OPTION_FLAG`; confidence `rage.tools iter1-medium`; handler RVA `0x04A8FF20`. ragetools research: 0x04A8FF20 (2/0): passes (int handle, args[1]!=0) to 0x144aa1b00 (between _ATTRIBUTE impl 0x4aa1b40 and _PARENT impl 0x4aa1ad0), validating handle in pool 0x14a922ec8 and writing bool to record+0x53. Fits _SET_INSTANCE_* cluster inside SET_HELI..SET_MISSION. Source: VISE/profiles/natives.1.0.2.1.json:13178-13180 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:68037-68066 (commit 96ec79d). gta6master handler table lists image RVA `0x04A8FF20` (stub `79` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:4992 (commit c003f0b).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ragetools-docs",
+        "vehicle",
+        "upstream-evidence",
+        "ragetools-research"
+      ]
     },
     {
       "hash": "0x778A1EDA835E6355",
@@ -11769,7 +11846,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "state",
           "type": "bool",
           "description": ""
         }
@@ -11783,12 +11860,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "evidence: Calls 0x0006BE10 on taxi group 0x5D24F2B3. Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:217 (commit 1aba18c). x64 ABI `h,b->`; evidence: rage.tools iter1-official Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:363 (commit 1aba18c).",
+      "notes": "evidence: Calls 0x0006BE10 on taxi group 0x5D24F2B3. Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:217 (commit 1aba18c). x64 ABI `h,b->`; evidence: rage.tools iter1-official Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:363 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:182850 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools iter1-official.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -11802,12 +11880,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "train",
           "type": "Entity",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         }
@@ -11821,12 +11899,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:568 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b->`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:568 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:182948 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -12077,9 +12156,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_SET_INSTANCE_ENABLED`; confidence `rage.tools iter1-medium`; handler RVA `0x04A8FE80`. ragetools research: 0x04A8FE80 (2/0): validates handle in pool 0x14a922ec8 via 0x1415a47d0 and writes bool to record byte +0x50 when changed (read by _GET_INSTANCE_ITEM_VALID). gamemodes.cs toggles it on f_50 beside _SET_INSTANCE_STATE; sits in _SET_INSTANCE_* cluster. Source: VISE/profiles/natives.1.0.2.1.json:13168-13170 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:69306-69333 (commit 96ec79d). gta6master handler table lists image RVA `0x04A8FE80` (stub `79` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:4990 (commit c003f0b). openRAGE script scan at RVA `0x04a8fe80` records args 2, returns 0, calls 4 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04a8fe80.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "vehicle",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x8534B36C6846E0EF",
@@ -12334,9 +12418,15 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `TASK::_SET_FISHING_PED_ANIM_RATE`; confidence `rage.tools iter1-medium`; handler RVA `0x04A8F4E0`. ragetools research: 0x04A8F4E0 (3/1): resolves Ped, finds task 0x1BB (same fishing task as _GET_FISHING_REEL_INPUT) via 0x144eb7510, writes float to task+0x810, returns BOOL. story000 passes 1.0f/rate in fishing states 5/6 before _SET_FISHING_ROD_STATE_FLAGS; fits SET_ENABLE..SET_FORCE. Source: VISE/profiles/natives.1.0.2.1.json:28716-28718 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:163128-163157 (commit 96ec79d). gta6master handler table lists image RVA `0x04A8F4E0` (stub `98` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:4965 (commit c003f0b). VISE ECS component analysis links this handler to ECS component(s) `CPedECS_C46` (handler RVA `0x04A8F4E0`, impl RVA `0x04AA2560`, call_depth 1, source `catalog`). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:39195 (commit 1aba18c). openRAGE script scan at RVA `0x04a8f4e0` records args 3, returns 1, calls 3 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04a8f4e0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "vehicle",
+        "upstream-evidence",
+        "ragetools-research",
+        "vise-ecs",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x8E42F445123DFA25",
@@ -12425,7 +12515,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "scale",
           "type": "float",
           "description": ""
         }
@@ -12439,12 +12529,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "evidence: ACTIVE (NEW): Writes float [CVehicleECS_C01 + 0x284] = scale inside 36B deform config C01+0x278..+0x298. Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:103 (commit 1aba18c). x64 ABI `h,f32->`; evidence: Embedded hash 0x900563B76B45FEF7 at 0x144A928D9; unpacks [rax+0x0]:16B(h), [rax+0x10]:f32 -> impl 0x145E8B790 (CVehicle* resolve (0x140D35050)), void. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:405 (commit 1aba18c).",
+      "notes": "evidence: ACTIVE (NEW): Writes float [CVehicleECS_C01 + 0x284] = scale inside 36B deform config C01+0x278..+0x298. Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:103 (commit 1aba18c). x64 ABI `h,f32->`; evidence: Embedded hash 0x900563B76B45FEF7 at 0x144A928D9; unpacks [rax+0x0]:16B(h), [rax+0x10]:f32 -> impl 0x145E8B790 (CVehicle* resolve (0x140D35050)), void. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:405 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:184090 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -12724,12 +12815,12 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "doorIndex",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         }
@@ -12743,12 +12834,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `h,i32,b->`; evidence: Embedded hash 0x93B934401587D3FF at 0x144A8F1AF; unpacks [rax+0x0]:16B(h), [rax+0x10]:i32, [rax+0x18]:b -> impl 0x144AA28B0 (CVehicle* resolve (0x140D35050)), void. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:291 (commit 1aba18c).",
+      "notes": "x64 ABI `h,i32,b->`; evidence: Embedded hash 0x93B934401587D3FF at 0x144A8F1AF; unpacks [rax+0x0]:16B(h), [rax+0x10]:i32, [rax+0x18]:b -> impl 0x144AA28B0 (CVehicle* resolve (0x140D35050)), void. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:291 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:184535 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -12805,7 +12897,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         }
@@ -12819,12 +12911,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: _SET_VEHICLE_TRACKED_FOR_PLAYER Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:609 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b->`; evidence: _SET_VEHICLE_TRACKED_FOR_PLAYER Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:609 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:184716 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -12843,7 +12936,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "data",
           "type": "Any",
           "description": ""
         }
@@ -12857,12 +12950,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `h,u64->`; evidence: rage.tools exe-ghidra-adjudicated Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:977 (commit 1aba18c).",
+      "notes": "x64 ABI `h,u64->`; evidence: rage.tools exe-ghidra-adjudicated Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:977 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:108936 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-adjudicated.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -13152,9 +13246,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_SET_INSTANCE_INITIALIZED`; confidence `rage.tools estimate low`; handler RVA `0x04A8FED0`. ragetools research: LOW: instance pool 14a922ec8 record; if +0x52 is 0, finds its GUID in map 14a922c10 and calls each listener vfunc +0x10 with the data; gamemodes calls it once (flag 256) after _SET_INSTANCE_STATE(h,0) and callback event 4 Source: VISE/profiles/natives.1.0.2.1.json:13173-13175 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:72187-72211 (commit 96ec79d). gta6master handler table lists image RVA `0x04A8FED0` (stub `72` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:4991 (commit c003f0b). openRAGE script scan at RVA `0x04a8fed0` records args 1, returns 0, calls 2 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04a8fed0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "vehicle",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x9FD6C1648663E139",
@@ -13200,12 +13299,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "modItem",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "outItems",
           "type": "Any",
           "description": ""
         }
@@ -13219,12 +13318,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "evidence: +0x00 u32 modItemHash, +0x08 u64 outItemsPtr Source: VISE/docs/re-deep/scarlett-1.0.2.1-assets.md:617 (commit 1aba18c). evidence: +0x00 u32 modItemHash, +0x08 scrArray out Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:146 (commit 1aba18c).",
+      "notes": "evidence: +0x00 u32 modItemHash, +0x08 u64 outItemsPtr Source: VISE/docs/re-deep/scarlett-1.0.2.1-assets.md:617 (commit 1aba18c). evidence: +0x00 u32 modItemHash, +0x08 scrArray out Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:146 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:185349 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -13399,9 +13499,15 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `TASK::_IS_VEHICLE_RUNNING_MISSION_TASK`; confidence `rage.tools exe-ghidra-consensus-3`; handler RVA `0x04A8A660`. ragetools research: Vehicle task component 144fe39f0 +0x78 tree contains task type 0x1df (144eb7510); scripts clear vehicle tasks when this or _IS_VEHICLE_RUNNING_SCRIPT_TASK holds and re-task the vehicle when false. | third blind reading agrees: _IS_VEHICLE_RUNNING_GOTO_TASK Source: VISE/profiles/natives.1.0.2.1.json:28586-28588 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:164624-164648 (commit 96ec79d). gta6master handler table lists image RVA `0x04A8A660` (stub `93` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:4760 (commit c003f0b). VISE ECS component analysis links this handler to ECS component(s) `CVehicleECS_C2C` (handler RVA `0x04A8A660`, impl RVA `0x04AA6FC0`, call_depth 0, source `catalog`). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:10672 (commit 1aba18c). openRAGE script scan at RVA `0x04a8a660` records args 2, returns 1, calls 10 across 6 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04a8a660.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "vehicle",
+        "upstream-evidence",
+        "ragetools-research",
+        "vise-ecs",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xA7EA74E43F9AD851",
@@ -13705,7 +13811,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "weaponGuid",
           "type": "Any",
           "description": ""
         }
@@ -13719,12 +13825,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "VISE signature `(Ped p0, Any weaponGuid) -> BOOL`; x64 ABI `h,u64->b`; evidence: p1 (Any weaponGuid @ +0x10) confirmed as 64-bit u64 pointer/value (mov r64, qword). Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:50 (commit 1aba18c). x64 ABI `h,u64->b`; evidence: Embedded hash 0xB242861C8F623782 at 0x144A88582 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B), +0x10 u64(q64) -> calls 0x144AA90F0, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:230 (commit 1aba18c).",
+      "notes": "VISE signature `(Ped p0, Any weaponGuid) -> BOOL`; x64 ABI `h,u64->b`; evidence: p1 (Any weaponGuid @ +0x10) confirmed as 64-bit u64 pointer/value (mov r64, qword). Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:50 (commit 1aba18c). x64 ABI `h,u64->b`; evidence: Embedded hash 0xB242861C8F623782 at 0x144A88582 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B), +0x10 u64(q64) -> calls 0x144AA90F0, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:230 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:197686 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -13838,9 +13945,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_SET_SCRIPT_GLOBAL_FLAG`; confidence `rage.tools iter1-medium`; handler RVA `0x04A91170`. ragetools research: 0x04A91170 (2/0): sets/clears bit flagIndex in global bitset 0x14a922eb0 (adjacent to 0x14a922eb8 _SET_SCRIPT_HASH_PAIR_FLAG). 67 calls in gamemodes/story000/shared pass small bit indices (0,16,17,29) beside ACTIVATE_GOAL_CONTEXT; not SET_SUPER_JUMP_THIS_FRAME. Source: VISE/profiles/natives.1.0.2.1.json:13323-13325 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:74371-74398 (commit 96ec79d). gta6master handler table lists image RVA `0x04A91170` (stub `79` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:5039 (commit c003f0b). openRAGE script scan at RVA `0x04a91170` records args 2, returns 0, calls 67 across 4 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04a91170.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "vehicle",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xB5F440FBEDEBC47E",
@@ -13938,9 +14050,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_SET_INSTANCE_PARENT`; confidence `rage.tools iter1-medium`; handler RVA `0x04A8FF70`. ragetools research: 0x04A8FF70 (2/0): leaf setter 0x144aa1ad0 copies record(h2)+0x04 hash into record(h1)+0x1c in instance pool 0x14a922ec8. gamemodes.cs passes handle from _TRY_GET_HANDLE_FROM_GUID as second arg; sits between _OPTION_FLAG and _STATE in SET_HELI..SET_MISSION. Source: VISE/profiles/natives.1.0.2.1.json:13183-13185 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:74659-74686 (commit 96ec79d). gta6master handler table lists image RVA `0x04A8FF70` (stub `75` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:4993 (commit c003f0b). openRAGE script scan at RVA `0x04a8ff70` records args 2, returns 0, calls 1 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04a8ff70.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "vehicle",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xB7820AED37E20D40",
@@ -14171,22 +14288,22 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "onRoofMs",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "onSideMs",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p3",
+          "name": "hungUpMs",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p4",
+          "name": "jammedMs",
           "type": "int",
           "description": ""
         }
@@ -14200,12 +14317,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `h,i32,i32,i32,i32->`; evidence: Embedded hash 0xBF127666B81CD656 at 0x144A94A78; unpacks [rax+0x0]:16B(h), [rax+0x10]:i32, [rax+0x18]:i32, [rax+0x20]:i32, [rax+0x28]:i32 -> impl 0x144A9C140 (CVehicle* resolve (0x140D35050)), void. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:257 (commit 1aba18c).",
+      "notes": "x64 ABI `h,i32,i32,i32,i32->`; evidence: Embedded hash 0xBF127666B81CD656 at 0x144A94A78; unpacks [rax+0x0]:16B(h), [rax+0x10]:i32, [rax+0x18]:i32, [rax+0x20]:i32, [rax+0x28]:i32 -> impl 0x144A9C140 (CVehicle* resolve (0x140D35050)), void. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:257 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:187780 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -14513,12 +14631,12 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "axis",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "value",
           "type": "float",
           "description": ""
         }
@@ -14532,12 +14650,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `h,i32,f32->`; evidence: _SET_VEHICLE_ARTICULATED_JOINT_ANGLE_SPEED Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:582 (commit 1aba18c).",
+      "notes": "x64 ABI `h,i32,f32->`; evidence: _SET_VEHICLE_ARTICULATED_JOINT_ANGLE_SPEED Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:582 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:188501 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -14641,9 +14760,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_SET_GLOBAL_RACE_MODE`; confidence `rage.tools estimate low`; handler RVA `0x04A8FAA0`. ragetools research: LOW: on change stores bool 1492e155c, a scale (1.0 on/3.0 off), the range multiplier 146bce968 (3.0 on/1.0 off) and calls 0x2C29's limit setter with 32 or -1; dirt-race finale sets 1 at start, 0 on cleanup. Source: VISE/profiles/natives.1.0.2.1.json:13133-13135 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:76827-76849 (commit 96ec79d). gta6master handler table lists image RVA `0x04A8FAA0` (stub `76` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:4980 (commit c003f0b). openRAGE script scan at RVA `0x04a8faa0` records args 1, returns 0, calls 5 across 2 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04a8faa0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "vehicle",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xD1B461FC37233075",
@@ -14732,7 +14856,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         }
@@ -14746,12 +14870,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `b->`; evidence: _SET_VEHICLE_RANDOM_DAMAGE_ENABLED Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:601 (commit 1aba18c).",
+      "notes": "x64 ABI `b->`; evidence: _SET_VEHICLE_RANDOM_DAMAGE_ENABLED Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:601 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:189163 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -14903,9 +15028,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_SET_INSTANCE_STATE`; confidence `rage.tools iter1-medium`; handler RVA `0x04A8FFC0`. ragetools research: 0x04A8FFC0 (2/0): 0x14173cd90 validates handle in pool 0x14a922ec8 and updates record+0x00 state: 0->1 triggers GUID content load in map 0x14a922c08, 2 queues removal. gamemodes.cs passes 1/2 around item callbacks; ends _SET_INSTANCE_* cluster. Source: VISE/profiles/natives.1.0.2.1.json:13188-13190 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:78201-78228 (commit 96ec79d). gta6master handler table lists image RVA `0x04A8FFC0` (stub `75` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:4994 (commit c003f0b). openRAGE script scan at RVA `0x04a8ffc0` records args 2, returns 0, calls 8 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04a8ffc0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "vehicle",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xDC8C912209CD9763",
@@ -15541,12 +15671,12 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "id",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         }
@@ -15560,9 +15690,15 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:80340 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3. Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_SET_SCRIPT_HASH_PAIR_FLAG`; confidence `rage.tools exe-ghidra-consensus-3`; handler RVA `0x04A911C0`. ragetools research: (hash, int, bool): 64-bit key hash<<32|id inserted into (141f903c0) or removed from (14260c2f0) the hash set 14a922eb8; scripts pass (0xDFCCDF1B, id, 1/0) and (0xB31C1BD7, id, 1); meaning of the set unknown | third blind reading agrees: _SET_SCRIPT_HASH_PAIR_ENABLED Source: VISE/profiles/natives.1.0.2.1.json:13328-13330 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:80340-80372 (commit 96ec79d). gta6master handler table lists image RVA `0x04A911C0` (stub `83` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:5040 (commit c003f0b). openRAGE script scan at RVA `0x04a911c0` records args 3, returns 0, calls 15 across 3 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04a911c0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ragetools-docs",
+        "vehicle",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xEF04CB3267A60B06",
@@ -15651,12 +15787,12 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "doorIndex",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         }
@@ -15670,12 +15806,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `h,i32,b->`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:592 (commit 1aba18c).",
+      "notes": "x64 ABI `h,i32,b->`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:592 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:191520 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -15727,12 +15864,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "weaponObject",
           "type": "Entity",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         }
@@ -15746,12 +15883,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "evidence: 3 cells (0x18B): +0x00 Object weaponObj (16B handle), +0x10 BOOL toggle Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:409 (commit 1aba18c). x64 ABI `h,b->`; evidence: Embedded hash 0xF293FF178DF6CD4B at 0x144A8F71B (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B), +0x10 b(setne) -> calls 0x144AA2170, returns void. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:256 (commit 1aba18c).",
+      "notes": "evidence: 3 cells (0x18B): +0x00 Object weaponObj (16B handle), +0x10 BOOL toggle Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:409 (commit 1aba18c). x64 ABI `h,b->`; evidence: Embedded hash 0xF293FF178DF6CD4B at 0x144A8F71B (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B), +0x10 b(setne) -> calls 0x144AA2170, returns void. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:256 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:198926 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -15922,7 +16060,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         }
@@ -15936,12 +16074,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:552 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b->`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:552 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:192219 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -16129,7 +16268,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         }
@@ -16143,12 +16282,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:978 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b->`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:978 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:119243 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -16261,12 +16401,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "trainConfig",
           "type": "uint",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "carIndex",
           "type": "int",
           "description": ""
         }
@@ -16280,12 +16420,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "VISE signature `(Hash trainConfig, int carIndex) -> Hash`; x64 ABI `u32,i32->u64`; evidence: return (Hash): vi-natives declares 32-bit Hash, x64 stores full raw 64-bit rax (mov qword ptr [rcx], rax). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:177 (commit 1aba18c). x64 ABI `u32,i32->u64`; evidence: _GET_BOXCAR_MODEL_FROM_TRAIN_CONFIG Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:466 (commit 1aba18c). Upstream note: \"64-bit Model Hash Returns (2 natives): PERSCHAR::_GET_PERSCHAR_MODEL_NAME (0x39FE8C2E5FF208F9) and VEHICLE::_GET_BOXCAR_MODEL_FROM_TRAIN_CONFIG (0x60660F2A720A095E) return full 64-bit MurmurHash3_x64_128 model hashes via raw mov qword ptr [rcx], rax (vi-natives lists 32-bit Hash).\" Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:89 (commit 1aba18c).",
+      "notes": "VISE signature `(Hash trainConfig, int carIndex) -> Hash`; x64 ABI `u32,i32->u64`; evidence: return (Hash): vi-natives declares 32-bit Hash, x64 stores full raw 64-bit rax (mov qword ptr [rcx], rax). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:177 (commit 1aba18c). x64 ABI `u32,i32->u64`; evidence: _GET_BOXCAR_MODEL_FROM_TRAIN_CONFIG Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:466 (commit 1aba18c). Upstream note: \"64-bit Model Hash Returns (2 natives): PERSCHAR::_GET_PERSCHAR_MODEL_NAME (0x39FE8C2E5FF208F9) and VEHICLE::_GET_BOXCAR_MODEL_FROM_TRAIN_CONFIG (0x60660F2A720A095E) return full 64-bit MurmurHash3_x64_128 model hashes via raw mov qword ptr [rcx], rax (vi-natives lists 32-bit Hash).\" Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:89 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:180757 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -16446,7 +16587,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "volume",
           "type": "int",
           "description": ""
         },
@@ -16470,12 +16611,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `i32,b,b->`; evidence: _SET_ALL_VEHICLE_GENERATORS_ACTIVE_WITHIN_VOLUME Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:543 (commit 1aba18c).",
+      "notes": "x64 ABI `i32,b,b->`; evidence: _SET_ALL_VEHICLE_GENERATORS_ACTIVE_WITHIN_VOLUME Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:543 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:174117 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -16613,7 +16755,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "level",
           "type": "float",
           "description": ""
         }
@@ -16627,12 +16769,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "evidence: +0x00 Vehicle (16B), +0x10 f32 mud [0..1] Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:195 (commit 1aba18c). x64 ABI `h,f32->`; evidence: rage.tools exe-ghidra-medium Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:566 (commit 1aba18c).",
+      "notes": "evidence: +0x00 Vehicle (16B), +0x10 f32 mud [0..1] Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:195 (commit 1aba18c). x64 ABI `h,f32->`; evidence: rage.tools exe-ghidra-medium Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:566 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:185044 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
       "examples": [],
       "tags": [
         "vehicle",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {

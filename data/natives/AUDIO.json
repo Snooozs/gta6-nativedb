@@ -15,7 +15,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "mode",
           "type": "int",
           "description": ""
         }
@@ -29,9 +29,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x04BF0730, 39 script call sites, 1 arg cells, 0 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted gta5 hash 0xD01005D2BA2EB778 (ACTIVATE_AUDIO_SLOWMO_MODE). sixexplorer signature metadata supplies parameter names: p0=mode. sixexplorer signature notes: mode: GTA V takes a string; GTA VI passes its hash. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:3614-3636 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x45D148872FEFFA2D (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0x6601767FEAC68C54",
@@ -243,7 +245,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "mode",
           "type": "int",
           "description": ""
         }
@@ -257,9 +259,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x04BF3490, 80 script call sites, 1 arg cells, 0 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted gta5 hash 0xDDC635D5B3262C56 (DEACTIVATE_AUDIO_SLOWMO_MODE). sixexplorer signature metadata supplies parameter names: p0=mode. sixexplorer signature notes: mode: GTA V takes a string; GTA VI passes its hash. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:3846-3868 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x4CD9D3A92239CA2A (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0x6BF04F17565BE3E1",
@@ -272,12 +276,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         }
@@ -291,9 +295,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "Upstream flag: third-party name contradicts binary layout ordering.",
+      "notes": "Upstream flag: third-party name contradicts binary layout ordering. ragetools ABI/catalog metadata: confidence rage.tools hash-proven, handler RVA 0x04BF8BC0, 534 script call sites, 3 arg cells, 0 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted gta5 hash 0xA9A41C1E940FB0E8 (DISABLE_PED_PAIN_AUDIO). sixexplorer signature metadata supplies parameter names: p0=ped, p1=toggle. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:4706-4733 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x6BF04F17565BE3E1 (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0x686575CC36EAAA0C",
@@ -330,9 +336,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence rage.tools layout+scripthook-vi, handler RVA 0x04BF3580, 10 script call sites, 4 arg cells, 1 return cells. sixexplorer signature notes: Possibly RDR3's AUDIO::DOES_CONTEXT_EXIST_FOR_THIS_PED (BOOL DOES_CONTEXT_EXIST_FOR_THIS_PED(Ped ped, char* speechName, BOOL unk)): the handler sits between those of _CREATE_NEW_SCRIPTED_PED_AMBIENT_SPEECH and _GET_LAST_PLAYED_SPEECH_FOR_PED, where RDR3 lists it, and fits its arguments and result exactly. Of names suggested this way for natives whose name is known, 93% were right. p0: the game uses it as an entity handle, and the scripts pass Ped values. p1: hash constants. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:4565-4596 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x686575CC36EAAA0C (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0x0045375EEF69681D",
@@ -351,7 +359,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns true if the player's current vehicle has a radio.",
       "return_description": "",
       "notes": "evidence: Returns true if player's current vehicle has a radio. Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:175 (commit 1aba18c). x64 ABI `->b`; evidence: Embedded hash 0x0045375EEF69681D at 0x144BF364E; 0 args -> impl 0x144C0C360, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:972 (commit 1aba18c). Upstream note: \"Vehicle Radio Note: Radio station index and emitter flags live in the AUDIO:: namespace (0x33D8038EC5429B60, 0x3EFE26EE3DC28856, 0x0045375EEF69681D), audited separately in the ped/audio/world shard.\" Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:21 (commit 1aba18c).",
       "examples": [],
@@ -372,12 +380,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "vehicle",
           "type": "Entity",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         }
@@ -391,9 +399,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x04BF38D0, 3 script call sites, 3 arg cells, 0 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted gta5 hash 0xC15907D667F7CFB2 (ENABLE_STALL_WARNING_SOUNDS). VISE ECS metadata lists this native under component CVehicleECS_C09, handler_rva 0x04BF38D0, impl_rva 0x04C0C120. sixexplorer signature metadata supplies parameter names: p0=vehicle, p1=toggle. Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:2003 (commit 1aba18c143e96b9eda6b8170456d1e0fcbd5ec4c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:5925-5952 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x9808304D3EA6F829 (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ecs-component"
+      ]
     },
     {
       "hash": "0xAB0564C417F0A05F",
@@ -418,7 +428,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns a pointer to a ped's runtime voice object (not a hash); the player reads 0 until a voice is set.",
       "return_description": "",
       "notes": "evidence: Returns a pointer to a runtime voice object (objects 0x18 apart across peds), not a hash. The player reads 0 until a voice is set. [called] 2026-12-07/08 Source: VISE/docs/re-deep/ambient-speech-1.0.2.1.md:16 (commit 1aba18c). x64 ABI `h->u64`; evidence: Embedded hash 0xAB0564C417F0A05F at 0x144BF3BCB; unpacks [rax+0x0]:16B(h) -> impl 0x145B6A230, ret u64 (q64_raw) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:978 (commit 1aba18c). Upstream note: \"Reading: GET_AMBIENT_VOICE_NAME_HASH gives an object pointer (section 1); the voice hash is the joaat of the voice file name and appears in the speaker id of each line.\" Source: VISE/docs/re-deep/ambient-speech-1.0.2.1.md:71 (commit 1aba18c).",
       "examples": [],
@@ -505,7 +515,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the count of currently unlocked radio stations in audRadioAudioEntity; pass indices 0..N-1 to GET_RADIO_STATION_NAME to enumerate station hashes.",
       "return_description": "",
       "notes": "evidence: Returns count of currently unlocked stations in audRadioAudioEntity. Use with GET_RADIO_STATION_NAME(0..N-1) at runtime to enumerate every live station hash! Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:160 (commit 1aba18c). x64 ABI `->i32`; evidence: Embedded hash 0xAF1FE2180E9DF134 at 0x144BF466D; 0 args -> impl 0x144C08390, ret i32 (cdqe_i32) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:991 (commit 1aba18c). Upstream note: \"Call N = AUDIO::GET_NUM_UNLOCKED_RADIO_STATIONS() (0xAF1FE2180E9DF134).\" Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:143 (commit 1aba18c).",
       "examples": [],
@@ -559,7 +569,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the active player radio station index, or 0xFF (255) when no station is active.",
       "return_description": "",
       "notes": "evidence: Queries active player radio station via 0x00127200 / 0x017F1FF0; returns 0xFF when no station active. Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:157 (commit 1aba18c). x64 ABI `->i32`; evidence: Embedded hash 0x3F95236C1750883B at 0x144BF495D; 0 args -> impl 0x144C07EA0, ret i32 (cdqe_i32) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:995 (commit 1aba18c).",
       "examples": [],
@@ -592,7 +602,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the station's 32-bit JOAAT32 hash for a station index, not a string; returns JOAAT32(\"OFF\") when the index is invalid.",
       "return_description": "",
       "notes": "evidence: CRITICAL ABI CHANGE vs GTA V: returns u32 JOAAT32 hash (NOT const char*!). Reads [audRadioStation+0x360]->+0x08; returns joaat32('OFF') (0x077E9145 from .rdata:0x0678790E) if index invalid. Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:155 (commit 1aba18c). VISE signature `(int p0) -> int`; x64 ABI `i32->u32`; evidence: vi-natives declares signed int return, but x64 stub zero-extends 32-bit JOAAT/unsigned hash via mov qword [rcx], 0; mov dword [rcx], eax (impl 0x144C07DD0). Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:221 (commit 1aba18c). Upstream note: \"N-1, call stationHash = AUDIO::GET_RADIO_STATION_NAME(i) (0xFB9357464D7135EA, returns u32 JOAAT32 hash!).\" Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:144 (commit 1aba18c). Upstream note: \"AUDIO::GET_RADIO_STATION_NAME (0xFB9357464D7135EA @ 0x04BF4A40, i32->u32): Reads [station->+0x360 + 0x08] (32-bit station hash) or falls back to JOAAT(\"OFF\") (0x144FC2180(0, 0x14678790E)), writing zero-extended u32 (mov qword [rcx], 0; mov dword [rcx], eax) instead of GTA V's const char*.\" Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:42 (commit 1aba18c).",
       "examples": [],
@@ -712,7 +722,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "conversation",
           "type": "int",
           "description": ""
         }
@@ -726,12 +736,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `i32->b`; evidence: Embedded hash 0x5BFCB7262F8CF3E0 at 0x144BF68F3; unpacks [rax+0x0]:i32 -> impl 0x144C063D0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1030 (commit 1aba18c).",
+      "notes": "x64 ABI `i32->b`; evidence: Embedded hash 0x5BFCB7262F8CF3E0 at 0x144BF68F3; unpacks [rax+0x0]:i32 -> impl 0x144C063D0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1030 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:4314 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-adjudicated.",
       "examples": [],
       "tags": [
         "audio",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -745,7 +756,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "newsStory",
           "type": "int",
           "description": ""
         }
@@ -759,9 +770,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "Upstream flag: third-party name contradicts binary layout ordering.",
+      "notes": "Upstream flag: third-party name contradicts binary layout ordering. ragetools ABI/catalog metadata: confidence rage.tools hash-proven, handler RVA 0x04BF5920, 2 script call sites, 1 arg cells, 1 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted gta5 hash 0x66E49BF55B4B1874 (IS_MISSION_NEWS_STORY_UNLOCKED). sixexplorer signature metadata supplies parameter names: p0=newsStory. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:6387-6409 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0xA4B4E78B991B640A (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0xE70BFDF3FB616C80",
@@ -823,7 +836,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns true while the radio is retuning.",
       "return_description": "",
       "notes": "evidence: Returns true while radio is retuning. Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:176 (commit 1aba18c). x64 ABI `->b`; evidence: Embedded hash 0xB5DEB19A5EAE58C6 at 0x144BF66DE; 0 args -> impl 0x144C064C0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1025 (commit 1aba18c).",
       "examples": [],
@@ -877,9 +890,9 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "conversationId",
           "type": "int",
-          "description": ""
+          "description": "Conversation root hash, the same value passed to CreateNewScriptedConversation."
         }
       ],
       "builds": {
@@ -890,13 +903,14 @@
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "IS_SCRIPTED_CONVERSATION_PLAYING is polled about 60 times a second and is not tied to the interaction prompt.",
-      "return_description": "",
-      "notes": "x64 ABI `i32->b`; evidence: Embedded hash 0xD099E30AE1338986 at 0x144BF6A13; unpacks [rax+0x0]:i32 -> impl 0x144C06320, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1033 (commit 1aba18c). Upstream note: \"IS_SCRIPTED_CONVERSATION_PLAYING is polled about 60 times a second and is not tied to the interaction prompt.\" Source: VISE/docs/re-deep/ambient-speech-1.0.2.1.md:22 (commit 1aba18c).",
+      "return_description": "True while the conversation is playing, false if it is unknown, not started or finished.",
+      "notes": "x64 ABI `i32->b`; evidence: Embedded hash 0xD099E30AE1338986 at 0x144BF6A13; unpacks [rax+0x0]:i32 -> impl 0x144C06320, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1033 (commit 1aba18c). Upstream note: \"IS_SCRIPTED_CONVERSATION_PLAYING is polled about 60 times a second and is not tied to the interaction prompt.\" Source: VISE/docs/re-deep/ambient-speech-1.0.2.1.md:22 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:7616 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-medium.",
       "examples": [],
       "tags": [
         "audio",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -1152,7 +1166,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "entity",
           "type": "Entity",
           "description": ""
         },
@@ -1171,9 +1185,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x04BF7D50, 1 script call sites, 3 arg cells, 0 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted gta5 hash 0x18EB48CFC41F2EA0 (REMOVE_ENTITY_FROM_AUDIO_MIX_GROUP). sixexplorer signature metadata supplies parameter names: p0=entity. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:3190-3217 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x3BE0D15FE714B730 (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0xE7E736536514D7A2",
@@ -1272,7 +1288,7 @@
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "entity",
           "type": "Entity",
           "description": ""
         }
@@ -1286,9 +1302,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x04BF8990, 114 script call sites, 4 arg cells, 0 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted gta5 hash 0x892B6AB8F33606F5 (SET_ENTITY_FOR_NULL_CONV_PED). sixexplorer signature metadata supplies parameter names: p2=entity. sixexplorer signature notes: Names from GTA V; types from the game code, which differs from GTA V's signature: p1 is not in GTA V's signature; the game reads it as a 32-bit integer, and hash constants. This lines up with GTA V's signature in more than one way; it takes the one that keeps GTA V's arguments first and puts the new ones after them. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:1909-1941 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x0CC9F90A76D49547 (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0xF7A6B2F189297C3E",
@@ -1301,12 +1319,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "vehicle",
           "type": "Entity",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         }
@@ -1320,9 +1338,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x04BF8AE0, 8 script call sites, 3 arg cells, 0 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted gta5 hash 0x76D683C108594D0E (SET_HORN_ENABLED). VISE ECS metadata lists this native under component CVehicleECS_C09, handler_rva 0x04BF8AE0, impl_rva 0x04C039C0. sixexplorer signature metadata supplies parameter names: p0=vehicle, p1=toggle. Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:2011 (commit 1aba18c143e96b9eda6b8170456d1e0fcbd5ec4c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:8794-8821 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0xF7A6B2F189297C3E (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ecs-component"
+      ]
     },
     {
       "hash": "0x1CEEAF1D4D21C514",
@@ -1397,9 +1417,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x04BF9220, 104 script call sites, 4 arg cells, 0 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted gta5 hash 0x33E3C6C6F2F0B506 (SET_POSITION_FOR_NULL_CONV_PED). sixexplorer signature notes: Names from GTA V; types from the game code, which differs from GTA V's signature: p0: GTA V doesn't give a type; hash constants. p1 is not in GTA V's signature; the game reads it as a 32-bit integer, and hash constants. p1, p2 and p3 in GTA V are one Vector3 in GTA VI. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:1942-1974 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x0D0F4AF9CC1C3939 (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0x04D0F85B323D4C0B",
@@ -1737,19 +1759,19 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "conversationId",
           "type": "int",
-          "description": ""
+          "description": "Conversation root hash, the same value passed to CreateNewScriptedConversation."
         },
         {
-          "name": "p1",
+          "name": "stopAfterCurrentLine",
           "type": "bool",
-          "description": ""
+          "description": "Decoded from the executable: if true, the conversation is flagged to stop after the line being spoken. Observed to leave a playing conversation running in one run."
         },
         {
-          "name": "p2",
+          "name": "stopWithDelay",
           "type": "bool",
-          "description": ""
+          "description": "Decoded from the executable: if true, a delayed stop time is computed for a playing conversation instead of stopping at once. Not observed."
         }
       ],
       "builds": {
@@ -1759,14 +1781,20 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "x64 ABI `i32,b,b->i32`; evidence: Embedded hash 0xACBAA14528621104 at 0x144BF0721; unpacks [rax+0x0]:i32, [rax+0x8]:b, [rax+0x10]:b -> impl 0x144C10C50, ret i32 (cdqe_i32) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:932 (commit 1aba18c).",
-      "examples": [],
+      "description": "Stops the scripted conversation with the given id: a conversation that is playing ends at once when both flags are false.",
+      "return_description": "-1 if no live conversation has this id, otherwise 0 in the observed runs (the game returns an internal field of the conversation).",
+      "notes": "x64 ABI `i32,b,b->i32`; evidence: Embedded hash 0xACBAA14528621104 at 0x144BF0721; unpacks [rax+0x0]:i32, [rax+0x8]:b, [rax+0x10]:b -> impl 0x144C10C50, ret i32 (cdqe_i32) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:932 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:6657 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-medium. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "if IsScriptedConversationPlaying(conversation) then\n    local result = StopScriptedConversation(conversation, false, false)\n    print(('stopped, native returned %d'):format(result))\nend"
+        }
+      ],
       "tags": [
         "audio",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -1780,7 +1808,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "newsStory",
           "type": "int",
           "description": ""
         }
@@ -1794,9 +1822,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x04BFA780, 5 script call sites, 1 arg cells, 0 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted gta5 hash 0xB165AB7C248B2DC1 (UNLOCK_MISSION_NEWS_STORY). sixexplorer signature metadata supplies parameter names: p0=newsStory. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:7838-7860 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0xDB74D23E4E9A5483 (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0xAE2EBD5AE0226149",
@@ -1917,7 +1947,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "sound",
           "type": "int",
           "description": ""
         }
@@ -1931,11 +1961,12 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "Upstream note: \"0x06400395719392FD(slot) followed for slots 0..4 (collect).\" Source: Kerosene/research/cash/NOTES.md:33-41 (commit 3b33474).",
+      "notes": "Upstream note: \"0x06400395719392FD(slot) followed for slots 0..4 (collect).\" Source: Kerosene/research/cash/NOTES.md:33-41 (commit 3b33474). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:1768 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
       "examples": [],
       "tags": [
         "audio",
-        "upstream-evidence"
+        "upstream-evidence",
+        "ragetools-docs"
       ]
     },
     {
@@ -1982,7 +2013,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "callback",
           "type": "Any",
           "description": ""
         }
@@ -1996,12 +2027,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `u64->i32`; evidence: Embedded hash 0x091882DE52B6EA54 at 0x144BF0EBD; unpacks [rax+0x0]:u64 [stack-guard shr,9] -> impl 0x144C10420, ret i32 (cdqe_i32) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:940 (commit 1aba18c).",
+      "notes": "x64 ABI `u64->i32`; evidence: Embedded hash 0x091882DE52B6EA54 at 0x144BF0EBD; unpacks [rax+0x0]:u64 [stack-guard shr,9] -> impl 0x144C10420, ret i32 (cdqe_i32) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:940 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:1815 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
       "examples": [],
       "tags": [
         "audio",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -2085,7 +2117,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "eventName",
           "type": "uint",
           "description": ""
         },
@@ -2104,9 +2136,15 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:2003 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus. Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `AUDIO::_PLAY_VEHICLE_AUDIO_EVENT`; confidence `rage.tools exe-ghidra-consensus`; handler RVA `0x04BF7200`. ragetools research: 1404f0ed0(vehicle, hash, int, 0) on the vehicle's audio data; scripts pass 0x11B84735 next to _PLAY_VEHICLE_HORN_PATTERN | blind second reading: _PLAY_VEHICLE_AUDIO_EVENT Source: VISE/profiles/natives.1.0.2.1.json:1298-1300 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:2003-2035 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF7200` (stub `90` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6389 (commit c003f0b). openRAGE script scan at RVA `0x04bf7200` records args 4, returns 0, calls 6 across 5 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04bf7200.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ragetools-docs",
+        "audio",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x0EBE4BD680AD8903",
@@ -2326,7 +2364,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "item",
           "type": "int",
           "description": ""
         }
@@ -2340,9 +2378,15 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:2264 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3. Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `AUDIO::_AUDIO_ASSET_ITEM_CURRENTLY_LOADED`; confidence `rage.tools exe-ghidra-consensus-3`; handler RVA `0x04BF1610`. ragetools research: FUN_145e90120: item pool slot vfunc +0x20 -> bool (same slot DD2C reads on assets); scripts return early unless true before activating or deactivating the item; IS_LOADED meaning, worded to sort before ITEM_DEACTIVATE_FROM_ENTITY | third blind reading agrees: _AUDIO_ASSET_ITEM_DATA_IS_LOADED Source: VISE/profiles/natives.1.0.2.1.json:778-780 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:2264-2288 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF1610` (stub `82` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6164 (commit c003f0b). openRAGE script scan at RVA `0x04bf1610` records args 1, returns 1, calls 13 across 6 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04bf1610.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ragetools-docs",
+        "audio",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x1D7161413525F8A0",
@@ -2374,9 +2418,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `AUDIO::_AUDIO_ASSET_ITEM_TRIGGER_FROM_POSITION`; confidence `rage.tools exe-behaviour`; handler RVA `0x04BF1960`. ragetools research: (item idx, vector): FUN_144c0f7f0 indexes asset-item pool D (DAT_14aa53888, 32x0x60) and FUN_144864d20 appends the 16-byte position to the item's list (+0x50 cap/+0x54 count/+0x58 array) and sets +0x34 (trigger) and +0x37 (positional) to 1; sits after 0x1D78 (1/0, likely TRIGGER_FROM_FRONTEND) which follows _AUDIO_ASSET_ITEM_TRIGGER_FROM_ENTITY, mirroring the ACTIVATE_/DEACTIVATE_ FROM_ENTITY<FRON Source: VISE/profiles/natives.1.0.2.1.json:823-825 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:2360-2387 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF1960` (stub `86` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6173 (commit c003f0b). openRAGE script scan at RVA `0x04bf1960` records args 3, returns 0, calls 3 across 3 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04bf1960.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x1D7887320A03644B",
@@ -2389,7 +2438,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "assetItem",
           "type": "int",
           "description": ""
         }
@@ -2403,12 +2452,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `i32->`; evidence: Embedded hash 0x1D7887320A03644B at 0x144BF1949; unpacks [rax+0x0]:i32 -> impl 0x144C0F850, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:951 (commit 1aba18c).",
+      "notes": "x64 ABI `i32->`; evidence: Embedded hash 0x1D7887320A03644B at 0x144BF1949; unpacks [rax+0x0]:i32 -> impl 0x144C0F850, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:951 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:2388 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
       "examples": [],
       "tags": [
         "audio",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -2436,9 +2486,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `AUDIO::_REGISTER_SCRIPT_AUDIO_BANK`; confidence `rage.tools r3-medium`; handler RVA `0x04BF7AF0`. ragetools research: Refcounts or adds a 0x28 entry for the bank hash in list 147efe948, loading its children; 0x4924 _IS_SCRIPT_AUDIO_BANK_LOADED polls it. Noun aligned to that getter and GTA V SCRIPT_AUDIO_BANK; RegisterAudioScene<x<RegisterScriptedAudioCallback. Source: VISE/profiles/natives.1.0.2.1.json:1378-1380 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:2441-2466 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF7AF0` (stub `72` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6405 (commit c003f0b). openRAGE script scan at RVA `0x04bf7af0` records args 1, returns 0, calls 9 across 3 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04bf7af0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x26B0B99597630CA0",
@@ -2513,9 +2568,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `AUDIO::_AUDIO_ASSET_ITEM_SET_VARIABLE_FLOAT`; confidence `rage.tools exe-behaviour`; handler RVA `0x04BF17F0`. ragetools research: (item, hash, float): FUN_144c0f940 takes the D pool item's +0x28 object and calls its vfunc +0x90 (FUN_144864d50) with the hash and the XMM2 float; literal 0x4FBB9CF3 = joaat(\"radius\") with 8.0/60.0; the soundbank family uses the same words (_AUDIO_SOUNDBANK_SOUND_SET_VARIABLE_FLOAT); sorts DEACTIVATE_FROM_POSITION < x < TRIGGER_FROM_ENTITY Source: VISE/profiles/natives.1.0.2.1.json:803-805 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:2642-2674 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF17F0` (stub `80` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6169 (commit c003f0b). openRAGE script scan at RVA `0x04bf17f0` records args 3, returns 0, calls 25 across 6 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04bf17f0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x29BCE81127E769D6",
@@ -2542,9 +2602,15 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `AITRANSPORT::_FULLY_OPEN_TRANSPORT_ACCESSIBLE_SEATS`; confidence `rage.tools estimate low`; handler RVA `0x04BF2C00`. ragetools research: LOW: zeroes int +8 of the vehicle's +0xF38 transport record, the field SET_TRANSPORT_ACCESSIBLE_SEAT_FLAGS writes, and frees the record when empty; script else-branch of that native. Clear/Reset verbs fall outside the F..G window. Source: VISE/profiles/natives.1.0.2.1.json:58-60 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:184-209 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF2C00` (stub `83` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6225 (commit c003f0b). VISE ECS component analysis links this handler to ECS component(s) `GlobalECS_G3F` (handler RVA `0x04BF2C00`, impl RVA `0x04C0E0C0`, call_depth 0, source `catalog`). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:59512 (commit 1aba18c). openRAGE script scan at RVA `0x04bf2c00` records args 2, returns 0, calls 6 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04bf2c00.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "ragetools-research",
+        "vise-ecs",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x2B5C25E06CA24269",
@@ -2892,9 +2958,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `AUDIO::_AUDIO_SOUNDBANK_SOUND_STOP`; confidence `rage.tools exe-behaviour-medium`; handler RVA `0x04BF2340`. ragetools research: (sound, int): 14196dce0 clears the play request +0x89, stops the live sound with 1409519a0(sound, 0, int) (14485d3d0 on the external path) and clears +0x88 and +0x90; the int is passed as the stop parameter, probably a release time Source: VISE/profiles/natives.1.0.2.1.json:898-900 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:3099-3126 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF2340` (stub `75` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6199 (commit c003f0b). openRAGE script scan at RVA `0x04bf2340` records args 2, returns 0, calls 584 across 114 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04bf2340.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x39CE54E0DDC713C1",
@@ -3001,9 +3072,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `AUDIO::_AUDIO_ASSET_ITEM_SET_VARIABLE_INT`; confidence `rage.tools exe-behaviour`; handler RVA `0x04BF1840`. ragetools research: (item,hash,int): FUN_144c0f8e0 indexes asset-item pool D (DAT_14aa53888, 32 x 0x60) and calls FUN_144864d70(item+0x28,hash,int) = vfunc +0x88, while _AUDIO_ASSET_ITEM_SET_VARIABLE_FLOAT (FUN_144c0f940) calls FUN_144864d50 = vfunc +0x90 on the same object; sits between SET_VARIABLE_FLOAT and _AUDIO_ASSET_ITEM_TRIGGER_FROM_ENTITY; scripts pass an item from _AUDIO_ASSET_ITEM_CREATE Source: VISE/profiles/natives.1.0.2.1.json:808-810 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:3261-3293 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF1840` (stub `79` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6170 (commit c003f0b). openRAGE script scan at RVA `0x04bf1840` records args 3, returns 0, calls 2 across 2 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04bf1840.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x3EFE26EE3DC28856",
@@ -3021,12 +3097,12 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "flagMask",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         }
@@ -3040,12 +3116,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `h,i32,b->`; evidence: Embedded hash 0x3EFE26EE3DC28856 at 0x144BF92CF; unpacks [rax+0x0]:16B(h), [rax+0x10]:i32, [rax+0x18]:b -> impl 0x144C02D50, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1076 (commit 1aba18c). Upstream note: \"Vehicle Radio Note: Radio station index and emitter flags live in the AUDIO:: namespace (0x33D8038EC5429B60, 0x3EFE26EE3DC28856, 0x0045375EEF69681D), audited separately in the ped/audio/world shard.\" Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:21 (commit 1aba18c).",
+      "notes": "x64 ABI `h,i32,b->`; evidence: Embedded hash 0x3EFE26EE3DC28856 at 0x144BF92CF; unpacks [rax+0x0]:16B(h), [rax+0x10]:i32, [rax+0x18]:b -> impl 0x144C02D50, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1076 (commit 1aba18c). Upstream note: \"Vehicle Radio Note: Radio station index and emitter flags live in the AUDIO:: namespace (0x33D8038EC5429B60, 0x3EFE26EE3DC28856, 0x0045375EEF69681D), audited separately in the ped/audio/world shard.\" Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:21 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:3294 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus.",
       "examples": [],
       "tags": [
         "audio",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -3135,7 +3212,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "item",
           "type": "int",
           "description": ""
         }
@@ -3149,9 +3226,15 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:3508 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus. Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `AUDIO::_AUDIO_ASSET_ITEM_CURRENTLY_ACTIVE`; confidence `rage.tools exe-ghidra-consensus`; handler RVA `0x04BF15B0`. ragetools research: FUN_144c0f9f0: item pool slot vfunc +0x28 -> bool; scripts deactivate the item (DEACTIVATE_FROM_FRONTEND/_FROM_ENTITY) when true and activate it when 0x18FA is true and this false; IS_ACTIVE meaning, worded to sort between ITEM_CREATE and ITEM_DEACTIVATE | blind second reading: _AUDIO_ASSET_ITEM_IS_ACTIVE Source: VISE/profiles/natives.1.0.2.1.json:773-775 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:3508-3532 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF15B0` (stub `82` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6163 (commit c003f0b). openRAGE script scan at RVA `0x04bf15b0` records args 1, returns 1, calls 83 across 31 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04bf15b0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ragetools-docs",
+        "audio",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x45C3A922203A309E",
@@ -3221,9 +3304,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `AUDIO::_IS_SCRIPT_AUDIO_BANK_LOADED`; confidence `rage.tools iter2-medium`; handler RVA `0x04BF6750`. ragetools research: Scans script audio request list 147efe948 (0x28 stride, hash +0x18) that 0x214E registers and 0xFE4F unregisters; returns +0x21 bit0, cleared on register. Scripts register then poll. Sorts after _IS_RADIO_STATION_TRACK_LIST_UNLOCKED. Source: VISE/profiles/natives.1.0.2.1.json:1253-1255 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:3725-3749 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF6750` (stub `82` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6360 (commit c003f0b). openRAGE script scan at RVA `0x04bf6750` records args 1, returns 1, calls 5 across 3 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04bf6750.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x49A52CDA1FAD0F2E",
@@ -3274,12 +3362,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "group",
           "type": "Entity",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "slot",
           "type": "int",
           "description": ""
         },
@@ -3298,12 +3386,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "VISE signature `h,i32,h-> (5->0)`; evidence: Shared .rdata vtable 0x06248880 (fan-in=6) with PED::_REMOVE_MEMBER_FROM_AI_GROUPS Source: VISE/docs/re-deep/discovered-unnamed-natives.md:126 (commit 1aba18c). x64 ABI `h,i32,h->`; evidence: Shared .rdata vtable 0x06248880 (fan-in=6) with PED::_REMOVE_MEMBER_FROM_AI_GROUPS Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:508 (commit 1aba18c).",
+      "notes": "VISE signature `h,i32,h-> (5->0)`; evidence: Shared .rdata vtable 0x06248880 (fan-in=6) with PED::_REMOVE_MEMBER_FROM_AI_GROUPS Source: VISE/docs/re-deep/discovered-unnamed-natives.md:126 (commit 1aba18c). x64 ABI `h,i32,h->`; evidence: Shared .rdata vtable 0x06248880 (fan-in=6) with PED::_REMOVE_MEMBER_FROM_AI_GROUPS Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:508 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:101116 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
       "examples": [],
       "tags": [
         "audio",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -3377,7 +3466,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "asset",
           "type": "int",
           "description": ""
         }
@@ -3391,9 +3480,15 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:3917 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `AUDIO::_AUDIO_ASSET_CLEANUP`; confidence `rage.tools exe-ghidra-medium`; handler RVA `0x04BF12B0`. ragetools research: FUN_1415183a0: index<16 into the asset pool (stride 0x80, the pool _AUDIO_ASSET_CREATE fills), decrements the slot's refcount and its parent chain; called from a script class's dispose Method_0 with its handle; twin of 0xEF18 for items; sorts before _AUDIO_ASSET_CREATE Source: VISE/profiles/natives.1.0.2.1.json:733-735 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:3917-3941 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF12B0` (stub `72` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6155 (commit c003f0b). openRAGE script scan at RVA `0x04bf12b0` records args 1, returns 0, calls 1 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04bf12b0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ragetools-docs",
+        "audio",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x5228E1BFB8B1B049",
@@ -3420,9 +3515,15 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `AUDIO::DISTANT_COP_CAR_SIRENS`; confidence `rage.tools model-verified-medium`; handler RVA `0x04BF34E0`. ragetools research fields: rva `0x04BF34E0`, calls `42`, arg_cells `1`, return_cells `0` (no evidence note attached). Source: VISE/profiles/natives.1.0.2.1.json:323-325 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:3965-3986 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF34E0` (stub `76` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6242 (commit c003f0b). VISE ECS component analysis links this handler to ECS component(s) `CPedECS_C12`, `CPedECS_C2F` (handler RVA `0x04BF34E0`, impl RVA `0x04C0C3E0`, call_depth 2,1, source `catalog`). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:18048,27279 (commit 1aba18c). openRAGE script scan at RVA `0x04bf34e0` records args 1, returns 0, calls 42 across 40 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04bf34e0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "ragetools-research",
+        "vise-ecs",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x52E7C592801CC7D8",
@@ -3435,7 +3536,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "check_time",
           "type": "bool",
           "description": ""
         }
@@ -3449,12 +3550,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `b->b`; evidence: Embedded hash 0x52E7C592801CC7D8 at 0x144BF5507; unpacks [rax+0x0]:b -> impl 0x144C078B0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1016 (commit 1aba18c).",
+      "notes": "x64 ABI `b->b`; evidence: Embedded hash 0x52E7C592801CC7D8 at 0x144BF5507; unpacks [rax+0x0]:b -> impl 0x144C078B0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1016 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:3987 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
       "examples": [],
       "tags": [
         "audio",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -3468,7 +3570,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ignorePlaying",
           "type": "bool",
           "description": ""
         }
@@ -3482,12 +3584,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `b->b`; evidence: Embedded hash 0x53342055DCF38688 at 0x144BF48A7; unpacks [rax+0x0]:b -> impl 0x144C07F20, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:993 (commit 1aba18c).",
+      "notes": "x64 ABI `b->b`; evidence: Embedded hash 0x53342055DCF38688 at 0x144BF48A7; unpacks [rax+0x0]:b -> impl 0x144C07F20, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:993 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:4012 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus.",
       "examples": [],
       "tags": [
         "audio",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -3548,9 +3651,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `AUDIO::_REGISTER_AUDIO_SCENE`; confidence `rage.tools r2-medium`; handler RVA `0x04BF7AA0`. ragetools research: Demoted official: 141c18e90 inserts the hash (def via 142f05450, 0x20 entry) into map 147efe930 that IS_AUDIO_SCENE_ACTIVE reads and 8B89 _UNREGISTER_AUDIO_SCENE erases; queues it if audio not ready. GTA V name takes a bool. Fits AnimScene<x<Scripted. Source: VISE/profiles/natives.1.0.2.1.json:1363-1365 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:4060-4084 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF7AA0` (stub `72` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6404 (commit c003f0b). openRAGE script scan at RVA `0x04bf7aa0` records args 1, returns 0, calls 10 across 2 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04bf7aa0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x56C92433B5671DD7",
@@ -3789,9 +3897,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `AUDIO::_AUDIO_SOUND_SET_SOUND_SET_ENTITY`; confidence `rage.tools exe-behaviour-medium`; handler RVA `0x04BF1BC0`. ragetools research: (set sound, entity): CEntity resolver, FUN_144862b70 writes +0x79 = 1 and the entity's pool handle (0x1ffff for none) to +0x74 without starting playback; sorts _AUDIO_SOUND_SET_SOUND_PLAY_FRONTEND < x < 0x7613 < _AUDIO_SOUND_SET_SOUND_STOP (a PLAY_FROM_ENTITY would sort before PLAY_FRONTEND) Source: VISE/profiles/natives.1.0.2.1.json:933-935 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:4233-4260 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF1BC0` (stub `114` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6180 (commit c003f0b). openRAGE script scan at RVA `0x04bf1bc0` records args 3, returns 0, calls 10 across 2 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04bf1bc0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x5BAB380BB336F715",
@@ -3837,12 +3950,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "item",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "coords",
           "type": "Vector3",
           "description": ""
         }
@@ -3856,9 +3969,15 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:4286 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `AUDIO::_AUDIO_ASSET_ITEM_DEACTIVATE_FROM_POSITION`; confidence `rage.tools exe-ghidra-medium`; handler RVA `0x04BF1790`. ragetools research: (item, vector): FUN_145b34c50 appends the position to the item's list (+0x50 cap, +0x54 count, +0x58 array) and writes 0x101 at +0x36 (deactivate flag); mirror of ITEM_ACTIVATE_FROM_POSITION; sorts between DEACTIVATE_FROM_FRONTEND and SET_VARIABLE_FLOAT Source: VISE/profiles/natives.1.0.2.1.json:798-800 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:4286-4313 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF1790` (stub `86` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6168 (commit c003f0b). openRAGE script scan at RVA `0x04bf1790` records args 3, returns 0, calls 92 across 42 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04bf1790.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ragetools-docs",
+        "audio",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x5DCA2E8855A8FBAB",
@@ -3930,7 +4049,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "state",
           "type": "int",
           "description": ""
         }
@@ -3944,12 +4063,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `h,i32->b`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:501 (commit 1aba18c).",
+      "notes": "x64 ABI `h,i32->b`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:501 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:103614 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
       "examples": [],
       "tags": [
         "audio",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -4030,9 +4150,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `AUDIO::_AUDIO_ASSET_ITEM_CREATE`; confidence `rage.tools exe-behaviour-medium`; handler RVA `0x04BF1540`. ragetools research: (assetSlot, hash, bool, bool) -> item slot: 144c0fa40 -> 144864d90 finds or creates a slot in the 32 x 0x60 pool at 14aa53888 (reused when hash and parent match), parent asset at +0x18; vtable init 141c8b2f0 looks the hash up in the parent's store and builds a handler typed by the entry's type; scripts call it on 9A1E's result and pass the item to EC81 Source: VISE/profiles/natives.1.0.2.1.json:768-770 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:4527-4564 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF1540` (stub `100` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6162 (commit c003f0b). openRAGE script scan at RVA `0x04bf1540` records args 4, returns 1, calls 818 across 254 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04bf1540.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x6ABE55C01B13BF23",
@@ -4064,9 +4189,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `AUDIO::_AUDIO_ASSET_ITEM_TRIGGER_FROM_ENTITY`; confidence `rage.tools exe-behaviour-medium`; handler RVA `0x04BF1890`. ragetools research: (item, entity): 144864ce0 pushes the entity and sets one-shot flag +0x34; the address run around shipped _AUDIO_ASSET_ITEM_CREATE (4bf1540) is a 3x3 grid in name order: ACTIVATE_FROM_ENTITY 79D1 < (FRONTEND D248) < FROM_POSITION EC81 < CREATE < DEACTIVATE_FROM_ENTITY CF10 < FROM_FRONTEND F312 < FROM_POSITION 5BCD < (28BB, 3E1B) < TRIGGER_FROM_ENTITY 6ABE < FROM_FRONTEND 1D78 < FROM_POSITION 1D71 < Source: VISE/profiles/natives.1.0.2.1.json:813-815 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:4597-4624 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF1890` (stub `114` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6171 (commit c003f0b). openRAGE script scan at RVA `0x04bf1890` records args 3, returns 0, calls 108 across 41 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04bf1890.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x6AF65AE9540919BE",
@@ -4084,12 +4214,12 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "flag",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         }
@@ -4103,12 +4233,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `h,i32,b->b`; evidence: Embedded hash 0x6AF65AE9540919BE at 0x144BF0989; unpacks [rax+0x0]:16B(h), [rax+0x10]:i32, [rax+0x18]:b -> impl 0x144C107E0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:935 (commit 1aba18c).",
+      "notes": "x64 ABI `h,i32,b->b`; evidence: Embedded hash 0x6AF65AE9540919BE at 0x144BF0989; unpacks [rax+0x0]:16B(h), [rax+0x10]:i32, [rax+0x18]:b -> impl 0x144C107E0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:935 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:4625 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus.",
       "examples": [],
       "tags": [
         "audio",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -4155,9 +4286,9 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "onlyCurrentScript",
           "type": "bool",
-          "description": ""
+          "description": "If true, only conversations started by the calling script thread count; if false, any conversation counts."
         }
       ],
       "builds": {
@@ -4167,14 +4298,20 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "VISE signature `(+0x00 BOOL bCurrentThreadOnly) -> BOOL`; evidence: Queries g_scriptedSpeechMgr (.data:0x0AB739C0) via 0x02AA6D00, passing active scrThreadId when arg0!=0. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:348 (commit 1aba18c). x64 ABI `b->b`; evidence: Embedded hash 0x6BB86CE0A5ECA795 at 0x144BF54A7; unpacks [rax+0x0]:b -> impl 0x144C078E0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1015 (commit 1aba18c).",
-      "examples": [],
+      "description": "Returns true if any scripted conversation is currently playing; with the argument set, only conversations started by the calling script count.",
+      "return_description": "True if a counted conversation is in the playing state, false otherwise.",
+      "notes": "VISE signature `(+0x00 BOOL bCurrentThreadOnly) -> BOOL`; evidence: Queries g_scriptedSpeechMgr (.data:0x0AB739C0) via 0x02AA6D00, passing active scrThreadId when arg0!=0. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:348 (commit 1aba18c). x64 ABI `b->b`; evidence: Embedded hash 0x6BB86CE0A5ECA795 at 0x144BF54A7; unpacks [rax+0x0]:b -> impl 0x144C078E0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1015 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:4683 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-medium. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "local anyPlaying = IsAnyScriptedConversationPlaying(false)\nlocal ownScriptPlaying = IsAnyScriptedConversationPlaying(true)\nprint(('any: %s, started by this script: %s'):format(tostring(anyPlaying), tostring(ownScriptPlaying)))"
+        }
+      ],
       "tags": [
         "audio",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -4188,7 +4325,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "scriptIndex",
           "type": "int",
           "description": ""
         },
@@ -4207,9 +4344,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:142033 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools hash-proven. Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `SCRIPT::BG_GET_LAUNCH_PARAM_VALUE`; confidence `rage.tools hash-proven`; handler RVA `0x04BF2440`. ragetools research: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0x55C40B7592BAD213 (BG_GET_LAUNCH_PARAM_VALUE) Source: VISE/profiles/natives.1.0.2.1.json:24216-24218 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:142033-142062 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF2440` (stub `84` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6202 (commit c003f0b).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ragetools-docs",
+        "audio",
+        "upstream-evidence",
+        "ragetools-research"
+      ]
     },
     {
       "hash": "0x6DFA31CE5F28660F",
@@ -4246,9 +4388,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `AUDIO::_AUDIO_SOUND_SET_SOUND_SET_VARIABLE_FLOAT`; confidence `rage.tools exe-behaviour`; handler RVA `0x04BF1CC0`. ragetools research: (sound idx, hash, float): pool B, FUN_1448633e0 finds or adds the hash among 8 (hash,value) slots at +0x30..+0x6C and stores the float; call sites pass joaat(\"Apply\") 0xE865CDE8; mirrors _AUDIO_SOUNDBANK_SOUND_SET_VARIABLE_FLOAT; next handler EDE0 is the INT twin Source: VISE/profiles/natives.1.0.2.1.json:943-945 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:4734-4766 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF1CC0` (stub `80` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6182 (commit c003f0b). openRAGE script scan at RVA `0x04bf1cc0` records args 3, returns 0, calls 9 across 3 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04bf1cc0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x6E60C14FB1196778",
@@ -4261,29 +4408,29 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "sceneHash",
           "type": "int",
-          "description": ""
+          "description": "Hash of the anim scene name."
         },
         {
-          "name": "p1",
+          "name": "flags",
           "type": "Any",
-          "description": ""
+          "description": "Creation flags; scripts pass 0, 4, 32, 512 or 544."
         },
         {
-          "name": "p2",
+          "name": "playbackListHash",
           "type": "int",
-          "description": ""
+          "description": "Hash of a playback list, 0 for none; nearly always 0 in scripts."
         },
         {
           "name": "p3",
           "type": "bool",
-          "description": ""
+          "description": "Unknown; scripts always pass false."
         },
         {
           "name": "p4",
           "type": "bool",
-          "description": ""
+          "description": "Unknown; scripts always pass true. When both bools are true the current script thread is consulted before the scene is created."
         }
       ],
       "builds": {
@@ -4293,14 +4440,20 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "evidence: (+0x00 u32 animSceneHash (JOAAT32), +0x08 u64 p1 (flags/playbackList), +0x10 u32 p2, +0x18 BOOL bHoldLastFrame, +0x20 BOOL bLooped) -> u64 managedAnimSceneHandle (8B) Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:334 (commit 1aba18c).",
-      "examples": [],
+      "description": "Creates an anim scene object for the given scene name hash and binds it to the calling script; returns null on failure.",
+      "return_description": "The new anim scene object, or null if the scene could not be created.",
+      "notes": "evidence: (+0x00 u32 animSceneHash (JOAAT32), +0x08 u64 p1 (flags/playbackList), +0x10 u32 p2, +0x18 BOOL bHoldLastFrame, +0x20 BOOL bLooped) -> u64 managedAnimSceneHandle (8B) Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:334 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:673 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-behaviour+list. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "local animScene = CreateAnimScene(sceneHash, 32, 0, false, true)\nif animScene == nil then\n    print('The anim scene could not be created')\n    return\nend"
+        }
+      ],
       "tags": [
         "audio",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -4393,9 +4546,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `AUDIO::_IS_ENTITY_AUDIO_EMITTER_ENABLED`; confidence `rage.tools iter2-medium`; handler RVA `0x04BF5710`. ragetools research: Finds the entity's audio emitter entry whose +0x18 equals the hash (0 = first) and reads its state from map 149e71c50, the map _SET_ENTITY_AUDIO_EMITTER_ENABLED writes; scripts test it right after that setter. Getter twin. Source: VISE/profiles/natives.1.0.2.1.json:1198-1200 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:4957-4986 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF5710` (stub `96` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6325 (commit c003f0b). openRAGE script scan at RVA `0x04bf5710` records args 3, returns 1, calls 2 across 2 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04bf5710.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x752A35F2866CD4A8",
@@ -4465,9 +4623,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `AUDIO::_AUDIO_SOUND_SET_SOUND_CHANGE_SOUND`; confidence `rage.tools exe-behaviour-medium`; handler RVA `0x04BF1A70`. ragetools research: (set sound, sound hash): FUN_144c0f690 indexes the B pool (16 x 0x80 at 0x14aa52808) and FUN_144862c30 writes the hash to +0x7c; scripts create the set sound with _AUDIO_SOUND_SET_SOUND_CREATE(set, hash) when absent and otherwise call this with the new hash; sorts _AUDIO_SOUND_SET_CREATE < x < 0xEA13 < _AUDIO_SOUND_SET_SOUND_CREATE (CHANGE < CREATE) Source: VISE/profiles/natives.1.0.2.1.json:913-915 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:5017-5044 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF1A70` (stub `75` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6176 (commit c003f0b). openRAGE script scan at RVA `0x04bf1a70` records args 2, returns 0, calls 29 across 7 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04bf1a70.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x75974C32670BA685",
@@ -4499,9 +4662,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `AUDIO::_AUDIO_SOUNDBANK_CREATE`; confidence `rage.tools exe-behaviour-medium`; handler RVA `0x04BF1E60`. ragetools research: (hash, bool) -> slot: 144c0ea10 finds or creates a slot in the 40 x 0x68 pool at 14aa4d770 keyed by hash; vtable init 141c178e0 resolves a game object of type 0x31 (store 1) and collects its bank list (+0x48/+0x50), which A842 (140a7df00) loads into the script bank slots (DAT_14ab73a30, AMBIENT_SCRIPT_SLOT_*); the noun is a guess Source: VISE/profiles/natives.1.0.2.1.json:838-840 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:5045-5072 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF1E60` (stub `88` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6187 (commit c003f0b). openRAGE script scan at RVA `0x04bf1e60` records args 2, returns 1, calls 473 across 212 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04bf1e60.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x76135DBC8D4B5FD5",
@@ -4514,7 +4682,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "sound",
           "type": "int",
           "description": ""
         },
@@ -4533,9 +4701,15 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:5073 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus. Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `AUDIO::_AUDIO_SOUND_SET_SOUND_SET_TRACKED_ENTITY`; confidence `rage.tools exe-ghidra-consensus`; handler RVA `0x04BF1C40`. ragetools research: Stores the entity handle at +0x74 of a sound-set sound slot and sets flags 0x0101 at +0x79 (follow entity); wrapper sits beside _AUDIO_SOUND_SET_SOUND_SET_ENTITY, which writes only the handle. | blind second reading: _AUDIO_SOUND_SET_SOUND_SET_TARGET_ENTITY Source: VISE/profiles/natives.1.0.2.1.json:938-940 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:5073-5100 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF1C40` (stub `114` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6181 (commit c003f0b). openRAGE script scan at RVA `0x04bf1c40` records args 3, returns 0, calls 2 across 2 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04bf1c40.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ragetools-docs",
+        "audio",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x783FA32D64D39358",
@@ -4594,9 +4768,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `AUDIO::_AUDIO_ASSET_ITEM_ACTIVATE_FROM_ENTITY`; confidence `rage.tools exe-behaviour-medium`; handler RVA `0x04BF13C0`. ragetools research: (item, entity): 145830050 pushes the entity onto the item list +0x40 and sets flag +0x35; the update runs handler vt+0x60 per entity and sets the active byte +0x38=1; new: the item pool's creator 0x67CF is shipped as _AUDIO_ASSET_ITEM_CREATE and the handler order fixes the verbs: the active-setting trio (79D1 entity, D248 no location, EC81 position) lies between _AUDIO_ASSET_CREATE and _AUDIO_ASSE Source: VISE/profiles/natives.1.0.2.1.json:748-750 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:5141-5168 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF13C0` (stub `114` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6158 (commit c003f0b). openRAGE script scan at RVA `0x04bf13c0` records args 3, returns 0, calls 914 across 217 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04bf13c0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x7D02B81E75B54F63",
@@ -4623,9 +4802,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `AUDIO::_AUDIO_SOUNDBANK_SOUND_PREPARE`; confidence `rage.tools exe-behaviour`; handler RVA `0x04BF21F0`. ragetools research: (bank sound idx): pool F FUN_14175f340: bank not loaded (vfunc+0x20) -> request load FUN_140a7df00; else create the sound instance (FUN_1457bd190) and call its Prepare (FUN_1408404b0(inst,0,0,0)==1) storing the result in +0x88 (read by F705 'ready'); called once after creating the sound; sorts between _PLAY and _SET_POSITION Source: VISE/profiles/natives.1.0.2.1.json:878-880 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:5169-5191 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF21F0` (stub `72` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6195 (commit c003f0b). openRAGE script scan at RVA `0x04bf21f0` records args 1, returns 0, calls 2 across 2 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04bf21f0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x812D762A67DFAAF8",
@@ -4652,9 +4836,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `AUDIO::_CLEAR_DIALOGUE_HISTORY`; confidence `rage.tools exe-behaviour-medium`; handler RVA `0x04BF29F0`. ragetools research: (hash): 142aa7230 on the conversation manager DAT_14ab739c0 removes history entries whose second key (+4) equals the argument and invalidates them (+8 = -1, +0x20 = 0), the same lists CLEAR_CONVERSATION_HISTORY (141a76170, all entries) and the conversation-id variant (142aa70f0, key +0) clear; scripts pass a literal hash (0x0C02CAE6); must sort above CLEAR_CONVERSATION_HISTORY, so not a _FOR_ suff Source: VISE/profiles/natives.1.0.2.1.json:988-990 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:5246-5268 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF29F0` (stub `72` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6219 (commit c003f0b). openRAGE script scan at RVA `0x04bf29f0` records args 1, returns 0, calls 164 across 142 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04bf29f0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x89839F28C39A7645",
@@ -4708,9 +4897,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `AUDIO::_AUDIO_SOUNDBANK_IS_LOADED`; confidence `rage.tools exe-behaviour-medium`; handler RVA `0x04BF1EC0`. ragetools research: (bank) -> bool: FUN_145e90090 indexes the E pool (40 x 0x68 at 0x14aa4d770) and returns vfunc +0x20 (the ready slot, as 0x18FA for items); scripts test it before using a bank; sorts _AUDIO_SOUNDBANK_CREATE < x < 0xA842 Source: VISE/profiles/natives.1.0.2.1.json:843-845 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:5421-5443 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF1EC0` (stub `82` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6188 (commit c003f0b). openRAGE script scan at RVA `0x04bf1ec0` records args 1, returns 1, calls 80 across 19 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04bf1ec0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x89D2DB8B713E6164",
@@ -4832,7 +5026,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "soundbank",
           "type": "int",
           "description": ""
         }
@@ -4846,9 +5040,15 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:5581 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `AUDIO::_AUDIO_SOUNDBANK_CLEANUP`; confidence `rage.tools exe-ghidra-medium`; handler RVA `0x04BF1E10`. ragetools research: Decrements the refcount of a soundbank slot (40 x 0x68 pool) through the shared release helper; called from the destructor of the object whose handle came from _AUDIO_SOUNDBANK_CREATE. Source: VISE/profiles/natives.1.0.2.1.json:833-835 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:5581-5605 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF1E10` (stub `72` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6186 (commit c003f0b). openRAGE script scan at RVA `0x04bf1e10` records args 1, returns 0, calls 1 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04bf1e10.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ragetools-docs",
+        "audio",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x8E9AFE80626AEE27",
@@ -4938,9 +5138,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `AUDIO::_AUDIO_SOUNDBANK_SOUND_PLAY`; confidence `rage.tools exe-behaviour-medium`; handler RVA `0x04BF2140`. ragetools research: (sound, &params): 145862540 sets +0x89 = !IS_PLAYING(CC76), copies the script params struct (mode f_8 0/1/2, entity or position f_C, f_28, f_44, f_48) into +0x40 and stamps the time +0x90; scripts call it only when CC76 returns false and stop with shipped _AUDIO_SOUNDBANK_SOUND_STOP; sorts IS_PLAYING < (F705) < PLAY < (7D02, B055) < shipped _AUDIO_SOUNDBANK_SOUND_SET_VARIABLE_FLOAT Source: VISE/profiles/natives.1.0.2.1.json:873-875 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:5606-5633 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF2140` (stub `176` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6194 (commit c003f0b). openRAGE script scan at RVA `0x04bf2140` records args 2, returns 0, calls 397 across 117 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04bf2140.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x900CAA52D9109732",
@@ -4953,9 +5158,9 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "sceneHash",
           "type": "int",
-          "description": ""
+          "description": "Hash of the name the anim scene was registered under."
         }
       ],
       "builds": {
@@ -4965,14 +5170,20 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "VISE signature `(+0x00 u32 animSceneNameHash (JOAAT32)) -> BOOL`; evidence: Checks 0x01D7B380 and tail-calls 0x03158F80. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:339 (commit 1aba18c).",
-      "examples": [],
+      "description": "Tells whether an anim scene has been registered under the given name hash.",
+      "return_description": "True if a scene is registered under that hash, false otherwise.",
+      "notes": "VISE signature `(+0x00 u32 animSceneNameHash (JOAAT32)) -> BOOL`; evidence: Checks 0x01D7B380 and tail-calls 0x03158F80. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:339 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:739 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-descriptive. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "local sceneHash = 0xB73C0783\nlocal registered = IsAnimSceneRegistered(sceneHash)\nif registered then\n    print('The anim scene is registered')\nelse\n    print('The anim scene is not registered')\nend"
+        }
+      ],
       "tags": [
         "audio",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -5136,9 +5347,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `AUDIO::_AUDIO_ASSET_CREATE`; confidence `rage.tools exe-behaviour-medium`; handler RVA `0x04BF1300`. ragetools research: (kind, hash, bool) -> slot: 144c0fae0 finds or creates a slot in the 16 x 0x80 pool at 14aa53008 keyed by hash, stores kind at +0x28 (0/2/6 = audio metadata store index; vtable init 141b834d0 resolves the hash in that store, type 0x21 for store 6) and the bool at +0x78; scripts pass the slot to 67CF; class noun chosen to sort before the item and sound set classes Source: VISE/profiles/natives.1.0.2.1.json:738-740 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:6004-6036 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF1300` (stub `92` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6156 (commit c003f0b). openRAGE script scan at RVA `0x04bf1300` records args 3, returns 1, calls 680 across 256 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04bf1300.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0x9AAB62BB8D2F5ADE",
@@ -5287,7 +5503,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "thisScriptOnly",
           "type": "bool",
           "description": ""
         }
@@ -5301,12 +5517,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `b->b`; evidence: Embedded hash 0xA284EF8E7B88B751 at 0x144BF5447; unpacks [rax+0x0]:b -> impl 0x144C07910, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1014 (commit 1aba18c).",
+      "notes": "x64 ABI `b->b`; evidence: Embedded hash 0xA284EF8E7B88B751 at 0x144BF5447; unpacks [rax+0x0]:b -> impl 0x144C07910, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1014 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:6258 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus.",
       "examples": [],
       "tags": [
         "audio",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -5386,7 +5603,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "item",
           "type": "int",
           "description": ""
         }
@@ -5400,9 +5617,15 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:6632 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3. Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `AUDIO::_AUDIO_ASSET_ITEM_DEACTIVATE_ALL`; confidence `rage.tools exe-ghidra-consensus-3`; handler RVA `0x04BF1670`. ragetools research: FUN_144c0f9a0: item pool slot, if its instance object (+0x28) exists call that object's vfunc +0x28; one native.cs wrapper taking only the item; placed by order between 0x18FA and ITEM_DEACTIVATE_FROM_ENTITY, action a guess | third blind reading agrees: _AUDIO_ASSET_ITEM_DEACTIVATE_ALL Source: VISE/profiles/natives.1.0.2.1.json:783-785 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:6632-6656 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF1670` (stub `72` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6165 (commit c003f0b). openRAGE script scan at RVA `0x04bf1670` records args 1, returns 0, calls 1 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04bf1670.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ragetools-docs",
+        "audio",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xB05553D0CDF5D425",
@@ -5434,9 +5657,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `AUDIO::_AUDIO_SOUNDBANK_SOUND_SET_POSITION`; confidence `rage.tools exe-behaviour`; handler RVA `0x04BF2240`. ragetools research: (sound, vector): FUN_144c0e890 indexes the F pool and FUN_1448628c0 stores the vector at +0x50 and pushes it to the playing voice; sorts _AUDIO_SOUNDBANK_SOUND_PLAY < 0x7D02 < x < _AUDIO_SOUNDBANK_SOUND_SET_VARIABLE_FLOAT Source: VISE/profiles/natives.1.0.2.1.json:883-885 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:6757-6784 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF2240` (stub `86` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6196 (commit c003f0b). openRAGE script scan at RVA `0x04bf2240` records args 3, returns 0, calls 14 across 7 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04bf2240.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xB233F62AD14982A9",
@@ -5449,7 +5677,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "contextHash",
           "type": "int",
           "description": ""
         }
@@ -5463,12 +5691,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "VISE signature `(+0x00 u32 contextHash (JOAAT32)) -> void`; evidence: Tail-calls 0x02F59860(g_bgScriptMgr [.data:0x0AAE3B18], contextHash). Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:304 (commit 1aba18c).",
+      "notes": "VISE signature `(+0x00 u32 contextHash (JOAAT32)) -> void`; evidence: Tail-calls 0x02F59860(g_bgScriptMgr [.data:0x0AAE3B18], contextHash). Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:304 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:144235 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools hash-proven.",
       "examples": [],
       "tags": [
         "audio",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -5482,12 +5711,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "station",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "trackList",
           "type": "int",
           "description": ""
         },
@@ -5511,12 +5740,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `u32,u32,b,b->`; evidence: Embedded hash 0xB48309D0B2155BB0 at 0x144BF0F1C; unpacks [rax+0x0]:u32, [rax+0x8]:u32, [rax+0x10]:b, [rax+0x18]:b -> impl 0x144C10370, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:941 (commit 1aba18c).",
+      "notes": "x64 ABI `u32,u32,b,b->`; evidence: Embedded hash 0xB48309D0B2155BB0 at 0x144BF0F1C; unpacks [rax+0x0]:u32, [rax+0x8]:u32, [rax+0x10]:b, [rax+0x18]:b -> impl 0x144C10370, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:941 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:6785 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
       "examples": [],
       "tags": [
         "audio",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -5711,9 +5941,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `AUDIO::IS_AUDIO_SCENE_ACTIVE`; confidence `rage.tools exe-behaviour+list-medium`; handler RVA `0x04BF5660`. ragetools research: 142f050f0: hash map DAT_147efe930/938 (the audio-scene manager whose lists 5BAB/BF1F also write) entry +0x18 active byte; scripts call 0xD103E595AE436C39(hash) (stop) when it is true; sorts after IS_ANY_SPEECH_PLAYING Source: VISE/profiles/natives.1.0.2.1.json:418-420 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:7186-7210 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF5660` (stub `82` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6323 (commit c003f0b). openRAGE script scan at RVA `0x04bf5660` records args 1, returns 1, calls 23 across 3 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04bf5660.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xBE7D321792EBCE8B",
@@ -5726,7 +5961,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "contextHash",
           "type": "int",
           "description": ""
         }
@@ -5740,12 +5975,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "VISE signature `(+0x00 u32 contextHash (JOAAT32)) -> void`; evidence: Tail-calls 0x02F5AA30(g_bgScriptMgr [.data:0x0AAE3B18], contextHash). Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:305 (commit 1aba18c).",
+      "notes": "VISE signature `(+0x00 u32 contextHash (JOAAT32)) -> void`; evidence: Tail-calls 0x02F5AA30(g_bgScriptMgr [.data:0x0AAE3B18], contextHash). Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:305 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:144685 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools hash-proven.",
       "examples": [],
       "tags": [
         "audio",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -5797,12 +6033,12 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "setting",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         }
@@ -5816,9 +6052,15 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:7236 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3. Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `AUDIO::_ADD_ENTITY_AUDIO_SETTING`; confidence `rage.tools exe-ghidra-consensus-3`; handler RVA `0x04BF09A0`. ragetools research: FUN_144c10710: twin of 0x6AF6 (same type-8 entity audio record) with the other pair of writers (FUN_140fce150 / FUN_14246fc60); same (vehicle,2,0) call sites while parking a vehicle with the radio station read; bracket 0x6AF6 < x < ADD_ENTITY_TO_AUDIO_MIX_GROUP | third blind reading agrees: _ADD_ENTITY_AUDIO_STATE Source: VISE/profiles/natives.1.0.2.1.json:668-670 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:7236-7268 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF09A0` (stub `104` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6137 (commit c003f0b). openRAGE script scan at RVA `0x04bf09a0` records args 4, returns 1, calls 5 across 2 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04bf09a0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ragetools-docs",
+        "audio",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xBF1F301F1932F48A",
@@ -5850,9 +6092,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `AUDIO::_REMOVE_BLACKBOARD_VALUE`; confidence `rage.tools r1-medium`; handler RVA `0x04BF7CA0`. ragetools research: Erases (group,key) from map 147efe980/988 that _ADD_BLACKBOARD_BOOL/DATA_ARRAY/HASH write and the TRY_GET twins read. Was MISC::_REMOVE_ACTIVITY_EVENT; renamed to the family noun and AUDIO ns. Fits REGISTER_UNTIMED..REMOVE_CONVERSATION. Source: VISE/profiles/natives.1.0.2.1.json:1393-1395 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:7269-7298 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF7CA0` (stub `75` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6410 (commit c003f0b). openRAGE script scan at RVA `0x04bf7ca0` records args 2, returns 0, calls 60 across 6 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04bf7ca0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xBF3948AADF480964",
@@ -5865,7 +6112,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "scene",
           "type": "int",
           "description": ""
         }
@@ -5879,12 +6126,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "VISE signature `(+0x00 u32 contextHash (JOAAT32)) -> BOOL`; evidence: MISNAMED UPSTREAM: Calls 0x02F5AB40 on g_bgScriptMgr (.data:0x0AAE3B18 — identical singleton to SCRIPT::BG_*), scanning [mgr+0x38 + i*8]->+0x18 == contextHash across [mgr+0x138] active BG script contexts! Effectively SCRIPT::BG_IS_CONTEXT_HASH_ACTIVE. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:345 (commit 1aba18c).",
+      "notes": "VISE signature `(+0x00 u32 contextHash (JOAAT32)) -> BOOL`; evidence: MISNAMED UPSTREAM: Calls 0x02F5AB40 on g_bgScriptMgr (.data:0x0AAE3B18 — identical singleton to SCRIPT::BG_*), scanning [mgr+0x38 + i*8]->+0x18 == contextHash across [mgr+0x138] active BG script contexts! Effectively SCRIPT::BG_IS_CONTEXT_HASH_ACTIVE. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:345 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:7299 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
       "examples": [],
       "tags": [
         "audio",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -5906,9 +6154,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `SCRIPT::BG_SET_EXITFLAG_RESPONSE`; confidence `rage.tools hash-proven`; handler RVA `0x04BF2590`. ragetools research: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0x4858148E3B8A75D0 (BG_SET_EXITFLAG_RESPONSE) Source: VISE/profiles/natives.1.0.2.1.json:24231-24233 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:144903-144921 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF2590` (stub `62` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6206 (commit c003f0b).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "ragetools-research"
+      ]
     },
     {
       "hash": "0xC66E5C39D8F38065",
@@ -6013,9 +6265,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `AUDIO::_REGISTER_TIMED_AUDIO_SCENE`; confidence `rage.tools iter2-medium`; handler RVA `0x04BF7C00`. ragetools research: Adds/updates a 0x30 entry (hash, game time+ms or -1, p2, player pos) in list 147efe968 and map 147efe970; the same hashes are later tested with IS_AUDIO_SCENE_ACTIVE and removed by 0xD103; calls pass (scene, 16000, -13) Source: VISE/profiles/natives.1.0.2.1.json:1383-1385 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:7428-7463 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF7C00` (stub `79` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6408 (commit c003f0b). openRAGE script scan at RVA `0x04bf7c00` records args 3, returns 0, calls 133 across 18 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04bf7c00.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xC8579021B51E200C",
@@ -6028,7 +6285,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "scriptIndex",
           "type": "int",
           "description": ""
         },
@@ -6047,9 +6304,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:145051 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools hash-proven. Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `SCRIPT::BG_DOES_LAUNCH_PARAM_EXIST`; confidence `rage.tools hash-proven`; handler RVA `0x04BF2390`. ragetools research: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0x4AE1DFF337A86FDE (BG_DOES_LAUNCH_PARAM_EXIST) Source: VISE/profiles/natives.1.0.2.1.json:24206-24208 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:145051-145080 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF2390` (stub `85` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6200 (commit c003f0b).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ragetools-docs",
+        "audio",
+        "upstream-evidence",
+        "ragetools-research"
+      ]
     },
     {
       "hash": "0xCC76678D9B79D22D",
@@ -6076,9 +6338,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `AUDIO::_AUDIO_SOUNDBANK_SOUND_IS_PLAYING`; confidence `rage.tools exe-behaviour-medium`; handler RVA `0x04BF2080`. ragetools research: (sound) -> bool: 1458625c0 on the 100 x 0xa0 bank-sound pool 14aa4e820 returns true when the live sound exists and (+0xfe & 3) == 2 or +0xf7 bit 2; scripts call shipped _AUDIO_SOUNDBANK_SOUND_STOP (39C7) exactly when it returns true and 8EC3 (play) when it returns false; sorts after shipped _AUDIO_SOUNDBANK_SOUND_CREATE (EA8B, 4bf1fc0) and before F705, 8EC3 Source: VISE/profiles/natives.1.0.2.1.json:863-865 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:7540-7562 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF2080` (stub `82` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6192 (commit c003f0b). openRAGE script scan at RVA `0x04bf2080` records args 1, returns 1, calls 118 across 27 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04bf2080.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xCF10B9349B27F688",
@@ -6091,7 +6358,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "item",
           "type": "int",
           "description": ""
         },
@@ -6110,9 +6377,15 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:7588 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `AUDIO::_AUDIO_ASSET_ITEM_DEACTIVATE_FROM_ENTITY`; confidence `rage.tools exe-ghidra-medium`; handler RVA `0x04BF16C0`. ragetools research: (item, entity): FUN_145866580 pushes the entity onto the item and sets the deactivate flag +0x36; scripts call it on a tagged ped when 0x454D is true; sorts right before _AUDIO_ASSET_ITEM_DEACTIVATE_FROM_FRONTEND; 677 calls Source: VISE/profiles/natives.1.0.2.1.json:788-790 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:7588-7615 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF16C0` (stub `114` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6166 (commit c003f0b). openRAGE script scan at RVA `0x04bf16c0` records args 3, returns 0, calls 677 across 153 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04bf16c0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ragetools-docs",
+        "audio",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xD081442414BA38CE",
@@ -6125,12 +6398,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "item_interaction",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "flag",
           "type": "Any",
           "description": ""
         }
@@ -6144,12 +6417,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "VISE signature `(int item_interaction, int flag) -> BOOL (rage.tools exe-ghidra-consensus-3)`; x64 ABI `i32,u64->b`; evidence: param_width_64bit_mismatch: p1 (int flag @ +0x8) is loaded as full 64-bit qword (u64 pointer/64-bit hash/ID), not 32-bit int. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:133 (commit 1aba18c).",
+      "notes": "VISE signature `(int item_interaction, int flag) -> BOOL (rage.tools exe-ghidra-consensus-3)`; x64 ABI `i32,u64->b`; evidence: param_width_64bit_mismatch: p1 (int flag @ +0x8) is loaded as full 64-bit qword (u64 pointer/64-bit hash/ID), not 32-bit int. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:133 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:168016 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
       "examples": [],
       "tags": [
         "audio",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -6291,9 +6565,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `AUDIO::_AUDIO_SOUNDBANK_CHECK_SOUND_EXISTS`; confidence `rage.tools exe-behaviour-medium`; handler RVA `0x04BF1DB0`. ragetools research: (bank idx, hash) -> bool: pool E (DAT_14aa4d770, 40x0x68), FUN_1448629c0 binary-searches the bank's sorted hash table (+0x28) for the sound; shared.cs falls back to 0xE4DF46D5 when it is false; sorts after _AUDIO_SOUND_SET_SOUND_STOP and before the bank release 8CEF and _AUDIO_SOUNDBANK_CREATE, so CONTAINS/HAS cannot be used Source: VISE/profiles/natives.1.0.2.1.json:828-830 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:7770-7797 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF1DB0` (stub `85` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6185 (commit c003f0b). openRAGE script scan at RVA `0x04bf1db0` records args 2, returns 1, calls 2 across 2 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04bf1db0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xD9C01B4B8F539DCA",
@@ -6354,7 +6633,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "asset",
           "type": "int",
           "description": ""
         }
@@ -6368,9 +6647,15 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:7861 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `AUDIO::_AUDIO_ASSET_IS_LOADED`; confidence `rage.tools exe-ghidra-medium`; handler RVA `0x04BF1360`. ragetools research: FUN_144c0faa0: asset pool slot (index<16, stride 0x80) vfunc +0x20 -> bool, the same slot item pool 0x18FA reads (loaded/ready); a native.cs wrapper returns it for an asset handle; sorts between _AUDIO_ASSET_CREATE and _AUDIO_ASSET_ITEM_ACTIVATE_FROM_ENTITY Source: VISE/profiles/natives.1.0.2.1.json:743-745 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:7861-7885 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF1360` (stub `82` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6157 (commit c003f0b). openRAGE script scan at RVA `0x04bf1360` records args 1, returns 1, calls 1 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04bf1360.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ragetools-docs",
+        "audio",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xDD9CFCED8AC3AD81",
@@ -6397,9 +6682,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `AUDIO::_AUDIO_SOUND_SET_CLEANUP`; confidence `rage.tools exe-behaviour-medium`; handler RVA `0x04BF19C0`. ragetools research: (set idx): FUN_145e900d0 frees slot idx<4 of sound-set pool A (DAT_14aa526a0, 0x48) through the shared release thunk_FUN_1415183f0; script wrapper nulls f_10 and sets the handle to -1 after it; every pool's release (4FFB, EF18, DD9C, EA13, 8CEF, 0640) sits directly before its _CREATE, so the verb must sort below CREATE; CLEANUP is my word Source: VISE/profiles/natives.1.0.2.1.json:903-905 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:7886-7908 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF19C0` (stub `72` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6174 (commit c003f0b). openRAGE script scan at RVA `0x04bf19c0` records args 1, returns 0, calls 1 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04bf19c0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xE70B727DD6A7A614",
@@ -6543,7 +6833,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "sound",
           "type": "int",
           "description": ""
         }
@@ -6557,9 +6847,15 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:8138 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `AUDIO::_AUDIO_SOUND_SET_SOUND_CLEANUP`; confidence `rage.tools exe-ghidra-medium`; handler RVA `0x04BF1AC0`. ragetools research: Decrements the refcount (+0x20, recursively through +0x18) of a sound-set sound slot (16 x 0x80 pool); called from a destructor that then resets the handle to -1; shares the release path with _AUDIO_SOUND_SET_CLEANUP. Source: VISE/profiles/natives.1.0.2.1.json:918-920 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:8138-8162 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF1AC0` (stub `72` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6177 (commit c003f0b). openRAGE script scan at RVA `0x04bf1ac0` records args 1, returns 0, calls 1 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04bf1ac0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ragetools-docs",
+        "audio",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xEA8BDD2E7DA931BA",
@@ -6596,9 +6892,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `AUDIO::_AUDIO_SOUNDBANK_SOUND_CREATE`; confidence `rage.tools exe-behaviour-medium`; handler RVA `0x04BF1FC0`. ragetools research: (bank, sound hash, script struct) -> id: FUN_144c0e9c0 indexes the E pool and FUN_144862a20 searches or claims a slot of the F pool (100 x 0xa0 at 0x14aa4e820) for the hash and returns its index; sorts just before _AUDIO_SOUNDBANK_SOUND_IS_PLAYING Source: VISE/profiles/natives.1.0.2.1.json:858-860 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:8163-8195 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF1FC0` (stub `188` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6191 (commit c003f0b). openRAGE script scan at RVA `0x04bf1fc0` records args 3, returns 1, calls 19 across 2 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04bf1fc0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xEB9443B72FDDEC28",
@@ -6673,9 +6974,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `AUDIO::_AUDIO_SOUNDBANK_SOUND_SET_VARIABLE_INT`; confidence `rage.tools exe-behaviour-medium`; handler RVA `0x04BF22F0`. ragetools research: (sound, hash, int): FUN_144c0e7e0 indexes the F pool and reaches FUN_144862940, the voice vfunc +0x18 path of the float setter, with the value in R8D where the float twin loads XMM2; literals 0/1/5; sorts SET_VARIABLE_FLOAT < x < _AUDIO_SOUNDBANK_SOUND_STOP Source: VISE/profiles/natives.1.0.2.1.json:893-895 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:8242-8274 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF22F0` (stub `79` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6198 (commit c003f0b). openRAGE script scan at RVA `0x04bf22f0` records args 3, returns 0, calls 12 across 6 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04bf22f0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xEC81D1643DB667B2",
@@ -6707,9 +7013,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `AUDIO::_AUDIO_ASSET_ITEM_ACTIVATE_FROM_POSITION`; confidence `rage.tools exe-behaviour-medium`; handler RVA `0x04BF1490`. ragetools research: (item, vector): 145b385a0 pushes the vector onto the position list +0x50, sets +0x35 and +0x37; the update runs vt+0x58 per position and sets active +0x38=1; position member of the 79D1/D248 trio, ordered after them as FROM_POSITION sorts; family noun from shipped _AUDIO_ASSET_ITEM_CREATE, verb held below CREATE by the bracket Source: VISE/profiles/natives.1.0.2.1.json:758-760 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:8297-8324 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF1490` (stub `86` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6160 (commit c003f0b). openRAGE script scan at RVA `0x04bf1490` records args 3, returns 0, calls 142 across 65 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04bf1490.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xEC9C32E731043EA8",
@@ -6773,9 +7084,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `AUDIO::FREEZE_MICROPHONE`; confidence `rage.tools model-verified-medium`; handler RVA `0x04BF2BC0`. ragetools research fields: rva `0x04BF2BC0`, calls `5`, arg_cells `0`, return_cells `0` (no evidence note attached). Source: VISE/profiles/natives.1.0.2.1.json:343-345 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:8325-8340 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF2BC0` (stub `62` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6224 (commit c003f0b). openRAGE script scan at RVA `0x04bf2bc0` records args 0, returns 0, calls 5 across 2 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04bf2bc0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xED6B56790E9B61F3",
@@ -6812,9 +7128,14 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `AUDIO::_ADD_BLACKBOARD_HASH`; confidence `rage.tools r1-medium`; handler RVA `0x04BF0820`. ragetools research: Stores a HashString value (maker 142f72aa0) at (group,key) in map 147efe980, type 1, read back by 9BD6. Kept: whole family unified on BLACKBOARD (BC14 setter unchanged; getters/remover renamed). Window holds. Source: VISE/profiles/natives.1.0.2.1.json:653-655 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:8341-8376 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF0820` (stub `79` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6134 (commit c003f0b). openRAGE script scan at RVA `0x04bf0820` records args 3, returns 0, calls 2 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04bf0820.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xEDE015BFB4DBF0BE",
@@ -6827,17 +7148,17 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "sound",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "variableName",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "value",
           "type": "int",
           "description": ""
         }
@@ -6851,12 +7172,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "VISE signature `i32,i32,i32-> (3->0)`; evidence: Exclusive terminal callee 0x048633E0 (fan-in=2, sz=238B) shared with AUDIO::_AUDIO_SOUND_SET_SOUND_SET_VARIABLE_FLOAT Source: VISE/docs/re-deep/discovered-unnamed-natives.md:457 (commit 1aba18c). x64 ABI `i32,i32,i32->`; evidence: Exclusive terminal callee 0x048633E0 (fan-in=2, sz=238B) shared with AUDIO::_AUDIO_SOUND_SET_SOUND_SET_VARIABLE_FLOAT Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:95 (commit 1aba18c).",
+      "notes": "VISE signature `i32,i32,i32-> (3->0)`; evidence: Exclusive terminal callee 0x048633E0 (fan-in=2, sz=238B) shared with AUDIO::_AUDIO_SOUND_SET_SOUND_SET_VARIABLE_FLOAT Source: VISE/docs/re-deep/discovered-unnamed-natives.md:457 (commit 1aba18c). x64 ABI `i32,i32,i32->`; evidence: Exclusive terminal callee 0x048633E0 (fan-in=2, sz=238B) shared with AUDIO::_AUDIO_SOUND_SET_SOUND_SET_VARIABLE_FLOAT Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:95 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:8377 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra.",
       "examples": [],
       "tags": [
         "audio",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -6870,7 +7192,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "animScene",
           "type": "int",
           "description": ""
         }
@@ -6884,12 +7206,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "VISE signature `(+0x00 u32 animSceneHash (JOAAT32)) -> BOOL`; evidence: Checks [g_animSceneMgr+0x0C] < [g_animSceneMgr+0x28] (.data:0x0A9ECAC8) and tail-jumps to 0x031473E0. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:335 (commit 1aba18c).",
+      "notes": "VISE signature `(+0x00 u32 animSceneHash (JOAAT32)) -> BOOL`; evidence: Checks [g_animSceneMgr+0x0C] < [g_animSceneMgr+0x28] (.data:0x0A9ECAC8) and tail-jumps to 0x031473E0. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:335 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:812 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus.",
       "examples": [],
       "tags": [
         "audio",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -6945,7 +7268,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "item",
           "type": "int",
           "description": ""
         }
@@ -6959,9 +7282,15 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:8495 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `AUDIO::_AUDIO_ASSET_ITEM_CLEANUP`; confidence `rage.tools exe-ghidra-medium`; handler RVA `0x04BF14F0`. ragetools research: FUN_1421468b0: index<32 into the item pool (stride 0x60, used by the _AUDIO_ASSET_ITEM_ natives), decrements its refcount chain; called from a dispose Method_0 that then sets the handle to -1; sorts between ITEM_ACTIVATE_FROM_POSITION and ITEM_CREATE Source: VISE/profiles/natives.1.0.2.1.json:763-765 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:8495-8519 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF14F0` (stub `72` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6161 (commit c003f0b). openRAGE script scan at RVA `0x04bf14f0` records args 1, returns 0, calls 1 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04bf14f0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ragetools-docs",
+        "audio",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xEF211A4EE7D4075D",
@@ -6974,7 +7303,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "speechParams",
           "type": "Any",
           "description": ""
         },
@@ -6993,12 +7322,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "VISE signature `u64,b->b (2->1)`; evidence: Exclusive shared callee 0x00E81040 (fan-in=2, sz=91B) shared with AUDIO::_PLAY_SOUND_FROM_SCRIPTED_PED_AMBIENT_SPEECH Source: VISE/docs/re-deep/discovered-unnamed-natives.md:460 (commit 1aba18c). x64 ABI `u64,b->b`; evidence: Exclusive shared callee 0x00E81040 (fan-in=2, sz=91B) shared with AUDIO::_PLAY_SOUND_FROM_SCRIPTED_PED_AMBIENT_SPEECH Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:98 (commit 1aba18c).",
+      "notes": "VISE signature `u64,b->b (2->1)`; evidence: Exclusive shared callee 0x00E81040 (fan-in=2, sz=91B) shared with AUDIO::_PLAY_SOUND_FROM_SCRIPTED_PED_AMBIENT_SPEECH Source: VISE/docs/re-deep/discovered-unnamed-natives.md:460 (commit 1aba18c). x64 ABI `u64,b->b`; evidence: Exclusive shared callee 0x00E81040 (fan-in=2, sz=91B) shared with AUDIO::_PLAY_SOUND_FROM_SCRIPTED_PED_AMBIENT_SPEECH Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:98 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:8520 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
       "examples": [],
       "tags": [
         "audio",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -7055,12 +7385,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "radioStation",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "trackList",
           "type": "int",
           "description": ""
         }
@@ -7074,12 +7404,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "VISE signature `u32,u32->b (2->1)`; evidence: 2-hop exclusive callee 0x001CBA40 via 0x02461D10 (2hop_fanin=3, sz=102B) shared with AUDIO::LOCK_RADIO_STATION_TRACK_LIST, AUDIO::UNLOCK_RADIO_STATION_TRACK_LIST Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:289 (commit 1aba18c). x64 ABI `u32,u32->b`; evidence: 2-hop exclusive callee 0x001CBA40 via 0x02461D10 (2hop_fanin=3, sz=102B) shared with AUDIO::LOCK_RADIO_STATION_TRACK_LIST, AUDIO::UNLOCK_RADIO_STATION_TRACK_LIST Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:119 (commit 1aba18c).",
+      "notes": "VISE signature `u32,u32->b (2->1)`; evidence: 2-hop exclusive callee 0x001CBA40 via 0x02461D10 (2hop_fanin=3, sz=102B) shared with AUDIO::LOCK_RADIO_STATION_TRACK_LIST, AUDIO::UNLOCK_RADIO_STATION_TRACK_LIST Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:289 (commit 1aba18c). x64 ABI `u32,u32->b`; evidence: 2-hop exclusive callee 0x001CBA40 via 0x02461D10 (2hop_fanin=3, sz=102B) shared with AUDIO::LOCK_RADIO_STATION_TRACK_LIST, AUDIO::UNLOCK_RADIO_STATION_TRACK_LIST Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:119 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:8616 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
       "examples": [],
       "tags": [
         "audio",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -7131,12 +7462,12 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "audioHash",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         }
@@ -7150,12 +7481,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "VISE signature `i32,i32,b->b (3->1)`; evidence: 2-hop exclusive callee 0x04870930 via 0x0246FB50 (2hop_fanin=2, sz=436B) shared with AUDIO::_CHANGE_ENTITY_RADIO_STATION \\ Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:287 (commit 1aba18c). evidence: Tunes a static/ambient world radio emitter by hash to a RadioStationSettings (type 0x36) hash. Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:162 (commit 1aba18c).",
+      "notes": "VISE signature `i32,i32,b->b (3->1)`; evidence: 2-hop exclusive callee 0x04870930 via 0x0246FB50 (2hop_fanin=2, sz=436B) shared with AUDIO::_CHANGE_ENTITY_RADIO_STATION \\ Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:287 (commit 1aba18c). evidence: Tunes a static/ambient world radio emitter by hash to a RadioStationSettings (type 0x36) hash. Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:162 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:8694 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools r1-medium.",
       "examples": [],
       "tags": [
         "audio",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -7217,7 +7549,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "sound",
           "type": "int",
           "description": ""
         }
@@ -7231,9 +7563,15 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:8769 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus. Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `AUDIO::_AUDIO_SOUNDBANK_SOUND_IS_PREPARED`; confidence `rage.tools exe-ghidra-consensus`; handler RVA `0x04BF20E0`. ragetools research: Returns a virtual query (+0x20) on a soundbank-sound slot (100 x 0xA0 pool); between _AUDIO_SOUNDBANK_SOUND_IS_PLAYING and _PLAY, with a _PREPARE sibling; exact state queried is a guess. | blind second reading: _AUDIO_SOUNDBANK_SOUND_IS_PREPARED Source: VISE/profiles/natives.1.0.2.1.json:868-870 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:8769-8793 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF20E0` (stub `82` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6193 (commit c003f0b). openRAGE script scan at RVA `0x04bf20e0` records args 1, returns 1, calls 1 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04bf20e0.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ragetools-docs",
+        "audio",
+        "upstream-evidence",
+        "ragetools-research",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xF71B58FBDB6F515E",
@@ -7260,9 +7598,15 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `AITRANSPORT::_FULLY_OPEN_TRANSPORT_USAGE`; confidence `rage.tools estimate low`; handler RVA `0x04BF2C60`. ragetools research: LOW: twin of 0x29BC on the same +0xF38 transport record: zeroes the short at +0 and frees the record when empty; called after _SET_PLAYER_ENTER_TRANSPORT_SEAT_PREFERENCE. +0 as usage flags is a guess from RDR2's transport layout. Source: VISE/profiles/natives.1.0.2.1.json:63-65 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:565-590 (commit 96ec79d). gta6master handler table lists image RVA `0x04BF2C60` (stub `83` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6226 (commit c003f0b). VISE ECS component analysis links this handler to ECS component(s) `GlobalECS_G3F` (handler RVA `0x04BF2C60`, impl RVA `0x04C0E040`, call_depth 0, source `catalog`). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:59520 (commit 1aba18c). openRAGE script scan at RVA `0x04bf2c60` records args 2, returns 0, calls 9 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04bf2c60.json:2-8 (commit 1dbb94f).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "audio",
+        "upstream-evidence",
+        "ragetools-research",
+        "vise-ecs",
+        "openrage-script-scan"
+      ]
     },
     {
       "hash": "0xF9A6FCBE6C5EBDEC",
@@ -7366,7 +7710,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "nameHash",
           "type": "int",
           "description": ""
         }
@@ -7380,12 +7724,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "VISE signature `(+0x00 u32 bgScriptNameHash (JOAAT32)) -> i32 bgScriptId`; evidence: Tail-calls 0x02F5AAC0(g_bgScriptMgr [.data:0x0AAE3B18], hash). Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:302 (commit 1aba18c). x64 ABI `u32->i32`; evidence: Embedded hash 0xFBC5DA887D632DD1 at 0x144BF24E2; unpacks [rax+0x0]:u32 -> impl 0x144C0E6E0, ret i32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:848 (commit 1aba18c).",
+      "notes": "VISE signature `(+0x00 u32 bgScriptNameHash (JOAAT32)) -> i32 bgScriptId`; evidence: Tail-calls 0x02F5AAC0(g_bgScriptMgr [.data:0x0AAE3B18], hash). Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:302 (commit 1aba18c). x64 ABI `u32->i32`; evidence: Embedded hash 0xFBC5DA887D632DD1 at 0x144BF24E2; unpacks [rax+0x0]:u32 -> impl 0x144C0E6E0, ret i32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:848 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:146704 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools hash-proven.",
       "examples": [],
       "tags": [
         "audio",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -7442,12 +7787,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "radioStation",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         }
@@ -7461,12 +7806,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "evidence: 2 cells (0x10B): +0x00 u32 stationHash (JOAAT32), +0x08 BOOL musicOnly Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:181 (commit 1aba18c). x64 ABI `i32,b->`; evidence: Embedded hash 0xFD2745E884486216 at 0x144BF9320; unpacks [rax+0x0]:i32, [rax+0x8]:b -> impl 0x144C02D20, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1077 (commit 1aba18c).",
+      "notes": "evidence: 2 cells (0x10B): +0x00 u32 stationHash (JOAAT32), +0x08 BOOL musicOnly Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:181 (commit 1aba18c). x64 ABI `i32,b->`; evidence: Embedded hash 0xFD2745E884486216 at 0x144BF9320; unpacks [rax+0x0]:i32, [rax+0x8]:b -> impl 0x144C02D20, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1077 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:8988 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools iter1-medium.",
       "examples": [],
       "tags": [
         "audio",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -7480,12 +7826,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "event",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "callback",
           "type": "Any",
           "description": ""
         }
@@ -7499,12 +7845,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "VISE signature `u32,u64->i32 (2->1)`; evidence: Exclusive shared callee 0x04C10210 (fan-in=4, sz=99B) shared with AUDIO::_ADD_RADIO_STATION_CALLBACK Source: VISE/docs/re-deep/discovered-unnamed-natives.md:482 (commit 1aba18c). x64 ABI `u32,u64->i32`; evidence: Exclusive shared callee 0x04C10210 (fan-in=4, sz=99B) shared with AUDIO::_ADD_RADIO_STATION_CALLBACK Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:128 (commit 1aba18c).",
+      "notes": "VISE signature `u32,u64->i32 (2->1)`; evidence: Exclusive shared callee 0x04C10210 (fan-in=4, sz=99B) shared with AUDIO::_ADD_RADIO_STATION_CALLBACK Source: VISE/docs/re-deep/discovered-unnamed-natives.md:482 (commit 1aba18c). x64 ABI `u32,u64->i32`; evidence: Exclusive shared callee 0x04C10210 (fan-in=4, sz=99B) shared with AUDIO::_ADD_RADIO_STATION_CALLBACK Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:128 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:9018 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
       "examples": [],
       "tags": [
         "audio",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -7518,7 +7865,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "conversation",
           "type": "int",
           "description": ""
         }
@@ -7532,12 +7879,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `i32->`; evidence: Embedded hash 0xCADBD4B810AEDBD1 at 0x144BF2979; unpacks [rax+0x0]:i32 -> impl 0x144C0E300, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:958 (commit 1aba18c).",
+      "notes": "x64 ABI `i32->`; evidence: Embedded hash 0xCADBD4B810AEDBD1 at 0x144BF2979; unpacks [rax+0x0]:i32 -> impl 0x144C0E300, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:958 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:7515 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
       "examples": [],
       "tags": [
         "audio",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -7622,7 +7970,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "thisScriptOnly",
           "type": "bool",
           "description": ""
         }
@@ -7636,12 +7984,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `b->b`; evidence: Embedded hash 0x0FE6A1905D353621 at 0x144BF5567; unpacks [rax+0x0]:b -> impl 0x1421467E0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1017 (commit 1aba18c).",
+      "notes": "x64 ABI `b->b`; evidence: Embedded hash 0x0FE6A1905D353621 at 0x144BF5567; unpacks [rax+0x0]:b -> impl 0x1421467E0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1017 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:2064 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
       "examples": [],
       "tags": [
         "audio",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -7726,7 +8075,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "conversation",
           "type": "int",
           "description": ""
         }
@@ -7740,12 +8089,13 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `i32->b`; evidence: Embedded hash 0xF5F5E1980FE3A8F1 at 0x144BF69B3; unpacks [rax+0x0]:i32 -> impl 0x144C06360, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1032 (commit 1aba18c).",
+      "notes": "x64 ABI `i32->b`; evidence: Embedded hash 0xF5F5E1980FE3A8F1 at 0x144BF69B3; unpacks [rax+0x0]:i32 -> impl 0x144C06360, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1032 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:8669 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium-official.",
       "examples": [],
       "tags": [
         "audio",
         "upstream-evidence",
-        "vise-disassembly"
+        "vise-disassembly",
+        "ragetools-docs"
       ]
     },
     {
@@ -7792,17 +8142,17 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "variable",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "value",
           "type": "float",
           "description": ""
         }
@@ -7816,9 +8166,12 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:4922 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. ragetools ABI/catalog metadata: confidence rage.tools exe-ghidra-medium, handler RVA 0x04BF86D0, 3 script call sites, 4 arg cells, 0 return cells. ragetools canonical name: _SET_AUDIO_VARIABLE_ON_ENTITY. ragetools aliases: _SET_WHISTLE_CONFIG_FOR_PED. ragetools research evidence: entity vfunc +0x168 audio object -> slot +0xa2 in table 149eddf08: updates or appends (hash, value) in a 16-entry variable list; scripts set 0x790DA330 to 1.0/0 around a soundbank sound (modpapi: _SET_WHISTLE_CONFIG_FOR_PED, out of window). sixexplorer signature metadata supplies parameter names: p0=ped. sixexplorer signature notes: whistleConfig: RDR3 takes a string; GTA VI passes its hash. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:4922-4956 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x7439640C669C97E5 (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ragetools-docs",
+        "disassembly-evidence"
+      ]
     },
     {
       "hash": "0x4877AC4CC9AA6EB7",

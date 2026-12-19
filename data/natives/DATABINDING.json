@@ -15,9 +15,9 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "dataHandle",
           "type": "int",
-          "description": ""
+          "description": "Handle of the integer data-binding entry to read."
         }
       ],
       "builds": {
@@ -27,11 +27,19 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
-      "return_description": "",
-      "notes": "Upstream flag: third-party name contradicts binary layout ordering.",
-      "examples": [],
-      "tags": []
+      "description": "Reads the current value of an integer data-binding entry from its handle.",
+      "return_description": "The integer stored in the entry, or 0 if the handle does not name a readable entry.",
+      "notes": "Upstream flag: third-party name contradicts binary layout ordering. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:15628 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-medium. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime. ragetools behavior (tested): unknown/unset handles 0 and 12345 return 0 without fault; a container handle returns 0; a true bool entry returns 1; negative values and the full int range round-trip. ragetools ABI/catalog metadata: confidence verified-medium, handler RVA 0x044CCE30, 1 script call sites, 1 arg cells, 1 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0x570784D782597512 (DATABINDING_READ_INT). sixexplorer signature notes: p0: RDR3 doesn't give a type; the game reads it as a 32-bit integer. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:15628-15650 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x7DA68AEDA8F87B28 (accessed 2026-12-19).",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "local container = DatabindingAddDataContainerFromPathByHash(false, joaat('sb25_probe'))\nlocal entry = DatabindingAddDataIntByHash(container, joaat('value'), 5)\nprint(DatabindingReadInt(entry))\nDatabindingWriteDataInt(entry, 42)\nprint(DatabindingReadInt(entry))"
+        }
+      ],
+      "tags": [
+        "ragetools-docs",
+        "documented"
+      ]
     },
     {
       "hash": "0xD1358F29436A2C51",
@@ -105,9 +113,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence rage.tools listing-guess, handler RVA 0x044BBE10, 1 script call sites, 2 arg cells, 1 return cells. sixexplorer signature notes: p0: RDR3 doesn't give a type; the game reads it as a 32-bit integer. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:15729-15755 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0xA4497DA86744EBCB (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0x8717141B28246B54",
@@ -182,9 +192,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence rage.tools listing-guess, handler RVA 0x044BBF30, 11 script call sites, 3 arg cells, 1 return cells. sixexplorer signature notes: p0: RDR3 doesn't give a type; the game reads it as a 32-bit integer. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:15425-15456 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x0BCAF521D9806AD8 (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0x92832914A11042B4",
@@ -211,9 +223,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence rage.tools iter1-high, handler RVA 0x044CCDD0, 4 script call sites, 1 arg cells, 1 return cells. ragetools canonical name: _READ_DATA_BOOL. ragetools aliases: _DATABINDING_READ_DATA_BOOL. ragetools research evidence: 145808ee0/145808f10 reads 1-byte bool from databinding manager 0x149e24970 via 145808f90 (shared with official DATABINDING_READ_INT at 0x044CCE30). Matches RDR3 _DATABINDING_READ_DATA_BOOL; unprefixed C++ ReadDataBool fits EVENTS_UI_POP..UILOG_SET.. sixexplorer signature notes: p0: RDR3 doesn't give a type; the game reads it as a 32-bit integer. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:15704-15728 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x92832914A11042B4 (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "disassembly-evidence"
+      ]
     },
     {
       "hash": "0xFABE0D25F5166C72",
@@ -226,7 +240,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "entryId",
           "type": "uint",
           "description": ""
         }
@@ -240,9 +254,12 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:15904 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools iter1-high. ragetools ABI/catalog metadata: confidence rage.tools iter1-high, handler RVA 0x044CD300, 4 script call sites, 1 arg cells, 0 return cells. ragetools canonical name: _REMOVE_DATA_ENTRY. ragetools aliases: DATABINDING_REMOVE_DATA_ENTRY, _DATABINDING_REMOVE_DATA_ENTRY. ragetools research evidence: 1444d0e50 checks container 0x149e24980, resolves root on 0x149e24970 (14230d1f0, shared with DATABINDING_READ_INT) and removes entryId (14230ca90); native.cs:13133, shared.cs:94047. Matches RDR3 _DATABINDING_REMOVE_DATA_ENTRY; C++ RemoveDataEntry fits window.. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:15904-15929 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "ragetools-docs",
+        "disassembly-evidence"
+      ]
     },
     {
       "hash": "0x6EFB988F547774B4",
@@ -311,9 +328,11 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "",
+      "notes": "ragetools ABI/catalog metadata: confidence rage.tools listing-guess, handler RVA 0x044CE650, 4 script call sites, 2 arg cells, 0 return cells. sixexplorer signature notes: p0: RDR3 doesn't give a type; the game reads it as a 32-bit integer. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:15457-15483 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x14EA256C20AFB413 (accessed 2026-12-19).",
       "examples": [],
-      "tags": []
+      "tags": [
+        "abi-metadata"
+      ]
     },
     {
       "hash": "0xC8994726CCA3C094",
@@ -326,14 +345,14 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "dataHandle",
           "type": "int",
-          "description": ""
+          "description": "Handle of the data-binding entry to write."
         },
         {
-          "name": "p1",
+          "name": "value",
           "type": "int",
-          "description": ""
+          "description": "New integer value of the entry."
         }
       ],
       "builds": {
@@ -343,11 +362,19 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets the integer value of an integer data-binding entry identified by its handle.",
       "return_description": "",
-      "notes": "",
-      "examples": [],
-      "tags": []
+      "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:15819 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-medium. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime. ragetools behavior (tested): full signed int range stored unchanged; writing to unknown handle 12345 does nothing and does not fault; writing to a bool entry updates it as a truth value; float entries and widget updates were not observed. ragetools ABI/catalog metadata: confidence verified-medium, handler RVA 0x044CE6A0, 62 script call sites, 2 arg cells, 0 return cells. sixexplorer signature notes: p0: RDR3 doesn't give a type; the game reads it as a 32-bit integer. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:15819-15845 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0xC8994726CCA3C094 (accessed 2026-12-19).",
+      "examples": [
+        {
+          "lang": "lua",
+          "code": "local container = DatabindingAddDataContainerFromPathByHash(false, joaat('sb25_probe'))\nlocal entry = DatabindingAddDataIntByHash(container, joaat('value'), 5)\nprint(DatabindingReadInt(entry))\nDatabindingWriteDataInt(entry, 42)\nprint(DatabindingReadInt(entry))"
+        }
+      ],
+      "tags": [
+        "ragetools-docs",
+        "documented"
+      ]
     }
   ]
 }

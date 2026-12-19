@@ -32,7 +32,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Queries water height at a packed Vector3 position, writing height through an out float pointer and returning a bool.",
       "return_description": "",
       "notes": "VISE signature `(+0x00..+0x0F Vector3_packed_16B pos, +0x10 f32* outHeight) -> BOOL`; evidence: WATER::GET_WATER_HEIGHT Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:279 (commit 1aba18c). x64 ABI `v3,u64->b`; evidence: Embedded hash 0xD77EC09603574DC0 at 0x144A879F2; unpacks [rax+0x0]:16B(v3), [rax+0x10]:u64 -> impl 0x144AA9E00, ret b (movzx eax,al) -> [rsi+8]. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:381 (commit 1aba18c). Upstream note: \"All WATER:: Spatial Queries Take Packed Vector3/vec2 Cells & Classic Ocean Natives Are Replaced: GET_WATER_HEIGHT, GET_WATER_HEIGHT_NO_WAVES, and TEST_VERTICAL_PROBE_AGAINST_ALL_WATER take a packed 16-byte Vector3 (2 script cells).\" Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:19 (commit 1aba18c). Upstream note: \"Packed Vector ABI: Passing 3 separate f32 cells to GET_WATER_HEIGHT, GET_WATER_HEIGHT_NO_WAVES, or TEST_VERTICAL_PROBE_AGAINST_ALL_WATER will corrupt outHeight/flags — always pack Vector3 into 2 consecutive 8-byte script cells (+0x00..+0x0F). _SET_WATER_GRID_CENTRE_COORDS packs (f32 x, f32 y) into a single 8-byte cell (+0x00).\" Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:294 (commit 1aba18c).",
       "examples": [],
