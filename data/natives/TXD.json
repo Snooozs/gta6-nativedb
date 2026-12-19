@@ -27,9 +27,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether a streamed TXD exists; the key is a full 64-bit MurmurHash3_x64_128 hash, not a 32-bit Hash.",
       "return_description": "",
-      "notes": "VISE signature `(Hash p0) -> BOOL`; x64 ABI `u64->b`; evidence: vi-natives declares 32-bit Hash, but x64 stub loads full 64-bit qword (MurmurHash3_x64_128) via mov r64, qword ptr [rax+off]: arg@+0x0: disasm=u64 vs vn=Hash p0. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:224 (commit 1aba18c). x64 ABI `u64->b`; evidence: Embedded hash 0x883D2D2F45FE9C4D at 0x1444BDBC4; unpacks [rax+0x0]:u64 -> impl 0x1444F7040, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:600 (commit 1aba18c).",
+      "notes": "VISE signature `(Hash p0) -> BOOL`; x64 ABI `u64->b`; evidence: vi-natives declares 32-bit Hash, but x64 stub loads full 64-bit qword (MurmurHash3_x64_128) via mov r64, qword ptr [rax+off]: arg@+0x0: disasm=u64 vs vn=Hash p0. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:224 (commit 1aba18c). x64 ABI `u64->b`; evidence: Embedded hash 0x883D2D2F45FE9C4D at 0x1444BDBC4; unpacks [rax+0x0]:u64 -> impl 0x1444F7040, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:600 (commit 1aba18c). Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:224 (commit 1aba18c). Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:600 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "txd",
@@ -60,9 +60,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether a requested streamed TXD has loaded; the streamed-TXD hash table compares 64-bit MurmurHash3 keys, so pass the full u64 hash.",
       "return_description": "",
-      "notes": "VISE signature `(Hash p0) -> BOOL`; x64 ABI `u64->b`; evidence: vi-natives declares 32-bit Hash, but x64 stub loads full 64-bit qword (MurmurHash3_x64_128) via mov r64, qword ptr [rax+off]: arg@+0x0: disasm=u64 vs vn=Hash p0. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:226 (commit 1aba18c). x64 ABI `u64->b`; evidence: Embedded hash 0xEAF6001B418DA6E2 at 0x1444BFB44; unpacks [rax+0x0]:u64 -> impl 0x1444F4960, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:602 (commit 1aba18c). Upstream note: \"64-Bit TXD:: Streaming Store: Disassembly of TXD::REQUEST_STREAMED_TXD (0x145B97940), TXD::HAS_STREAMED_TXD_LOADED (0x1444F4960), and GRAPHICS::_DRAW_SCRIPT_SPRITE_WITH_UV (0x143C2B660) proves the streamed texture dictionary hash table hashes and compares 64-bit u64 keys (div r9 + cmp qword ptr [rax+r8], rcx, MurmurHash3_x64_128 0x144F66DE0).\" Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:19 (commit 1aba18c).",
+      "notes": "VISE signature `(Hash p0) -> BOOL`; x64 ABI `u64->b`; evidence: vi-natives declares 32-bit Hash, but x64 stub loads full 64-bit qword (MurmurHash3_x64_128) via mov r64, qword ptr [rax+off]: arg@+0x0: disasm=u64 vs vn=Hash p0. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:226 (commit 1aba18c). x64 ABI `u64->b`; evidence: Embedded hash 0xEAF6001B418DA6E2 at 0x1444BFB44; unpacks [rax+0x0]:u64 -> impl 0x1444F4960, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:602 (commit 1aba18c). Upstream note: \"64-Bit TXD:: Streaming Store: Disassembly of TXD::REQUEST_STREAMED_TXD (0x145B97940), TXD::HAS_STREAMED_TXD_LOADED (0x1444F4960), and GRAPHICS::_DRAW_SCRIPT_SPRITE_WITH_UV (0x143C2B660) proves the streamed texture dictionary hash table hashes and compares 64-bit u64 keys (div r9 + cmp qword ptr [rax+r8], rcx, MurmurHash3_x64_128 0x144F66DE0).\" Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:19 (commit 1aba18c). Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:226 (commit 1aba18c). Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:602 (commit 1aba18c). Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:19 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "txd",
@@ -98,9 +98,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Requests a streamed TXD by its full 64-bit hash; the 1.0.2.1 stub ignores the trailing BOOL p1 and the table hashes with MurmurHash3_x64_128.",
       "return_description": "",
-      "notes": "VISE signature `(Hash p0, BOOL p1) -> void`; x64 ABI `u64->`; evidence: Loads full 64-bit hash qword (MurmurHash3_x64_128 table lookup in impl 0x145B97940) where vi-natives declares 32-bit Hash (arg@+0x0: disasm=u64 vs vn=Hash p0), AND ignores trailing cell(s) (1/2 read). Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:229 (commit 1aba18c). x64 ABI `u64->`; evidence: Embedded hash 0x4B9BA7B224E42F80 at 0x1444C245A; unpacks [rax+0x0]:u64 (ignores trailing 1 cell(s)) -> impl 0x145B97940, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:606 (commit 1aba18c). Upstream note: \"64-Bit TXD:: Streaming Store: Disassembly of TXD::REQUEST_STREAMED_TXD (0x145B97940), TXD::HAS_STREAMED_TXD_LOADED (0x1444F4960), and GRAPHICS::_DRAW_SCRIPT_SPRITE_WITH_UV (0x143C2B660) proves the streamed texture dictionary hash table hashes and compares 64-bit u64 keys (div r9 + cmp qword ptr [rax+r8], rcx, MurmurHash3_x64_128 0x144F66DE0).\" Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:19 (commit 1aba18c).",
+      "notes": "VISE signature `(Hash p0, BOOL p1) -> void`; x64 ABI `u64->`; evidence: Loads full 64-bit hash qword (MurmurHash3_x64_128 table lookup in impl 0x145B97940) where vi-natives declares 32-bit Hash (arg@+0x0: disasm=u64 vs vn=Hash p0), AND ignores trailing cell(s) (1/2 read). Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:229 (commit 1aba18c). x64 ABI `u64->`; evidence: Embedded hash 0x4B9BA7B224E42F80 at 0x1444C245A; unpacks [rax+0x0]:u64 (ignores trailing 1 cell(s)) -> impl 0x145B97940, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:606 (commit 1aba18c). Upstream note: \"64-Bit TXD:: Streaming Store: Disassembly of TXD::REQUEST_STREAMED_TXD (0x145B97940), TXD::HAS_STREAMED_TXD_LOADED (0x1444F4960), and GRAPHICS::_DRAW_SCRIPT_SPRITE_WITH_UV (0x143C2B660) proves the streamed texture dictionary hash table hashes and compares 64-bit u64 keys (div r9 + cmp qword ptr [rax+r8], rcx, MurmurHash3_x64_128 0x144F66DE0).\" Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:19 (commit 1aba18c). Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:229 (commit 1aba18c). Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:606 (commit 1aba18c). Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:19 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "txd",
@@ -131,9 +131,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Marks a streamed TXD as no longer needed; the argument is a full 64-bit MurmurHash3 hash, not a 32-bit Hash.",
       "return_description": "",
-      "notes": "Upstream flag: third-party name contradicts binary layout ordering. VISE signature `(Hash p0) -> void`; x64 ABI `u64->`; evidence: vi-natives declares 32-bit Hash, but x64 stub loads full 64-bit qword (MurmurHash3_x64_128) via mov r64, qword ptr [rax+off]: arg@+0x0: disasm=u64 vs vn=Hash p0. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:228 (commit 1aba18c). x64 ABI `u64->`; evidence: Embedded hash 0x089D534D7DCD0C82 at 0x1444C125A; unpacks [rax+0x0]:u64 -> impl 0x1444F34E0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:604 (commit 1aba18c).",
+      "notes": "Upstream flag: third-party name contradicts binary layout ordering. VISE signature `(Hash p0) -> void`; x64 ABI `u64->`; evidence: vi-natives declares 32-bit Hash, but x64 stub loads full 64-bit qword (MurmurHash3_x64_128) via mov r64, qword ptr [rax+off]: arg@+0x0: disasm=u64 vs vn=Hash p0. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:228 (commit 1aba18c). x64 ABI `u64->`; evidence: Embedded hash 0x089D534D7DCD0C82 at 0x1444C125A; unpacks [rax+0x0]:u64 -> impl 0x1444F34E0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:604 (commit 1aba18c). Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:228 (commit 1aba18c). Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:604 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "txd",

@@ -32,9 +32,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Suppresses ambient road traffic (bDisableVehicles, bDisablePeds flags) for the active script thread; it replaces classic GTA V road toggles like SET_ROADS_IN_AREA.",
       "return_description": "",
-      "notes": "evidence: POPULATION::DISABLE_AMBIENT_ROAD_POPULATION Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:451 (commit 1aba18c). VISE signature `(+0x00 BOOL bDisableVehicles, +0x08 BOOL bDisablePeds) -> void`; evidence: Replaces classic road disabling for ambient traffic; passes active scrThreadId (0x04F61E80) + flags to 0x031088C0. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:155 (commit 1aba18c). Upstream note: \"Classic GTA V road-toggling natives (SET_ROADS_IN_AREA, SET_ROADS_IN_ANGLED_AREA, SET_ROADS_BACK_TO_ORIGINAL*, GET_CLOSEST_VEHICLE_NODE) are removed; ambient traffic suppression uses POPULATION::DISABLE_AMBIENT_ROAD_POPULATION / ENABLE_AMBIENT_ROAD_POPULATION / _CLEAR_AMBIENT_ROAD_POPULATION, PATH::_STOP_ROAD_TRAFFIC_AT_JUNCTION_FOR_TIME, and...\" Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:83 (commit 1aba18c).",
+      "notes": "evidence: POPULATION::DISABLE_AMBIENT_ROAD_POPULATION Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:451 (commit 1aba18c). VISE signature `(+0x00 BOOL bDisableVehicles, +0x08 BOOL bDisablePeds) -> void`; evidence: Replaces classic road disabling for ambient traffic; passes active scrThreadId (0x04F61E80) + flags to 0x031088C0. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:155 (commit 1aba18c). Upstream note: \"Classic GTA V road-toggling natives (SET_ROADS_IN_AREA, SET_ROADS_IN_ANGLED_AREA, SET_ROADS_BACK_TO_ORIGINAL*, GET_CLOSEST_VEHICLE_NODE) are removed; ambient traffic suppression uses POPULATION::DISABLE_AMBIENT_ROAD_POPULATION / ENABLE_AMBIENT_ROAD_POPULATION / _CLEAR_AMBIENT_ROAD_POPULATION, PATH::_STOP_ROAD_TRAFFIC_AT_JUNCTION_FOR_TIME, and...\" Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:83 (commit 1aba18c). Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:155 (commit 1aba18c). Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:83 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "population",
@@ -130,9 +130,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the model name hash from a population set; the return is a full 64-bit u64 written by the stub, not the 32-bit Hash declared by vi-natives.",
       "return_description": "",
-      "notes": "VISE signature `(Hash p0, int p1) -> Hash`; x64 ABI `u32,i32->u64`; evidence: Stub writes full 64-bit rax to [rsi+8] (mov qword ptr [rcx], rax), but vi-natives declares 32-bit -> Hash. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:127 (commit 1aba18c). x64 ABI `u32,i32->u64`; evidence: Embedded hash 0xCC48EC61C1505E3A at 0x144500A73; unpacks [rax+0x0]:u32, [rax+0x8]:i32 -> impl 0x145E53EC0, ret u64 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:563 (commit 1aba18c).",
+      "notes": "VISE signature `(Hash p0, int p1) -> Hash`; x64 ABI `u32,i32->u64`; evidence: Stub writes full 64-bit rax to [rsi+8] (mov qword ptr [rcx], rax), but vi-natives declares 32-bit -> Hash. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:127 (commit 1aba18c). x64 ABI `u32,i32->u64`; evidence: Embedded hash 0xCC48EC61C1505E3A at 0x144500A73; unpacks [rax+0x0]:u32, [rax+0x8]:i32 -> impl 0x145E53EC0, ret u64 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:563 (commit 1aba18c). Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:127 (commit 1aba18c). Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:563 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "population",
@@ -190,9 +190,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the partner protagonist's 32-bit persChar hash (reads g_PlayerStoryMgr+0x138); VISE's player-swap notes identify it as PLAYER::_GET_PARTNER_PLAYER_CHARACTER_HASH.",
       "return_description": "",
-      "notes": "evidence: PLAYER::_GET_PARTNER_PLAYER_CHARACTER_HASH Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:60 (commit 1aba18c). x64 ABI `->i32`; evidence: Embedded hash 0xD619914E19AA62DD at 0x144500A1D (cmp [rcx+10h],0 + js); unpacks 0 args -> calls 0x1445174B0, returns cdqe 32-bit i32 to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:342 (commit 1aba18c). Upstream note: \"// Native hashes verified against profiles/natives.1.0.2.1.json constexpr uint64_t kGetPlayerCharHash = 0x6BB683FC651CCE47ULL; constexpr uint64_t kGetPartnerCharHash = 0xD619914E19AA62DDULL; constexpr uint64_t kGetPartnerPed = 0xDA47D31E9BE29968ULL; constexpr uint64_t kQueryPersCharFromHash = 0xCFF4391AEED220A9ULL; constexpr uint64_t kGetPersCharPedIndex =...\" Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:153-160 (commit 1aba18c).",
+      "notes": "evidence: PLAYER::_GET_PARTNER_PLAYER_CHARACTER_HASH Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:60 (commit 1aba18c). x64 ABI `->i32`; evidence: Embedded hash 0xD619914E19AA62DD at 0x144500A1D (cmp [rcx+10h],0 + js); unpacks 0 args -> calls 0x1445174B0, returns cdqe 32-bit i32 to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:342 (commit 1aba18c). Upstream note: \"// Native hashes verified against profiles/natives.1.0.2.1.json constexpr uint64_t kGetPlayerCharHash = 0x6BB683FC651CCE47ULL; constexpr uint64_t kGetPartnerCharHash = 0xD619914E19AA62DDULL; constexpr uint64_t kGetPartnerPed = 0xDA47D31E9BE29968ULL; constexpr uint64_t kQueryPersCharFromHash = 0xCFF4391AEED220A9ULL; constexpr uint64_t kGetPersCharPedIndex =...\" Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:153-160 (commit 1aba18c). Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:60 (commit 1aba18c). Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:153-160 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "population",

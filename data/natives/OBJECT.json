@@ -110,9 +110,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Creates a pickup entity from the game's pickup definition catalog; game scripts call it with a pickup type hash, position, flags and model hash. Returns a 16-byte handle.",
       "return_description": "",
-      "notes": "x64 ABI `u32,v3,i32,i32,b,u64,i32,f32,v3,i32->h`; evidence: Embedded hash 0xC22A05A7045F73AF at 0x144C12D60; unpacks u32 pickupHash [rax] + v3 pos [rax+8] + i32 [rax+18h] + i32 [rax+20h] + bool [rax+28h] + u64 modelHash [rax+30h] + i32 [rax+38h] + f32 [rax+40h] + v3 [rax+48h] + i32 [rax+58h] -> calls impl 0x144C204A0, stores 16-byte handle via vmovups at... Source: VISE/docs/natives-verified-1.0.2.1.md:174 (commit 1aba18c). Upstream note: \"No CREATE_PICKUP*, _CREATE_PICKUP_OBJECT_ASYNC or _SET_LOOT_CASH_AMOUNT call appears anywhere in the recording.\" Source: VISE/docs/re-deep/blips-and-cash-1.0.2.1.md:58 (commit 1aba18c). Upstream note: \"Scarlett Native 表没有确认的 CREATE_PICKUP / REMOVE_PICKUP 路由。唯一物件创建候选 0x5E25DF8A99A4AFA9 仍是 guess、void 返回；其异步 registry slot 由完成 callback 清理，没有证明返回 pickup/object handle 或登记至可遍历池。DOES_OBJECT_OF_TYPE_EXIST_AT_COORDS 只提供位置/半径/模型的存在查询，不能代替创建或归属追踪。\" Source: gta6master/analysis/pc-modifier-review.md:131 (commit c003f0b). Upstream note: \"2026-12-04 复查 PC pickup Drop 子系统的静态证据并写入单独分析段落。PC strings 确认独立创建/删除路由交叉检查、pickup list 验证、附近自建数量限制、地面/方向检查及“只清本工具生成且仍存在的 pickup”语义；Scarlett handler 表没有 CREATE_PICKUP 或 REMOVE_PICKUP 项，现有 OBJECT guess 也未证明返回句柄，因此未迁入。之后发现并修正 pending Ped 模型加载被清理时状态栏报告不明确的问题，新增取消提示。Windows x64 Release 全量构建和 CTest 2/2 通过，安装检查通过。DLL SHA-256 为...\" Source: gta6master/analysis/pc-modifier-review.md:234 (commit c003f0b). Upstream note: \"CREATE_PICKUP（0xC22A05A7045F73AF）也查自己的拾取物定义目录。它能创建符合定义的拾取实体，拾取物 key 到武器的对应关系仍待确认。\" Source: gta6master/analysis/weapon-acquisition-scarlett.md:55 (commit c003f0b). Code comment: \"B20, pickups: one made the way a game script makes its own (program e991e78d calls CREATE_PICKUP with pickup type\" Source: vicehook/tests/vhtest.cpp:796 (commit 805f710).",
+      "notes": "x64 ABI `u32,v3,i32,i32,b,u64,i32,f32,v3,i32->h`; evidence: Embedded hash 0xC22A05A7045F73AF at 0x144C12D60; unpacks u32 pickupHash [rax] + v3 pos [rax+8] + i32 [rax+18h] + i32 [rax+20h] + bool [rax+28h] + u64 modelHash [rax+30h] + i32 [rax+38h] + f32 [rax+40h] + v3 [rax+48h] + i32 [rax+58h] -> calls impl 0x144C204A0, stores 16-byte handle via vmovups at... Source: VISE/docs/natives-verified-1.0.2.1.md:174 (commit 1aba18c). Upstream note: \"No CREATE_PICKUP*, _CREATE_PICKUP_OBJECT_ASYNC or _SET_LOOT_CASH_AMOUNT call appears anywhere in the recording.\" Source: VISE/docs/re-deep/blips-and-cash-1.0.2.1.md:58 (commit 1aba18c). Upstream note: \"Scarlett Native 表没有确认的 CREATE_PICKUP / REMOVE_PICKUP 路由。唯一物件创建候选 0x5E25DF8A99A4AFA9 仍是 guess、void 返回；其异步 registry slot 由完成 callback 清理，没有证明返回 pickup/object handle 或登记至可遍历池。DOES_OBJECT_OF_TYPE_EXIST_AT_COORDS 只提供位置/半径/模型的存在查询，不能代替创建或归属追踪。\" Source: gta6master/analysis/pc-modifier-review.md:131 (commit c003f0b). Upstream note: \"2026-12-04 复查 PC pickup Drop 子系统的静态证据并写入单独分析段落。PC strings 确认独立创建/删除路由交叉检查、pickup list 验证、附近自建数量限制、地面/方向检查及“只清本工具生成且仍存在的 pickup”语义；Scarlett handler 表没有 CREATE_PICKUP 或 REMOVE_PICKUP 项，现有 OBJECT guess 也未证明返回句柄，因此未迁入。之后发现并修正 pending Ped 模型加载被清理时状态栏报告不明确的问题，新增取消提示。Windows x64 Release 全量构建和 CTest 2/2 通过，安装检查通过。DLL SHA-256 为...\" Source: gta6master/analysis/pc-modifier-review.md:234 (commit c003f0b). Upstream note: \"CREATE_PICKUP（0xC22A05A7045F73AF）也查自己的拾取物定义目录。它能创建符合定义的拾取实体，拾取物 key 到武器的对应关系仍待确认。\" Source: gta6master/analysis/weapon-acquisition-scarlett.md:55 (commit c003f0b). Code comment: \"B20, pickups: one made the way a game script makes its own (program e991e78d calls CREATE_PICKUP with pickup type\" Source: vicehook/tests/vhtest.cpp:796 (commit 805f710). Source: gta6master/analysis/weapon-acquisition-scarlett.md:55 (commit c003f0b). Source: vicehook/tests/vhtest.cpp:796 (commit 805f710).",
       "examples": [],
       "tags": [
         "object",
@@ -191,7 +191,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Checks whether an object of a given model hash exists within a radius of a position; it is only an existence query, not an owned handle, and cannot replace creation or ownership tracking.",
       "return_description": "",
       "notes": "x64 ABI `v3,f32,u64,b->b`; evidence: Embedded hash 0x0BE8DEC0405B71D0 at 0x144C12F0F; unpacks v3 coords [rax] + f32 radius [rax+10h] + u64 modelHash [rax+18h] + bool [rax+20h] -> calls impl 0x144C203C0, stores movzx bool at [rsi+8]. Source: VISE/docs/natives-verified-1.0.2.1.md:177 (commit 1aba18c). Upstream note: \"Scarlett Native 表没有确认的 CREATE_PICKUP / REMOVE_PICKUP 路由。唯一物件创建候选 0x5E25DF8A99A4AFA9 仍是 guess、void 返回；其异步 registry slot 由完成 callback 清理，没有证明返回 pickup/object handle 或登记至可遍历池。DOES_OBJECT_OF_TYPE_EXIST_AT_COORDS 只提供位置/半径/模型的存在查询，不能代替创建或归属追踪。\" Source: gta6master/analysis/pc-modifier-review.md:131 (commit c003f0b). Upstream note: \"2026-12-04 再从 PC IDA 汇编核对 pickup 初始化和运行时 gate：sub_180040D50 注册 item/weapon/equipment Drop 与清理行，sub_180045F80 对创建/移除调用点和预期代码签名作交叉验证，失败时禁用放置功能。目标 Scarlett Native 表没有 pickup create/remove 的 confirmed/likely route；只有 DOES_OBJECT_OF_TYPE_EXIST_AT_COORDS 存在查询，不能替代创建及归属句柄。Ped 创建方面，目标 IS_ENTITY_A_PED handler RVA 0x03C0D880 反汇编结果被接入为返回 GUID 的类型读回；非 Ped 返回对象会对该 GUID 请求删除并读回。当前隔离构建...\" Source: gta6master/analysis/pc-modifier-review.md:236 (commit c003f0b).",
       "examples": [],
@@ -224,9 +224,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Looks up a pickup handle in the pickup registry's list via the registry owner and returns whether a matching entry of type 6 exists.",
       "return_description": "",
-      "notes": "x64 ABI `h->b`; evidence: Embedded hash 0x52BF8B2E503E358A at 0x144C12F6E; unpacks [rax+0x0]:16B(h) -> impl 0x144C20390, ret b (movzx eax,al) -> [rsi+8]. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:400 (commit 1aba18c). Code comment: \"pickup_resolve: what DOES_PICKUP_EXIST asks, CPickup*(const handle16*): calls the registry's owner (+0x08), looks\" Source: vicehook/src/patterns.cpp:104 (commit 805f710). Code comment: \"The pickups: the registry DOES_PICKUP_EXIST looks a handle up in is a list (node +0x08 the entry, +0x10 the next);\" Source: vicehook/src/spawn.cpp:737 (commit 805f710).",
+      "notes": "x64 ABI `h->b`; evidence: Embedded hash 0x52BF8B2E503E358A at 0x144C12F6E; unpacks [rax+0x0]:16B(h) -> impl 0x144C20390, ret b (movzx eax,al) -> [rsi+8]. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:400 (commit 1aba18c). Code comment: \"pickup_resolve: what DOES_PICKUP_EXIST asks, CPickup*(const handle16*): calls the registry's owner (+0x08), looks\" Source: vicehook/src/patterns.cpp:104 (commit 805f710). Code comment: \"The pickups: the registry DOES_PICKUP_EXIST looks a handle up in is a list (node +0x08 the entry, +0x10 the next);\" Source: vicehook/src/spawn.cpp:737 (commit 805f710). Source: vicehook/src/patterns.cpp:104 (commit 805f710). Source: vicehook/src/spawn.cpp:737 (commit 805f710).",
       "examples": [],
       "tags": [
         "object",
@@ -852,9 +852,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Pure void NOOP stub in 1.0.2.1 (profiler lock/unlock only, no implementation call); ragetools identifies it as _REMOVE_LOCAL_PLAYER_CONTROL_OVERRIDE, called with GET_PLAYER_INDEX().",
       "return_description": "",
-      "notes": "VISE signature `(Player player) -> void`; x64 ABI `i32->`; evidence: [noop_stub] Pure NOOP stub in 1.0.2.1 (no implementation callee; profiler enter/exit only). Upstream vi-natives confidence: rage.tools exe-ghidra-consensus. Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:186 (commit 1aba18c). x64 ABI `i32->`; evidence: PLAYER::_REMOVE_LOCAL_PLAYER_CONTROL_OVERRIDE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:217 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:130489 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus.",
+      "notes": "VISE signature `(Player player) -> void`; x64 ABI `i32->`; evidence: [noop_stub] Pure NOOP stub in 1.0.2.1 (no implementation callee; profiler enter/exit only). Upstream vi-natives confidence: rage.tools exe-ghidra-consensus. Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:186 (commit 1aba18c). x64 ABI `i32->`; evidence: PLAYER::_REMOVE_LOCAL_PLAYER_CONTROL_OVERRIDE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:217 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:130489 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus. Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:186 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:130489-130514 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "object",
@@ -1451,9 +1451,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Asynchronous object creation used by game scripts and Kerosene's Money Gun for cash props (VISE maps this hash to CREATE_OBJECT_NO_OFFSET); its +0x28 cell is unread padding - pass 0.",
       "return_description": "",
-      "notes": "x64 ABI `u64,v3,b,b,i32,b,b,i32,u64,i32->u64`; evidence: Embedded hash 0xB5D931480F975EE7 at 0x144C12A5A; unpacks u64 modelHash [rax] + v3 pos [rax+8] + bool isNetwork [rax+18h] + bool bScriptHostObj [rax+20h] + unused [rax+28h] + bool dynamic [rax+30h] + bool [rax+38h] + i32 [rax+40h] + u64 [rax+48h] + i32 [rax+50h] -> calls 0x144C22070 -> same core... Source: VISE/docs/natives-verified-1.0.2.1.md:173 (commit 1aba18c). evidence: (+0x00 u64 modelHash64, +0x08..+0x17 Vector3_packed_16B pos, +0x18 BOOL bRegisterAsNetworkObject, +0x20 BOOL bScriptHostObject, +0x28 UNUSED_PADDING_CELL unusedSlot5, +0x30 BOOL bDynamic, +0x38 BOOL bForceToBeObject, +0x40 u32 flagsOrP7, +0x48 u64 ownerOrCallbackHandle, +0x50 ... Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:302 (commit 1aba18c). Upstream note: \"Its flames are hard to see, so the torch effect (ent_amb_fire_torch) is put on the ped too, for a few seconds. - Money Gun: cash props (Cash Roll, Cash Clip, Cash Envelope, Marked Bills) made with VI_CREATE_OBJECT_ASYNC, the same call as ViceHook's spawnObject (vspawn::object, identical to the Spooner's in #106), with ViceHook's spawnObject as the fallback.\" Source: Kerosene/research/sandbox/NOTES.md:49-53 (commit 3b33474). Upstream note: \"OBJECT::CREATE_OBJECT_NO_OFFSET (0xB5D931480F975EE7): cell 5 (+0x28) UNREAD — pass 0.\" Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:24 (commit 1aba18c). Upstream note: \"The game build looks the same as yours: our handler addresses for VI_CREATE_PED_ASYNC (0x4BC8CF0) and VI_CREATE_OBJECT_ASYNC (0x4C129C0) match SPAWNING.md.\" Source: vicehook/docs/MONEY-LOOKS-MOVEMENT.md:14-18 (commit 805f710). Upstream note: \"VI_CREATE_OBJECT_ASYNC <key> here false false 0 false false 0 0 <token>.\" Source:...",
+      "notes": "x64 ABI `u64,v3,b,b,i32,b,b,i32,u64,i32->u64`; evidence: Embedded hash 0xB5D931480F975EE7 at 0x144C12A5A; unpacks u64 modelHash [rax] + v3 pos [rax+8] + bool isNetwork [rax+18h] + bool bScriptHostObj [rax+20h] + unused [rax+28h] + bool dynamic [rax+30h] + bool [rax+38h] + i32 [rax+40h] + u64 [rax+48h] + i32 [rax+50h] -> calls 0x144C22070 -> same core... Source: VISE/docs/natives-verified-1.0.2.1.md:173 (commit 1aba18c). evidence: (+0x00 u64 modelHash64, +0x08..+0x17 Vector3_packed_16B pos, +0x18 BOOL bRegisterAsNetworkObject, +0x20 BOOL bScriptHostObject, +0x28 UNUSED_PADDING_CELL unusedSlot5, +0x30 BOOL bDynamic, +0x38 BOOL bForceToBeObject, +0x40 u32 flagsOrP7, +0x48 u64 ownerOrCallbackHandle, +0x50 ... Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:302 (commit 1aba18c). Upstream note: \"Its flames are hard to see, so the torch effect (ent_amb_fire_torch) is put on the ped too, for a few seconds. - Money Gun: cash props (Cash Roll, Cash Clip, Cash Envelope, Marked Bills) made with VI_CREATE_OBJECT_ASYNC, the same call as ViceHook's spawnObject (vspawn::object, identical to the Spooner's in #106), with ViceHook's spawnObject as the fallback.\" Source: Kerosene/research/sandbox/NOTES.md:49-53 (commit 3b33474). Upstream note: \"OBJECT::CREATE_OBJECT_NO_OFFSET (0xB5D931480F975EE7): cell 5 (+0x28) UNREAD — pass 0.\" Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:24 (commit 1aba18c). Upstream note: \"The game build looks the same as yours: our handler addresses for VI_CREATE_PED_ASYNC (0x4BC8CF0) and VI_CREATE_OBJECT_ASYNC (0x4C129C0) match SPAWNING.md.\" Source: vicehook/docs/MONEY-LOOKS-MOVEMENT.md:14-18 (commit 805f710). Upstream note: \"VI_CREATE_OBJECT_ASYNC <key> here false false 0 false false 0 0 <token>.\" Source:... Source: Kerosene/research/sandbox/NOTES.md:49-53 (commit 3b33474). Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:24 (commit 1aba18c). Source: vicehook/docs/MONEY-LOOKS-MOVEMENT.md:14-18 (commit 805f710).",
       "examples": [],
       "tags": [
         "object",
@@ -1659,7 +1659,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the cell-cam filter index from a ped's cell-cam task (task 0x1cd, +0x274); scripts pair it with the filter count and display index+1 of count as localized text.",
       "return_description": "",
       "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MOBILE::_GET_CELL_CAM_FILTER_INDEX`; confidence `rage.tools exe-ghidra-medium`; handler RVA `0x04C13170`. ragetools research: ped -> cell-cam task 0x1cd (140a6c470) int +0x274; gamemodes reads it with 0x82ED (count of the same list) and shows index+1 of count as localized text. Source: VISE/profiles/natives.1.0.2.1.json:14213-14215 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:81530-81552 (commit 96ec79d). gta6master handler table lists image RVA `0x04C13170` (stub `92` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6564 (commit c003f0b). VISE ECS component analysis links this handler to ECS component(s) `CPedECS_C46` (handler RVA `0x04C13170`, impl RVA `0x04C20210`, call_depth 1, source `catalog`). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:37771 (commit 1aba18c). openRAGE script scan at RVA `0x04c13170` records args 2, returns 1, calls 4 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04c13170.json:2-8 (commit 1dbb94f).",
       "examples": [],
@@ -1851,9 +1851,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Empty NOOP stub in 1.0.2.1; game scripts call it on seated non-player peds or a networked vehicle after NETWORK_REQUEST_CONTROL with an int and two flags (ragetools alias _SET_ENTITY_GHOSTED_FOR_TEAM).",
       "return_description": "",
-      "notes": "VISE signature `(Entity p0, int p1, int p2, BOOL p3) -> void`; x64 ABI `h,i32,i32,b->`; evidence: [noop_stub] Pure NOOP stub in 1.0.2.1 (no implementation callee; profiler enter/exit only). Upstream vi-natives confidence: rage.tools iter2-stub. Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:145 (commit 1aba18c). x64 ABI `h,i32,i32,b->`; evidence: ENTITY::_SET_ENTITY_GHOSTED_FOR_TEAM Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1249 (commit 1aba18c).",
+      "notes": "VISE signature `(Entity p0, int p1, int p2, BOOL p3) -> void`; x64 ABI `h,i32,i32,b->`; evidence: [noop_stub] Pure NOOP stub in 1.0.2.1 (no implementation callee; profiler enter/exit only). Upstream vi-natives confidence: rage.tools iter2-stub. Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:145 (commit 1aba18c). x64 ABI `h,i32,i32,b->`; evidence: ENTITY::_SET_ENTITY_GHOSTED_FOR_TEAM Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1249 (commit 1aba18c). Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:145 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:18918-18957 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "object",
@@ -1884,7 +1884,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns true when an inbox message Guid exists and its reward has an id other than -1 or a non-zero amount; game scripts test it before granting the reward.",
       "return_description": "",
       "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `SOCIALCLUB::_SC_INBOX_MESSAGE_HAS_REWARD`; confidence `rage.tools exe-behaviour-medium`; handler RVA `0x04C168F0`. ragetools research: (message Guid) -> true when the message exists and its reward (14323d750) has an id != -1 or a non-zero amount; scripts test it before 0x30B5 and 0xA1EC (9 calls) Source: VISE/profiles/natives.1.0.2.1.json:25741-25743 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:147211-147233 (commit 96ec79d). gta6master handler table lists image RVA `0x04C168F0` (stub `93` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6720 (commit c003f0b). openRAGE script scan at RVA `0x04c168f0` records args 2, returns 1, calls 9 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04c168f0.json:2-8 (commit 1dbb94f).",
       "examples": [],
@@ -1956,7 +1956,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Inbox auto-refresh: unless feed+0x5a is 1, it re-requests the feed when more than a tunable 1800-second interval has elapsed and state +0x59 is 2; called before reading the inbox.",
       "return_description": "",
       "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:147234 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `SOCIALCLUB::_SC_INBOX_MAYBE_REFRESH`; confidence `rage.tools exe-ghidra-medium`; handler RVA `0x04C16780`. ragetools research: Unless feed +0x5a == 1, when the time since +0x38 exceeds a tunable interval (0x16d3630e, 1800) and state +0x59 == 2, re-requests the feed (14323e7d0); scripts call it before reading the inbox and when access is granted. Source: VISE/profiles/natives.1.0.2.1.json:25721-25723 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:147234-147256 (commit 96ec79d). gta6master handler table lists image RVA `0x04C16780` (stub `72` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6716 (commit c003f0b). openRAGE script scan at RVA `0x04c16780` records args 1, returns 0, calls 7 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04c16780.json:2-8 (commit 1dbb94f).",
       "examples": [],
@@ -2301,7 +2301,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Per-message form of _SC_INBOX_MARK_MESSAGES: marks one inbox message Guid for a duration; game scripts pass (guid, 0, 5000) over listed items and (guid, 1, 10000) after handling one. Low-confidence estimate.",
       "return_description": "",
       "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `SOCIALCLUB::_SC_INBOX_MESSAGE_HANDLE_VIEWED`; confidence `rage.tools estimate low`; handler RVA `0x04C16890`. ragetools research: LOW: per-message form of _SC_INBOX_MARK_MESSAGES (14323eae0 -> 14323e980(msg,1,bool,ms)); gamemodes passes (guid,0,5000) over listed items, (guid,1,10000) after handling one. Window GiveReward<x<HasReward forbids MESSAGE_MARK. Source: VISE/profiles/natives.1.0.2.1.json:25736-25738 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:147346-147381 (commit 96ec79d). gta6master handler table lists image RVA `0x04C16890` (stub `94` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6719 (commit c003f0b). openRAGE script scan at RVA `0x04c16890` records args 4, returns 0, calls 12 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04c16890.json:2-8 (commit 1dbb94f).",
       "examples": [],
@@ -2449,7 +2449,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Requests the ped's cell-cam task (0x1cd) to quit by setting bit 0 at +0x130; game scripts call it only when _IS_CELL_CAM_ACTIVE_FOR_PED is true.",
       "return_description": "",
       "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MOBILE::_EXIT_CELL_CAM_FOR_PED`; confidence `rage.tools exe-ghidra-medium`; handler RVA `0x04C13070`. ragetools research: ped -> 144c202b0: engine task 0x1cd in the ped's task tree (140a6c470) gets +0x130 bit 0 (quit request); gamemodes calls it only when 0xE2EB (_IS_CELL_CAM_ACTIVE_FOR_PED, same task) is true. Source: VISE/profiles/natives.1.0.2.1.json:14208-14210 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:81768-81790 (commit 96ec79d). gta6master handler table lists image RVA `0x04C13070` (stub `83` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6561 (commit c003f0b). VISE ECS component analysis links this handler to ECS component(s) `CPedECS_C46` (handler RVA `0x04C13070`, impl RVA `0x04C202B0`, call_depth 1, source `catalog`). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:37763 (commit 1aba18c). openRAGE script scan at RVA `0x04c13070` records args 2, returns 0, calls 2 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04c13070.json:2-8 (commit 1dbb94f).",
       "examples": [],
@@ -2551,7 +2551,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Looks up a feed hash in the message registry and returns its 16-bit message count; game scripts loop 0..count to enumerate inbox messages.",
       "return_description": "",
       "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `SOCIALCLUB::_SC_INBOX_GET_TOTAL_NUM_MESSAGES`; confidence `rage.tools iter1-medium`; handler RVA `0x04C166D0`. ragetools research: 0x04C166D0->0x144c1c410 looks up feedHash record via 0x1432400b0 and returns u16 message count at +0x10; gamemodes.cs:52036 loops 0..count; fixed sig int(Hash); NOT promoted to official because GTA5/RDR3 SC_INBOX_GET_TOTAL_NUM_MESSAGES() is 0/1 cells vs GTA VI 1/1. Source: VISE/profiles/natives.1.0.2.1.json:25711-25713 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:147420-147442 (commit 96ec79d). gta6master handler table lists image RVA `0x04C166D0` (stub `81` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6714 (commit c003f0b). openRAGE script scan at RVA `0x04c166d0` records args 1, returns 1, calls 5 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04c166d0.json:2-8 (commit 1dbb94f).",
       "examples": [],
@@ -2623,7 +2623,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Looks up an inbox message by Guid and checks its feed, availability/flag masks (+0x75c) and child messages; a caller treats false on a non-empty Guid as absent.",
       "return_description": "",
       "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `SOCIALCLUB::_SC_INBOX_MESSAGE_EXISTS`; confidence `rage.tools exe-ghidra-consensus`; handler RVA `0x04C167D0`. ragetools research: 143240140: finds the message by Guid, checks its feed and the availability/flag masks (+0x75c) and child messages; one caller breaks out when a non-empty Guid fails it. | blind second reading: _SC_INBOX_MESSAGE_IS_READ Source: VISE/profiles/natives.1.0.2.1.json:25726-25728 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:147443-147465 (commit 96ec79d). gta6master handler table lists image RVA `0x04C167D0` (stub `93` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6717 (commit c003f0b). openRAGE script scan at RVA `0x04c167d0` records args 2, returns 1, calls 1 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04c167d0.json:2-8 (commit 1dbb94f).",
       "examples": [],
@@ -2748,7 +2748,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Pure void NOOP stub in 1.0.2.1: acquires and releases the profiler lock but calls no implementation and ignores all arguments.",
       "return_description": "",
       "notes": "VISE signature `() -> void`; x64 ABI `->`; evidence: Pure void NOOP in 1.0.2.1: stub acquires/releases profiler lock (0x140004B40 -> 0x144D9DAB0) and calls NO implementation (scripts pass 0 arg cell(s)). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:135 (commit 1aba18c). x64 ABI `->`; evidence: _FORCE_PICKUP_ROTATE_FACE_UP Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:671 (commit 1aba18c). Upstream note: \"5 Pure Void NOOP Stubs (all dumpbin-verified): INVENTORY::_APPLY_INVENTORY_UPDATES (0x1CBAF3CD83359F0E @ 0x03E82AB0), OBJECT::_FORCE_PICKUP_ROTATE_FACE_UP (0x7ACB8F8EAA69A1D7 @ 0x04C130D0), OBJECT::_ADD_OBJECT_CLEANUP_HANDLE (0xE37599FCCF24AC1C @ 0x04A7E3F0), STATS::_STAT_SET_GOAL_CONTEXT_ACTIVE (0x22844F89B113115E @ 0x04464980), and STATS::_FENCE_STOLEN_VEHICLES_METRIC...\" Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:81 (commit 1aba18c).",
       "examples": [],
@@ -2781,7 +2781,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the number of filters in a ped's cell-cam task list (0 when the task is absent); always read right after the cell-cam filter index.",
       "return_description": "",
       "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MOBILE::_GET_CELL_CAM_NUM_FILTERS`; confidence `rage.tools exe-ghidra-medium`; handler RVA `0x04C13230`. ragetools research: ped -> cell-cam task 0x1cd: list +0x248 count (+0xc), 0 when absent; always read right after 0x19A0's index. Source: VISE/profiles/natives.1.0.2.1.json:14223-14225 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:81946-81968 (commit 96ec79d). gta6master handler table lists image RVA `0x04C13230` (stub `92` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6566 (commit c003f0b). VISE ECS component analysis links this handler to ECS component(s) `CPedECS_C46` (handler RVA `0x04C13230`, impl RVA `0x04C20170`, call_depth 1, source `catalog`). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:37787 (commit 1aba18c). openRAGE script scan at RVA `0x04c13230` records args 2, returns 1, calls 4 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04c13230.json:2-8 (commit 1dbb94f).",
       "examples": [],
@@ -2964,7 +2964,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the current cell-cam lens index from a ped's cell-cam task (task 0x1cd, +0x270); scripts read it with the lens count after presence checks.",
       "return_description": "",
       "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MOBILE::_GET_CELL_CAM_LENS_INDEX`; confidence `rage.tools exe-ghidra-medium`; handler RVA `0x04C131D0`. ragetools research: ped -> cell-cam task 0x1cd int +0x270; read with 0xED52 (count of the same list) after 0x954E/0x6B35 checks; second index list of the camera task, noun a guess. Source: VISE/profiles/natives.1.0.2.1.json:14218-14220 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:82002-82024 (commit 96ec79d). gta6master handler table lists image RVA `0x04C131D0` (stub `92` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6565 (commit c003f0b). VISE ECS component analysis links this handler to ECS component(s) `CPedECS_C46` (handler RVA `0x04C131D0`, impl RVA `0x04C201C0`, call_depth 1, source `catalog`). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:37779 (commit 1aba18c). openRAGE script scan at RVA `0x04c131d0` records args 2, returns 1, calls 4 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04c131d0.json:2-8 (commit 1dbb94f).",
       "examples": [],
@@ -3192,7 +3192,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Applies the reward attached to an inbox message Guid and credits the amount on success; returns 0 on success and 8 when the message is missing.",
       "return_description": "",
       "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `SOCIALCLUB::_SC_INBOX_MESSAGE_GIVE_REWARD`; confidence `rage.tools exe-behaviour-medium`; handler RVA `0x04C16830`. ragetools research: (message Guid) -> result: find the message (143240090), read its reward (14323d750), apply 142931860(14154c9a0(), &reward, 0); on success 142afea70(DAT_14aae3b70, amount) and 0; 8 when missing; the action 0x30B5 tests Source: VISE/profiles/natives.1.0.2.1.json:25731-25733 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:147466-147488 (commit 96ec79d). gta6master handler table lists image RVA `0x04C16830` (stub `93` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6718 (commit c003f0b). openRAGE script scan at RVA `0x04c16830` records args 2, returns 1, calls 4 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04c16830.json:2-8 (commit 1dbb94f).",
       "examples": [],
@@ -3231,7 +3231,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Clears a feed's new-message byte (+0x58) and resets every message using the bool, then calls 14323e660; called with (0xF10E895C, 1) on UI cleanup.",
       "return_description": "",
       "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:147489 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus. Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `SOCIALCLUB::_SC_INBOX_CLEAR_NEW_MESSAGES`; confidence `rage.tools exe-ghidra-consensus`; handler RVA `0x04C165C0`. ragetools research: Finds the feed record, clears its byte +0x58 (the flag 0x0C0E reads, 0xC324 sets) and resets every message with the bool (14323e6a0), then 14323e660; called (0xF10E895C, 1) on UI cleanup. | blind second reading: _SC_INBOX_CLEAR_MESSAGES Source: VISE/profiles/natives.1.0.2.1.json:25696-25698 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:147489-147516 (commit 96ec79d). gta6master handler table lists image RVA `0x04C165C0` (stub `79` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6711 (commit c003f0b). openRAGE script scan at RVA `0x04c165c0` records args 2, returns 0, calls 1 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04c165c0.json:2-8 (commit 1dbb94f).",
       "examples": [],
@@ -3304,7 +3304,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Low-confidence analysis: toggles an online-service updates byte; enabling with a signed-in local profile sets request 0x4b1 and posts an event. Shared scripts call 0 on entry and 1 on exit of a subscription UI.",
       "return_description": "",
       "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `NETWORK::_ENABLE_ONLINE_SERVICE_UPDATES`; confidence `rage.tools estimate low`; handler RVA `0x04C13020`. ragetools research: LOW: stores byte 0x14aad5eaa; on enable with a signed-in local profile sets request 0x4b1 on manager 0x14aad4500 and posts an event to queue 0x149df7870; shared.cs calls (0) on entry and (1) on exit of a subscription UI method. Source: VISE/profiles/natives.1.0.2.1.json:14543-14545 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:84278-84300 (commit 96ec79d). gta6master handler table lists image RVA `0x04C13020` (stub `76` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6560 (commit c003f0b). openRAGE script scan at RVA `0x04c13020` records args 1, returns 0, calls 2 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04c13020.json:2-8 (commit 1dbb94f).",
       "examples": [],
@@ -3348,9 +3348,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Marks each Guid in an array of inbox messages (bounded by count) for 5000 ms and sets the feed's new-message byte +0x58 to 1; the script passes the Guids it showed.",
       "return_description": "",
-      "notes": "Call site: \"| 0xC324BB1B5ACEEFBB | 0x04C16730 | SOCIALCLUB::_SC_INBOX_MARK_MESSAGES | (Hash feed, int count, Any messageGuids) -> void | u32,i32,u64-> | 0x144C1C3B0 |\" Source: VISE/docs/ragetools-prs/phase3-medium-cleanup.md:852 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:147517 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus.",
+      "notes": "Call site: \"| 0xC324BB1B5ACEEFBB | 0x04C16730 | SOCIALCLUB::_SC_INBOX_MARK_MESSAGES | (Hash feed, int count, Any messageGuids) -> void | u32,i32,u64-> | 0x144C1C3B0 |\" Source: VISE/docs/ragetools-prs/phase3-medium-cleanup.md:852 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:147517 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:147517-147549 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "object",
@@ -3468,7 +3468,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns true when the ped's task tree contains the cell-cam task 0x1cd; game scripts call _EXIT_CELL_CAM_FOR_PED on PLAYER_PED_ID when true.",
       "return_description": "",
       "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MOBILE::_IS_CELL_CAM_ACTIVE_FOR_PED`; confidence `rage.tools iter2-medium`; handler RVA `0x04C14130`. ragetools research: Ped -> task tree +0x650 lookup of task 0x1cd != 0; gamemodes calls _EXIT_CELL_CAM_FOR_PED on PLAYER_PED_ID when true. Window InitObjectPhysics..IsCommerceDataFetchInProgress holds. Source: VISE/profiles/natives.1.0.2.1.json:14258-14260 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:82221-82243 (commit 96ec79d). gta6master handler table lists image RVA `0x04C14130` (stub `93` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6604 (commit c003f0b). VISE ECS component analysis links this handler to ECS component(s) `CPedECS_C46` (handler RVA `0x04C14130`, impl RVA `0x04C1EA20`, call_depth 1, source `catalog`). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:37811 (commit 1aba18c). openRAGE script scan at RVA `0x04c14130` records args 2, returns 1, calls 3 across 2 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04c14130.json:2-8 (commit 1dbb94f).",
       "examples": [],
@@ -3503,7 +3503,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the number of lenses in a ped's cell-cam task (0 when the lens list at +0x248 is absent); always read right after the cell-cam lens index.",
       "return_description": "",
       "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MOBILE::_GET_CELL_CAM_NUM_LENSES`; confidence `rage.tools exe-ghidra-medium`; handler RVA `0x04C13290`. ragetools research: ped -> cell-cam task 0x1cd: int +0x25c when list +0x248 exists, else 0; always read right after 0x94DE's index. Source: VISE/profiles/natives.1.0.2.1.json:14228-14230 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:82244-82266 (commit 96ec79d). gta6master handler table lists image RVA `0x04C13290` (stub `92` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6567 (commit c003f0b). VISE ECS component analysis links this handler to ECS component(s) `CPedECS_C46` (handler RVA `0x04C13290`, impl RVA `0x04C20110`, call_depth 1, source `catalog`). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:37795 (commit 1aba18c). openRAGE script scan at RVA `0x04c13290` records args 2, returns 1, calls 4 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04c13290.json:2-8 (commit 1dbb94f).",
       "examples": [],
@@ -3538,7 +3538,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns a feed's status byte (+0x28, 0 when not found); scripts compare it against 1 (pending) and 2 (ready) around _SC_INBOX_GET_TOTAL_NUM_MESSAGES.",
       "return_description": "",
       "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:147550 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `SOCIALCLUB::_SC_INBOX_GET_STATUS`; confidence `rage.tools exe-ghidra-medium`; handler RVA `0x04C16670`. ragetools research: Returns byte +0x28 of the feed record (0 when not found); scripts compare it with 1 (pending) and 2 (ready) around _SC_INBOX_GET_TOTAL_NUM_MESSAGES. Source: VISE/profiles/natives.1.0.2.1.json:25706-25708 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:147550-147572 (commit 96ec79d). gta6master handler table lists image RVA `0x04C16670` (stub `81` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6713 (commit c003f0b). openRAGE script scan at RVA `0x04c16670` records args 1, returns 1, calls 4 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04c16670.json:2-8 (commit 1dbb94f).",
       "examples": [],
@@ -3627,7 +3627,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets the phone mode on the player ped's phone component (+0x90, clamped to >= 0); it is the setter for _GET_PLAYER_MOBILE_PHONE_MODE (scripts set 2 or reset 0).",
       "return_description": "",
       "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:82290 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MOBILE::_SET_PLAYER_MOBILE_PHONE_MODE`; confidence `rage.tools exe-ghidra-medium`; handler RVA `0x04C17990`. ragetools research: Player ped -> phone component (145245a70, the one _SET_MOBILE_PHONE_STATE_FOR_PED writes) +0x90 = mode clamped >= 0; scripts set 2 when _GET_PLAYER_MOBILE_PHONE_MODE(PLAYER_PED_ID) != 2 and reset 0: the setter of that getter Source: VISE/profiles/natives.1.0.2.1.json:14298-14300 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:82290-82319 (commit 96ec79d). gta6master handler table lists image RVA `0x04C17990` (stub `113` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6763 (commit c003f0b). VISE ECS component analysis links this handler to ECS component(s) `CPedECS_C26` (handler RVA `0x04C17990`, impl RVA `0x04C190C0`, call_depth 1, source `catalog`). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:24038 (commit 1aba18c). openRAGE script scan at RVA `0x04c17990` records args 3, returns 0, calls 14 across 2 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04c17990.json:2-8 (commit 1dbb94f).",
       "examples": [],

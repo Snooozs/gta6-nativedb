@@ -65,7 +65,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Peeks a typed UI channel message (channel, out buffer) without popping it; ViceHook's phone app polls with it and remembers the focused item id.",
       "return_description": "",
       "notes": "Upstream flag: third-party name contradicts binary layout ordering. x64 ABI `u32,u64->b`; evidence: Embedded hash 0x0D8086C86FDC8EFC at 0x1444CCBE7; unpacks [rax+0x0]:u32, [rax+0x8]:u64 -> impl 0x1444D1130, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:501 (commit 1aba18c). Upstream note: \"EVENTS_UI_PEEK_MESSAGE calls with nativeWatch (it never peeks or pops itself: that would take events from the game) and remembers the id of the focused item.\" Source: vicehook/examples/phone-app/README.md:69-71 (commit 805f710). Code comment: \"EVENTS_UI_PEEK_MESSAGE(channel, out)\" Source: vicehook/examples/phone-app/src/plugin.cpp:18 (commit 805f710). Code comment: \"A native with a pointer argument (EVENTS_UI_PEEK_MESSAGE: hash, any -> bool): what it wrote there is logged,\" Source: vicehook/tests/selftest.cpp:206 (commit 805f710).",
       "examples": [],
@@ -98,7 +98,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Pops/drains one message from a typed UI channel queue; the UIEVENTS namespace drains these typed UI channel queues (UILOG handles objective/feed cache logs).",
       "return_description": "",
       "notes": "Upstream flag: third-party name contradicts binary layout ordering. x64 ABI `u32->`; evidence: Embedded hash 0x0B7137C67175DC96 at 0x1444CCC39; unpacks [rax+0x0]:u32 -> impl 0x1444D1100, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:502 (commit 1aba18c). Upstream note: \"UIEVENTS:: (18 natives) drains typed UI channel queues (EVENTS_UI_POP_MESSAGE @ 0x044CCC00), while UILOG:: (6 natives) manages objective/feed cache logs.\" Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:20 (commit 1aba18c).",
       "examples": [],

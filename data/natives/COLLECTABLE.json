@@ -32,7 +32,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the number of collectables in a category/subcategory (the count _COLLECTABLE_CATEGORY_GET_COLLECTABLES uses before filling its array; not the found count).",
       "return_description": "",
       "notes": "ragetools ABI/catalog metadata: confidence rage.tools exe-behaviour-medium, handler RVA 0x03CCE730, 8 script call sites, 2 arg cells, 1 return cells. ragetools canonical name: _COLLECTABLE_CATEGORY_GET_COUNT. ragetools aliases: _COLLECTABLE_CATEGORY_GET_NUM_COLLECTABLES. ragetools research evidence: (category, subcategory) -> int: 143cea4a0 finds the object 1412d1fc0(DAT_149dc62b8, cat, sub) and returns vfunc +0x48(0), the count _COLLECTABLE_CATEGORY_GET_COLLECTABLES makes before filling its array; must sort between GET_COLLECTABLES and the GET_DATA_ rows, so not GET_NUM_COLLECTABLES. sixexplorer signature metadata supplies parameter names: p0=collectableCategory, p1=collectableSubcategory. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:14762-14791 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x9D152BCB9D354824 (accessed 2026-12-19).",
       "examples": [],
@@ -135,9 +135,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns an item's collectable category from the game's collectable hash table, or 0 for an unknown key; Kerosene uses it to filter tracked and missing items.",
       "return_description": "",
-      "notes": "Upstream note: \"walk of your character node and the inventory's top level. The collection: _COLLECTABLE_GET_CATEGORY,\" Source: Kerosene/CHANGELOG.md:1204 (commit 3b33474). Call site: \"Collection (EXP): the game's collectable registry (_COLLECTABLE_GET_CATEGORY / _GET_NUM_FOUND / _INCREMENT_NUM_FOUND,\" Source: Kerosene/src/items.cpp:14 (commit 3b33474). Call site: \"_COLLECTABLE_GET_CATEGORY(item) -> its category, 0 unknown\" Source: Kerosene/src/items.cpp:30 (commit 3b33474).",
+      "notes": "Upstream note: \"walk of your character node and the inventory's top level. The collection: _COLLECTABLE_GET_CATEGORY,\" Source: Kerosene/CHANGELOG.md:1204 (commit 3b33474). Call site: \"Collection (EXP): the game's collectable registry (_COLLECTABLE_GET_CATEGORY / _GET_NUM_FOUND / _INCREMENT_NUM_FOUND,\" Source: Kerosene/src/items.cpp:14 (commit 3b33474). Call site: \"_COLLECTABLE_GET_CATEGORY(item) -> its category, 0 unknown\" Source: Kerosene/src/items.cpp:30 (commit 3b33474). Source: Kerosene/src/items.cpp:14-17 (commit 3b33474). Source: Kerosene/src/items.cpp:30 (commit 3b33474).",
       "examples": [],
       "tags": [
         "collectable",
@@ -167,9 +167,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Reads an item's found count from the collectable registry; unknown keys answer 0, and Kerosene uses it to mark which items are already found.",
       "return_description": "",
-      "notes": "Call site: \"_COLLECTABLE_GET_NUM_FOUND(item)\" Source: Kerosene/src/items.cpp:31 (commit 3b33474).",
+      "notes": "Call site: \"_COLLECTABLE_GET_NUM_FOUND(item)\" Source: Kerosene/src/items.cpp:31 (commit 3b33474). Source: Kerosene/src/items.cpp:14-17,31 (commit 3b33474).",
       "examples": [],
       "tags": [
         "collectable",
@@ -199,7 +199,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the turned-in count from a collectable record (the int at vtable+0x28); game scripts test it > 0. Ragtools sorts it after _COLLECTABLE_GET_TIME_FOUND, so it is not the found count.",
       "return_description": "",
       "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:14262 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus. ragetools ABI/catalog metadata: confidence rage.tools exe-ghidra-consensus, handler RVA 0x03CCF440, 1 script call sites, 1 arg cells, 1 return cells. ragetools canonical name: _COLLECTABLE_GET_TURNED_IN_COUNT. ragetools aliases: _COLLECTABLE_GET_NUM_TURNED_IN. ragetools research evidence: Resolves the collectable record via the shared COLLECTABLE lookup (26 users) and returns its vtable+0x28 int; script tests result > 0. Sorts after _COLLECTABLE_GET_TIME_FOUND, so GET_NUM_TURNED_IN cannot hold; count noun kept. | blind second reading: _COLLECTABLE_GET_TURNED_IN_COUNT. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:14262-14286 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
@@ -231,9 +231,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the subcategory value for a collectable item hash from the same registry lookup; Kerosene's Item Spawner logs it with the category and found count.",
       "return_description": "",
-      "notes": "Call site: \"vh::invoke<uint32_t>(0x99A897B09FAD4B21ull, it.hash), f);\" Source: Kerosene/src/items.cpp:496 (commit 3b33474).",
+      "notes": "Call site: \"vh::invoke<uint32_t>(0x99A897B09FAD4B21ull, it.hash), f);\" Source: Kerosene/src/items.cpp:496 (commit 3b33474). Source: Kerosene/src/items.cpp:495-496 (commit 3b33474).",
       "examples": [],
       "tags": [
         "collectable",
@@ -268,9 +268,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Increments a collectable item's found count by n; Kerosene calls it once only for items the registry knows, never counting the same item twice.",
       "return_description": "",
-      "notes": "Call site: \"_COLLECTABLE_INCREMENT_NUM_FOUND(item, n)\" Source: Kerosene/src/items.cpp:32 (commit 3b33474).",
+      "notes": "Call site: \"_COLLECTABLE_INCREMENT_NUM_FOUND(item, n)\" Source: Kerosene/src/items.cpp:32 (commit 3b33474). Source: Kerosene/src/items.cpp:14-17,32 (commit 3b33474).",
       "examples": [],
       "tags": [
         "collectable",

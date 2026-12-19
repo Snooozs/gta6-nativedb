@@ -115,7 +115,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Spawns an explosion with a custom user VFX: 8 cells in 1.0.2.1 (Vector3 pos, explosion tag -1..67, fx hash, damage scale, audible, invisible, camera shake).",
       "return_description": "",
       "notes": "evidence: 8 cells (0x40B): +0x00 Vector3 pos (packed 16B), +0x10 i32 explosionTag (-1..67), +0x18 u32 explosionFxHash, +0x20 f32 damageScale, +0x28 BOOL isAudible, +0x30 BOOL isInvisible, +0x38 f32 cameraShake Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:49 (commit 1aba18c). x64 ABI `v3,i32,u32,f32,b,b,f32->`; evidence: Embedded hash 0xC5985661AC45DA60 at 0x143C04913 (cmp [rcx+10h],0 + js); unpacks +0x0 v3(16B), +0x10 i32(d32), +0x18 u32(d32), +0x20 f32(vmovss), +0x28 b(setne), +0x30 b(setne), +0x38 f32(vmovss) -> calls 0x143C388D0, returns void. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:264 (commit 1aba18c). Upstream note: \"ADD_EXPLOSION_WITH_USER_VFX (0x03C048A0) unpacks 8 arg cells (v3,i32,u32,f32,b,b,f32->) into 0x143C388D0.\" Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:83 (commit 1aba18c).",
       "examples": [],
@@ -178,7 +178,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Spawns an explosion attributed to an owner entity: 9 cells (owner handle, Vector3 pos, explosion tag -1..67, damage scale, audible, invisible, camera shake).",
       "return_description": "",
       "notes": "Upstream flag: third-party name contradicts binary layout ordering. x64 ABI `h,v3,i32,f32,b,b,f32->`; evidence: Unpacks 9 cells (31 calls): 16-byte owner handle h ([rax..rax+0Fh]), 16-byte v3 pos ([rax+10h..1Fh]), i32 type ([rax+20h]), f32 damage ([rax+28h]), bool audible ([rax+30h]), bool invisible ([rax+38h]), f32 shake ([rax+40h]); calls 0x143C38540; embedded hash at 0x143C04C2E (listed as... Source: VISE/docs/natives-verified-1.0.2.1.md:344 (commit 1aba18c). evidence: 9 cells (0x48B): +0x00 Entity/Ped owner (16B handle), +0x10 Vector3 pos (packed 16B), +0x20 i32 explosionTag (-1..67), +0x28 f32 damageScale, +0x30 BOOL isAudible, +0x38 BOOL isInvisible, +0x40 f32 cameraShake Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:50 (commit 1aba18c). Upstream note: \"玩家页新增射线命中秒杀和射线传送开关，按 Lab 的射击检测、150 米 shape-test、八帧结果等待及命中实体/位置处理顺序实现，Native 调用使用 SDK 中 corroborated 的 wrappers。爆炸弹未迁入，因为其 ADD_OWNED_EXPLOSION wrapper 标注为 guide-order-conflict。\" Source: gta6master/analysis/menu-feature-comparison.md:53 (commit c003f0b). Upstream note: \"ADD_OWNED_EXPLOSION handler 0x143C04BB0 copies a 16-byte Entity, a 16-byte Vector3, a 32-bit type, a float, two normalized booleans, and a final float before calling worker 0x143C38540.\" Source: gta6master/analysis/native-analysis-scarlett-1.0.2.1.md:298 (commit c003f0b). Upstream note: \"PC 0x180124850 先对 explosion/probe Native 与游戏爆炸标签表做路由检查；只有探测到唯一有效的 Native builder、标签表同时包含 grenade 与 molotov tag，才置 route proven。单发处理 0x180123650 把 owner、位置、标签、伤害和其他参数装入 Native 并调用 ADD_OWNED_EXPLOSION。其上游 0x180126180 根据当前射击记录中的 impact/end 坐标生成 explosive 或 fire 事件；另一路 0x180126400 会依据射弹速度和射击方向延伸检测点，并请求游戏自己的 raycast/probe Native。主更新 0x180127790 对该组路由做签名检查和状态汇总。\" Source: gta6master/analysis/pc-modifier-review.md:567 (commit c003f0b). Upstream note: \"Scarlett handler 0x143C04BB0 已确认 hash 0x9B2B2FE927B56E85 的 ABI 为...",
       "examples": [],
@@ -287,7 +287,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether an entity is on fire; Kerosene's Ignition Touch test read 1 after START_ENTITY_FIRE(ped, 0, 0, 0), with the ped losing roughly 20 health per second.",
       "return_description": "",
       "notes": "x64 ABI `h->b`; evidence: Embedded hash 0x31DA83C1E4283C8E at 0x143C0E30E (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B) -> calls 0x142083AE0, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:267 (commit 1aba18c). x64 ABI `h->b`; evidence: Embedded hash 0x31DA83C1E4283C8E at 0x143C0E30E; unpacks [rax+0x0]:16B(h) -> impl 0x142083AE0, ret b (movzx eax,al) -> [rsi+8]. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:468 (commit 1aba18c). Upstream note: \"In a vehicle it keeps the speed (SET_VEHICLE_FORWARD_SPEED). - Ignition Touch: START_ENTITY_FIRE(ped, 0, 0, 0) sets a ped on fire (IS_ENTITY_ON_FIRE 1, about 20 health a second); the three extra arguments changed nothing.\" Source: Kerosene/research/sandbox/NOTES.md:46-50 (commit 3b33474).",
       "examples": [],
@@ -330,7 +330,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Checks whether an explosion of a given tag is active inside a min/max box; the callee validates tags -1..67 (1.0.2.1 defines 68 tags, -1 wildcard).",
       "return_description": "",
       "notes": "evidence: 5 cells (0x28B): +0x00 i32 explosionTag (-1..67), +0x08 Vector3 min (packed 16B), +0x18 Vector3 max (packed 16B) Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:51 (commit 1aba18c). x64 ABI `i32,v3,v3->b`; evidence: Embedded hash 0x4005500F26917D51 at 0x143C0E8F0 (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32), +0x8 v3(16B), +0x18 v3(16B) -> calls 0x143C2BDD0, returns movzx bool to [rsi+8]. callee validates eExplosionTag via lea eax,[rcx+1]; cmp eax,0x44; ja (tags -1..67). Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:268 (commit 1aba18c). Upstream note: \"Explosion Enum Bounds (eExplosionTag): FIRE::IS_EXPLOSION_ACTIVE_IN_AREA (0x143C2BDD4) validates lea eax, [rcx + 1]; cmp eax, 0x44; ja, proving GTA VI 1.0.2.1 defines 68 explosion tags (0..67, plus -1 wildcard).\" Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:83 (commit 1aba18c).",
       "examples": [],
@@ -373,7 +373,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Checks whether an explosion of the given tag (-1..67) is inside a min/max box (5 cells: int tag, two Vector3 corners).",
       "return_description": "",
       "notes": "x64 ABI `i32,v3,v3->b`; evidence: Unpacks 5 cells: i32 explosionType ([rax]), 16-byte v3 min ([rax+8..17h]), 16-byte v3 max ([rax+18h..27h]); calls 0x143C2BD10, returns movzx eax, al bool; embedded hash at 0x143C0E960. Source: VISE/docs/natives-verified-1.0.2.1.md:345 (commit 1aba18c). evidence: 5 cells (0x28B): +0x00 i32 explosionTag (-1..67), +0x08 Vector3 min (packed 16B), +0x18 Vector3 max (packed 16B) Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:52 (commit 1aba18c).",
       "examples": [],
@@ -416,7 +416,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Checks whether an explosion of the given tag (-1..67) is within a sphere (tag, centre Vector3, radius); returns a byte bool from worker 0x143C2BCB0.",
       "return_description": "",
       "notes": "x64 ABI `i32,v3,f32->b`; evidence: Unpacks 4 cells: i32 explosionType ([rax]), 16-byte v3 center ([rax+8..17h]), f32 radius ([rax+18h]); calls 0x143C2BCB0, returns movzx eax, al bool; embedded hash at 0x143C0EA26. Source: VISE/docs/natives-verified-1.0.2.1.md:346 (commit 1aba18c). evidence: 4 cells (0x20B): +0x00 i32 explosionTag (-1..67), +0x08 Vector3 center (packed 16B), +0x18 f32 radius Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:53 (commit 1aba18c). Upstream note: \"IS_EXPLOSION_IN_SPHERE handler 0x143C0E9D0 returns a byte from worker 0x143C2BCB0; its source database confidence is likely.\" Source: gta6master/analysis/native-analysis-scarlett-1.0.2.1.md:298 (commit c003f0b). Upstream note: \"Scarlett handler 0x143C04BB0 已确认 hash 0x9B2B2FE927B56E85 的 ABI 为 Entity、Vector3、int、float、bool、bool、float；IS_EXPLOSION_IN_SPHERE 候选 handler 0x143C0E9D0 的返回值也可见为 byte bool，Native 表 confidence 为 likely。项目目前没有把射击事件和命中位置对应起来的目标版接口，也没有目标版爆炸标签表到 PC grenade/molotov tag 的语义映射。\" Source: gta6master/analysis/pc-modifier-review.md:568 (commit c003f0b).",
       "examples": [],
@@ -464,7 +464,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets an entity on fire. Kerosene's Ignition Touch test: START_ENTITY_FIRE(ped, 0, 0, 0) ignited a ped (IS_ENTITY_ON_FIRE 1, about 20 health a second); the three extra arguments changed nothing.",
       "return_description": "",
       "notes": "x64 ABI `h,f32,i32,i32->`; evidence: Embedded hash 0x5BB297DD3B238BE7 at 0x143C16DF0 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B->resolve(0x140350170)), +0x10 f32(vmovss), +0x18 i32(d32), +0x20 i32(d32) -> calls 0x143C231A0, returns void. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:269 (commit 1aba18c). x64 ABI `h,f32,i32,i32->`; evidence: Embedded hash 0x5BB297DD3B238BE7 at 0x143C16DF0; unpacks [rax+0x0]:16B(h,2xqword), [rax+0x10]:f32, [rax+0x18]:i32, [rax+0x20]:i32 -> impl 0x143C231A0 (entity resolve 0x140350170), void. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:470 (commit 1aba18c). Upstream note: \"In a vehicle it keeps the speed (SET_VEHICLE_FORWARD_SPEED). - Ignition Touch: START_ENTITY_FIRE(ped, 0, 0, 0) sets a ped on fire (IS_ENTITY_ON_FIRE 1, about 20 health a second); the three extra arguments changed nothing.\" Source: Kerosene/research/sandbox/NOTES.md:46-50 (commit 3b33474).",
       "examples": [],
@@ -517,7 +517,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Creates a script fire at a position and returns a handle. Kerosene's Fire Trail spawns one behind the player and places a bonfire effect on each so it is full size immediately.",
       "return_description": "",
       "notes": "x64 ABI `v3,f32,u64,f32,i32->i32`; evidence: Embedded hash 0xFBAFC777947C9E81 at 0x143C17118 (cmp [rcx+10h],0 + js); unpacks +0x0 v3(16B), +0x10 f32(vmovss), +0x18 u64(str-indir), +0x20 f32(vmovss), +0x28 i32(d32) -> calls 0x143C22D80, returns cdqe 32-bit i32 to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:270 (commit 1aba18c). x64 ABI `v3,f32,u64,f32,i32->i32`; evidence: Embedded hash 0xFBAFC777947C9E81 at 0x143C17118; unpacks [rax+0x0]:16B(v3), [rax+0x10]:f32, [rax+0x18]:str(u64,+0x14 bit2->+0x28), [rax+0x20]:f32, [rax+0x28]:i32 -> impl 0x143C22D80, ret i32 (cdqe) -> [rsi+8]. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:471 (commit 1aba18c). Upstream note: \"the same call as ViceHook's spawnObject (vspawn::object, identical to the Spooner's in #106), with ViceHook's spawnObject as the fallback. - Fire Trail: START_SCRIPT_FIRE behind you, with a bonfire effect on each so it's full size at once.\" Source: Kerosene/research/sandbox/NOTES.md:52-54 (commit 3b33474).",
       "examples": [],
@@ -560,7 +560,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Puts out an entity's fire; gta6master's vehicle feature calls STOP_ENTITY_FIRE(vehicle, false, true) to extinguish a burning vehicle.",
       "return_description": "",
       "notes": "x64 ABI `h,b,b->`; evidence: Embedded hash 0x3BF3E1677C6F8AE2 at 0x143C174C3 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B), +0x10 b(setne), +0x18 b(setne) -> calls 0x143C226A0, returns void. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:271 (commit 1aba18c). x64 ABI `h,b,b->`; evidence: Embedded hash 0x3BF3E1677C6F8AE2 at 0x143C174C3; unpacks [rax+0x0]:16B(h), [rax+0x10]:b, [rax+0x18]:b -> impl 0x143C226A0, void. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:472 (commit 1aba18c). Upstream note: \"载具页新增扑灭当前载具火焰操作，按参考回调执行 STOP_ENTITY_FIRE(vehicle, false, true)。\" Source: gta6master/analysis/menu-feature-comparison.md:62 (commit c003f0b).",
       "examples": [],
@@ -636,7 +636,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Resolves a script area (via 0x04F1F810) and checks whether an explosion is inside it (two int ids).",
       "return_description": "",
       "notes": "evidence: Resolves script area via 0x04F1F810 and checks explosions via 0x02549B80. Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:54 (commit 1aba18c). x64 ABI `i32,i32->b`; evidence: Embedded hash 0x49C2A82A199DB28E at 0x143C0E9B6 (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32), +0x8 i32(d32) -> calls 0x143C2BCE0, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:275 (commit 1aba18c).",
       "examples": [],
@@ -740,7 +740,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Resolves a volume (via 0x015A98F0) and checks whether an explosion is inside it (tag/id, volume id).",
       "return_description": "",
       "notes": "evidence: Resolves volume via 0x015A98F0 and checks explosions via 0x02549AB0. Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:55 (commit 1aba18c). x64 ABI `i32,i32->b`; evidence: Embedded hash 0x3036EF851DB7DD5B at 0x143C0EA86 (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32), +0x8 i32(d32) -> calls 0x143C2BC80, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:276 (commit 1aba18c).",
       "examples": [],

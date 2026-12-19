@@ -396,7 +396,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns byte +0x48 of a volume lock request; it is read only when the request status is 3 and passed to _RELEASE_LOCK_VOLUME, so it is the granted lock id, not a failure reason.",
       "return_description": "",
       "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `VOLUME::_GET_VOLUME_LOCK_FROM_REQUEST`; confidence `rage.tools r1-medium`; handler RVA `0x04A87670`. ragetools research: Returns byte +0x48 of the lock request record; read only when GET_VOLUME_LOCK_REQUEST_STATUS==3 and passed to _RELEASE_LOCK_VOLUME, so it is the granted lock id, not a failure reason. Fits GET_VOLUME_COORDS<x<_GET_VOLUME_LOCK_REQUEST_FOR_ENTITY. Source: VISE/profiles/natives.1.0.2.1.json:33156-33158 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:193020-193044 (commit 96ec79d). gta6master handler table lists image RVA `0x04A87670` (stub `81` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:4638 (commit c003f0b). openRAGE script scan at RVA `0x04a87670` records args 1, returns 1, calls 46 across 32 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04a87670.json:2-8 (commit 1dbb94f).",
       "examples": [],
@@ -440,7 +440,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Adds or removes a ped from a volume's 8-slot owner list (toggle true/false); coastguardstealhelis calls it after SET_PED_DEFENSIVE_AREA_VOLUME with that volume.",
       "return_description": "",
       "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:193419 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus. Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `VOLUME::_SET_VOLUME_OWNER_PED`; confidence `rage.tools exe-ghidra-consensus`; handler RVA `0x04A95180`. ragetools research: Resolves the volume (as GET_VOLUME_SCALE) and a ped, gets or adds an owner record for the volume and adds/removes the ped in its 8-slot list; coastguardstealhelis calls it after SET_PED_DEFENSIVE_AREA_VOLUME with that volume. | blind second reading: _SET_VOLUME_OWNER_PED Source: VISE/profiles/natives.1.0.2.1.json:33221-33223 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:193419-193451 (commit 96ec79d). gta6master handler table lists image RVA `0x04A95180` (stub `125` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:5208 (commit c003f0b). VISE ECS component analysis links this handler to ECS component(s) `CPedECS_C30` (handler RVA `0x04A95180`, impl RVA `0x04A9B4C0`, call_depth 0, source `catalog`). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:27825 (commit 1aba18c). openRAGE script scan at RVA `0x04a95180` records args 4, returns 0, calls 4 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04a95180.json:2-8 (commit 1dbb94f).",
       "examples": [],
@@ -476,7 +476,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the volume lock request id associated with a dynamic entity; scripts pass it to _RELEASE_LOCK_VOLUME and compare it with their stored lock id before attaching the entity.",
       "return_description": "",
       "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `VOLUME::_GET_VOLUME_LOCK_REQUEST_FOR_ENTITY`; confidence `rage.tools exe-behaviour-medium`; handler RVA `0x04A876D0`. ragetools research: (entity) -> int: CDynamicEntity (0xB1389614), 141a8e7f0 lookup; scripts pass the result to _RELEASE_LOCK_VOLUME and compare it with their stored lock id before 0x46D70CF796A253D2 (attach entity to lock); between _GET_VOLUME_LOCK_REQUEST_FAILURE_REASON and _STATUS Source: VISE/profiles/natives.1.0.2.1.json:33161-33163 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:193522-193544 (commit 96ec79d). gta6master handler table lists image RVA `0x04A876D0` (stub `117` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:4639 (commit c003f0b). openRAGE script scan at RVA `0x04a876d0` records args 2, returns 1, calls 3 across 2 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04a876d0.json:2-8 (commit 1dbb94f).",
       "examples": [],
@@ -515,7 +515,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Writes the lock-request release delay at +0xe4; a non-immediate _RELEASE_LOCK_VOLUME adds it to current time. Game scripts pass 120000 or 240000 ms after requesting a lock.",
       "return_description": "",
       "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `VOLUME::_SET_VOLUME_LOCK_RELEASE_DELAY`; confidence `rage.tools iter2-medium`; handler RVA `0x04A95130`. ragetools research: Writes +0xe4 of the lock request record (flag bit 0 set); _RELEASE_LOCK_VOLUME non-immediate sets expiry +0xf4 = +0xe4 + now. gamemodes passes 120000/240000 ms right after REQUEST_VOLUME_LOCK_WITH_ARGS. Window COORDS<x<OWNER_PED Source: VISE/profiles/natives.1.0.2.1.json:33216-33218 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:193614-193644 (commit 96ec79d). gta6master handler table lists image RVA `0x04A95130` (stub `75` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:5207 (commit c003f0b). openRAGE script scan at RVA `0x04a95130` records args 2, returns 0, calls 1 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04a95130.json:2-8 (commit 1dbb94f).",
       "examples": [],
@@ -549,7 +549,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Resolves a volume's parent entity from the component holding its entity reference; scripts only use volumes whose result is null (no parent entity).",
       "return_description": "",
       "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:193930 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus. Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `VOLUME::_GET_VOLUME_PARENT_ENTITY`; confidence `rage.tools exe-ghidra-consensus`; handler RVA `0x04A877B0`. ragetools research: Volume lookup shared with GET_VOLUME_COORDS/ROTATION/SCALE, then a component holding an entity reference converted to a script handle; script only uses volumes whose result is null. | blind second reading: _GET_VOLUME_PARENT_ENTITY Source: VISE/profiles/natives.1.0.2.1.json:33166-33168 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:193930-193952 (commit 96ec79d). gta6master handler table lists image RVA `0x04A877B0` (stub `94` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:4641 (commit c003f0b). openRAGE script scan at RVA `0x04a877b0` records args 1, returns 2, calls 1 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04a877b0.json:2-8 (commit 1dbb94f).",
       "examples": [],
@@ -713,9 +713,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "The 1.0.2.1 handler calls its implementation, discards the return value and unconditionally writes hardcoded -1, so its 9-argument creation call never yields a usable volume handle.",
       "return_description": "",
-      "notes": "VISE signature `(Any p0, Vector3 p1, Vector3 p2, Vector3 p3, Any p4, Any p5, Any p6, BOOL p7, BOOL p8) -> Volume`; x64 ABI `_,v3,v3,v3,_,_,_,_,_->i32`; evidence: 1.0.2.1 handler calls impl 0x1422106E0, discards its return value, and unconditionally writes hardcoded constant -1 to [ctx+8]. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:190 (commit 1aba18c). x64 ABI `_,v3,v3,v3,_,_,_,_,_->i32`; evidence: Trailing arg slot(s) completely unread/ignored by 1.0.2.1 stub: +0x0 (Any p0), +0x8 (Vector3 p1), +0x10, +0x18 (Vector3 p2), +0x20, +0x28 (Vector3 p3), +0x30, +0x38 (Any p4), +0x40 (Any p5), +0x48 (Any p6), +0x50 (BOOL p7), +0x58 (BOOL p8). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:252 (commit 1aba18c). Upstream note: \"MISC::IS_PROSPERO_VERSION is a frameless 36B leaf returning 0 (Scarlett build), TASK::IS_PED_BEING_ARRESTED resolves the CPed* handle via 0x14526E340 and discards it to return 0, and VOLUME::_CREATE_SPEED_VOLUME calls 0x1422106E0 and unconditionally returns -1.\" Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:146 (commit 1aba18c).",
+      "notes": "VISE signature `(Any p0, Vector3 p1, Vector3 p2, Vector3 p3, Any p4, Any p5, Any p6, BOOL p7, BOOL p8) -> Volume`; x64 ABI `_,v3,v3,v3,_,_,_,_,_->i32`; evidence: 1.0.2.1 handler calls impl 0x1422106E0, discards its return value, and unconditionally writes hardcoded constant -1 to [ctx+8]. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:190 (commit 1aba18c). x64 ABI `_,v3,v3,v3,_,_,_,_,_->i32`; evidence: Trailing arg slot(s) completely unread/ignored by 1.0.2.1 stub: +0x0 (Any p0), +0x8 (Vector3 p1), +0x10, +0x18 (Vector3 p2), +0x20, +0x28 (Vector3 p3), +0x30, +0x38 (Any p4), +0x40 (Any p5), +0x48 (Any p6), +0x50 (BOOL p7), +0x58 (BOOL p8). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:252 (commit 1aba18c). Upstream note: \"MISC::IS_PROSPERO_VERSION is a frameless 36B leaf returning 0 (Scarlett build), TASK::IS_PED_BEING_ARRESTED resolves the CPed* handle via 0x14526E340 and discards it to return 0, and VOLUME::_CREATE_SPEED_VOLUME calls 0x1422106E0 and unconditionally returns -1.\" Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:146 (commit 1aba18c). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:190 (commit 1aba18c). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:252 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "volume",
@@ -761,7 +761,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Creates a volume from a volume-type hash plus position, rotation and scale (7 script cells); scripts pass the volbox type 0x9FDE1AC6 and verify with DOES_VOLUME_EXIST.",
       "return_description": "",
       "notes": "ragetools ABI/catalog metadata: confidence rage.tools iter1-high, handler RVA 0x04A80330, 196 script call sites, 7 arg cells, 1 return cells. ragetools research evidence: 0x04A80330 (impl 0x041b9dbf0->SharedBy2_CreateVolumeByHash): exact RDR3 community match (Hash volumeType + 3x 2-cell Vector3 = 7/1 cells); 196 calls pass volbox (0x9FDE1AC6), coords, rot, scale, checked w/ DOES_VOLUME_EXIST; sorts CREATE_VOLUME_AGGREGATE..DELETE_ALL_TRAINS.. sixexplorer signature metadata supplies parameter names: p0=volumeType, p1=pos, p2=rot, p3=scale. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:193713-193750 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0xE5062379AFDFDD05 (accessed 2026-12-19).",
       "examples": [],
@@ -833,7 +833,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Tests a lock-request array slot (byte index, stride 0x100) and returns bit 0 of +0xf8; scripts call _RELEASE_LOCK_VOLUME when true. Ragtools reads the name as _IS_VEHICLE_WORLD_LOCK_REQUEST_VALID.",
       "return_description": "",
       "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:193186 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3. ragetools ABI/catalog metadata: confidence rage.tools exe-ghidra-consensus-3, handler RVA 0x04A8AC30, 9 script call sites, 1 arg cells, 1 return cells. ragetools canonical name: _IS_VEHICLE_WORLD_LOCK_REQUEST_VALID. ragetools aliases: _IS_VOLUME_LOCK_REQUEST_VALID_2, IS_VOLUME_LOCK_REQUEST_VALID. ragetools research evidence: Byte index into lock-request array (SharedBy5 with volume natives, stride 0x100), returns +0xf8 bit 0; scripts call _RELEASE_LOCK_VOLUME when true. Window IS_VEHICLE_WINDOW_INTACT..IS_VEHICLE_WRECKED forbids the guide's VOLUME name. | third blind reading agrees: _IS_VEHICLE_WORLD_LOCK_REQUEST_VALID. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:193186-193211 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
@@ -870,7 +870,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Updates a volume lock request's location (lock id, Vector3) through the volume lock manager; VISE notes only one script call and that its handler sorts loosely by context.",
       "return_description": "",
       "notes": "ragetools ABI/catalog metadata: confidence rage.tools exe-behaviour-medium, handler RVA 0x04A8BEE0, 1 script call sites, 3 arg cells, 0 return cells. ragetools research evidence: (lock request id, vector) -> 14266c040(volume lock manager DAT_14a4bbff8, id, &vec, 0); fits the packet bracket MODIFY_VEHICLE_TOP_SPEED..SET_PED_DROPS_INVENTORY_WEAPON, but the handler before it, REMOVE_ALL_PED_WEAPONS (0xB6BD, model-verified-medium), then sorts out of place. sixexplorer signature metadata supplies parameter names: p0=volLock, p1=pos. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:193045-193072 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x48F1C0CF13BC3D00 (accessed 2026-12-19).",
       "examples": [],

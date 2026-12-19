@@ -120,7 +120,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns a blip's world coordinates; gives (0,0,0) for a blip the game does not have. VISE's GameUI polls blips with it and re-adds any that are missing.",
       "return_description": "",
       "notes": "x64 ABI `i32->v3`; evidence: Reads i32 blip ([rax]->edx); calls 0x145E53670(&outVec, edx) and writes 16-byte v3 via vmovups to [rsi+8]; embedded hash 0x684259FCDFE3CE68 at 0x1444BE5B1. Source: VISE/docs/natives-verified-1.0.2.1.md:81 (commit 1aba18c). VISE signature `(+0x00 i32 blipHandle (4B)) -> Vector3_packed_16B`; evidence: Resolves 4B blipHandle via 0x015446D0 and calls [blip+0xB0] vtable+0x28. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:211 (commit 1aba18c). Upstream note: \"GET_BLIP_COORDS gave 0, 0, 0. _CLEAR_BLIP(id) returned false and changed nothing.\" Source: vicehook/docs/research/peds-blips-mission-flag.md:50 (commit 805f710). Upstream note: \"GameUI.update checks their blips (about every 30 updates) with MAP::GET_BLIP_COORDS and re-adds the missing ones, which covers a save load or a world that comes back.\" Source: VISE/docs/game-ui-framework.md:617-625 (commit 1aba18c). Upstream note: \"MAP::GET_BLIP_COORDS and re-adds the missing ones, which covers a save load or a world that comes back.\" Source: VISE/docs/game-ui-framework.md:620-628 (commit 1aba18c). Code comment: \"GET_BLIP_COORDS (which gives 0, 0, 0 for a marker the game does not have). They stay 20 s, for a tester's eyes.\" Source: vicehook/tests/vhtest.cpp:336 (commit 805f710).",
       "examples": [],
@@ -729,7 +729,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the current item-interaction task's variant (task 0x162, queued or active) or -1 when none; scripts compare with 1 before EVALUATE_PED_CARRIABLE_STRUGGLE_AVAILABLE.",
       "return_description": "",
       "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `TASK::_GET_CURRENT_ITEM_INTERACTION_VARIANT`; confidence `rage.tools exe-ghidra-consensus-3`; handler RVA `0x044BE680`. ragetools research: FUN_1444f6250: ped item-interaction task 0x162 (FUN_144f3e9a0, queued or active), returns +0x550, -1 when none; scripts compare with 1 before EVALUATE_PED_CARRIABLE_STRUGGLE_AVAILABLE and track changes of it. | third blind reading agrees: _GET_CURRENT_ITEM_INTERACTION_ID Source: VISE/profiles/natives.1.0.2.1.json:28286-28288 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:157376-157398 (commit 96ec79d). gta6master handler table lists image RVA `0x044BE680` (stub `92` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:2990 (commit c003f0b). VISE ECS component analysis links this handler to ECS component(s) `CPedECS_C46` (handler RVA `0x044BE680`, impl RVA `0x044F6250`, call_depth 1, source `catalog`). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:38979 (commit 1aba18c). openRAGE script scan at RVA `0x044be680` records args 2, returns 1, calls 25 across 10 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/044be680.json:2-8 (commit 1dbb94f).",
       "examples": [],
@@ -779,7 +779,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _SET_NON_FATAL_SCRIPT_ERROR: builds a telemetry event (fields plus player id) and posts it through the UI-state log path; scripts pass Hash('crash') and a crash code when a tunable says not to really crash.",
       "return_description": "",
       "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:65501 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus. Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_SET_NON_FATAL_SCRIPT_ERROR`; confidence `rage.tools exe-ghidra-consensus`; handler RVA `0x044C2770`. ragetools research: Builds a telemetry event (vtable 146203a50, fields +0x40..+0x50 plus player id) and posts it through the _LOG_UI_STATE path; scripts call it with Hash(\"crash\") and the crash code when the tunable says not to really _CRASH_NOW | blind second reading: _SET_NON_FATAL_ERROR_EVENT Source: VISE/profiles/natives.1.0.2.1.json:13213-13215 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:65501-65540 (commit 96ec79d). gta6master handler table lists image RVA `0x044C2770` (stub `83` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:3138 (commit c003f0b). openRAGE script scan at RVA `0x044c2770` records args 4, returns 0, calls 4 across 2 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/044c2770.json:2-8 (commit 1dbb94f).",
       "examples": [],
@@ -923,7 +923,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the vehicle's autopilot task state (task 0x1E2, built by _TASK_VEHICLE_AUTOPILOT_TO_COORD) or 0 if absent; story scripts compare it with 3.",
       "return_description": "",
       "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `TASK::_GET_CAR_AUTOPILOT_STATE`; confidence `rage.tools iter2-medium`; handler RVA `0x044BE5C0`. ragetools research: Vehicle intelligence +0x78 task 0x1E2 (the autopilot task _TASK_VEHICLE_AUTOPILOT_TO_COORD builds and _TASK_VEHICLE_IS_AUTOPILOT_ACTIVE polls), returns +0x250, 0 if absent; story compares with 3. Window BLIP_COORDS < x < COLOR_FROM_NAME. Source: VISE/profiles/natives.1.0.2.1.json:28281-28283 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:167000-167025 (commit 96ec79d). gta6master handler table lists image RVA `0x044BE5C0` (stub `92` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:2988 (commit c003f0b). VISE ECS component analysis links this handler to ECS component(s) `CVehicleECS_C2C` (handler RVA `0x044BE5C0`, impl RVA `0x044F6330`, call_depth 0, source `catalog`). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:10600 (commit 1aba18c). openRAGE script scan at RVA `0x044be5c0` records args 2, returns 1, calls 4 across 2 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/044be5c0.json:2-8 (commit 1dbb94f).",
       "examples": [],
@@ -1492,7 +1492,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Begins registration of a UI prompt and returns its handle; configure it with _UI_PROMPT_SET_TYPE, _UI_PROMPT_SET_CONTROL_ACTION and _UI_PROMPT_SET_STANDARD_MODE.",
       "return_description": "",
       "notes": "x64 ABI `->i32`; evidence: Embedded hash 0xA5AE6BE6FB06821B at 0x1444FBB0D; 0 args -> impl 0x14451D0A0, ret i32 (cdqe_i32) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:414 (commit 1aba18c). Upstream note: \"_UI_PROMPT_REGISTER_BEGIN() -> handle.\" Source: VISE/docs/ui/prompts.md:15 (commit 1aba18c).",
       "examples": [],
@@ -1644,7 +1644,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets the control action (e.g. INPUT_CONTEXT_A) on a UI prompt handle created with _UI_PROMPT_REGISTER_BEGIN.",
       "return_description": "",
       "notes": "x64 ABI `i32,u32->i32`; evidence: Embedded hash 0x6B5F7DA74ACAD48B at 0x14450B805; unpacks [rax+0x0]:i32, [rax+0x8]:u32 -> impl 0x14450C860, ret i32 (cdqe_i32) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:431 (commit 1aba18c). Upstream note: \"_UI_PROMPT_SET_TYPE(handle, 7) and (handle, 17); _UI_PROMPT_SET_CONTROL_ACTION(handle, INPUT_CONTEXT_A); _UI_PROMPT_SET_STANDARD_MODE(handle, 0).\" Source: VISE/docs/ui/prompts.md:16-17 (commit 1aba18c).",
       "examples": [],
@@ -2271,7 +2271,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Configures a UI prompt handle in standard mode (VISE's prompt example passes 0).",
       "return_description": "",
       "notes": "x64 ABI `i32,i32->`; evidence: Embedded hash 0x66888BE43399A986 at 0x14450BEFC; unpacks [rax+0x0]:i32, [rax+0x8]:i32 -> impl 0x14450C2B0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:449 (commit 1aba18c). Upstream note: \"INPUT_CONTEXT_A); _UI_PROMPT_SET_STANDARD_MODE(handle, 0).\" Source: VISE/docs/ui/prompts.md:17 (commit 1aba18c).",
       "examples": [],
@@ -2347,7 +2347,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets the type of a UI prompt handle; VISE's prompt example uses types 7 and 17.",
       "return_description": "",
       "notes": "x64 ABI `i32,i32->`; evidence: Embedded hash 0x6406DC4E0B5A3BAF at 0x14450C08C; unpacks [rax+0x0]:i32, [rax+0x8]:i32 -> impl 0x14450C1A0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:454 (commit 1aba18c). Upstream note: \"_UI_PROMPT_SET_TYPE(handle, 7) and (handle, 17); _UI_PROMPT_SET_CONTROL_ACTION(handle, INPUT_CONTEXT_A); _UI_PROMPT_SET_STANDARD_MODE(handle, 0).\" Source: VISE/docs/ui/prompts.md:16-17 (commit 1aba18c).",
       "examples": [],

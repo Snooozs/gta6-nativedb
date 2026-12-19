@@ -37,9 +37,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Disables a control action by resolving its control-action hash and passing the bool; VISE notes it is the canonical input-blocking native for a Dear ImGui overlay menu because script DRAW_RECT/DRAW_TEXT are removed.",
       "return_description": "",
-      "notes": "x64 ABI `i32,u32,b->`; evidence: Resolves control action hash (0x140B1B050), passes p2 (setne r8b) to 0x144BED290. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:30 (commit 1aba18c). x64 ABI `i32,u32,b->`; evidence: Embedded hash 0xF863094301664992 at 0x144BC9534; unpacks [rax+0x0]:i32, [rax+0x8]:u32, [rax+0x10]:b -> impl 0x144BED290, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:248 (commit 1aba18c). Upstream note: \"Mod Menu Implication: Without script-exposed DRAW_RECT/DRAW_TEXT, a DX12 Dear ImGui overlay paired with PAD::DISABLE_CONTROL_ACTION / PAD::_ADD_CONTROL_REQUEST_THIS_FRAME is the canonical path for rich in-game menus, while native prompts/subtitles/sprites cover world-space HUD feedback.\" Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:22 (commit 1aba18c).",
+      "notes": "x64 ABI `i32,u32,b->`; evidence: Resolves control action hash (0x140B1B050), passes p2 (setne r8b) to 0x144BED290. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:30 (commit 1aba18c). x64 ABI `i32,u32,b->`; evidence: Embedded hash 0xF863094301664992 at 0x144BC9534; unpacks [rax+0x0]:i32, [rax+0x8]:u32, [rax+0x10]:b -> impl 0x144BED290, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:248 (commit 1aba18c). Upstream note: \"Mod Menu Implication: Without script-exposed DRAW_RECT/DRAW_TEXT, a DX12 Dear ImGui overlay paired with PAD::DISABLE_CONTROL_ACTION / PAD::_ADD_CONTROL_REQUEST_THIS_FRAME is the canonical path for rich in-game menus, while native prompts/subtitles/sprites cover world-space HUD feedback.\" Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:22 (commit 1aba18c). Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:30 (commit 1aba18c). Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:22 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "pad",
@@ -80,9 +80,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Re-enables a control action; the 1.0.2.1 stub ignores the trailing BOOL p2 (reads only 2/3 script cells) and the implementation hardcodes byte [rdx+3] = 0.",
       "return_description": "",
-      "notes": "x64 ABI `i32,u32->`; evidence: Ignores trailing BOOL p2 ([rax+0x10]); 0x144BECC40 hardcodes byte [rdx+3] = 0. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:31 (commit 1aba18c). VISE signature `(int p0, Hash p1, BOOL p2) -> void`; x64 ABI `i32,u32->`; evidence: Stub ignores trailing cell(s) (reads 2/3 script cells) -> calls impl 0x144BECC40. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:200 (commit 1aba18c).",
+      "notes": "x64 ABI `i32,u32->`; evidence: Ignores trailing BOOL p2 ([rax+0x10]); 0x144BECC40 hardcodes byte [rdx+3] = 0. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:31 (commit 1aba18c). VISE signature `(int p0, Hash p1, BOOL p2) -> void`; x64 ABI `i32,u32->`; evidence: Stub ignores trailing cell(s) (reads 2/3 script cells) -> calls impl 0x144BECC40. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:200 (commit 1aba18c). Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:31 (commit 1aba18c). Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:200 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "pad",

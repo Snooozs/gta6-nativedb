@@ -382,9 +382,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "Returns the player's current wanted level; Kerosene calls it through its build table with the player index even though the NativeDB lists an Entity argument.",
+      "description": "Returns the player's current wanted level. VISE disassembly of 1.0.2.1 lists this among the wanted natives taking a 16-byte Ped scrGuid, not the GTA V player index.",
       "return_description": "Wanted level (int).",
-      "notes": "Changelog developer note: GET_PLAYER_WANTED_LEVEL, listed with an entity argument, works only with the player index (Kerosene passes game::player()). Visuals research says Kerosene calls GET_PLAYER_WANTED_LEVEL through the engine build table with the player index and the simulator flags it when the Info Panel Wanted line is on; compare with HUD stars. Source: Kerosene/CHANGELOG.md:1465-1470 (commit 3b33474). Source: Kerosene/research/visuals/NOTES.md:28-30 (commit 3b33474).",
+      "notes": "Changelog developer note: GET_PLAYER_WANTED_LEVEL, listed with an entity argument, works only with the player index (Kerosene passes game::player()). Visuals research says Kerosene calls GET_PLAYER_WANTED_LEVEL through the engine build table with the player index and the simulator flags it when the Info Panel Wanted line is on; compare with HUD stars. Source: Kerosene/CHANGELOG.md:1465-1470 (commit 3b33474). Source: Kerosene/research/visuals/NOTES.md:28-30 (commit 3b33474). AUDIT CORRECTION (2026-12-19): The Kerosene note saying GET_PLAYER_WANTED_LEVEL works only with the player index conflicts with VISE disassembly of 1.0.2.1, which lists this native among the wanted natives taking a 16-byte Ped scrGuid (ResolvePed at 0x0526E340), not a 32-bit player index. Source: VISE/docs/re-deep/law-peds-world-1.0.2.1.md:16 (commit 1aba18c). Source: VISE/docs/modding-guide.md:486 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "player",
@@ -494,7 +494,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether the player is being arrested; in 1.0.2.1 it takes a 16-byte Ped scrGuid argument rather than a player index.",
       "return_description": "",
       "notes": "Upstream flag: third-party name contradicts binary layout ordering. x64 ABI `h,b->b`; evidence: Embedded hash 0x9C3A7C8B37E7C516 at 0x143E8BB71 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B->resolve(0x14526E340)), +0x10 b(setne) -> calls 0x1420A0A80, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:325 (commit 1aba18c). Upstream note: \"Almost all PLAYER:: wanted natives (SET_PLAYER_WANTED_LEVEL, GET_PLAYER_WANTED_LEVEL, CLEAR_PLAYER_WANTED_LEVEL, IS_PLAYER_WANTED_LEVEL_GREATER, SET_POLICE_IGNORE_PLAYER, SET_EVERYONE_IGNORE_PLAYER, REPORT_POLICE_SPOTTED_PLAYER, RESET_WANTED_LEVEL_DIFFICULTY, IS_PLAYER_BEING_ARRESTED, RESET_PLAYER_ARREST_STATE) now take a 16-byte Ped scrGuid (ResolvePed @ 0x0526E340), NOT a...\" Source: VISE/docs/re-deep/law-peds-world-1.0.2.1.md:16 (commit 1aba18c).",
       "examples": [],
@@ -1040,7 +1040,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Reports the player as spotted by police; in 1.0.2.1 the first argument is a 16-byte Ped scrGuid rather than a player index.",
       "return_description": "",
       "notes": "x64 ABI `h,i32->`; evidence: PLAYER::REPORT_POLICE_SPOTTED_PLAYER Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1333 (commit 1aba18c). Upstream note: \"REPORT_POLICE_SPOTTED_PLAYER.\" Source: Kerosene/research/wanted/NOTES.md:17 (commit 3b33474). Upstream note: \"Almost all PLAYER:: wanted natives (SET_PLAYER_WANTED_LEVEL, GET_PLAYER_WANTED_LEVEL, CLEAR_PLAYER_WANTED_LEVEL, IS_PLAYER_WANTED_LEVEL_GREATER, SET_POLICE_IGNORE_PLAYER, SET_EVERYONE_IGNORE_PLAYER, REPORT_POLICE_SPOTTED_PLAYER, RESET_WANTED_LEVEL_DIFFICULTY, IS_PLAYER_BEING_ARRESTED, RESET_PLAYER_ARREST_STATE) now take a 16-byte Ped scrGuid (ResolvePed @ 0x0526E340), NOT a...\" Source: VISE/docs/re-deep/law-peds-world-1.0.2.1.md:16 (commit 1aba18c).",
       "examples": [],
@@ -1073,7 +1073,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Resets the player's arrest state; in 1.0.2.1 it takes a 16-byte Ped scrGuid rather than a player index.",
       "return_description": "",
       "notes": "x64 ABI `h->`; evidence: Embedded hash 0x3CE0E8AFED6E86CE at 0x143E8F95D (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B->resolve(0x14526E340)) -> calls 0x143E97460, returns void. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:330 (commit 1aba18c). Upstream note: \"Almost all PLAYER:: wanted natives (SET_PLAYER_WANTED_LEVEL, GET_PLAYER_WANTED_LEVEL, CLEAR_PLAYER_WANTED_LEVEL, IS_PLAYER_WANTED_LEVEL_GREATER, SET_POLICE_IGNORE_PLAYER, SET_EVERYONE_IGNORE_PLAYER, REPORT_POLICE_SPOTTED_PLAYER, RESET_WANTED_LEVEL_DIFFICULTY, IS_PLAYER_BEING_ARRESTED, RESET_PLAYER_ARREST_STATE) now take a 16-byte Ped scrGuid (ResolvePed @ 0x0526E340), NOT a...\" Source: VISE/docs/re-deep/law-peds-world-1.0.2.1.md:16 (commit 1aba18c).",
       "examples": [],
@@ -1243,7 +1243,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Makes all random peds flee the player for this frame; gta6master's world option calls it with the current ped every frame.",
       "return_description": "",
       "notes": "x64 ABI `h->`; evidence: PLAYER::SET_ALL_RANDOM_PEDS_FLEE_THIS_FRAME Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1336 (commit 1aba18c). Upstream note: \"世界页新增逐帧“所有随机行人逃离玩家”开关，调用参考回调中的 SET_ALL_RANDOM_PEDS_FLEE_THIS_FRAME(currentPed)。\" Source: gta6master/analysis/menu-feature-comparison.md:76 (commit c003f0b).",
       "examples": [],
@@ -1320,9 +1320,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "Toggles whether all peds ignore the player. Like SET_POLICE_IGNORE_PLAYER, the NativeDB lists Entity while the native takes the player index; Kerosene sends both forms.",
+      "description": "Toggles whether all peds ignore the player. VISE disassembly of 1.0.2.1 shows the wanted/ignore PLAYER natives take a 16-byte Ped scrGuid, not the GTA V player index that Kerosene assumed.",
       "return_description": "",
-      "notes": "Kerosene player.cpp (issue #207): both ignore natives are sent with your ped and with game::player(); the wrong form names nobody and does nothing. Menu row 'Everyone Ignores You': no ped reacts to you; already-fighting peds are made to stop (tasks cleared, target removed). Source: Kerosene/CHANGELOG.md:1465-1470 (commit 3b33474). Source: Kerosene/src/player.cpp:19-39,1165-1165 (commit 3b33474).",
+      "notes": "Kerosene player.cpp (issue #207): both ignore natives are sent with your ped and with game::player(); the wrong form names nobody and does nothing. Menu row 'Everyone Ignores You': no ped reacts to you; already-fighting peds are made to stop (tasks cleared, target removed). Source: Kerosene/CHANGELOG.md:1465-1470 (commit 3b33474). Source: Kerosene/src/player.cpp:19-39,1165-1165 (commit 3b33474). AUDIT CORRECTION (2026-12-19): The claim that this native takes a 32-bit player index is wrong for GTA VI 1.0.2.1: VISE disassembly shows the wanted/ignore PLAYER natives, including SET_EVERYONE_IGNORE_PLAYER, take a 16-byte Ped scrGuid (resolved via ResolvePed at 0x0526E340), not the GTA V player index. Source: VISE/docs/re-deep/law-peds-world-1.0.2.1.md:16 (commit 1aba18c). Source: VISE/docs/modding-guide.md:486 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "player",
@@ -1614,9 +1614,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "Toggles whether police ignore the player. The NativeDB lists an Entity argument, but in GTA V these PLAYER natives take the player index; Kerosene sends both the ped and the player index because the wrong form names nobody and does nothing.",
+      "description": "Toggles whether police ignore the player. VISE disassembly of 1.0.2.1 shows this native takes a 16-byte Ped scrGuid (for example PLAYER_PED_ID), not the GTA V player index.",
       "return_description": "",
-      "notes": "Kerosene player.cpp (issue #207): the two ignore natives are PLAYER natives; in GTA V they take the player index while NativeDB lists an entity, and Kerosene passed the ped before, so the game may have ignored the call. Both forms are sent now; the wrong one names no player or ped and does nothing. Menu row 'Police Ignore You': police won't react to you. Source: Kerosene/CHANGELOG.md:1465-1470 (commit 3b33474). Source: Kerosene/src/player.cpp:19-28,1238-1238 (commit 3b33474). Source: vicehook/docs/cookbook.md:167-180 (commit 805f710).",
+      "notes": "Kerosene player.cpp (issue #207): the two ignore natives are PLAYER natives; in GTA V they take the player index while NativeDB lists an entity, and Kerosene passed the ped before, so the game may have ignored the call. Both forms are sent now; the wrong one names no player or ped and does nothing. Menu row 'Police Ignore You': police won't react to you. Source: Kerosene/CHANGELOG.md:1465-1470 (commit 3b33474). Source: Kerosene/src/player.cpp:19-28,1238-1238 (commit 3b33474). Source: vicehook/docs/cookbook.md:167-180 (commit 805f710). AUDIT CORRECTION (2026-12-19): VISE disassembly reports this native takes a 16-byte Ped scrGuid in GTA VI 1.0.2.1 (not a 32-bit player index; that is the GTA V form), and the ViceHook cookbook passes PLAYER_PED_ID. Source: VISE/docs/re-deep/law-peds-world-1.0.2.1.md:16 (commit 1aba18c). Source: VISE/docs/modding-guide.md:486 (commit 1aba18c).",
       "examples": [
         {
           "lang": "lua",
@@ -1715,7 +1715,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Simulates forward player gait input; gta6master's auto-walk re-submits (playerIndex, 1.0, 1000, 0.0, false, false) about every 750 ms.",
       "return_description": "",
       "notes": "x64 ABI `i32,f32,i32,f32,b,b->`; evidence: PLAYER::SIMULATE_PLAYER_INPUT_GAIT Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1347 (commit 1aba18c). Upstream note: \"玩家页新增自动向前行走开关，按参考 trainer 默认 reapplyMs = 750 周期提交 SIMULATE_PLAYER_INPUT_GAIT(GET_PLAYER_INDEX(), 1.0f, 1000, 0.0f, false, false)。关闭或卸载后停止提交。\" Source: gta6master/analysis/menu-feature-comparison.md:50 (commit c003f0b).",
       "examples": [],
@@ -1788,7 +1788,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Starts a player teleport; the 1.0.2.1 x64 stub ignores the trailing p8 BOOL at +0x48.",
       "return_description": "",
       "notes": "VISE signature `(int p0, Vector3 p1, float p2, BOOL p3, BOOL p4, BOOL p5, BOOL p6, BOOL p7, BOOL p8) -> void`; x64 ABI `i32,v3,f32,b,b,b,b,b,b->`; evidence: [unused_trailing_params] Trailing parameter slot(s) unread/ignored by 1.0.2.1 x64 stub: p8(BOOL)@+0x48. Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:154 (commit 1aba18c). x64 ABI `i32,v3,f32,b,b,b,b,b,b->`; evidence: PLAYER::START_PLAYER_TELEPORT Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1348 (commit 1aba18c).",
       "examples": [],
@@ -1868,7 +1868,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Suppresses a crime report for this frame using a Ped handle, crime hash, max severity (must be < 9), min severity and flags; gta6master notes the Scarlett table has not confirmed it.",
       "return_description": "",
       "notes": "x64 ABI `h,u32,i32,i32,i32->`; evidence: Takes 16-byte ped handle h + u32 crimeType ([rax+10h]) + 3x i32 ([rax+18h..28h]); calls 0x143E94F40; embedded hash 0x2A828C7687AE881B at 0x143E9275B. Source: VISE/docs/natives-verified-1.0.2.1.md:130 (commit 1aba18c). evidence: +0x00 Ped(16B), +0x10 u32 hash, +0x18 i32 maxSev(<9), +0x20 i32 minSev, +0x28 i32 flags Source: VISE/docs/re-deep/law-peds-world-1.0.2.1.md:197 (commit 1aba18c). Upstream note: \"本地 Scarlett Native 表没有确认的 SUPPRESS_CRIME_THIS_FRAME 或可替代这段共享 police byte 的 setter。SET_PLAYER_WANTED_LEVEL 只能操作星级，不能证明犯罪报告本身被抑制。迁移状态：未迁入。 不能在当前 build 上直接写 PC 内部字节，也没有证据表明一个通用 Native 可以保留其报告抑制效果；需要先找到 Scarlett 的等价脚本状态/已验证 Native，再实现两项共享字段的冲突与恢复管理。\" Source: gta6master/analysis/pc-modifier-review.md:585 (commit c003f0b).",
       "examples": [],
@@ -1906,7 +1906,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Advances a player teleport; the 1.0.2.1 x64 stub ignores the trailing p1 BOOL at +0x8.",
       "return_description": "",
       "notes": "VISE signature `(int p0, BOOL p1) -> BOOL`; x64 ABI `i32,b->b`; evidence: [unused_trailing_params] Trailing parameter slot(s) unread/ignored by 1.0.2.1 x64 stub: p1(BOOL)@+0x8. Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:155 (commit 1aba18c). x64 ABI `i32,b->b`; evidence: PLAYER::UPDATE_PLAYER_TELEPORT Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1349 (commit 1aba18c).",
       "examples": [],
@@ -2002,7 +2002,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Fills a player special-ability part (slot, part 0..2) by setting its value to 1.0; scripts call (ped, 0, 1) as an alternative to _MODIFY_INFINITE_TRAIL_VISION(ped, 0, 0).",
       "return_description": "",
       "notes": "x64 ABI `h,i32,i32->`; evidence: PLAYER::_RESET_PLAYER_SPECIAL_ABILITY_PART Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1579 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:135743 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
       "examples": [],
@@ -2129,9 +2129,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the secondary/partner protagonist's ped by resolving the partner character hash to its entity; scripts treat it as the second protagonist.",
       "return_description": "",
-      "notes": "evidence: Resolves partner PersChar -> CPed Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:61 (commit 1aba18c). x64 ABI `->h`; evidence: Embedded hash 0xDA47D31E9BE29968 at 0x1445009CA (cmp [rcx+10h],0 + js); unpacks 0 args -> calls 0x1420F4DB0, returns vmovups 16B h to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:341 (commit 1aba18c). Upstream note: \"// Native hashes verified against profiles/natives.1.0.2.1.json constexpr uint64_t kGetPlayerCharHash = 0x6BB683FC651CCE47ULL; constexpr uint64_t kGetPartnerCharHash = 0xD619914E19AA62DDULL; constexpr uint64_t kGetPartnerPed = 0xDA47D31E9BE29968ULL; constexpr uint64_t kQueryPersCharFromHash = 0xCFF4391AEED220A9ULL; constexpr uint64_t kGetPersCharPedIndex =...\" Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:153-161 (commit 1aba18c).",
+      "notes": "evidence: Resolves partner PersChar -> CPed Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:61 (commit 1aba18c). x64 ABI `->h`; evidence: Embedded hash 0xDA47D31E9BE29968 at 0x1445009CA (cmp [rcx+10h],0 + js); unpacks 0 args -> calls 0x1420F4DB0, returns vmovups 16B h to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:341 (commit 1aba18c). Upstream note: \"// Native hashes verified against profiles/natives.1.0.2.1.json constexpr uint64_t kGetPlayerCharHash = 0x6BB683FC651CCE47ULL; constexpr uint64_t kGetPartnerCharHash = 0xD619914E19AA62DDULL; constexpr uint64_t kGetPartnerPed = 0xDA47D31E9BE29968ULL; constexpr uint64_t kQueryPersCharFromHash = 0xCFF4391AEED220A9ULL; constexpr uint64_t kGetPersCharPedIndex =...\" Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:153-161 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:134096-134114 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "player",
@@ -2205,7 +2205,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Resets a player special-ability slot and sets its meter to 1.0; called after _SPECIAL_ABILITY_SET_DISABLED and _MODIFY_INFINITE_TRAIL_VISION(ped, 0, 0).",
       "return_description": "",
       "notes": "VISE signature `h,i32-> (3->0)`; evidence: 2-hop exclusive callee 0x03026300 via 0x0282FE70 (2hop_fanin=2, sz=253B) shared with PLAYER::_SET_PLAYER_SPECIAL_ABILITY_PARAMS Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:160 (commit 1aba18c). x64 ABI `h,i32->`; evidence: 2-hop exclusive callee 0x03026300 via 0x0282FE70 (2hop_fanin=2, sz=253B) shared with PLAYER::_SET_PLAYER_SPECIAL_ABILITY_PARAMS Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:632 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:127469 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
       "examples": [],
@@ -17636,7 +17636,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Builds a discovered-character name hash from a model and a perschar hash (fed to _GET_HAS/_SET_PLAYER_HAS_DISCOVERED_CHARACTER_NAME_SP); its first parameter is read as a 64-bit qword.",
       "return_description": "",
       "notes": "VISE signature `(Hash modelName, int index, Hash perscharName) -> Hash (rage.tools exe-ghidra-medium)`; x64 ABI `u64,i32,u32->u32`; evidence: param_width_64bit_mismatch: p0 (Hash modelName @ +0x0) is loaded as 64-bit qword (u64 pointer/hash/i64) in 1.0.2.1, not 32-bit Hash. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:25 (commit 1aba18c). x64 ABI `u64,i32,u32->u32`; evidence: Embedded hash 0xDC3E99DC717BEE65 at 0x143C0963A (cmp [rcx+10h],0 + js); unpacks +0x0 u64(q64), +0x8 i32(d32), +0x10 u32(d32) -> calls 0x143C31170, returns cdqe 32-bit u32 to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:339 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:134275 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
       "examples": [],
@@ -17718,9 +17718,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the entity the local player's weapon currently has as its target; scripts compare it with a tagged ped while aiming a gun or in melee.",
       "return_description": "",
-      "notes": "x64 ABI `i32,u64->b`; evidence: PLAYER::_GET_PLAYER_IDEAL_AIM_TARGET Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1452 (commit 1aba18c).",
+      "notes": "x64 ABI `i32,u64->b`; evidence: PLAYER::_GET_PLAYER_IDEAL_AIM_TARGET Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1452 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:124005-124034 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "player",
@@ -17751,9 +17751,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether the player is in an interactive focus state (reads the player ped's interactive-focus field); call sites pair it with GET_PLAYER_INTERACTION_TARGET_ENTITY.",
       "return_description": "",
-      "notes": "x64 ABI `i32->b`; evidence: Embedded hash 0xF8F71B7DE5AE4019 at 0x1445032F3 (cmp [rcx+10h],0 + js); unpacks +0x0 i32(u8-slot) -> calls 0x144515940, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:349 (commit 1aba18c).",
+      "notes": "x64 ABI `i32->b`; evidence: Embedded hash 0xF8F71B7DE5AE4019 at 0x1445032F3 (cmp [rcx+10h],0 + js); unpacks +0x0 i32(u8-slot) -> calls 0x144515940, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:349 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:135605-135629 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "player",
@@ -18087,7 +18087,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Overrides the special-focus preset hash on a player special-ability slot (e.g. mission_bilfinale_specialfocus); pass 0 to clear it.",
       "return_description": "",
       "notes": "x64 ABI `h,i32,u32->`; evidence: PLAYER::_OVERRIDE_SPECIAL_FOCUS_PRESET_FOR_PED Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1534 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:133961 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
       "examples": [],
@@ -18131,7 +18131,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets a player defense modifier for one damage type (type < 19) on the damage-rule object; scripts pass (player, 10, 0) then restore 1.0.",
       "return_description": "",
       "notes": "x64 ABI `i32,i32,f32->`; evidence: Embedded hash 0x1AC032FA6C0B6635 at 0x144507DF1 (cmp [rcx+10h],0 + js); unpacks +0x0 i32(u8-slot), +0x8 i32(d32), +0x10 f32(vmovss) -> calls 0x144510D10, returns void. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:354 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:124358 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
       "examples": [],
@@ -18223,9 +18223,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets the player accuracy floor modifier (clamped to 0..2); Kerosene notes it appears to affect AI accuracy against the player, not the player's own spread.",
       "return_description": "",
-      "notes": "x64 ABI `i32,f32->`; evidence: Embedded hash 0x04319582B1596E77 at 0x14450823E (cmp [rcx+10h],0 + js); unpacks +0x0 i32(u8-slot), +0x8 f32(vmovss) -> calls 0x144510550, returns void. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:355 (commit 1aba18c). Upstream note: \"No native touches the player's own recoil or spread (_SET_PLAYER_LOCAL_ACCURACY_FLOOR_MODIFIER and _SET_ACCURACY_AGAINST_LOCAL_PLAYER_MODIFIER look like AI accuracy against you).\" Source: Kerosene/research/weapons/NOTES.md:90-92 (commit 3b33474).",
+      "notes": "x64 ABI `i32,f32->`; evidence: Embedded hash 0x04319582B1596E77 at 0x14450823E (cmp [rcx+10h],0 + js); unpacks +0x0 i32(u8-slot), +0x8 f32(vmovss) -> calls 0x144510550, returns void. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:355 (commit 1aba18c). Upstream note: \"No native touches the player's own recoil or spread (_SET_PLAYER_LOCAL_ACCURACY_FLOOR_MODIFIER and _SET_ACCURACY_AGAINST_LOCAL_PLAYER_MODIFIER look like AI accuracy against you).\" Source: Kerosene/research/weapons/NOTES.md:90-92 (commit 3b33474). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:123079-123108 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: Kerosene/research/weapons/NOTES.md:90-92 (commit 3b33474).",
       "examples": [],
       "tags": [
         "player",
@@ -18342,9 +18342,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Activates the player's special-ability slot (calls the slot's activate vfunc); gta6master's player page exposes this as the special-ability activation button.",
       "return_description": "",
-      "notes": "x64 ABI `h,i32->`; evidence: Embedded hash 0xD4EA5753445EBFF9 at 0x144509232 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B->resolve(0x14526E340)), +0x10 i32(d32) -> calls 0x14450F6E0, returns void. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:360 (commit 1aba18c). Upstream note: \"玩家页新增特殊能力激活按钮与禁用开关，分别照参考 trainer 调用 _SPECIAL_ABILITY_SET_ACTIVATE(ped, 0) 和 _SPECIAL_ABILITY_SET_DISABLED(ped, 0, enabled)。禁用状态按 750 毫秒周期重应用，切换角色、关闭和卸载时对旧 Ped 发送关闭值。\" Source: gta6master/analysis/menu-feature-comparison.md:51 (commit c003f0b).",
+      "notes": "x64 ABI `h,i32->`; evidence: Embedded hash 0xD4EA5753445EBFF9 at 0x144509232 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B->resolve(0x14526E340)), +0x10 i32(d32) -> calls 0x14450F6E0, returns void. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:360 (commit 1aba18c). Upstream note: \"玩家页新增特殊能力激活按钮与禁用开关，分别照参考 trainer 调用 _SPECIAL_ABILITY_SET_ACTIVATE(ped, 0) 和 _SPECIAL_ABILITY_SET_DISABLED(ped, 0, enabled)。禁用状态按 750 毫秒周期重应用，切换角色、关闭和卸载时对旧 Ped 发送关闭值。\" Source: gta6master/analysis/menu-feature-comparison.md:51 (commit c003f0b). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:133725-133754 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: gta6master/analysis/menu-feature-comparison.md:51 (commit c003f0b).",
       "examples": [],
       "tags": [
         "player",
@@ -18385,9 +18385,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Enables/disables the player's special ability for a ped/slot; gta6master re-applies the disabled state every 750 ms and clears it on ped change/unload.",
       "return_description": "",
-      "notes": "x64 ABI `h,i32,b->`; evidence: Embedded hash 0x10FE878A519C8447 at 0x1445092BD (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B->resolve(0x14526E340)), +0x10 i32(d32), +0x18 b(setne) -> calls 0x14450F690, returns void. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:361 (commit 1aba18c). Upstream note: \"玩家页新增特殊能力激活按钮与禁用开关，分别照参考 trainer 调用 _SPECIAL_ABILITY_SET_ACTIVATE(ped, 0) 和 _SPECIAL_ABILITY_SET_DISABLED(ped, 0, enabled)。禁用状态按 750 毫秒周期重应用，切换角色、关闭和卸载时对旧 Ped 发送关闭值。\" Source: gta6master/analysis/menu-feature-comparison.md:51 (commit c003f0b).",
+      "notes": "x64 ABI `h,i32,b->`; evidence: Embedded hash 0x10FE878A519C8447 at 0x1445092BD (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B->resolve(0x14526E340)), +0x10 i32(d32), +0x18 b(setne) -> calls 0x14450F690, returns void. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:361 (commit 1aba18c). Upstream note: \"玩家页新增特殊能力激活按钮与禁用开关，分别照参考 trainer 调用 _SPECIAL_ABILITY_SET_ACTIVATE(ped, 0) 和 _SPECIAL_ABILITY_SET_DISABLED(ped, 0, enabled)。禁用状态按 750 毫秒周期重应用，切换角色、关闭和卸载时对旧 Ped 发送关闭值。\" Source: gta6master/analysis/menu-feature-comparison.md:51 (commit c003f0b). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:123715-123749 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: gta6master/analysis/menu-feature-comparison.md:51 (commit c003f0b).",
       "examples": [],
       "tags": [
         "player",

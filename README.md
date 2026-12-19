@@ -23,7 +23,7 @@ Clean-room, validated, **single-source-of-truth** native database for **GTA VI**
 | Inferred (`inferred-high` / `inferred-medium`) | **223** |
 | Guide (`guide` / `guide-order-conflict`) | **603** |
 | Unnamed (`_0x<hash>`) | **4,776** |
-| Documented (behavioral description) | **511** |
+| Documented (behavioral description) | **1,245** |
 | With cited evidence notes (`Source: ...`) | **6,829** (100%, 54 namespaces) |
 
 See [docs/NAMESPACES.md](docs/NAMESPACES.md) for the full per-namespace breakdown.
@@ -44,7 +44,7 @@ Current enrichment draws from these public sources:
 - [openRAGE-org/gta6-natives](https://github.com/openRAGE-org/gta6-natives) — script-scan data under CC0 1.0 per its README/LICENSE, `1dbb94f` (only short factual `args`/`returns`/`calls`/`scripts` counts used)
 - [SixExplorer per-native pages](https://sixexplorer.com/natives/) — accessed 2026-12-19 (only short factual signature/parameter metadata used; no code or prose copied)
 
-All **6,829 natives across all 54 namespaces** now have at least one cited source. 511 entries have a full behavioral description; the remaining entries carry evidence-backed ABI/disassembly metadata, candidate identities, parameter information, or usage counts. For the 831 formerly unnamed `_0x...` entries, candidate catalog identities are documented in `notes` only — their database names were **not** renamed. In-game verification is still tracked separately by `verified_in_game` (62 entries); no behavior was invented from a native's name.
+All **6,829 natives across all 54 namespaces** now have at least one cited source. 1,245 entries have a full behavioral description; the remaining entries carry evidence-backed ABI/disassembly metadata, candidate identities, parameter information, or usage counts. For the 831 formerly unnamed `_0x...` entries, candidate catalog identities are documented in `notes` only — their database names were **not** renamed. In-game verification is still tracked separately by `verified_in_game` (62 entries); no behavior was invented from a native's name.
 
 ## Repository Layout
 

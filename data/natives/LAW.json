@@ -103,7 +103,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether a law incident is active; scripts call it constantly in Kerosene traces (~75 calls/sec), alongside IS_INCIDENT_VALID.",
       "return_description": "",
       "notes": "Upstream flag: third-party name contradicts binary layout ordering. x64 ABI `h,i32,b->b`; evidence: Embedded hash 0xEA75345552BFE39C at 0x143E8BD79 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B->resolve(0x14526E340)), +0x10 i32(d32), +0x18 b(setne) -> calls 0x1409DDEE0, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:283 (commit 1aba18c). Upstream note: \"(Natives the scripts did call constantly: _0x433592D1FAC6828F, _0x41BD4E31917C5AEF, IS_LAW_INCIDENT_ACTIVE, IS_INCIDENT_VALID, inventory natives.)\" Source: Kerosene/research/map/NOTES.md:17-20 (commit 3b33474). Upstream note: \"They called IS_LAW_INCIDENT_ACTIVE (~75/s), IS_INCIDENT_VALID (~60/s), _GET_CRIME_DISPATCH_TYPE_FOR_PLAYER, _GET_TIME_SINCE_LAST_SEEN_BY_LAW and GET_PLAYER_WANTED_LEVEL.\" Source: Kerosene/research/relationships/NOTES.md:31-34 (commit 3b33474).",
       "examples": [],
@@ -250,7 +250,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Looks up a guard-zone hash in the guard-zone table and adds an entity to that zone, returning bool.",
       "return_description": "",
       "notes": "VISE signature `(+0x00 u32 guardZoneHash (JOAAT32), +0x08..+0x17 Entity_16B entity) -> BOOL`; evidence: Looks up guardZoneHash in hash table [[.data:0x0A9E9058]+0x78] (modulo [+0x80], chain stride +0x199E0) and adds entity. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:77 (commit 1aba18c). x64 ABI `i32,h->b`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:997 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:52225 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
       "examples": [],
@@ -438,7 +438,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the crime dispatch type for the player; polled heavily by scripts in Kerosene's relationship traces alongside IS_LAW_INCIDENT_ACTIVE.",
       "return_description": "",
       "notes": "x64 ABI `h,i32,b->i32`; evidence: _GET_CRIME_DISPATCH_TYPE_FOR_PLAYER Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:905 (commit 1aba18c). Upstream note: \"They called IS_LAW_INCIDENT_ACTIVE (~75/s), IS_INCIDENT_VALID (~60/s), _GET_CRIME_DISPATCH_TYPE_FOR_PLAYER, _GET_TIME_SINCE_LAST_SEEN_BY_LAW and GET_PLAYER_WANTED_LEVEL.\" Source: Kerosene/research/relationships/NOTES.md:31-34 (commit 3b33474).",
       "examples": [],
@@ -481,7 +481,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the time since the player was last seen by law; polled heavily by scripts in Kerosene's relationship traces alongside IS_LAW_INCIDENT_ACTIVE.",
       "return_description": "",
       "notes": "x64 ABI `h,i32,b->f32`; evidence: _GET_TIME_SINCE_LAST_SEEN_BY_LAW Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:932 (commit 1aba18c). Upstream note: \"They called IS_LAW_INCIDENT_ACTIVE (~75/s), IS_INCIDENT_VALID (~60/s), _GET_CRIME_DISPATCH_TYPE_FOR_PLAYER, _GET_TIME_SINCE_LAST_SEEN_BY_LAW and GET_PLAYER_WANTED_LEVEL.\" Source: Kerosene/research/relationships/NOTES.md:31-34 (commit 3b33474).",
       "examples": [],
@@ -646,7 +646,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets a ped's law behaviour flag bits (RDR2 CLawBehavior bits); Kerosene's bodyguard police resets it with _SET_PED_LAW_BEHAVIOUR(ped, 0) every 2 seconds.",
       "return_description": "",
       "notes": "x64 ABI `h,i32->`; evidence: _SET_MISSION_ENTITY_BEHAVIOUR Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:984 (commit 1aba18c). Upstream note: \"_SET_PED_LAW_BEHAVIOUR(ped, 0) (RDR2: the CLawBehavior flag bits) every 2 s.\" Source: Kerosene/research/bodyguards/POLICE.md:17 (commit 3b33474).",
       "examples": [],

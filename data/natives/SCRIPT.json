@@ -87,7 +87,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the JOAAT32 hash of the active script's name, read from the active GTA thread record (+0x2B8); measured in game on 1.0.2.1 alongside GET_ID_OF_THIS_THREAD.",
       "return_description": "",
       "notes": "VISE signature `(*(none)*) -> u32 scriptNameHash (JOAAT32)`; evidence: Reads dword [activeGtaThread + 0x2B8]. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:282 (commit 1aba18c). x64 ABI `->i32`; evidence: Embedded hash 0xA3D9B69F43D36D80 at 0x14445E0ED; unpacks 0 args -> impl 0x1420F36C0, ret i32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:852 (commit 1aba18c). Code comment: \"(GET_ID_OF_THIS_THREAD, GET_HASH_OF_THIS_SCRIPT_NAME). Measured in game on 1.0.2.1, 2026-12-18.\" Source: vicehook/src/flow.cpp:1379 (commit 805f710).",
       "examples": [],
@@ -398,7 +398,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the world position (Vector3) of a script area id through its shape object's vfunc, or zero if the area is absent; scripts pass the result on as a Vector3.",
       "return_description": "",
       "notes": "ragetools ABI/catalog metadata: confidence rage.tools exe-behaviour-medium, handler RVA 0x03C19A50, 940 script call sites, 1 arg cells, 2 return cells. ragetools canonical name: _GET_SCRIPT_AREA_POSITION. ragetools aliases: VI_GET_AREA_COORDS. ragetools research evidence: area id (144f1f810) -> shape (+0x18) vfunc +0x20 -> Vector3, zero if absent; scripthook-vi: VI_GET_AREA_COORDS; COORDS would sort before NAME_HASH, so POSITION. sixexplorer signature notes: p0: the results of . The result: the scripts pass it on as a Vector3. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:81065-81089 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0xF77F6F37AB9B41BA (accessed 2026-12-19).",
       "examples": [],
@@ -566,7 +566,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Looks up a script entity (returns its handle) by a 32-bit name hash; ViceHook uses it to pick the other lead's ped by character hash before CHANGE_PLAYER_PED.",
       "return_description": "",
       "notes": "x64 ABI `u32->h`; evidence: Embedded hash 0x35AC71F2B30D834B at 0x14446747F (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32) -> calls 0x140AEDBF0, returns 16B xmmword (h) to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:255 (commit 1aba18c). Upstream note: \"lead's character hash, picks the other lead's ped with VI_GET_SCRIPT_ENTITY_BY_NAME, calls CHANGE_PLAYER_PED(GET_PLAYER_INDEX(), ped, FALSE, TRUE, FALSE), then uses PLAYER_PED_ID() at once.\" Source: vicehook/docs/research/player-model.md:74-75 (commit 805f710).",
       "examples": [],
@@ -736,7 +736,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Tests whether a Vector3 point lies inside a script area (id from VI_GET_SCRIPT_AREA_BY_NAME) using the area shape's point-in-area virtual; heavily used (3483 call sites).",
       "return_description": "",
       "notes": "ragetools ABI/catalog metadata: confidence rage.tools exe-behaviour-medium, handler RVA 0x03C19FE0, 3483 script call sites, 3 arg cells, 1 return cells. ragetools canonical name: _IS_POINT_IN_SCRIPT_AREA. ragetools aliases: VI_IS_POINT_IN_AREA. ragetools research evidence: no bracket; helper 0x143c1e2f0: obj=id lookup 0x144f1f810 (=0x1413975d0, table 0x14ab5d228), shape obj+0x18, vfunc +0x40(point) -> bool; 3483 calls as (_0x2C024B662D58A645 VI_GET_SCRIPT_AREA_BY_NAME(h), GET_ENTITY_COORDS(...)). sixexplorer signature notes: p0: the results of . p1: the scripts pass vectors. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:57958-57987 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x0EC7D28323E8FF56 (accessed 2026-12-19).",
       "examples": [],
@@ -957,7 +957,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Misnamed upstream as _EVICT_IPL_HASH: calls the same state-0 request function as REQUEST_IPL_HASH, so calling it requests the IPL instead of evicting it.",
       "return_description": "",
       "notes": "evidence: (+0x00 u64 iplHash64) -> void — CONTRADICTS UPSTREAM NAME! Calls the EXACT same function 0x0446BBF0 -> 0x023D7590(u64, dl=0) as REQUEST_IPL_HASH. Does NOT evict; it REQUESTS the IPL! Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:182 (commit 1aba18c). VISE signature `(Hash p0) -> void`; x64 ABI `u64->`; evidence: vi-natives names this STREAMING::_EVICT_IPL_HASH (estimate low), but stub 0x04469FB0 jumps to 0x14446BBF0 -> 0x1423D7590 (xor edx, edx; jmp 0x1423D72A0, state=0 REQUEST), identical to STREAMING::REQUEST_IPL_HASH (0x85651925A68983A5)! Calling it REQUESTS the IPL instead of evicting it. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:103 (commit 1aba18c). Upstream note: \"STREAMING::_EVICT_IPL_HASH (0x34C4F8991623E404 @ 0x04468CD0) is MISNAMED upstream: it calls 0x0446BBF0 -> 0x023D7590(u64, dl=0), which is identical to STREAMING::REQUEST_IPL_HASH.\" Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:167 (commit 1aba18c). Upstream note: \"state = 0 (0x1423D7590, xor edx, edx): called by STREAMING::REQUEST_IPL_HASH (0x85651925A68983A5) and STREAMING::_EVICT_IPL_HASH (0x34C4F8991623E404). _EVICT_IPL_HASH (estimate low in vi-natives) is misnamed — calling it requests the IPL rather than evicting it.\" Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:34 (commit 1aba18c).",
       "examples": [],
@@ -995,7 +995,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _GET_ENTITY_ROBBERY_INFO: resolves an object's robbery component and fills a script robbery info object (safe/till and other classes) from component kinds; setter twin is 0xD987FDDB1BFED843.",
       "return_description": "",
       "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `SCRIPT::_GET_ENTITY_ROBBERY_INFO`; confidence `rage.tools exe-behaviour-medium`; handler RVA `0x04468F20`. ragetools research: 14446d080: resolves the object's robbery component and, by the script class of arg2 (0x5678D12F RobberySafeInfo, 0x4DA0B18B RobberyTillInfo, 5 others; names-types.tsv), fills it from component kinds 1,2,4,7,8,0xb,0xe; setter twin is 0xD987FDDB1BFED843 Source: VISE/profiles/natives.1.0.2.1.json:24446-24448 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:140752-140779 (commit 96ec79d). gta6master handler table lists image RVA `0x04468F20` (stub `105` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:2815 (commit c003f0b). VISE ECS component analysis links this handler to ECS component(s) `CObjectECS_C11` (handler RVA `0x04468F20`, impl RVA `0x0446D080`, call_depth 1, source `catalog`). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:46005 (commit 1aba18c). openRAGE script scan at RVA `0x04468f20` records args 3, returns 1, calls 11 across 6 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04468f20.json:2-8 (commit 1dbb94f).",
       "examples": [],
@@ -1035,7 +1035,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _GET_ENTITY_FIXTURE_TYPE_COUNT: looks up a site by hash and returns a u16 fixture count for fixture kind 0..16 (selected by switch); scripts loop index < count calling the fixture getter.",
       "return_description": "",
       "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:141970 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `SCRIPT::_GET_ENTITY_FIXTURE_TYPE_COUNT`; confidence `rage.tools exe-ghidra-medium`; handler RVA `0x04468EC0`. ragetools research: 14194df00: site binary-searched in DAT_14ab76980, then switch on kind 0..16 returns a u16 count field (+0x28..+0x138); scripts loop index < count calling 969E for each fixture Source: VISE/profiles/natives.1.0.2.1.json:24441-24443 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:141970-141999 (commit 96ec79d). gta6master handler table lists image RVA `0x04468EC0` (stub `84` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:2814 (commit c003f0b). openRAGE script scan at RVA `0x04468ec0` records args 2, returns 1, calls 43 across 10 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04468ec0.json:2-8 (commit 1dbb94f).",
       "examples": [],

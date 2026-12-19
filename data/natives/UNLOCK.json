@@ -32,7 +32,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether an unlock (hash, int) is unlocked; Kerosene's car trace saw one call, and the SDK exposes only unlock getters with no named setter.",
       "return_description": "",
       "notes": "Upstream note: \"(Like item 0x7C407083 for cash: the give reports ok but may add nothing.) - Lead left: the car trace also had one UNLOCK_IS_UNLOCKED(Hash, int) call.\" Source: Kerosene/research/vehicles/NOTES.md:175-178 (commit 3b33474). Upstream note: \"The SDK has only unlock getters (UNLOCK_IS_UNLOCKED / UNLOCK_IS_VISIBLE / _UNLOCK_IS_LOOTABLE / _UNLOCK_IS_NEW), no named setter.\" Source: Kerosene/research/vehicles/NOTES.md:177-178 (commit 3b33474).",
       "examples": [],
@@ -69,7 +69,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether an unlock (hash, int) is visible; part of the SDK's read-only unlock getter set (no named setter exists).",
       "return_description": "",
       "notes": "Upstream note: \"The SDK has only unlock getters (UNLOCK_IS_UNLOCKED / UNLOCK_IS_VISIBLE / _UNLOCK_IS_LOOTABLE / _UNLOCK_IS_NEW), no named setter.\" Source: Kerosene/research/vehicles/NOTES.md:177-178 (commit 3b33474).",
       "examples": [],
@@ -106,7 +106,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Open-addressing membership test of the unlock table by hash (the same gate UNLOCK_IS_UNLOCKED runs before reading flags); the second argument is unused and scripts call it beside UNLOCK_IS_UNLOCKED.",
       "return_description": "",
       "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `UNLOCK::_UNLOCK_IS_VALID`; confidence `rage.tools exe-behaviour`; handler RVA `0x044CB8D0`. ragetools research: (hash, int)->bool: FUN_1420f4270 = FUN_1415003e0(DAT_14a922f90, hash, bit 1 of +0x48): open-addressing membership test of the unlock table, the exact gate UNLOCK_IS_UNLOCKED (141500390) and UNLOCK_IS_UNLOCK_FLAG_SET (1420f4290) run before reading flags; second arg unused; scripts call it beside UNLOCK_IS_UNLOCKED (20.6); no list name between UNLOCK_IS_UNLOCKED and UNLOCK_IS_VISIBLE Source: VISE/profiles/natives.1.0.2.1.json:29526-29528 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:172572-172599 (commit 96ec79d). gta6master handler table lists image RVA `0x044CB8D0` (stub `85` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:3433 (commit c003f0b). openRAGE script scan at RVA `0x044cb8d0` records args 2, returns 1, calls 41 across 3 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/044cb8d0.json:2-8 (commit 1dbb94f).",
       "examples": [],
@@ -145,7 +145,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether an unlock (hash, int) is lootable; one of four read-only unlock getters, with no named setter in the SDK.",
       "return_description": "",
       "notes": "Upstream note: \"The SDK has only unlock getters (UNLOCK_IS_UNLOCKED / UNLOCK_IS_VISIBLE / _UNLOCK_IS_LOOTABLE / _UNLOCK_IS_NEW), no named setter.\" Source: Kerosene/research/vehicles/NOTES.md:177-178 (commit 3b33474).",
       "examples": [],
@@ -182,7 +182,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether an unlock (hash, int) is new; one of four read-only unlock getters, with no named setter in the SDK.",
       "return_description": "",
       "notes": "Upstream note: \"The SDK has only unlock getters (UNLOCK_IS_UNLOCKED / UNLOCK_IS_VISIBLE / _UNLOCK_IS_LOOTABLE / _UNLOCK_IS_NEW), no named setter.\" Source: Kerosene/research/vehicles/NOTES.md:177-178 (commit 3b33474).",
       "examples": [],

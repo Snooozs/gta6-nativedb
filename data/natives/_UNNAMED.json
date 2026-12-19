@@ -52578,7 +52578,7 @@
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
-      "return_description": "Returns 4 cells.",
+      "return_description": "",
       "notes": "VISE signature `(Vector3 p0, Entity p1) -> Any`; x64 ABI `v3,h->s32B`; evidence: return_multi_cell_struct: Return writes 32B (4 cells) struct to [ctx+8] (struct32B), whereas vi-natives lists -> Any (high buffer-overflow crash risk if caller allocates 1 cell). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:76 (commit 1aba18c). x64 ABI `v3,h->s32B`; evidence: MISC::_TRANSFORM_INVERT Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:340 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:68815 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-behaviour.",
       "examples": [],
       "tags": [
@@ -75768,7 +75768,7 @@
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
-      "return_description": "Returns 6 cells.",
+      "return_description": "",
       "notes": "VISE signature `(Vector3 p0, Any p1, Any p2, Entity p3, Any p4, Any p5, Any p6, Any p7, Entity p8) -> Any`; x64 ABI `s48B,s48B->s48B`; evidence: return_multi_cell_struct: Return writes 48B (6 cells) struct to [ctx+8] (struct48B), whereas vi-natives lists -> Any (high buffer-overflow crash risk if caller allocates 1 cell). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:79 (commit 1aba18c). VISE signature `(Vector3 p0, Any p1, Any p2, Entity p3, Any p4, Any p5, Any p6, Any p7, Entity p8) -> Any`; x64 ABI `s48B,s48B->s48B`; evidence: avx2_struct_by_value: 1.0.2.1 stub unpacks by-value struct via AVX2 vmovups ymm: +0x0..+0x30 (48B / 6 cells), +0x30..+0x60 (48B / 6 cells). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:97 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:74503 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
       "examples": [],
       "tags": [
@@ -83960,7 +83960,7 @@
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
-      "return_description": "Returns 4 cells.",
+      "return_description": "",
       "notes": "VISE signature `(Vector3 p0, Vector3 p1, Vector3 p2, Vector3 p3) -> Any`; x64 ABI `v3,v3,v3,v3->s32B`; evidence: return_multi_cell_struct: Return writes 32B (4 cells) struct to [ctx+8] (struct32B), whereas vi-natives lists -> Any (high buffer-overflow crash risk if caller allocates 1 cell). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:78 (commit 1aba18c). x64 ABI `v3,v3,v3,v3->s32B`; evidence: MISC::_TRANSFORM_MULTIPLY_INVERSE Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:342 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:76169 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-behaviour.",
       "examples": [],
       "tags": [
@@ -90859,7 +90859,7 @@
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
-      "return_description": "Returns 4 cells.",
+      "return_description": "",
       "notes": "VISE signature `(Vector3 p0, Vector3 p1, Vector3 p2, Vector3 p3) -> Any`; x64 ABI `v3,v3,v3,v3->s32B`; evidence: return_multi_cell_struct: Return writes 32B (4 cells) struct to [ctx+8] (struct32B), whereas vi-natives lists -> Any (high buffer-overflow crash risk if caller allocates 1 cell). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:77 (commit 1aba18c). x64 ABI `v3,v3,v3,v3->s32B`; evidence: MISC::_TRANSFORM_MULTIPLY Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:341 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:77190 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-behaviour.",
       "examples": [],
       "tags": [
@@ -108451,7 +108451,7 @@
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
-      "return_description": "Returns 10 cells.",
+      "return_description": "",
       "notes": "VISE signature `(Entity p0, float p1) -> Any`; evidence: return writes 80-byte (10-cell) struct via AVX2 vmovups ymm to [rsi+8] (vi-natives declares -> Any; 1-cell caller buffer risks 72B overflow). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:129 (commit 1aba18c). VISE signature `h,f32->struct(80B)`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:665 (commit 1aba18c). Upstream note: \"OBJECT::_COMPUTE_OBJECT_PATH_POINT (0xFCE6DF4CC56FA9C8 @ 0x04C12850, dumpbin-verified): Unpacks (Entity p0 [16B], float p1) -> calls 0x144C224F0 and writes an 80-byte (10-cell!) struct directly to [rsi+8] via three overlapping AVX2 stores (vmovups ymmword ptr [rax], ymm0, [rax+20h], ymm1, [rax+30h], ymm2). vi-natives declares -> Any (1 cell); any caller supplying a single...\" Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:73 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:90755 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
       "examples": [],
       "tags": [

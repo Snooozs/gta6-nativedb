@@ -261,9 +261,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether a stat id is valid, but calling it faulted (0xC0000005) and froze the game in Kerosene's test; statscan was removed from the lab.",
       "return_description": "",
-      "notes": "x64 ABI `u64->b`; evidence: Embedded hash 0xE368BC003B701E68 at 0x144463F84; unpacks qword statIdPtr [rax] -> calls impl 0x14447C820, stores movzx bool at [rsi+8]. Source: VISE/docs/natives-verified-1.0.2.1.md:192 (commit 1aba18c). Upstream note: \"STAT_ID_IS_VALID faulted (0xC0000005) and froze the game. statscan was removed from the lab for 0.8.0 (code archived, see below).\" Source: Kerosene/research/cash/NOTES.md:17-18 (commit 3b33474).",
+      "notes": "x64 ABI `u64->b`; evidence: Embedded hash 0xE368BC003B701E68 at 0x144463F84; unpacks qword statIdPtr [rax] -> calls impl 0x14447C820, stores movzx bool at [rsi+8]. Source: VISE/docs/natives-verified-1.0.2.1.md:192 (commit 1aba18c). Upstream note: \"STAT_ID_IS_VALID faulted (0xC0000005) and froze the game. statscan was removed from the lab for 0.8.0 (code archived, see below).\" Source: Kerosene/research/cash/NOTES.md:17-18 (commit 3b33474). Source: Kerosene/research/cash/NOTES.md:17-18 (commit 3b33474). Source: VISE/docs/natives-verified-1.0.2.1.md:192 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "stats",
@@ -375,9 +375,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets an int stat; the stat id argument is a 16-byte struct {kind, item, scope, index=-1} as noted by gta6master.",
       "return_description": "",
-      "notes": "x64 ABI `u64,i32->b`; evidence: Embedded hash 0x6A19A1115B220A20 at 0x1444640F7; unpacks qword statIdPtr [rax] + i32 value [rax+8] -> calls impl 0x14447C600, stores movzx bool at [rsi+8]. Source: VISE/docs/natives-verified-1.0.2.1.md:195 (commit 1aba18c). Upstream note: \"属性设置 hash 0xC9441974E6FA0BD7 参数为角色 key、属性编号和等级（0–100），同时设置编号 +30 的对应项。STAT_ID_SET_INT hash 0x6A19A1115B220A20 使用 16 字节 {kind, item, scope, index=-1}。\" Source: gta6master/analysis/ps5-feature-port.md:75 (commit c003f0b).",
+      "notes": "x64 ABI `u64,i32->b`; evidence: Embedded hash 0x6A19A1115B220A20 at 0x1444640F7; unpacks qword statIdPtr [rax] + i32 value [rax+8] -> calls impl 0x14447C600, stores movzx bool at [rsi+8]. Source: VISE/docs/natives-verified-1.0.2.1.md:195 (commit 1aba18c). Upstream note: \"属性设置 hash 0xC9441974E6FA0BD7 参数为角色 key、属性编号和等级（0–100），同时设置编号 +30 的对应项。STAT_ID_SET_INT hash 0x6A19A1115B220A20 使用 16 字节 {kind, item, scope, index=-1}。\" Source: gta6master/analysis/ps5-feature-port.md:75 (commit c003f0b). Source: gta6master/analysis/ps5-feature-port.md:75 (commit c003f0b). Source: VISE/docs/natives-verified-1.0.2.1.md:195 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "stats",
@@ -402,7 +402,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Despite the name, this returns whether the deeplink singleton has a current record (non-null), not whether a vehicle is above the ocean; shared scripts follow true with _RELEASE_DEEPLINK(1).",
       "return_description": "",
       "notes": "ragetools ABI/catalog metadata: confidence rage.tools estimate low, handler RVA 0x03CD4810, 8 script call sites, 0 arg cells, 1 return cells. ragetools canonical name: _IS_PENDING_DEEPLINK. ragetools aliases: STAT_IS_PLAYER_VEHICLE_ABOVE_OCEAN. ragetools research evidence: LOW: 0/1: returns 14154c980 = deeplink singleton current record non-null (the record every ARG getter and _GET_DEEPLINK_CONTEXT read); shared.cs follows true with _RELEASE_DEEPLINK(1). Window IsPedIncapacitated<X<IsScreenFadedIn, span 3.. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:73072-73090 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],

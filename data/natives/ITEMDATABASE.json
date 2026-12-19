@@ -417,9 +417,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Looks up an item DB key and returns the item-set entries as a 2-cell/16-byte array of 0x18-byte elements; p2 is unused (scripts pass 0).",
       "return_description": "",
-      "notes": "VISE signature `u32,u32,i32->h (16B {ptr,count,stride=0x18})`; evidence: ITEMDATABASE::_ITEMDATABASE_GET_ITEM_SET_ENTRIES Source: VISE/docs/re-deep/gunshop-catalog-1.0.2.1.md:116 (commit 1aba18c). VISE signature `(Hash p0, Hash p1, int p2) -> Any`; x64 ABI `u32,u32,i32->h`; evidence: vi-natives declares 1-cell Any return, but x64 writes a 16-byte (2-cell) handle/GUID (vmovups xmmword [rax], xmm0) to [rsi+8] (scripts allocate 2 return cells). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:154 (commit 1aba18c). Upstream note: \"16-byte (2-cell) Any returns in ITEMDATABASE: _GET_MODIFICATION_ITEM_LIST (0x2A34841C4E7BC6BE @ 0x04A84790), _ITEMDATABASE_GET_ITEM_SET_ENTRIES (0x5A40EA054C33F259 @ 0x03E8DA00), and _ITEMDATABASE_GET_ITEM_SUBSET_ENTRIES (0xD6970931B37304B3 @ 0x03E8DCC0) all store 16 bytes via vmovups xmmword ptr [rax], xmm0 (2 return cells in handlers.tsv), while vi-natives declares 1-cell...\" Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:77 (commit 1aba18c).",
+      "notes": "VISE signature `u32,u32,i32->h (16B {ptr,count,stride=0x18})`; evidence: ITEMDATABASE::_ITEMDATABASE_GET_ITEM_SET_ENTRIES Source: VISE/docs/re-deep/gunshop-catalog-1.0.2.1.md:116 (commit 1aba18c). VISE signature `(Hash p0, Hash p1, int p2) -> Any`; x64 ABI `u32,u32,i32->h`; evidence: vi-natives declares 1-cell Any return, but x64 writes a 16-byte (2-cell) handle/GUID (vmovups xmmword [rax], xmm0) to [rsi+8] (scripts allocate 2 return cells). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:154 (commit 1aba18c). Upstream note: \"16-byte (2-cell) Any returns in ITEMDATABASE: _GET_MODIFICATION_ITEM_LIST (0x2A34841C4E7BC6BE @ 0x04A84790), _ITEMDATABASE_GET_ITEM_SET_ENTRIES (0x5A40EA054C33F259 @ 0x03E8DA00), and _ITEMDATABASE_GET_ITEM_SUBSET_ENTRIES (0xD6970931B37304B3 @ 0x03E8DCC0) all store 16 bytes via vmovups xmmword ptr [rax], xmm0 (2 return cells in handlers.tsv), while vi-natives declares 1-cell...\" Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:77 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:47544-47578 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-deep/gunshop-catalog-1.0.2.1.md:116 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "itemdatabase",
@@ -721,9 +721,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Looks up an item DB key, follows a script int array of child ids, and returns that node's entry list as a 2-cell/16-byte array; p2 is unused.",
       "return_description": "",
-      "notes": "VISE signature `(Hash p0, Any* p1, int p2) -> Any`; x64 ABI `u32,u64,i32->h`; evidence: vi-natives declares 1-cell Any return, but x64 writes a 16-byte (2-cell) handle/GUID (vmovups xmmword [rax], xmm0) to [rsi+8] (scripts allocate 2 return cells). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:155 (commit 1aba18c). x64 ABI `u32,u64,i32->h`; evidence: _ITEMDATABASE_GET_ITEM_SUBSET_ENTRIES Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1188 (commit 1aba18c). Upstream note: \"16-byte (2-cell) Any returns in ITEMDATABASE: _GET_MODIFICATION_ITEM_LIST (0x2A34841C4E7BC6BE @ 0x04A84790), _ITEMDATABASE_GET_ITEM_SET_ENTRIES (0x5A40EA054C33F259 @ 0x03E8DA00), and _ITEMDATABASE_GET_ITEM_SUBSET_ENTRIES (0xD6970931B37304B3 @ 0x03E8DCC0) all store 16 bytes via vmovups xmmword ptr [rax], xmm0 (2 return cells in handlers.tsv), while vi-natives declares 1-cell...\" Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:77 (commit 1aba18c).",
+      "notes": "VISE signature `(Hash p0, Any* p1, int p2) -> Any`; x64 ABI `u32,u64,i32->h`; evidence: vi-natives declares 1-cell Any return, but x64 writes a 16-byte (2-cell) handle/GUID (vmovups xmmword [rax], xmm0) to [rsi+8] (scripts allocate 2 return cells). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:155 (commit 1aba18c). x64 ABI `u32,u64,i32->h`; evidence: _ITEMDATABASE_GET_ITEM_SUBSET_ENTRIES Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1188 (commit 1aba18c). Upstream note: \"16-byte (2-cell) Any returns in ITEMDATABASE: _GET_MODIFICATION_ITEM_LIST (0x2A34841C4E7BC6BE @ 0x04A84790), _ITEMDATABASE_GET_ITEM_SET_ENTRIES (0x5A40EA054C33F259 @ 0x03E8DA00), and _ITEMDATABASE_GET_ITEM_SUBSET_ENTRIES (0xD6970931B37304B3 @ 0x03E8DCC0) all store 16 bytes via vmovups xmmword ptr [rax], xmm0 (2 return cells in handlers.tsv), while vi-natives declares 1-cell...\" Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:77 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:48986-49020 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:77 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "itemdatabase",
@@ -1044,9 +1044,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Creates a filtered item collection for shop catalog pages: allocates one of 5 pool slots, copies a 48-byte filter struct by value plus flag tail, populates its hash vector and writes the size via out pointer.",
       "return_description": "",
-      "notes": "VISE signature `struct(48B),u64,u8,u64,i32,i32->i32 (AVX2 by-val)`; evidence: ITEMDATABASE::_ITEMDATABASE_CREATE_ITEM_COLLECTION Source: VISE/docs/re-deep/gunshop-catalog-1.0.2.1.md:110 (commit 1aba18c). VISE signature `(Any p0, Any p1, Any* p2, Any p3, Any p4, Any p5, Any p6, int p7, int* p8, int p9, int p10) -> int`; evidence: arg@+0x0 copies 48-byte (6-cell) struct by value via AVX2 vmovups ymm (vmovups ymm0, ymmword ptr [rax]; vmovups ymm1, ymmword ptr [rax + 0x10]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:127 (commit 1aba18c). Upstream note: \"Shop menus filter catalog pages through _ITEMDATABASE_CREATE_ITEM_COLLECTION (handler 0x03E8C990 -> impl 0x03E9F360):\" Source: VISE/docs/re-deep/gunshop-catalog-1.0.2.1.md:60 (commit 1aba18c). Upstream note: \"ITEMDATABASE::_ITEMDATABASE_CREATE_ITEM_COLLECTION (0x65186BF78E105866 @ 0x03E8C990, dumpbin-verified): Copies a 48-byte (6-cell) filter struct by value ([rax+0x00..+0x2F]) via overlapping vmovups ymm0 [rax] + ymm1 [rax+0x10], followed by a 9-byte struct (qword [rax+0x30] + byte [rax+0x38]), qword [rax+0x40], dword [rax+0x48], dword [rax+0x50] -> calls 0x143E9F360, returns...\" Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:75 (commit 1aba18c).",
+      "notes": "VISE signature `struct(48B),u64,u8,u64,i32,i32->i32 (AVX2 by-val)`; evidence: ITEMDATABASE::_ITEMDATABASE_CREATE_ITEM_COLLECTION Source: VISE/docs/re-deep/gunshop-catalog-1.0.2.1.md:110 (commit 1aba18c). VISE signature `(Any p0, Any p1, Any* p2, Any p3, Any p4, Any p5, Any p6, int p7, int* p8, int p9, int p10) -> int`; evidence: arg@+0x0 copies 48-byte (6-cell) struct by value via AVX2 vmovups ymm (vmovups ymm0, ymmword ptr [rax]; vmovups ymm1, ymmword ptr [rax + 0x10]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:127 (commit 1aba18c). Upstream note: \"Shop menus filter catalog pages through _ITEMDATABASE_CREATE_ITEM_COLLECTION (handler 0x03E8C990 -> impl 0x03E9F360):\" Source: VISE/docs/re-deep/gunshop-catalog-1.0.2.1.md:60 (commit 1aba18c). Upstream note: \"ITEMDATABASE::_ITEMDATABASE_CREATE_ITEM_COLLECTION (0x65186BF78E105866 @ 0x03E8C990, dumpbin-verified): Copies a 48-byte (6-cell) filter struct by value ([rax+0x00..+0x2F]) via overlapping vmovups ymm0 [rax] + ymm1 [rax+0x10], followed by a 9-byte struct (qword [rax+0x30] + byte [rax+0x38]), qword [rax+0x40], dword [rax+0x48], dword [rax+0x50] -> calls 0x143E9F360, returns...\" Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:75 (commit 1aba18c). Source: VISE/docs/re-deep/gunshop-catalog-1.0.2.1.md:60 (commit 1aba18c). Source: VISE/docs/re-deep/gunshop-catalog-1.0.2.1.md:110 (commit 1aba18c). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:75 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "itemdatabase",
@@ -1189,9 +1189,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Fills out an award's unlock flag data; VISE's gunshop catalog analysis left the exact bit layout of the returned flags as an open question.",
       "return_description": "",
-      "notes": "x64 ABI `u32,i32,u64,i32->b`; evidence: _ITEMDATABASE_FILLOUT_AWARD_UNLOCK_FLAG Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1146 (commit 1aba18c). Upstream note: \"Bit layout of award unlock flags returned by _ITEMDATABASE_FILLOUT_AWARD_UNLOCK_FLAG.\" Source: VISE/docs/re-deep/gunshop-catalog-1.0.2.1.md:136 (commit 1aba18c).",
+      "notes": "x64 ABI `u32,i32,u64,i32->b`; evidence: _ITEMDATABASE_FILLOUT_AWARD_UNLOCK_FLAG Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1146 (commit 1aba18c). Upstream note: \"Bit layout of award unlock flags returned by _ITEMDATABASE_FILLOUT_AWARD_UNLOCK_FLAG.\" Source: VISE/docs/re-deep/gunshop-catalog-1.0.2.1.md:136 (commit 1aba18c). Source: VISE/docs/re-deep/gunshop-catalog-1.0.2.1.md:136 (commit 1aba18c). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1146 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "itemdatabase",
@@ -1232,9 +1232,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Calls its implementation but ignores the return value and unconditionally reports success (hardcoded 1) in the 1.0.2.1 stub.",
       "return_description": "",
-      "notes": "VISE signature `(Hash p0, Any* p1, int p2) -> int`; evidence: Calls impl 0x143E9EAF0, ignores return register, and unconditionally writes hardcoded 1 (mov qword ptr [rax], 1) to [rsi+8] (vi-natives declares -> int). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:130 (commit 1aba18c). VISE signature `u32,u64,i32->const(1)`; evidence: _ITEMDATABASE_FILLOUT_BUNDLE_UI_DATA Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1147 (commit 1aba18c). Upstream note: \"3 Hardcoded Constant-1 Return Stubs (all dumpbin-verified): ITEMDATABASE::_ITEMDATABASE_FILLOUT_UI_DATA (0x2398539F4790833D @ 0x03E8CF70), ITEMDATABASE::_ITEMDATABASE_FILLOUT_BUNDLE_UI_DATA (0xC8D72D9C8B3C4EF6 @ 0x03E8CC70), and OBJECT::_SET_ENABLE_EXTRA_OBJECT_FLAGS (0x2F6158CF3B9BB53C @ 0x03CD7050) call their impl_va, ignore the return register, and execute mov qword ptr...\" Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:82 (commit 1aba18c).",
+      "notes": "VISE signature `(Hash p0, Any* p1, int p2) -> int`; evidence: Calls impl 0x143E9EAF0, ignores return register, and unconditionally writes hardcoded 1 (mov qword ptr [rax], 1) to [rsi+8] (vi-natives declares -> int). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:130 (commit 1aba18c). VISE signature `u32,u64,i32->const(1)`; evidence: _ITEMDATABASE_FILLOUT_BUNDLE_UI_DATA Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1147 (commit 1aba18c). Upstream note: \"3 Hardcoded Constant-1 Return Stubs (all dumpbin-verified): ITEMDATABASE::_ITEMDATABASE_FILLOUT_UI_DATA (0x2398539F4790833D @ 0x03E8CF70), ITEMDATABASE::_ITEMDATABASE_FILLOUT_BUNDLE_UI_DATA (0xC8D72D9C8B3C4EF6 @ 0x03E8CC70), and OBJECT::_SET_ENABLE_EXTRA_OBJECT_FLAGS (0x2F6158CF3B9BB53C @ 0x03CD7050) call their impl_va, ignore the return register, and execute mov qword ptr...\" Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:82 (commit 1aba18c). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:130 (commit 1aba18c). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:82 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "itemdatabase",
@@ -1831,9 +1831,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Resolves a bundle item and resizes the out script array to the node's child count, copying each child's hash, byte flag and int; p2 is a 64-bit value, not 32-bit int.",
       "return_description": "",
-      "notes": "VISE signature `(int p0, Any* p1, int p2, int p3) -> BOOL`; x64 ABI `i32,u64,u64,i32->b`; evidence: p2 (int p2)@+0x10: vi-natives declares 32-bit int, x64 loads full 64-bit u64 (mov r8, qword ptr [rax + 0x10]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:166 (commit 1aba18c). x64 ABI `i32,u64,u64,i32->b`; evidence: _ITEMDATABASE_GET_BUNDLE_ITEM_INFO Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1167 (commit 1aba18c). Upstream note: \"64-bit ITEMDATABASE Bundle Param (1 native): ITEMDATABASE::_ITEMDATABASE_GET_BUNDLE_ITEM_INFO (0xB49974A8A2B75881) loads p2 (+0x10) as 64-bit mov r8, qword ptr [rax+0x10] (vi-natives lists int p2).\" Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:90 (commit 1aba18c).",
+      "notes": "VISE signature `(int p0, Any* p1, int p2, int p3) -> BOOL`; x64 ABI `i32,u64,u64,i32->b`; evidence: p2 (int p2)@+0x10: vi-natives declares 32-bit int, x64 loads full 64-bit u64 (mov r8, qword ptr [rax + 0x10]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:166 (commit 1aba18c). x64 ABI `i32,u64,u64,i32->b`; evidence: _ITEMDATABASE_GET_BUNDLE_ITEM_INFO Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1167 (commit 1aba18c). Upstream note: \"64-bit ITEMDATABASE Bundle Param (1 native): ITEMDATABASE::_ITEMDATABASE_GET_BUNDLE_ITEM_INFO (0xB49974A8A2B75881) loads p2 (+0x10) as 64-bit mov r8, qword ptr [rax+0x10] (vi-natives lists int p2).\" Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:90 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:48631-48668 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:90 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "itemdatabase",
@@ -2284,9 +2284,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Validates an item database key; Kerosene's in-car trace saw (0x74C07A41, 0) return true immediately before _ITEMDATABASE_FILLOUT_UI_DATA resolved that item.",
       "return_description": "",
-      "notes": "x64 ABI `u32,u32->b`; evidence: ITEMDATABASE::_ITEMDATABASE_IS_KEY_VALID Source: VISE/docs/re-deep/gunshop-catalog-1.0.2.1.md:113 (commit 1aba18c). x64 ABI `u32,i32->b`; evidence: _ITEMDATABASE_IS_KEY_VALID Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1195 (commit 1aba18c). Upstream note: \"Traced with arguments while getting out and back in (30 s): - _ITEMDATABASE_IS_KEY_VALID(0x74C07A41, 0) -> true, then _ITEMDATABASE_FILLOUT_UI_DATA(0x74C07A41, ...): the prompt's item.\" Source: Kerosene/research/vehicles/NOTES.md:165-169 (commit 3b33474).",
+      "notes": "x64 ABI `u32,u32->b`; evidence: ITEMDATABASE::_ITEMDATABASE_IS_KEY_VALID Source: VISE/docs/re-deep/gunshop-catalog-1.0.2.1.md:113 (commit 1aba18c). x64 ABI `u32,i32->b`; evidence: _ITEMDATABASE_IS_KEY_VALID Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1195 (commit 1aba18c). Upstream note: \"Traced with arguments while getting out and back in (30 s): - _ITEMDATABASE_IS_KEY_VALID(0x74C07A41, 0) -> true, then _ITEMDATABASE_FILLOUT_UI_DATA(0x74C07A41, ...): the prompt's item.\" Source: Kerosene/research/vehicles/NOTES.md:165-169 (commit 3b33474). Source: Kerosene/research/vehicles/NOTES.md:165-169 (commit 3b33474). Source: VISE/docs/re-deep/gunshop-catalog-1.0.2.1.md:113 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "itemdatabase",

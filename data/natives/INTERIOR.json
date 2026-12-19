@@ -337,9 +337,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the live interior seen from the primary camera view; recommended with GET_INTERIOR_AT_COORDS and GET_INTERIOR_LOCATION_AND_NAMEHASH for discovering interiors around the player.",
       "return_description": "",
-      "notes": "VISE signature `(*(none)*) -> i32`; evidence: INTERIOR::GET_INTERIOR_FROM_PRIMARY_VIEW Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:211 (commit 1aba18c). x64 ABI `->i32`; evidence: Embedded hash 0x0EDA39AA4375D7E0 at 0x143E85E9D; unpacks 0 args -> impl 0x143EB1510, ret i32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:443 (commit 1aba18c). Upstream note: \"Trainers can discover live interiors around the player via INTERIOR::GET_INTERIOR_AT_COORDS / GET_INTERIOR_FROM_PRIMARY_VIEW + GET_INTERIOR_LOCATION_AND_NAMEHASH (passing a u64* for outNameHash).\" Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:254 (commit 1aba18c).",
+      "notes": "VISE signature `(*(none)*) -> i32`; evidence: INTERIOR::GET_INTERIOR_FROM_PRIMARY_VIEW Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:211 (commit 1aba18c). x64 ABI `->i32`; evidence: Embedded hash 0x0EDA39AA4375D7E0 at 0x143E85E9D; unpacks 0 args -> impl 0x143EB1510, ret i32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:443 (commit 1aba18c). Upstream note: \"Trainers can discover live interiors around the player via INTERIOR::GET_INTERIOR_AT_COORDS / GET_INTERIOR_FROM_PRIMARY_VIEW + GET_INTERIOR_LOCATION_AND_NAMEHASH (passing a u64* for outNameHash).\" Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:254 (commit 1aba18c). Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:211 (commit 1aba18c). Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:254 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "interior",
@@ -446,9 +446,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the room key hash for an entity; Kerosene records it as the room probe in its fault-guarded inside-interior detection (GET_INTERIOR_FROM_ENTITY + IS_VALID_INTERIOR + IS_INTERIOR_SCENE).",
       "return_description": "",
-      "notes": "VISE signature `(+0x00..+0x0F Entity_16B entity) -> u32`; evidence: INTERIOR::GET_ROOM_KEY_FROM_ENTITY Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:218 (commit 1aba18c). x64 ABI `h->u32`; evidence: Embedded hash 0x14AD5039F891B91F at 0x143E87741; unpacks [rax+0x0]:16B(h) -> impl 0x143EAFC50 (CPhysical* resolve (0x1407BA630)), ret u32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:447 (commit 1aba18c).",
+      "notes": "VISE signature `(+0x00..+0x0F Entity_16B entity) -> u32`; evidence: INTERIOR::GET_ROOM_KEY_FROM_ENTITY Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:218 (commit 1aba18c). x64 ABI `h->u32`; evidence: Embedded hash 0x14AD5039F891B91F at 0x143E87741; unpacks [rax+0x0]:16B(h) -> impl 0x143EAFC50 (CPhysical* resolve (0x1407BA630)), ret u32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:447 (commit 1aba18c). Source: Kerosene/src/engine.h:61-70 (commit 3b33474).",
       "examples": [],
       "tags": [
         "interior",
@@ -479,9 +479,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Takes a packed 16-byte Vector3 position (2 script cells), not 3 float cells, and reports whether the interior collision is marked outside.",
       "return_description": "",
-      "notes": "VISE signature `(+0x00..+0x0F Vector3_packed_16B pos) -> BOOL`; evidence: INTERIOR::IS_COLLISION_MARKED_OUTSIDE Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:213 (commit 1aba18c). x64 ABI `v3->b`; evidence: Embedded hash 0xAE81DA4D0D6EC694 at 0x143E934FE; unpacks [rax+0x0]:16B(v3) -> impl 0x143E93B20, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:448 (commit 1aba18c). Upstream note: \"INTERIOR::GET_INTERIOR_AT_COORDS, GET_INTERIOR_AT_COORDS_WITH_TYPE, GET_INTERIOR_FROM_COLLISION, and IS_COLLISION_MARKED_OUTSIDE all take a packed 16-byte Vector3 (2 script cells), NOT 3 separate float cells.\" Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:173 (commit 1aba18c).",
+      "notes": "VISE signature `(+0x00..+0x0F Vector3_packed_16B pos) -> BOOL`; evidence: INTERIOR::IS_COLLISION_MARKED_OUTSIDE Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:213 (commit 1aba18c). x64 ABI `v3->b`; evidence: Embedded hash 0xAE81DA4D0D6EC694 at 0x143E934FE; unpacks [rax+0x0]:16B(v3) -> impl 0x143E93B20, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:448 (commit 1aba18c). Upstream note: \"INTERIOR::GET_INTERIOR_AT_COORDS, GET_INTERIOR_AT_COORDS_WITH_TYPE, GET_INTERIOR_FROM_COLLISION, and IS_COLLISION_MARKED_OUTSIDE all take a packed 16-byte Vector3 (2 script cells), NOT 3 separate float cells.\" Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:173 (commit 1aba18c). Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:213 (commit 1aba18c). Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:173 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "interior",
@@ -550,9 +550,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether an interior has streamed in and is ready; a far interior can take more than 5 seconds (ViceHook saw int_con_1_gfa take over 5 s in an M29 run).",
       "return_description": "",
-      "notes": "VISE signature `(+0x00 i32 interiorId) -> BOOL`; evidence: INTERIOR::IS_INTERIOR_READY Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:201 (commit 1aba18c). x64 ABI `i32->b`; evidence: Embedded hash 0x2BA240376BEA9F2D at 0x143E8BE33; unpacks [rax+0x0]:i32 -> impl 0x143EA0540, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:450 (commit 1aba18c). Code comment: \"a far interior can take more than 5 s to stream in (int_con_1_gfa in an M29 run, 2026-12-17)\" Source: vicehook/menu/pages/teleport.cpp:114-115 (commit 805f710).",
+      "notes": "VISE signature `(+0x00 i32 interiorId) -> BOOL`; evidence: INTERIOR::IS_INTERIOR_READY Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:201 (commit 1aba18c). x64 ABI `i32->b`; evidence: Embedded hash 0x2BA240376BEA9F2D at 0x143E8BE33; unpacks [rax+0x0]:i32 -> impl 0x143EA0540, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:450 (commit 1aba18c). Code comment: \"a far interior can take more than 5 s to stream in (int_con_1_gfa in an M29 run, 2026-12-17)\" Source: vicehook/menu/pages/teleport.cpp:114-115 (commit 805f710). Source: vicehook/menu/pages/teleport.cpp:114-115 (commit 805f710). Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:201 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "interior",
@@ -583,9 +583,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Reports whether the current scene is an interior; Kerosene uses it (fault-guarded) as one of three native probes to decide if the player is inside.",
       "return_description": "",
-      "notes": "x64 ABI `h->b`; evidence: rage.tools estimate low Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:695 (commit 1aba18c). Call site: \"IS_INTERIOR_SCENE\" Source: Kerosene/src/engine.h:70 (commit 3b33474).",
+      "notes": "x64 ABI `h->b`; evidence: rage.tools estimate low Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:695 (commit 1aba18c). Call site: \"IS_INTERIOR_SCENE\" Source: Kerosene/src/engine.h:70 (commit 3b33474). Source: Kerosene/src/engine.h:61-70 (commit 3b33474).",
       "examples": [],
       "tags": [
         "interior",
@@ -616,9 +616,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether an interior id is valid; Kerosene's Inside probe records the result (fault-guarded) alongside GET_INTERIOR_FROM_ENTITY and IS_INTERIOR_SCENE.",
       "return_description": "",
-      "notes": "VISE signature `(+0x00 i32 interiorId) -> BOOL`; evidence: INTERIOR::IS_VALID_INTERIOR Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:200 (commit 1aba18c). x64 ABI `i32->b`; evidence: Embedded hash 0xA6086093FE83E4CE at 0x143E8C6A3; unpacks [rax+0x0]:i32 -> impl 0x1407CD910, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:451 (commit 1aba18c).",
+      "notes": "VISE signature `(+0x00 i32 interiorId) -> BOOL`; evidence: INTERIOR::IS_VALID_INTERIOR Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:200 (commit 1aba18c). x64 ABI `i32->b`; evidence: Embedded hash 0xA6086093FE83E4CE at 0x143E8C6A3; unpacks [rax+0x0]:i32 -> impl 0x1407CD910, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:451 (commit 1aba18c). Source: Kerosene/src/engine.h:61-70 (commit 3b33474). Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:200 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "interior",
@@ -649,9 +649,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Pins an interior in memory so it stays loaded; ViceHook calls it before teleporting into an interior and keeps it pinned until collision streams in.",
       "return_description": "",
-      "notes": "VISE signature `(+0x00 i32 interiorId) -> void`; evidence: INTERIOR::PIN_INTERIOR_IN_MEMORY Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:198 (commit 1aba18c). x64 ABI `i32->`; evidence: Embedded hash 0x4097FE9742C2CC15 at 0x143E8E9B9; unpacks [rax+0x0]:i32 -> impl 0x143E9A260, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:452 (commit 1aba18c).",
+      "notes": "VISE signature `(+0x00 i32 interiorId) -> void`; evidence: INTERIOR::PIN_INTERIOR_IN_MEMORY Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:198 (commit 1aba18c). x64 ABI `i32->`; evidence: Embedded hash 0x4097FE9742C2CC15 at 0x143E8E9B9; unpacks [rax+0x0]:i32 -> impl 0x143E9A260, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:452 (commit 1aba18c). Source: vicehook/menu/pages/teleport.cpp:111 (commit 805f710). Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:198 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "interior",
@@ -720,9 +720,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Releases an interior's pin so it can unload; ViceHook calls it after teleporting and waiting for collision around the player to load.",
       "return_description": "",
-      "notes": "VISE signature `(+0x00 i32 interiorId) -> void`; evidence: INTERIOR::UNPIN_INTERIOR Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:199 (commit 1aba18c). x64 ABI `i32->`; evidence: Embedded hash 0x7EB09FAAF802E5F4 at 0x143E92FF9; unpacks [rax+0x0]:i32 -> impl 0x143E942A0, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:455 (commit 1aba18c).",
+      "notes": "VISE signature `(+0x00 i32 interiorId) -> void`; evidence: INTERIOR::UNPIN_INTERIOR Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:199 (commit 1aba18c). x64 ABI `i32->`; evidence: Embedded hash 0x7EB09FAAF802E5F4 at 0x143E92FF9; unpacks [rax+0x0]:i32 -> impl 0x143E942A0, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:455 (commit 1aba18c). Source: vicehook/menu/pages/teleport.cpp:119 (commit 805f710). Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:199 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "interior",
