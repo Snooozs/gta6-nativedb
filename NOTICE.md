@@ -10,7 +10,7 @@ is imported and transformed by `scripts/import_vicehook.py` from:
 - **Source file:** `data/natives-1794606036.json` in [0x000NULL/vicehook](https://github.com/0x000NULL/vicehook)
 - **Upstream origin:** ScriptHook VI's GTA VI NativeDB (`github.com/modpapi/scripthook-vi`, no longer online; `nativedb/db/1794606036/native_table_full.json`, commit `505c54a`), preserved unchanged under CC BY 4.0 in ViceHook (`data/LICENSE-nativedb`)
 - **License:** [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)
-- **Changes made here:** Split into one normalized JSON file per namespace (`data/natives/<NAMESPACE>.json`), added explicit `verified_in_game` flags matching upstream `verified-*` confidence ratings, added schema metadata, and generated C++ headers (`natives.h`), LuaLS stubs (`natives.lua`), Markdown namespace tables, and a static web browser (`site/`).
+- **Changes made here:** Split into one normalized JSON file per namespace (`data/natives/<NAMESPACE>.json`), added explicit `verified_in_game` flags matching upstream `verified-*` confidence ratings, added schema metadata, and generated C++ headers (`natives.h`), LuaLS stubs (`natives.lua`), Markdown namespace tables, and a static Next.js web browser (`web/`).
 
 ## External References (not vendored)
 

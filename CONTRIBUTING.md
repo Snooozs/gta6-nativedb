@@ -6,7 +6,7 @@ Thank you for helping document GTA VI script natives accurately!
 
 1. **Never fabricate behavior.** Do not mark a native as `verified-*` or set `verified_in_game: true` unless you actually tested it in-game and observed the behavior.
 2. **No game files or decompiled dumps.** Only commit metadata (hashes, RVAs, parameter types/names, own descriptions, clean-room C++/Lua examples, and test notes).
-3. **Edit the single source of truth only.** Modify `data/natives/<NAMESPACE>.json` — never edit generated files in `dist/` or `site/data/`.
+3. **Edit the single source of truth only.** Modify `data/natives/<NAMESPACE>.json` — never edit generated files in `dist/` or `web/public/data/`.
 4. **Always cite your basis** in `source` and `confidence`.
 
 ## Confidence Levels

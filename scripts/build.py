@@ -7,8 +7,8 @@ Outputs:
   dist/natives.h             ViceHook C++ header wrappers
   dist/natives.lua           LuaLS-annotated stubs
   docs/NAMESPACES.md         Markdown table of all namespaces & progress
-  site/data/natives.json     Web viewer dataset
-  site/data/stats.json       Web viewer stats
+  web/public/data/natives.json Web viewer dataset
+  web/public/data/stats.json   Web viewer stats
 """
 
 from __future__ import annotations
@@ -24,7 +24,7 @@ BUILDS_PATH = ROOT / "data" / "builds.json"
 NATIVES_DIR = ROOT / "data" / "natives"
 DIST_DIR = ROOT / "dist"
 DOCS_DIR = ROOT / "docs"
-SITE_DATA_DIR = ROOT / "site" / "data"
+SITE_DATA_DIR = ROOT / "web" / "public" / "data"
 
 CPP_KEYWORDS = {
     "alignas", "alignof", "and", "and_eq", "asm", "auto", "bitand", "bitor",
@@ -328,7 +328,7 @@ def main() -> int:
 
     print(
         f"BUILD OK: {stats['total']} natives -> dist/natives.json, dist/natives.h, "
-        f"dist/natives.lua, docs/NAMESPACES.md, site/data/."
+        f"dist/natives.lua, docs/NAMESPACES.md, web/public/data/."
     )
     return 0
 
