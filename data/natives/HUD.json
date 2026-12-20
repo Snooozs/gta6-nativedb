@@ -158,7 +158,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "MAP::GET_BLIP_FROM_ENTITY (0x4292902F92D3BE57) takes a NEW 2nd argument (+0x10 i32 blipIndexOrFilter) after the 16B Entity.",
+      "description": "Returns the blip handle attached to an entity; in 1.0.2.1 it takes an additional i32 blip-index/filter argument after the 16-byte entity handle.",
       "return_description": "",
       "notes": "x64 ABI `h,i32->i32`; evidence: 3 arg cells: 16-byte entity handle h (vmovups [rax]->rcx) and i32 blipType/filter ([rax+10h]->edx); callee 0x1444D1690 resolves entity via 0x1407BA630 and returns i32 blip handle (cdqe); embedded hash 0x4292902F92D3BE57 at 0x1444CC3A0. Source: VISE/docs/natives-verified-1.0.2.1.md:82 (commit 1aba18c). VISE signature `(+0x00..+0x0F Entity_16B entity, +0x10 i32 blipIndexOrFilter) -> i32 blipHandle (4B)`; evidence: 3 cells (0x18B). Resolves CEntity (0x007BA630) -> blip component (0x0074BA60 -> 0x00C83120), returns [blip+0x140]. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:212 (commit 1aba18c). Upstream note: \"MAP::GET_BLIP_FROM_ENTITY (0x4292902F92D3BE57) takes a NEW 2nd argument (+0x10 i32 blipIndexOrFilter) after the 16B Entity.\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:135 (commit 1aba18c).",
       "examples": [],
@@ -315,12 +315,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "blipHandle",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "pos",
           "type": "Vector3",
           "description": ""
         }
@@ -334,7 +334,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Moves a blip to a packed Vector3 position; tested on a blip tracking a moving target and it moved with it.",
       "return_description": "",
-      "notes": "x64 ABI `i32,v3->b`; evidence: 3 arg cells: i32 blip ([rax]->ecx), packed 16-byte v3 coords (vmovups [rax+8]->rdx); calls 0x1444EF2D0(), returns movzx eax,al bool; embedded hash 0x1DC2B631B0098B0A at 0x1444C2911. Source: VISE/docs/natives-verified-1.0.2.1.md:85 (commit 1aba18c). x64 ABI `i32,v3->b`; evidence: (blip, pos). Used on a blip that tracked a moving target: it moved with it (seen on screen, 2026-12-11). Our calls were throttled to moves of 0.5 m or more, at most every 100 ms; that is a choice of ours, not a requirement, and no other rate was tested. Source: VISE/docs/re-deep/blips-and-cash-1.0.2.1.md:24 (commit 1aba18c). Upstream note: \"SET_BLIP_COORDS on that id alone drew no marker on the map.\" Source: vicehook/docs/research/peds-blips-mission-flag.md:36-37 (commit 805f710). Upstream note: \"SET_BLIP_COORDS then moves it.\" Source: vicehook/docs/research/peds-blips-mission-flag.md:42 (commit 805f710). Code comment: \"_BLIP_ADD_FOR_STYLE and SET_BLIP_COORDS alone draw nothing (docs/research/peds-blips-mission-flag.md), and\" Source: vicehook/src/spawn.cpp:1210 (commit 805f710).",
+      "notes": "x64 ABI `i32,v3->b`; evidence: 3 arg cells: i32 blip ([rax]->ecx), packed 16-byte v3 coords (vmovups [rax+8]->rdx); calls 0x1444EF2D0(), returns movzx eax,al bool; embedded hash 0x1DC2B631B0098B0A at 0x1444C2911. Source: VISE/docs/natives-verified-1.0.2.1.md:85 (commit 1aba18c). x64 ABI `i32,v3->b`; evidence: (blip, pos). Used on a blip that tracked a moving target: it moved with it (seen on screen, 2026-12-11). Our calls were throttled to moves of 0.5 m or more, at most every 100 ms; that is a choice of ours, not a requirement, and no other rate was tested. Source: VISE/docs/re-deep/blips-and-cash-1.0.2.1.md:24 (commit 1aba18c). Upstream note: \"SET_BLIP_COORDS on that id alone drew no marker on the map.\" Source: vicehook/docs/research/peds-blips-mission-flag.md:36-37 (commit 805f710). Upstream note: \"SET_BLIP_COORDS then moves it.\" Source: vicehook/docs/research/peds-blips-mission-flag.md:42 (commit 805f710). Code comment: \"_BLIP_ADD_FOR_STYLE and SET_BLIP_COORDS alone draw nothing (docs/research/peds-blips-mission-flag.md), and\" Source: vicehook/src/spawn.cpp:1210 (commit 805f710). Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:221 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "hud",
@@ -370,9 +370,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Quirk in 1.0.2.1: the handler truncates the second integer argument (player slot) to 8 bits before calling implementation 0x1444EF1C0.",
       "return_description": "",
-      "notes": "VISE signature `(Blip p0, int p1) -> void`; x64 ABI `i32,i32->`; evidence: Stub truncates script integer cell to u8 at +0x8 (u8_trunc: mov dl, byte ptr [rax + 8]) before calling impl 0x1444EF1C0. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:147 (commit 1aba18c). x64 ABI `i32,i32->`; evidence: Embedded hash 0xE43D4BA6F6C22A5C at 0x1444C29AC; unpacks [rax+0x0]:i32, [rax+0x8]:u8 -> impl 0x1444EF1C0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:571 (commit 1aba18c).",
+      "notes": "VISE signature `(Blip p0, int p1) -> void`; x64 ABI `i32,i32->`; evidence: Stub truncates script integer cell to u8 at +0x8 (u8_trunc: mov dl, byte ptr [rax + 8]) before calling impl 0x1444EF1C0. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:147 (commit 1aba18c). x64 ABI `i32,i32->`; evidence: Embedded hash 0xE43D4BA6F6C22A5C at 0x1444C29AC; unpacks [rax+0x0]:i32, [rax+0x8]:u8 -> impl 0x1444EF1C0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:571 (commit 1aba18c). Source: VISE/docs/ragetools-diff-report.md:794 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "hud",
@@ -429,17 +429,17 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "blipHandle",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "spriteHash",
           "type": "uint",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "bUpdateLabelFromSprite",
           "type": "bool",
           "description": ""
         }
@@ -451,9 +451,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "MAP::SET_BLIP_SPRITE (0xF812ADA38B08B2CD) takes a NEW 3rd argument (+0x10 BOOL bUpdateLabelFromSprite) after (i32 blip, u32 spriteHash).",
+      "description": "Sets a blip's sprite hash; in 1.0.2.1 it also takes a third boolean controlling whether the label is updated from the sprite.",
       "return_description": "",
-      "notes": "x64 ABI `i32,u32,b->`; evidence: 3 arg cells: i32 blip ([rax]->ecx), u32 spriteHash ([rax+8]->edx), bool p2 ([rax+10h]!=0->r8b); calls 0x141544690(), void; embedded hash 0xF812ADA38B08B2CD at 0x1444C2A04. Source: VISE/docs/natives-verified-1.0.2.1.md:86 (commit 1aba18c). x64 ABI `i32,u32,b->`; evidence: Not called by us. Static: takes a third boolean (update the label from the sprite). Source: VISE/docs/re-deep/blips-and-cash-1.0.2.1.md:27 (commit 1aba18c). Upstream note: \"MAP::SET_BLIP_SPRITE (0xF812ADA38B08B2CD) takes a NEW 3rd argument (+0x10 BOOL bUpdateLabelFromSprite) after (i32 blip, u32 spriteHash).\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:136 (commit 1aba18c). Upstream note: \"The catalog comes from a runtime dump of the blip pool; the style alone often draws only the generic circle, while SET_BLIP_SPRITE supplies the icon. map.open() itself logs and returns its reason: there is no verified Map-screen native.\" Source: VISE/docs/game-ui-demo.md:82-87 (commit 1aba18c). Code comment: \"SET_BLIP_SPRITE: id, sprite, the name from the sprite\" Source: vicehook/src/spawn.cpp:1306 (commit 805f710). Code comment: \"SET_BLIP_SPRITE does; the colour native the game also has (0xB8122E322D15FD34) looks the id up among the calling\" Source: vicehook/src/spawn.cpp:1313 (commit 805f710).",
+      "notes": "x64 ABI `i32,u32,b->`; evidence: 3 arg cells: i32 blip ([rax]->ecx), u32 spriteHash ([rax+8]->edx), bool p2 ([rax+10h]!=0->r8b); calls 0x141544690(), void; embedded hash 0xF812ADA38B08B2CD at 0x1444C2A04. Source: VISE/docs/natives-verified-1.0.2.1.md:86 (commit 1aba18c). x64 ABI `i32,u32,b->`; evidence: Not called by us. Static: takes a third boolean (update the label from the sprite). Source: VISE/docs/re-deep/blips-and-cash-1.0.2.1.md:27 (commit 1aba18c). Upstream note: \"MAP::SET_BLIP_SPRITE (0xF812ADA38B08B2CD) takes a NEW 3rd argument (+0x10 BOOL bUpdateLabelFromSprite) after (i32 blip, u32 spriteHash).\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:136 (commit 1aba18c). Upstream note: \"The catalog comes from a runtime dump of the blip pool; the style alone often draws only the generic circle, while SET_BLIP_SPRITE supplies the icon. map.open() itself logs and returns its reason: there is no verified Map-screen native.\" Source: VISE/docs/game-ui-demo.md:82-87 (commit 1aba18c). Code comment: \"SET_BLIP_SPRITE: id, sprite, the name from the sprite\" Source: vicehook/src/spawn.cpp:1306 (commit 805f710). Code comment: \"SET_BLIP_SPRITE does; the colour native the game also has (0xB8122E322D15FD34) looks the id up among the calling\" Source: vicehook/src/spawn.cpp:1313 (commit 805f710). Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:220 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "hud",
@@ -510,7 +510,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "renderId",
           "type": "int",
           "description": ""
         }
@@ -524,7 +524,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `i32->`; evidence: Embedded hash 0xD72A98A81AAF321E at 0x1444C3F79; unpacks [rax+0x0]:i32 -> impl 0x1444ED660, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:345 (commit 1aba18c).",
+      "notes": "x64 ABI `i32->`; evidence: Embedded hash 0xD72A98A81AAF321E at 0x1444C3F79; unpacks [rax+0x0]:i32 -> impl 0x1444ED660, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:345 (commit 1aba18c). Source: RAGEngineer-GTAVI-Native-Database/natives.json:36338-36343 (commit 1dd0778).",
       "examples": [],
       "tags": [
         "hud",
@@ -597,7 +597,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "HUD::TRIGGER_SONAR_BLIP ignores all 4 args and MAP::_TRIGGER_SONAR_BLIP_ON_ENTITY ignores p0 and p2, both ultimately setting a single global flag (mov byte ptr [rip+0x258D3A4], 1 at 0x144EC8B60).",
+      "description": "Triggers a sonar blip; this native ignores all four declared arguments, while MAP::_TRIGGER_SONAR_BLIP_ON_ENTITY ignores p0 and p2, and both set the same global flag.",
       "return_description": "",
       "notes": "VISE signature `(Hash p0, float p1, float p2, float p3) -> void`; x64 ABI `->`; evidence: Stub ignores trailing cell(s) (reads 0/4 script cells) -> calls impl 0x1427D31D0. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:110 (commit 1aba18c). x64 ABI `->`; evidence: Embedded hash 0xC3203F118D22BCD0 at 0x1444CB55F; 0 args (ignores trailing 4 cell(s)) -> impl 0x1427D31D0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:352 (commit 1aba18c). Upstream note: \"HUD::TRIGGER_SONAR_BLIP ignores all 4 args and MAP::_TRIGGER_SONAR_BLIP_ON_ENTITY ignores p0 and p2, both ultimately setting a single global flag (mov byte ptr [rip+0x258D3A4], 1 at 0x144EC8B60).\" Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:52 (commit 1aba18c).",
       "examples": [],
@@ -890,9 +890,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Broadcasts (all meters = -1, event 4, bool) on the HUD meter bus; a status-effect manager calls it with 1 on goal context and 0 on exit.",
       "return_description": "",
-      "notes": "x64 ABI `b->`; evidence: Embedded hash 0xC153EA3E71DE8BD8 at 0x1444C28AD; unpacks [rax+0x0]:b -> impl 0x1458FB030, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:334 (commit 1aba18c).",
+      "notes": "x64 ABI `b->`; evidence: Embedded hash 0xC153EA3E71DE8BD8 at 0x1444C28AD; unpacks [rax+0x0]:b -> impl 0x1458FB030, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:334 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:41693-41715 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "hud",
@@ -1300,9 +1300,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Deletes a HUD prompt handle; ViceHook's prompt helper calls it to tear down a prompt created through the game's prompt manager.",
       "return_description": "",
-      "notes": "x64 ABI `i32->`; evidence: Embedded hash 0xB2EC30A6FF121772 at 0x14450AEB9 (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32) -> calls 0x14450CB80, returns void. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:430 (commit 1aba18c). x64 ABI `i32->`; evidence: Embedded hash 0xB2EC30A6FF121772 at 0x14450AEB9; unpacks [rax+0x0]:i32 -> impl 0x14450CB80, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:421 (commit 1aba18c).",
+      "notes": "x64 ABI `i32->`; evidence: Embedded hash 0xB2EC30A6FF121772 at 0x14450AEB9 (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32) -> calls 0x14450CB80, returns void. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:430 (commit 1aba18c). x64 ABI `i32->`; evidence: Embedded hash 0xB2EC30A6FF121772 at 0x14450AEB9; unpacks [rax+0x0]:i32 -> impl 0x14450CB80, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:421 (commit 1aba18c). Source: vicehook/src/spawn.cpp:1058,1098 (commit 805f710).",
       "examples": [],
       "tags": [
         "hud",
@@ -1465,9 +1465,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether a HUD prompt handle is still shown/valid; ViceHook masks the low byte and uses it to check a prompt it created.",
       "return_description": "",
-      "notes": "x64 ABI `i32->b`; evidence: Embedded hash 0x22EA7656CB8B9604 at 0x14450B143 (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32) -> calls 0x14450C920, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:431 (commit 1aba18c). x64 ABI `i32->b`; evidence: Embedded hash 0x22EA7656CB8B9604 at 0x14450B143; unpacks [rax+0x0]:i32 -> impl 0x14450C920, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:428 (commit 1aba18c).",
+      "notes": "x64 ABI `i32->b`; evidence: Embedded hash 0x22EA7656CB8B9604 at 0x14450B143 (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32) -> calls 0x14450C920, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:431 (commit 1aba18c). x64 ABI `i32->b`; evidence: Embedded hash 0x22EA7656CB8B9604 at 0x14450B143; unpacks [rax+0x0]:i32 -> impl 0x14450C920, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:428 (commit 1aba18c). Source: vicehook/src/spawn.cpp:1058,1097 (commit 805f710).",
       "examples": [],
       "tags": [
         "hud",

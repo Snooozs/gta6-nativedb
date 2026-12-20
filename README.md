@@ -23,7 +23,7 @@ Clean-room, validated, **single-source-of-truth** native database for **GTA VI**
 | Inferred (`inferred-high` / `inferred-medium`) | **223** |
 | Guide (`guide` / `guide-order-conflict`) | **603** |
 | Unnamed (`_0x<hash>`) | **4,776** |
-| Documented (behavioral description) | **1,813** |
+| Documented (behavioral description) | **3,081** |
 | With cited evidence notes (`Source: ...`) | **6,829** (100%, 54 namespaces) |
 
 See [docs/NAMESPACES.md](docs/NAMESPACES.md) for the full per-namespace breakdown.
@@ -41,10 +41,11 @@ Current enrichment draws from these public sources:
 - [KillianG/gta6-mod-sdk](https://github.com/KillianG/gta6-mod-sdk) — MIT, `f2386b2`
 - [KillianG/gta6-cheat-menu](https://github.com/KillianG/gta6-cheat-menu) — MIT, `d2a3445`
 - [VantaGTA6/natives](https://github.com/VantaGTA6/natives) — MIT, `96ec79d` (includes `ragetools/vi-natives` a8b3491 metadata; Vanta's NOTICE states permission was obtained from the ragetools authors)
+- [RAGEngineer/GTAVI-Native-Database](https://github.com/RAGEngineer/GTAVI-Native-Database) — MIT, `1dd0778` (parameter names/signatures used as strict fallback where count/type-compatible)
 - [openRAGE-org/gta6-natives](https://github.com/openRAGE-org/gta6-natives) — script-scan data under CC0 1.0 per its README/LICENSE, `1dbb94f` (only short factual `args`/`returns`/`calls`/`scripts` counts used)
 - [SixExplorer per-native pages](https://sixexplorer.com/natives/) — accessed 2026-12-19 (only short factual signature/parameter metadata used; no code or prose copied)
 
-All **6,829 natives across all 54 namespaces** now have at least one cited source. 1,813 entries have a full behavioral description; the remaining entries carry evidence-backed ABI/disassembly metadata, candidate identities, parameter information, or usage counts. For the 831 formerly unnamed `_0x...` entries, candidate catalog identities are documented in `notes` only — their database names were **not** renamed. In-game verification is still tracked separately by `verified_in_game` (62 entries); no behavior was invented from a native's name.
+All **6,829 natives across all 54 namespaces** now have at least one cited source. 3,081 entries have a full behavioral description; the remaining entries carry evidence-backed ABI/disassembly metadata, candidate identities, parameter information, or usage counts. For the 831 formerly unnamed `_0x...` entries, candidate catalog identities are documented in `notes` only — their database names were **not** renamed. In-game verification is still tracked separately by `verified_in_game` (62 entries); no behavior was invented from a native's name.
 
 ## Repository Layout
 

@@ -60,7 +60,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "Hashes the script-name hash into the streaming script store and returns whether the resulting stream index is valid (not 0x3FFFFF).",
+      "description": "Given a script name's 32-bit JOAAT hash, looks it up in the streaming script store and returns whether a valid stream index exists (not 0x3FFFFF).",
       "return_description": "",
       "notes": "VISE signature `(+0x00 u32 scriptNameHash (JOAAT32)) -> BOOL`; evidence: Hashes scriptNameHash into streaming script store (.data:0x09DD7C58 buckets, 0x09DD7C60 count, 0x09DD7C48 12B nodes) and checks (streamIdx & 0x3FFFFF) != 0x3FFFFF. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:273 (commit 1aba18c). x64 ABI `u32->b`; evidence: Embedded hash 0x609D7D7B5CB1768B at 0x144468CB3; unpacks [rax+0x0]:u32 -> impl 0x14446D460, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:850 (commit 1aba18c).",
       "examples": [],
@@ -141,12 +141,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "threadId",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "bIncludeExitingOrPausedStates",
           "type": "bool",
           "description": ""
         }
@@ -386,7 +386,7 @@
       "ret_cells": 3,
       "params": [
         {
-          "name": "p0",
+          "name": "area",
           "type": "int",
           "description": ""
         }
@@ -400,7 +400,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Returns the world position (Vector3) of a script area id through its shape object's vfunc, or zero if the area is absent; scripts pass the result on as a Vector3.",
       "return_description": "",
-      "notes": "ragetools ABI/catalog metadata: confidence rage.tools exe-behaviour-medium, handler RVA 0x03C19A50, 940 script call sites, 1 arg cells, 2 return cells. ragetools canonical name: _GET_SCRIPT_AREA_POSITION. ragetools aliases: VI_GET_AREA_COORDS. ragetools research evidence: area id (144f1f810) -> shape (+0x18) vfunc +0x20 -> Vector3, zero if absent; scripthook-vi: VI_GET_AREA_COORDS; COORDS would sort before NAME_HASH, so POSITION. sixexplorer signature notes: p0: the results of . The result: the scripts pass it on as a Vector3. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:81065-81089 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0xF77F6F37AB9B41BA (accessed 2026-12-19).",
+      "notes": "ragetools ABI/catalog metadata: confidence rage.tools exe-behaviour-medium, handler RVA 0x03C19A50, 940 script call sites, 1 arg cells, 2 return cells. ragetools canonical name: _GET_SCRIPT_AREA_POSITION. ragetools aliases: VI_GET_AREA_COORDS. ragetools research evidence: area id (144f1f810) -> shape (+0x18) vfunc +0x20 -> Vector3, zero if absent; scripthook-vi: VI_GET_AREA_COORDS; COORDS would sort before NAME_HASH, so POSITION. sixexplorer signature notes: p0: the results of . The result: the scripts pass it on as a Vector3. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:81065-81089 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0xF77F6F37AB9B41BA (accessed 2026-12-19). Source: RAGEngineer-GTAVI-Native-Database/natives.json:25473-25478 (commit 1dd0778).",
       "examples": [],
       "tags": [
         "disassembly-evidence"
@@ -417,7 +417,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "nameHash",
           "type": "int",
           "description": ""
         }
@@ -431,7 +431,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Maps a script tag to a runtime id and returns the script-area handle's second int; results feed natives like _IS_POINT_IN_SCRIPT_AREA, _GET_SCRIPT_AREA_POSITION and _DELETE_SCRIPT_AREA.",
       "return_description": "",
-      "notes": "x64 ABI `i32->i32`; evidence: Embedded hash 0x2C024B662D58A645 at 0x1444665A2 (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32) -> calls 0x14169CD40, returns cdqe i32 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:259 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:139953-139975 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
+      "notes": "x64 ABI `i32->i32`; evidence: Embedded hash 0x2C024B662D58A645 at 0x1444665A2 (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32) -> calls 0x14169CD40, returns cdqe i32 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:259 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:139953-139975 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: RAGEngineer-GTAVI-Native-Database/natives.json:25481-25486 (commit 1dd0778).",
       "examples": [],
       "tags": [
         "script",
@@ -450,7 +450,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "nameHash",
           "type": "uint",
           "description": ""
         }
@@ -464,7 +464,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Looks up a script list by name hash and returns a managed int-array copy of its members (unscoped twin of another list-array getter).",
       "return_description": "",
-      "notes": "VISE signature `(Hash p0) -> Any`; x64 ABI `u32->u64`; evidence: Return (Any) confirmed as full 64-bit u64 (mov qword [rcx], rax). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:81 (commit 1aba18c). x64 ABI `u32->u64`; evidence: Embedded hash 0x131BB29DFA1DB33C at 0x144466B60 (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32) -> calls 0x1417B8EA0, returns 64-bit qword u64 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:262 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:139263-139285 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
+      "notes": "VISE signature `(Hash p0) -> Any`; x64 ABI `u32->u64`; evidence: Return (Any) confirmed as full 64-bit u64 (mov qword [rcx], rax). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:81 (commit 1aba18c). x64 ABI `u32->u64`; evidence: Embedded hash 0x131BB29DFA1DB33C at 0x144466B60 (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32) -> calls 0x1417B8EA0, returns 64-bit qword u64 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:262 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:139263-139285 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: RAGEngineer-GTAVI-Native-Database/natives.json:25489-25494 (commit 1dd0778).",
       "examples": [],
       "tags": [
         "script",
@@ -483,12 +483,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "nameHash",
           "type": "uint",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "index",
           "type": "int",
           "description": ""
         }
@@ -502,7 +502,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Looks up the named list and returns element at index from the list record, or 0 when the index is out of range; scripts loop over it using the list length.",
       "return_description": "",
-      "notes": "x64 ABI `u32,i32->i32`; evidence: Embedded hash 0xA74F3E653F07CF97 at 0x144466BB5 (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32), +0x8 i32(d32) -> calls 0x144475720, returns cdqe i32 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:270 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:143825-143852 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
+      "notes": "x64 ABI `u32,i32->i32`; evidence: Embedded hash 0xA74F3E653F07CF97 at 0x144466BB5 (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32), +0x8 i32(d32) -> calls 0x144475720, returns cdqe i32 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:270 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:143825-143852 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: RAGEngineer-GTAVI-Native-Database/natives.json:25497-25503 (commit 1dd0778).",
       "examples": [],
       "tags": [
         "script",
@@ -521,7 +521,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "nameHash",
           "type": "uint",
           "description": ""
         }
@@ -535,7 +535,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Looks up the named script list and returns its member count (record +0xc), or 0 if unknown; scripts use it to loop over elements by index.",
       "return_description": "",
-      "notes": "x64 ABI `u32->i32`; evidence: Embedded hash 0xD7871DF8F0309F1A at 0x144466AA2 (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32) -> calls 0x144475AA0, returns cdqe i32 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:271 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:145349-145371 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
+      "notes": "x64 ABI `u32->i32`; evidence: Embedded hash 0xD7871DF8F0309F1A at 0x144466AA2 (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32) -> calls 0x144475AA0, returns cdqe i32 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:271 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:145349-145371 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: RAGEngineer-GTAVI-Native-Database/natives.json:25506-25511 (commit 1dd0778).",
       "examples": [],
       "tags": [
         "script",
@@ -554,7 +554,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "nameHash",
           "type": "uint",
           "description": ""
         }
@@ -568,7 +568,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Looks up a script entity (returns its handle) by a 32-bit name hash; ViceHook uses it to pick the other lead's ped by character hash before CHANGE_PLAYER_PED.",
       "return_description": "",
-      "notes": "x64 ABI `u32->h`; evidence: Embedded hash 0x35AC71F2B30D834B at 0x14446747F (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32) -> calls 0x140AEDBF0, returns 16B xmmword (h) to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:255 (commit 1aba18c). Upstream note: \"lead's character hash, picks the other lead's ped with VI_GET_SCRIPT_ENTITY_BY_NAME, calls CHANGE_PLAYER_PED(GET_PLAYER_INDEX(), ped, FALSE, TRUE, FALSE), then uses PLAYER_PED_ID() at once.\" Source: vicehook/docs/research/player-model.md:74-75 (commit 805f710).",
+      "notes": "x64 ABI `u32->h`; evidence: Embedded hash 0x35AC71F2B30D834B at 0x14446747F (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32) -> calls 0x140AEDBF0, returns 16B xmmword (h) to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:255 (commit 1aba18c). Upstream note: \"lead's character hash, picks the other lead's ped with VI_GET_SCRIPT_ENTITY_BY_NAME, calls CHANGE_PLAYER_PED(GET_PLAYER_INDEX(), ped, FALSE, TRUE, FALSE), then uses PLAYER_PED_ID() at once.\" Source: vicehook/docs/research/player-model.md:74-75 (commit 805f710). Source: RAGEngineer-GTAVI-Native-Database/natives.json:25514-25519 (commit 1dd0778).",
       "examples": [],
       "tags": [
         "script",
@@ -587,7 +587,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "nameHash",
           "type": "uint",
           "description": ""
         }
@@ -601,7 +601,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Maps a script name hash to a runtime script index/handle; heavily used (~15.9k calls) with volume natives like GET_VOLUME_COORDS, _CLEAR_VOLUME_AREA and IS_POINT_IN_VOLUME.",
       "return_description": "",
-      "notes": "x64 ABI `u32->i32`; evidence: Embedded hash 0x56681708268EE031 at 0x144467C82 (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32) -> calls 0x1419B3170, returns cdqe i32 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:258 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:141390-141412 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
+      "notes": "x64 ABI `u32->i32`; evidence: Embedded hash 0x56681708268EE031 at 0x144467C82 (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32) -> calls 0x1419B3170, returns cdqe i32 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:258 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:141390-141412 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: RAGEngineer-GTAVI-Native-Database/natives.json:25522-25527 (commit 1dd0778).",
       "examples": [],
       "tags": [
         "script",
@@ -620,7 +620,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "nameHash",
           "type": "uint",
           "description": ""
         }
@@ -634,7 +634,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Resolves a name hash to the persistent-character handle for the current script; results are used with ped native calls such as SET_PED_CONFIG_FLAG and GET_ENTITY_COORDS.",
       "return_description": "",
-      "notes": "x64 ABI `u32->h`; evidence: Embedded hash 0x3A50DE2EA1CAA9DD at 0x14446753F (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32) -> calls 0x144473220, returns 16B xmmword (h) to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:257 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:140451-140473 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
+      "notes": "x64 ABI `u32->h`; evidence: Embedded hash 0x3A50DE2EA1CAA9DD at 0x14446753F (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32) -> calls 0x144473220, returns 16B xmmword (h) to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:257 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:140451-140473 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: RAGEngineer-GTAVI-Native-Database/natives.json:25530-25535 (commit 1dd0778).",
       "examples": [],
       "tags": [
         "script",
@@ -653,7 +653,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "nameHash",
           "type": "uint",
           "description": ""
         }
@@ -667,7 +667,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Resolves a script name hash to an entity prop handle, requiring a record type matching joaat('prop'); scripts then use it with FREEZE_ENTITY_POSITION and SET_ENTITY_VISIBLE.",
       "return_description": "",
-      "notes": "x64 ABI `u32->h`; evidence: Embedded hash 0x50B831D1E99F53A5 at 0x14446771F (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32) -> calls 0x141B21CC0, returns 16B xmmword (h) to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:261 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:141140-141162 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
+      "notes": "x64 ABI `u32->h`; evidence: Embedded hash 0x50B831D1E99F53A5 at 0x14446771F (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32) -> calls 0x141B21CC0, returns 16B xmmword (h) to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:261 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:141140-141162 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: RAGEngineer-GTAVI-Native-Database/natives.json:25538-25543 (commit 1dd0778).",
       "examples": [],
       "tags": [
         "script",
@@ -686,7 +686,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "nameHash",
           "type": "uint",
           "description": ""
         }
@@ -700,7 +700,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Resolves a script name hash to a vehicle handle in the current script context; heavily used with vehicle natives such as SET_VEHICLE_ENGINE_ON and TASK_WARP_PED_INTO_VEHICLE.",
       "return_description": "",
-      "notes": "x64 ABI `u32->h`; evidence: Embedded hash 0xEB4FCC8E8A932C82 at 0x144467BCF (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32) -> calls 0x14196AEF0, returns 16B xmmword (h) to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:256 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:146158-146180 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
+      "notes": "x64 ABI `u32->h`; evidence: Embedded hash 0xEB4FCC8E8A932C82 at 0x144467BCF (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32) -> calls 0x14196AEF0, returns 16B xmmword (h) to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:256 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:146158-146180 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: RAGEngineer-GTAVI-Native-Database/natives.json:25546-25551 (commit 1dd0778).",
       "examples": [],
       "tags": [
         "script",
@@ -719,12 +719,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "area",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "coords",
           "type": "Vector3",
           "description": ""
         }
@@ -738,7 +738,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Tests whether a Vector3 point lies inside a script area (id from VI_GET_SCRIPT_AREA_BY_NAME) using the area shape's point-in-area virtual; heavily used (3483 call sites).",
       "return_description": "",
-      "notes": "ragetools ABI/catalog metadata: confidence rage.tools exe-behaviour-medium, handler RVA 0x03C19FE0, 3483 script call sites, 3 arg cells, 1 return cells. ragetools canonical name: _IS_POINT_IN_SCRIPT_AREA. ragetools aliases: VI_IS_POINT_IN_AREA. ragetools research evidence: no bracket; helper 0x143c1e2f0: obj=id lookup 0x144f1f810 (=0x1413975d0, table 0x14ab5d228), shape obj+0x18, vfunc +0x40(point) -> bool; 3483 calls as (_0x2C024B662D58A645 VI_GET_SCRIPT_AREA_BY_NAME(h), GET_ENTITY_COORDS(...)). sixexplorer signature notes: p0: the results of . p1: the scripts pass vectors. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:57958-57987 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x0EC7D28323E8FF56 (accessed 2026-12-19).",
+      "notes": "ragetools ABI/catalog metadata: confidence rage.tools exe-behaviour-medium, handler RVA 0x03C19FE0, 3483 script call sites, 3 arg cells, 1 return cells. ragetools canonical name: _IS_POINT_IN_SCRIPT_AREA. ragetools aliases: VI_IS_POINT_IN_AREA. ragetools research evidence: no bracket; helper 0x143c1e2f0: obj=id lookup 0x144f1f810 (=0x1413975d0, table 0x14ab5d228), shape obj+0x18, vfunc +0x40(point) -> bool; 3483 calls as (_0x2C024B662D58A645 VI_GET_SCRIPT_AREA_BY_NAME(h), GET_ENTITY_COORDS(...)). sixexplorer signature notes: p0: the results of . p1: the scripts pass vectors. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:57958-57987 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x0EC7D28323E8FF56 (accessed 2026-12-19). Source: RAGEngineer-GTAVI-Native-Database/natives.json:25554-25560 (commit 1dd0778).",
       "examples": [],
       "tags": [
         "disassembly-evidence"
@@ -755,12 +755,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "nameHash",
           "type": "uint",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "ped",
           "type": "Entity",
           "description": ""
         }
@@ -774,7 +774,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Registers a ped entity under a script name hash in the current script manager and returns whether it succeeded; scripts guard it with DOES_ENTITY_EXIST and then set the entity as a mission entity.",
       "return_description": "",
-      "notes": "x64 ABI `u32,h->b`; evidence: Embedded hash 0x9C8B8128C3FA0054 at 0x144468091 (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32), +0x8 h(16B) -> calls 0x144470DD0, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:274 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:143514-143541 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
+      "notes": "x64 ABI `u32,h->b`; evidence: Embedded hash 0x9C8B8128C3FA0054 at 0x144468091 (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32), +0x8 h(16B) -> calls 0x144470DD0, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:274 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:143514-143541 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: RAGEngineer-GTAVI-Native-Database/natives.json:25563-25569 (commit 1dd0778).",
       "examples": [],
       "tags": [
         "script",
@@ -793,12 +793,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "nameHash",
           "type": "uint",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "prop",
           "type": "Entity",
           "description": ""
         }
@@ -812,7 +812,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Registers a prop entity under a script name hash, requiring record type joaat('prop'); scripts typically call it after resolving the entity and set it as a mission entity.",
       "return_description": "",
-      "notes": "x64 ABI `u32,h->b`; evidence: Embedded hash 0x81A8462CE17BB2C0 at 0x1444680F1 (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32), +0x8 h(16B) -> calls 0x144470C10, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:280 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:142640-142667 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
+      "notes": "x64 ABI `u32,h->b`; evidence: Embedded hash 0x81A8462CE17BB2C0 at 0x1444680F1 (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32), +0x8 h(16B) -> calls 0x144470C10, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:280 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:142640-142667 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: RAGEngineer-GTAVI-Native-Database/natives.json:25572-25578 (commit 1dd0778).",
       "examples": [],
       "tags": [
         "script",
@@ -831,12 +831,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "nameHash",
           "type": "uint",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "vehicle",
           "type": "Entity",
           "description": ""
         }
@@ -850,7 +850,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Registers a vehicle under a script name hash in the current script manager and returns success; scripts use it after getting the vehicle by name and set it as a mission entity.",
       "return_description": "",
-      "notes": "VISE signature `u32,h->b (3->1)`; evidence: Cracked JOAAT32: d1@0x02A0EBB0:0xDD245B9C=\"VEHICLE\" Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.md:188 (commit 1aba18c). x64 ABI `u32,h->b`; evidence: Cracked JOAAT32: d1@0x02A0EBB0:0xDD245B9C=\"VEHICLE\" Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:699 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:143068-143095 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
+      "notes": "VISE signature `u32,h->b (3->1)`; evidence: Cracked JOAAT32: d1@0x02A0EBB0:0xDD245B9C=\"VEHICLE\" Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.md:188 (commit 1aba18c). x64 ABI `u32,h->b`; evidence: Cracked JOAAT32: d1@0x02A0EBB0:0xDD245B9C=\"VEHICLE\" Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:699 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:143068-143095 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: RAGEngineer-GTAVI-Native-Database/natives.json:25581-25587 (commit 1dd0778).",
       "examples": [],
       "tags": [
         "script",
@@ -891,9 +891,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Looks up a robbery site by hash and applies the entity list (or all site entities when empty) to every member ped; scripts hide a prop then call (site, [prop], 1).",
       "return_description": "",
-      "notes": "x64 ABI `u32,u64,b->`; evidence: Embedded hash 0x03ED278E087DC09F at 0x144469B95 (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32), +0x8 u64(q64), +0x10 b(setne) -> calls 0x14446C280, returns void. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:304 (commit 1aba18c).",
+      "notes": "x64 ABI `u32,u64,b->`; evidence: Embedded hash 0x03ED278E087DC09F at 0x144469B95 (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32), +0x8 u64(q64), +0x10 b(setne) -> calls 0x14446C280, returns void. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:304 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:138580-138612 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "script",
@@ -1143,9 +1143,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Uses the robbery fixture lookup (site, kind, index, entity), checks component 0x10 and gathers item hash/count lists into a script array rather than returning entities.",
       "return_description": "",
-      "notes": "x64 ABI `u32,i32,i32,h,u64->`; evidence: Embedded hash 0x9F6BE602193BA61B at 0x144468E28 (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32), +0x8 i32(d32), +0x10 i32(d32), +0x18 h(16B), +0x28 u64(q64) -> calls 0x14446D250, returns void. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:321 (commit 1aba18c).",
+      "notes": "x64 ABI `u32,i32,i32,h,u64->`; evidence: Embedded hash 0x9F6BE602193BA61B at 0x144468E28 (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32), +0x8 i32(d32), +0x10 i32(d32), +0x18 h(16B), +0x28 u64(q64) -> calls 0x14446D250, returns void. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:321 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:143698-143740 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "script",

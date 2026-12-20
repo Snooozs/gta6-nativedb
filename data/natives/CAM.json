@@ -154,12 +154,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "camHash",
           "type": "uint",
           "description": "Camera type hash (uint)"
         },
         {
-          "name": "p1",
+          "name": "bActivate",
           "type": "bool",
           "description": "Passed FALSE by Kerosene"
         }
@@ -173,7 +173,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Creates a camera for a camera-type hash and returns its handle (or -1). Kerosene's freecam tries known hashes such as DEFAULT_SCRIPTED_CAMERA because GTA VI's script camera hash is not public.",
       "return_description": "Camera handle (int); Kerosene treats negative as failure.",
-      "notes": "Kerosene freecam comment: script camera mode uses CREATE_CAMERA + RENDER_SCRIPT_CAMS; the camera-type hash GTA VI scripts pass is not public, so it tries DEFAULT_SCRIPTED_CAMERA / DEFAULT_SCRIPTED_FLY_CAMERA and validates with IS_CAM_RENDERING. Call: CAM::CREATE_CAMERA(h, FALSE). Source: Kerosene/src/freecam.cpp:3-7,78-89,113-123 (commit 3b33474).",
+      "notes": "Kerosene freecam comment: script camera mode uses CREATE_CAMERA + RENDER_SCRIPT_CAMS; the camera-type hash GTA VI scripts pass is not public, so it tries DEFAULT_SCRIPTED_CAMERA / DEFAULT_SCRIPTED_FLY_CAMERA and validates with IS_CAM_RENDERING. Call: CAM::CREATE_CAMERA(h, FALSE). Source: Kerosene/src/freecam.cpp:3-7,78-89,113-123 (commit 3b33474). Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:84 (commit 1aba18c).",
       "examples": [
         {
           "lang": "cpp",
@@ -197,32 +197,32 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "camHash",
           "type": "uint",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "pos",
           "type": "Vector3",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "rotRadians",
           "type": "Vector3",
           "description": ""
         },
         {
-          "name": "p3",
+          "name": "fovDegrees",
           "type": "float",
           "description": ""
         },
         {
-          "name": "p4",
+          "name": "bActivate",
           "type": "bool",
           "description": ""
         },
         {
-          "name": "p5",
+          "name": "rotOrder",
           "type": "int",
           "description": ""
         }
@@ -255,12 +255,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "camHandle",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "bDestroyIfActiveOrAllThreads",
           "type": "bool",
           "description": ""
         }
@@ -274,7 +274,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Destroys a scripted camera (script resource type 0x12); with a true second argument it takes the alternate teardown path. VISE's cleanup checks DOES_CAM_EXIST and deactivates it first, then calls this with false.",
       "return_description": "",
-      "notes": "x64 ABI `i32,b->`; evidence: Reads i32 cam ([rax]->ecx) and bool bScriptHostCam ([rax+8]!=0->dl); calls 0x145DAD780(), void return; embedded hash 0x2802AEBAB1981F49 at 0x143CD0120. Source: VISE/docs/natives-verified-1.0.2.1.md:43 (commit 1aba18c). evidence: Destroys script resource type 0x12 (via GtaScriptHandler vtable+0xA8 or 0x00BD3130 if arg1!=0). Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:86 (commit 1aba18c). Upstream note: \"local ok_ex, exists = pcall(vise.native.call, \"CAMERA::DOES_CAM_EXIST\", \"i32->b\", cam_handle) if ok_ex and exists then pcall(vise.native.call, \"CAMERA::SET_CAM_ACTIVE\", \"i32,b->\", cam_handle, false) pcall(vise.native.call, \"CAMERA::DESTROY_CAM\", \"i32,b->\", cam_handle, false) end cam_handle = nil end pcall(vise.native.call, \"CAMERA::_RESET_GAMEPLAY_CAM_HEADING_AND_PITCH\",...\" Source: VISE/docs/luau-cookbook.md:480-488 (commit 1aba18c). Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:86 (commit 1aba18c). Source: VISE/docs/luau-cookbook.md:480-488 (commit 1aba18c).",
+      "notes": "x64 ABI `i32,b->`; evidence: Reads i32 cam ([rax]->ecx) and bool bScriptHostCam ([rax+8]!=0->dl); calls 0x145DAD780(), void return; embedded hash 0x2802AEBAB1981F49 at 0x143CD0120. Source: VISE/docs/natives-verified-1.0.2.1.md:43 (commit 1aba18c). evidence: Destroys script resource type 0x12 (via GtaScriptHandler vtable+0xA8 or 0x00BD3130 if arg1!=0). Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:86 (commit 1aba18c). Upstream note: \"local ok_ex, exists = pcall(vise.native.call, \"CAMERA::DOES_CAM_EXIST\", \"i32->b\", cam_handle) if ok_ex and exists then pcall(vise.native.call, \"CAMERA::SET_CAM_ACTIVE\", \"i32,b->\", cam_handle, false) pcall(vise.native.call, \"CAMERA::DESTROY_CAM\", \"i32,b->\", cam_handle, false) end cam_handle = nil end pcall(vise.native.call, \"CAMERA::_RESET_GAMEPLAY_CAM_HEADING_AND_PITCH\",...\" Source: VISE/docs/luau-cookbook.md:480-488 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "cam",
@@ -340,7 +340,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Misleading name: VISE/ragetools identify this hash as PED::_DID_PED_INITIATE_COMBAT, returning byte +0x1A24 of the ped's combat component (story000 treats true as the ped being the aggressor against the player).",
       "return_description": "",
-      "notes": "x64 ABI `h->b`; evidence: PED::_DID_PED_INITIATE_COMBAT Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:552 (commit 1aba18c). x64 ABI `h->b`; evidence: PED::_DID_PED_INITIATE_COMBAT Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:552 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Misleading name: VISE/ragetools identify this hash as PED::_DID_PED_INITIATE_COMBAT, returning byte +0x1A24 of the ped's combat component (story000 treats true as the ped being the aggressor against the player). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:115678-115701 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:552 (commit 1aba18c).",
+      "notes": "x64 ABI `h->b`; evidence: PED::_DID_PED_INITIATE_COMBAT Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:552 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Misleading name: VISE/ragetools identify this hash as PED::_DID_PED_INITIATE_COMBAT, returning byte +0x1A24 of the ped's combat component (story000 treats true as the ped being the aggressor against the player). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:115678-115701 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:552 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "cam",
@@ -373,7 +373,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Returns whether a 4-byte scripted camera handle is still live in the camera pool; VISE cleanup calls it before SET_CAM_ACTIVE(false) and DESTROY_CAM.",
       "return_description": "",
-      "notes": "x64 ABI `i32->b`; evidence: Reads i32 cam ([rax]->ecx); calls 0x143CE3B70(), returns movzx eax,al bool; embedded hash 0x89B028FBEAC52BA8 at 0x143CD0293. Source: VISE/docs/natives-verified-1.0.2.1.md:45 (commit 1aba18c). VISE signature `(+0x00 i32 camHandle) -> BOOL`; evidence: Validates 4B pool handle against g_camPool (.data:0x09A631F0). Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:87 (commit 1aba18c). Upstream note: \"Release scripted cameras & reset gameplay camera pcall(vise.native.call, \"CAMERA::RENDER_SCRIPT_CAMS\", \"b,b,i32,b,b,i32->\", false, true, 250, true, false, 0) if cam_handle ~= nil then local ok_ex, exists = pcall(vise.native.call, \"CAMERA::DOES_CAM_EXIST\", \"i32->b\", cam_handle) if ok_ex and exists then pcall(vise.native.call, \"CAMERA::SET_CAM_ACTIVE\", \"i32,b->\", cam_handle,...\" Source: VISE/docs/luau-cookbook.md:477-485 (commit 1aba18c). Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:87 (commit 1aba18c). Source: VISE/docs/luau-cookbook.md:477-485 (commit 1aba18c).",
+      "notes": "x64 ABI `i32->b`; evidence: Reads i32 cam ([rax]->ecx); calls 0x143CE3B70(), returns movzx eax,al bool; embedded hash 0x89B028FBEAC52BA8 at 0x143CD0293. Source: VISE/docs/natives-verified-1.0.2.1.md:45 (commit 1aba18c). VISE signature `(+0x00 i32 camHandle) -> BOOL`; evidence: Validates 4B pool handle against g_camPool (.data:0x09A631F0). Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:87 (commit 1aba18c). Upstream note: \"Release scripted cameras & reset gameplay camera pcall(vise.native.call, \"CAMERA::RENDER_SCRIPT_CAMS\", \"b,b,i32,b,b,i32->\", false, true, 250, true, false, 0) if cam_handle ~= nil then local ok_ex, exists = pcall(vise.native.call, \"CAMERA::DOES_CAM_EXIST\", \"i32->b\", cam_handle) if ok_ex and exists then pcall(vise.native.call, \"CAMERA::SET_CAM_ACTIVE\", \"i32,b->\", cam_handle,...\" Source: VISE/docs/luau-cookbook.md:477-485 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "cam",
@@ -404,9 +404,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "Returns the camera's position as a Vector3; VISE shows it resolves the 4-byte cam handle via 0x05855030 and decodes the tile-packed position at frame+0x30.",
+      "description": "Returns a camera's position as a Vector3 for the given 32-bit camera handle.",
       "return_description": "",
-      "notes": "x64 ABI `i32->v3`; evidence: Reads i32 cam ([rax]->edx); calls 0x145854FD0(&outVec, edx) and writes 16-byte v3 to [rsi+8]; embedded hash 0xD560FCBB94ED0EE3 at 0x143CD0BCF. Source: VISE/docs/natives-verified-1.0.2.1.md:46 (commit 1aba18c). VISE signature `(+0x00 i32 camHandle) -> Vector3_packed_16B`; evidence: Resolves 4B camHandle via 0x05855030, decodes tile-packed pos at frame+0x30. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:81 (commit 1aba18c). x64 ABI `i32->v3`; evidence: Reads i32 cam ([rax]->edx); calls 0x145854FD0(&outVec, edx) and writes 16-byte v3 to [rsi+8]; embedded hash 0xD560FCBB94ED0EE3 at 0x143CD0BCF. Source: VISE/docs/natives-verified-1.0.2.1.md:46 (commit 1aba18c). VISE signature `(+0x00 i32 camHandle) -> Vector3_packed_16B`; evidence: Resolves 4B camHandle via 0x05855030, decodes tile-packed pos at frame+0x30. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:81 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Returns the camera's position as a Vector3; VISE shows it resolves the 4-byte cam handle via 0x05855030 and decodes the tile-packed position at frame+0x30. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:81 (commit 1aba18c). Source: VISE/docs/natives-verified-1.0.2.1.md:46 (commit 1aba18c).",
+      "notes": "x64 ABI `i32->v3`; evidence: Reads i32 cam ([rax]->edx); calls 0x145854FD0(&outVec, edx) and writes 16-byte v3 to [rsi+8]; embedded hash 0xD560FCBB94ED0EE3 at 0x143CD0BCF. Source: VISE/docs/natives-verified-1.0.2.1.md:46 (commit 1aba18c). VISE signature `(+0x00 i32 camHandle) -> Vector3_packed_16B`; evidence: Resolves 4B camHandle via 0x05855030, decodes tile-packed pos at frame+0x30. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:81 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Returns the camera's position as a Vector3; VISE shows it resolves the 4-byte cam handle via 0x05855030 and decodes the tile-packed position at frame+0x30. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:81 (commit 1aba18c). Source: VISE/docs/natives-verified-1.0.2.1.md:46 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "cam",
@@ -554,7 +554,7 @@
       "ret_cells": 3,
       "params": [
         {
-          "name": "p0",
+          "name": "rotOrder",
           "type": "int",
           "description": "Rotation order; Kerosene passes 2"
         }
@@ -568,7 +568,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Returns the final rendered camera's rotation as a Vector3; Kerosene passes rotation order 2.",
       "return_description": "Vector3 rotation (callers pass order 2).",
-      "notes": "Kerosene's screen::cameraYaw reads CAM::GET_FINAL_RENDERED_CAM_ROT(2). Sandbox earthquake tests read camera movement in degrees with GET_FINAL_RENDERED_CAM_ROT after shaking at amp 2. Source: Kerosene/src/engine_vicehook.cpp:234-237 (commit 3b33474). Source: Kerosene/research/sandbox/NOTES.md:35-38 (commit 3b33474).",
+      "notes": "Kerosene's screen::cameraYaw reads CAM::GET_FINAL_RENDERED_CAM_ROT(2). Sandbox earthquake tests read camera movement in degrees with GET_FINAL_RENDERED_CAM_ROT after shaking at amp 2. Source: Kerosene/src/engine_vicehook.cpp:234-237 (commit 3b33474). Source: Kerosene/research/sandbox/NOTES.md:35-38 (commit 3b33474). Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:79 (commit 1aba18c).",
       "examples": [
         {
           "lang": "cpp",
@@ -628,7 +628,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "GET_GAMEPLAY_CAM_FOV ([camGameplayDirector + 0x1D0]), GET_FINAL_RENDERED_CAM_FOV (.data:0x0A02CF90), and GET_CAM_FOV ([frame + 0x50]) return the raw degree float.",
+      "description": "Returns the gameplay camera's field of view in degrees as a float; game scripts treat this value as degrees (range 1.0 to 130.0), while rotation values are in radians.",
       "return_description": "",
       "notes": "x64 ABI `->f32`; evidence: 0 args; calls 0x143CE2080() returning xmm0 float, zeroes [rsi+8] qword then vmovss dword ptr [rax],xmm0; embedded hash 0x311391AF095691A5 at 0x143CD1EE7. Source: VISE/docs/natives-verified-1.0.2.1.md:53 (commit 1aba18c). VISE signature `(*(none)*) -> f32`; evidence: Reads f32 [camGameplayDirector+0x1D0] directly in degrees. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:75 (commit 1aba18c). Upstream note: \"GET_GAMEPLAY_CAM_FOV ([camGameplayDirector + 0x1D0]), GET_FINAL_RENDERED_CAM_FOV (.data:0x0A02CF90), and GET_CAM_FOV ([frame + 0x50]) return the raw degree float.\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:33 (commit 1aba18c). Upstream note: \"-- Note: rot is in RADIANS, fov is in DEGREES [1.0..130.0], camHash is 32-bit JOAAT32 local pos = CAMERA.GET_GAMEPLAY_CAM_COORD() local rotRad = CAMERA.GET_GAMEPLAY_CAM_ROT(2) -- YXZ fast-path, RADIANS local fovDeg = CAMERA.GET_GAMEPLAY_CAM_FOV() -- DEGREES\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:360-363 (commit 1aba18c).",
       "examples": [],
@@ -703,7 +703,7 @@
       "ret_cells": 3,
       "params": [
         {
-          "name": "p0",
+          "name": "rotOrder",
           "type": "int",
           "description": "Rotation order; Kerosene passes 2"
         }
@@ -717,7 +717,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Returns the gameplay camera's rotation as a Vector3; callers pass rotation order 2.",
       "return_description": "Vector3 rotation (callers pass order 2).",
-      "notes": "Kerosene freecam calls GET_GAMEPLAY_CAM_ROT(2) to follow mouse/stick changes of the gameplay camera, and stores the same rotation for look deltas. Source: Kerosene/src/freecam.cpp:103-110,144-152 (commit 3b33474).",
+      "notes": "Kerosene freecam calls GET_GAMEPLAY_CAM_ROT(2) to follow mouse/stick changes of the gameplay camera, and stores the same rotation for look deltas. Source: Kerosene/src/freecam.cpp:103-110,144-152 (commit 3b33474). Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:74 (commit 1aba18c).",
       "examples": [
         {
           "lang": "cpp",
@@ -965,7 +965,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "VISE/ragetools identify this as CAMERA::IS_CINEMATIC_IDLE_CAM_RENDERING: it reads cinematic interface vfunc +0x28 (director +0x3F6 bit 0 plus a +0x3F7 sub-mode test with flags 0x60). Scripts clear their idle-cam flag only once the player moves.",
       "return_description": "",
-      "notes": "x64 ABI `->b`; evidence: Embedded hash 0x7A1B32DF74B52D9A at 0x143CD3DFE; 0 args -> impl 0x14208DC00, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:839 (commit 1aba18c). x64 ABI `->b`; evidence: Embedded hash 0x7A1B32DF74B52D9A at 0x143CD3DFE; 0 args -> impl 0x14208DC00, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:839 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): VISE/ragetools identify this as CAMERA::IS_CINEMATIC_IDLE_CAM_RENDERING: it reads cinematic interface vfunc +0x28 (director +0x3F6 bit 0 plus a +0x3F7 sub-mode test with flags 0x60). Scripts clear their idle-cam flag only once the player moves. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:11056-11072 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:839 (commit 1aba18c).",
+      "notes": "x64 ABI `->b`; evidence: Embedded hash 0x7A1B32DF74B52D9A at 0x143CD3DFE; 0 args -> impl 0x14208DC00, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:839 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): VISE/ragetools identify this as CAMERA::IS_CINEMATIC_IDLE_CAM_RENDERING: it reads cinematic interface vfunc +0x28 (director +0x3F6 bit 0 plus a +0x3F7 sub-mode test with flags 0x60). Scripts clear their idle-cam flag only once the player moves. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:11056-11072 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:839 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "cam",
@@ -990,9 +990,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "VISE/ragetools identify this hash as CLOCK::_IS_CLOCK_PAUSED: it returns the global paused-clock byte (DAT_1492E0031) written by PAUSE_CLOCK. The baseline idle-camera name is a misnomer; the actual idle-camera check is 0x7A1B32DF74B52D9A.",
+      "description": "Despite the idle-camera name, VISE/ragetools identify this hash as CLOCK::_IS_CLOCK_PAUSED: it returns whether the game clock is paused, matching the flag written by PAUSE_CLOCK.",
       "return_description": "",
-      "notes": "VISE signature `(*(none)*) -> BOOL`; evidence: CLOCK::_IS_CLOCK_PAUSED Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:209 (commit 1aba18c). Upstream note: \"PC wld.freezetime 是另一项开关，worker 0x1801A6E90 经解析出的内部 clock-stop 状态字节读写，保存旧字节并在关闭时恢复。其说明还要求睡眠/等待时允许时间推进，之后重新冻结。Scarlett 目标版的 PAUSE_CLOCK(0x6D40C881B2E5A6F3) setter 与 _IS_CLOCK_PAUSED(0xE140157F368C1995) query 的 ABI/状态读回已有 PE 汇编证据；setter 更新全局 pause byte 与 clock object bit 0x02。gta6master 世界页现新增独立“暂停游戏时钟”操作：保存原 paused bool、调用 setter 并立即 query 确认，关闭/卸载时仅在时钟仍 paused...\" Source: gta6master/analysis/pc-modifier-review.md:580 (commit c003f0b). Code comment: \"The game's idle camera hides the HUD, minimap and all, once the player has stood still a while: a pad press through the run script (selftest: pipeask) ends it\" Source: vicehook/tests/vhtest.cpp:410-412 (commit 805f710). VISE signature `(*(none)*) -> BOOL`; evidence: CLOCK::_IS_CLOCK_PAUSED Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:209 (commit 1aba18c). Upstream note: \"PC wld.freezetime 是另一项开关，worker 0x1801A6E90 经解析出的内部 clock-stop 状态字节读写，保存旧字节并在关闭时恢复。其说明还要求睡眠/等待时允许时间推进，之后重新冻结。Scarlett 目标版的 PAUSE_CLOCK(0x6D40C881B2E5A6F3) setter 与 _IS_CLOCK_PAUSED(0xE140157F368C1995) query 的 ABI/状态读回已有 PE 汇编证据；setter 更新全局 pause byte 与 clock object bit 0x02。gta6master 世界页现新增独立“暂停游戏时钟”操作：保存原 paused bool、调用 setter 并立即 query 确认，关闭/卸载时仅在时钟仍 paused...\" Source: gta6master/analysis/pc-modifier-review.md:580 (commit c003f0b). Code comment: \"The game's idle camera hides the HUD, minimap and all, once the player has stood still a while: a pad press through the run script (selftest: pipeask) ends it\" Source: vicehook/tests/vhtest.cpp:410-412 (commit 805f710). DESCRIPTION NOTE (2026-12-20): VISE/ragetools identify this hash as CLOCK::_IS_CLOCK_PAUSED: it returns the global paused-clock byte (DAT_1492E0031) written by PAUSE_CLOCK. The baseline idle-camera name is a misnomer; the actual idle-camera check is 0x7A1B32DF74B52D9A. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:13978-13992 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:209 (commit 1aba18c). Source: gta6master/analysis/pc-modifier-review.md:580 (commit c003f0b).",
+      "notes": "VISE signature `(*(none)*) -> BOOL`; evidence: CLOCK::_IS_CLOCK_PAUSED Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:209 (commit 1aba18c). Upstream note: \"PC wld.freezetime 是另一项开关，worker 0x1801A6E90 经解析出的内部 clock-stop 状态字节读写，保存旧字节并在关闭时恢复。其说明还要求睡眠/等待时允许时间推进，之后重新冻结。Scarlett 目标版的 PAUSE_CLOCK(0x6D40C881B2E5A6F3) setter 与 _IS_CLOCK_PAUSED(0xE140157F368C1995) query 的 ABI/状态读回已有 PE 汇编证据；setter 更新全局 pause byte 与 clock object bit 0x02。gta6master 世界页现新增独立“暂停游戏时钟”操作：保存原 paused bool、调用 setter 并立即 query 确认，关闭/卸载时仅在时钟仍 paused...\" Source: gta6master/analysis/pc-modifier-review.md:580 (commit c003f0b). Code comment: \"The game's idle camera hides the HUD, minimap and all, once the player has stood still a while: a pad press through the run script (selftest: pipeask) ends it\" Source: vicehook/tests/vhtest.cpp:410-412 (commit 805f710). DESCRIPTION NOTE (2026-12-20): VISE/ragetools identify this hash as CLOCK::_IS_CLOCK_PAUSED: it returns the global paused-clock byte (DAT_1492E0031) written by PAUSE_CLOCK. The baseline idle-camera name is a misnomer; the actual idle-camera check is 0x7A1B32DF74B52D9A. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:13978-13992 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:209 (commit 1aba18c). Source: gta6master/analysis/pc-modifier-review.md:580 (commit c003f0b).",
       "examples": [],
       "tags": [
         "cam",
@@ -1114,7 +1114,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Returns whether the gameplay camera is currently rendering; Kerosene gates drivetrain logic on it (with screen-fade checks) and its sim stub returns false whenever a script camera is rendering.",
       "return_description": "",
-      "notes": "x64 ABI `->b`; evidence: 0 args; calls 0x14208DBE0(), zero-extends al via movzx eax,al into [rsi+8]; embedded hash 0xB7CB1BED799F158E at 0x143CD429E. Source: VISE/docs/natives-verified-1.0.2.1.md:60 (commit 1aba18c). x64 ABI `->b`; evidence: Embedded hash 0xB7CB1BED799F158E at 0x143CD429E; 0 args -> impl 0x14208DBE0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:844 (commit 1aba18c). x64 ABI `->b`; evidence: 0 args; calls 0x14208DBE0(), zero-extends al via movzx eax,al into [rsi+8]; embedded hash 0xB7CB1BED799F158E at 0x143CD429E. Source: VISE/docs/natives-verified-1.0.2.1.md:60 (commit 1aba18c). x64 ABI `->b`; evidence: Embedded hash 0xB7CB1BED799F158E at 0x143CD429E; 0 args -> impl 0x14208DBE0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:844 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Returns whether the gameplay camera is currently rendering; Kerosene gates drivetrain logic on it (with screen-fade checks) and its sim stub returns false whenever a script camera is rendering. Source: VISE/docs/natives-verified-1.0.2.1.md:60 (commit 1aba18c). Source: Kerosene/src/drivetrain.cpp:512 (commit 3b33474). Source: Kerosene/tests/sim/sim.cpp:787 (commit 3b33474).",
+      "notes": "x64 ABI `->b`; evidence: 0 args; calls 0x14208DBE0(), zero-extends al via movzx eax,al into [rsi+8]; embedded hash 0xB7CB1BED799F158E at 0x143CD429E. Source: VISE/docs/natives-verified-1.0.2.1.md:60 (commit 1aba18c). x64 ABI `->b`; evidence: Embedded hash 0xB7CB1BED799F158E at 0x143CD429E; 0 args -> impl 0x14208DBE0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:844 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Returns whether the gameplay camera is currently rendering; Kerosene gates drivetrain logic on it (with screen-fade checks) and its sim stub returns false whenever a script camera is rendering. Source: VISE/docs/natives-verified-1.0.2.1.md:60 (commit 1aba18c). Source: Kerosene/src/drivetrain.cpp:512 (commit 3b33474). Source: Kerosene/tests/sim/sim.cpp:787 (commit 3b33474).",
       "examples": [],
       "tags": [
         "cam",
@@ -1519,22 +1519,22 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "cam",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "ped",
           "type": "Entity",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "boneIndex",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p3",
+          "name": "coords",
           "type": "Vector3",
           "description": ""
         },
@@ -1553,7 +1553,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `i32,h,i32,v3,b->`; evidence: Embedded hash 0x631C84D85C0A271F at 0x143CD5636; unpacks [rax+0x0]:i32, [rax+0x8]:16B(h), [rax+0x18]:i32, [rax+0x20]:16B(v3), [rax+0x30]:b -> impl 0x143CE00D0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:861 (commit 1aba18c).",
+      "notes": "x64 ABI `i32,h,i32,v3,b->`; evidence: Embedded hash 0x631C84D85C0A271F at 0x143CD5636; unpacks [rax+0x0]:i32, [rax+0x8]:16B(h), [rax+0x18]:i32, [rax+0x20]:16B(v3), [rax+0x30]:b -> impl 0x143CE00D0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:861 (commit 1aba18c). Source: RAGEngineer-GTAVI-Native-Database/natives.json:2723-2732 (commit 1dd0778).",
       "examples": [],
       "tags": [
         "cam",
@@ -1572,32 +1572,32 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "bRender",
           "type": "bool",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "bEase",
           "type": "bool",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "easeTimeMs",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p3",
+          "name": "bForceRelativeIfPaused",
           "type": "bool",
           "description": ""
         },
         {
-          "name": "p4",
+          "name": "bUseBlendOutStruct",
           "type": "bool",
           "description": ""
         },
         {
-          "name": "p5",
+          "name": "renderingOptions",
           "type": "int",
           "description": ""
         }
@@ -1611,7 +1611,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Enables or disables rendering of script cameras; used by Kerosene's freecam together with CREATE_CAMERA.",
       "return_description": "",
-      "notes": "Kerosene freecam script camera mode passes RENDER_SCRIPT_CAMS(TRUE/FALSE, FALSE, 0, TRUE, FALSE, 0) while creating a camera and verifying it renders. Source: Kerosene/src/freecam.cpp:3-7,78-87 (commit 3b33474).",
+      "notes": "Kerosene freecam script camera mode passes RENDER_SCRIPT_CAMS(TRUE/FALSE, FALSE, 0, TRUE, FALSE, 0) while creating a camera and verifying it renders. Source: Kerosene/src/freecam.cpp:3-7,78-87 (commit 3b33474). Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:90 (commit 1aba18c).",
       "examples": [
         {
           "lang": "cpp",
@@ -1787,7 +1787,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Moves a scripted camera to a world position; 1.0.2.1 adds a mandatory trailing dirty-flag BOOL argument (4 cells total), and the camera handle is a 4-byte i32.",
       "return_description": "",
-      "notes": "x64 ABI `i32,v3,b->`; evidence: GTA VI ABI change: 4 arg cells = i32 cam ([rax]->ecx), packed 16-byte v3 pos (vmovups [rax+8]->rdx), trailing bool ([rax+18h]!=0->r8b); calls 0x145DAD4B0(), void; embedded hash 0x611B6219061182BE at 0x143CD658F. Source: VISE/docs/natives-verified-1.0.2.1.md:67 (commit 1aba18c). VISE signature `(+0x00 i32 camHandle, +0x08..+0x17 Vector3_packed_16B pos, +0x18 BOOL bSetDirtyFlag) -> void`; evidence: 4 cells (0x20B) — NEW trailing BOOL cell at +0x18 (sets [cam+0xC4] \\ Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:93 (commit 1aba18c). Upstream note: \"New trailing dirty-flag BOOL cells on SET_CAM_COORD and SET_CAM_ROT:\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:38 (commit 1aba18c). Upstream note: \"0x397ED48C = DEFAULT_ANIMATED_CAMERA, -- or the scripted camera metadata hash loaded from RPF camera metadata) local cam = CAMERA.CREATE_CAMERA_WITH_PARAMS(camHash, pos, rotRad, fovDeg, true, 2) CAMERA.SET_CAM_COORD(cam, pos, false) -- 4th cell (BOOL) required in 1.0.2.1!\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:365-370 (commit 1aba18c). Upstream note: \"Note: Scripted camera handles (CAMERA::CREATE_CAMERA, CAMERA::SET_CAM_COORD) and blip handles are 4-byte i32, not 16-byte \"h\".\" Source: VISE/docs/luau-cookbook.md:122 (commit 1aba18c). Upstream note: \"Camera — Explicit *_rad() / *_deg() rotations & FOV [1..130], JOAAT32 camera creation & shakes, screen fade initiate/revoke, and trailing dirty-flag BOOL cells on SET_CAM_COORD/SET_CAM_ROT.\" Source: VISE/docs/modding-guide.md:282 (commit 1aba18c). Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:93 (commit 1aba18c). Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:365-370 (commit 1aba18c).",
+      "notes": "x64 ABI `i32,v3,b->`; evidence: GTA VI ABI change: 4 arg cells = i32 cam ([rax]->ecx), packed 16-byte v3 pos (vmovups [rax+8]->rdx), trailing bool ([rax+18h]!=0->r8b); calls 0x145DAD4B0(), void; embedded hash 0x611B6219061182BE at 0x143CD658F. Source: VISE/docs/natives-verified-1.0.2.1.md:67 (commit 1aba18c). VISE signature `(+0x00 i32 camHandle, +0x08..+0x17 Vector3_packed_16B pos, +0x18 BOOL bSetDirtyFlag) -> void`; evidence: 4 cells (0x20B) — NEW trailing BOOL cell at +0x18 (sets [cam+0xC4] \\ Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:93 (commit 1aba18c). Upstream note: \"New trailing dirty-flag BOOL cells on SET_CAM_COORD and SET_CAM_ROT:\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:38 (commit 1aba18c). Upstream note: \"0x397ED48C = DEFAULT_ANIMATED_CAMERA, -- or the scripted camera metadata hash loaded from RPF camera metadata) local cam = CAMERA.CREATE_CAMERA_WITH_PARAMS(camHash, pos, rotRad, fovDeg, true, 2) CAMERA.SET_CAM_COORD(cam, pos, false) -- 4th cell (BOOL) required in 1.0.2.1!\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:365-370 (commit 1aba18c). Upstream note: \"Note: Scripted camera handles (CAMERA::CREATE_CAMERA, CAMERA::SET_CAM_COORD) and blip handles are 4-byte i32, not 16-byte \"h\".\" Source: VISE/docs/luau-cookbook.md:122 (commit 1aba18c). Upstream note: \"Camera — Explicit *_rad() / *_deg() rotations & FOV [1..130], JOAAT32 camera creation & shakes, screen fade initiate/revoke, and trailing dirty-flag BOOL cells on SET_CAM_COORD/SET_CAM_ROT.\" Source: VISE/docs/modding-guide.md:282 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "cam",
@@ -1958,52 +1958,52 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "camHandle",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "pos",
           "type": "Vector3",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "rotRadians",
           "type": "Vector3",
           "description": ""
         },
         {
-          "name": "p3",
+          "name": "fovDegrees",
           "type": "float",
           "description": ""
         },
         {
-          "name": "p4",
+          "name": "durationMs",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p5",
+          "name": "graphTypePos",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p6",
+          "name": "graphTypeRot",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p7",
+          "name": "rotOrder",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p8",
+          "name": "bSetDirtyFlag",
           "type": "bool",
           "description": ""
         },
         {
-          "name": "p9",
+          "name": "bFlag2",
           "type": "bool",
           "description": ""
         }
@@ -2065,7 +2065,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Sets a scripted camera's rotation in RADIANS with rotation order 0..5 (0 = XYZ fast path); 1.0.2.1 adds a mandatory trailing dirty-flag BOOL argument (5 cells total).",
       "return_description": "",
-      "notes": "x64 ABI `i32,v3,i32,b->`; evidence: GTA VI ABI change: 5 arg cells = i32 cam ([rax]->ecx), packed 16-byte v3 rot (vmovups [rax+8]->rdx), i32 rotOrder ([rax+18h]->r8d), trailing bool ([rax+20h]!=0->r9b); calls 0x145BD74D0(), void; embedded hash 0xF52878E69C20597E at 0x143CD6833. Source: VISE/docs/natives-verified-1.0.2.1.md:69 (commit 1aba18c). VISE signature `(+0x00 i32 camHandle, +0x08..+0x17 Vector3_packed_16B rotRadians, +0x18 i32 rotOrder (0..5), +0x20 BOOL bSetDirtyFlag) -> void`; evidence: = 0x08). Calls EulerToMatrix(0x01B3AEA0) in RADIANS, orthonormal-validates matrix (tol=0.01f, finite check), writes [cam... Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:94 (commit 1aba18c). Upstream note: \"EulerToMatrix (0x01B3AEA0) — called by SET_CAM_ROT, CREATE_CAMERA_WITH_PARAMS, and SET_CAM_PARAMS: reduces angles via Cody-Waite 2/pi = 0.63661975f (pure radians), dispatches all 6 rotOrder values (0..5) via .rdata jump table 0x06756A04 with a fast-path for rotOrder == 0 (XYZ).\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:29 (commit 1aba18c). Upstream note: \"New trailing dirty-flag BOOL cells on SET_CAM_COORD and SET_CAM_ROT:\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:38 (commit 1aba18c). Upstream note: \"CAMERA.SET_CAM_ROT(cam, rotRad, 2, false) -- 5th cell (BOOL) required in 1.0.2.1!\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:366-370 (commit 1aba18c). Upstream note: \"Camera — Explicit *_rad() / *_deg() rotations & FOV [1..130], JOAAT32 camera creation & shakes, screen fade initiate/revoke, and trailing dirty-flag BOOL cells on SET_CAM_COORD/SET_CAM_ROT.\" Source: VISE/docs/modding-guide.md:282 (commit 1aba18c). Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:94 (commit 1aba18c). Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:29 (commit 1aba18c).",
+      "notes": "x64 ABI `i32,v3,i32,b->`; evidence: GTA VI ABI change: 5 arg cells = i32 cam ([rax]->ecx), packed 16-byte v3 rot (vmovups [rax+8]->rdx), i32 rotOrder ([rax+18h]->r8d), trailing bool ([rax+20h]!=0->r9b); calls 0x145BD74D0(), void; embedded hash 0xF52878E69C20597E at 0x143CD6833. Source: VISE/docs/natives-verified-1.0.2.1.md:69 (commit 1aba18c). VISE signature `(+0x00 i32 camHandle, +0x08..+0x17 Vector3_packed_16B rotRadians, +0x18 i32 rotOrder (0..5), +0x20 BOOL bSetDirtyFlag) -> void`; evidence: = 0x08). Calls EulerToMatrix(0x01B3AEA0) in RADIANS, orthonormal-validates matrix (tol=0.01f, finite check), writes [cam... Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:94 (commit 1aba18c). Upstream note: \"EulerToMatrix (0x01B3AEA0) — called by SET_CAM_ROT, CREATE_CAMERA_WITH_PARAMS, and SET_CAM_PARAMS: reduces angles via Cody-Waite 2/pi = 0.63661975f (pure radians), dispatches all 6 rotOrder values (0..5) via .rdata jump table 0x06756A04 with a fast-path for rotOrder == 0 (XYZ).\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:29 (commit 1aba18c). Upstream note: \"New trailing dirty-flag BOOL cells on SET_CAM_COORD and SET_CAM_ROT:\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:38 (commit 1aba18c). Upstream note: \"CAMERA.SET_CAM_ROT(cam, rotRad, 2, false) -- 5th cell (BOOL) required in 1.0.2.1!\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:366-370 (commit 1aba18c). Upstream note: \"Camera — Explicit *_rad() / *_deg() rotations & FOV [1..130], JOAAT32 camera creation & shakes, screen fade initiate/revoke, and trailing dirty-flag BOOL cells on SET_CAM_COORD/SET_CAM_ROT.\" Source: VISE/docs/modding-guide.md:282 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "cam",
@@ -2321,7 +2321,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Stops gameplay camera shake; gta6master's PC CameraFx route verifies this hash and 0x06AE570AB66D82EB both resolve to the same shake state field, and ViceHook's misc menu calls it with TRUE for 'Stop camera shake'.",
       "return_description": "",
-      "notes": "x64 ABI `b->`; evidence: Embedded hash 0x6F049A061F21BC2D at 0x143CD93BD; unpacks [rax+0x0]:b -> impl 0x145DAD0F0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:900 (commit 1aba18c). Upstream note: \"PC CameraFx 路由入口 0x180027900 校验两个停止抖动 Native 路由，hash 分别为 0x6F049A061F21BC2D 和 0x06AE570AB66D82EB，并检查两个 shake gate 测试最终解析到同一个状态字段。路由不符时功能拒绝启用。\" Source: gta6master/analysis/pc-modifier-review.md:505 (commit c003f0b). x64 ABI `b->`; evidence: Embedded hash 0x6F049A061F21BC2D at 0x143CD93BD; unpacks [rax+0x0]:b -> impl 0x145DAD0F0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:900 (commit 1aba18c). Upstream note: \"PC CameraFx 路由入口 0x180027900 校验两个停止抖动 Native 路由，hash 分别为 0x6F049A061F21BC2D 和 0x06AE570AB66D82EB，并检查两个 shake gate 测试最终解析到同一个状态字段。路由不符时功能拒绝启用。\" Source: gta6master/analysis/pc-modifier-review.md:505 (commit c003f0b). DESCRIPTION NOTE (2026-12-20): Stops gameplay camera shake; gta6master's PC CameraFx route verifies this hash and 0x06AE570AB66D82EB both resolve to the same shake state field, and ViceHook's misc menu calls it with TRUE for 'Stop camera shake'. Source: gta6master/analysis/pc-modifier-review.md:505 (commit c003f0b). Source: vicehook/menu/pages/misc.cpp:12 (commit 805f710). Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:900 (commit 1aba18c).",
+      "notes": "x64 ABI `b->`; evidence: Embedded hash 0x6F049A061F21BC2D at 0x143CD93BD; unpacks [rax+0x0]:b -> impl 0x145DAD0F0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:900 (commit 1aba18c). Upstream note: \"PC CameraFx 路由入口 0x180027900 校验两个停止抖动 Native 路由，hash 分别为 0x6F049A061F21BC2D 和 0x06AE570AB66D82EB，并检查两个 shake gate 测试最终解析到同一个状态字段。路由不符时功能拒绝启用。\" Source: gta6master/analysis/pc-modifier-review.md:505 (commit c003f0b). DESCRIPTION NOTE (2026-12-20): Stops gameplay camera shake; gta6master's PC CameraFx route verifies this hash and 0x06AE570AB66D82EB both resolve to the same shake state field, and ViceHook's misc menu calls it with TRUE for 'Stop camera shake'. Source: gta6master/analysis/pc-modifier-review.md:505 (commit c003f0b). Source: vicehook/menu/pages/misc.cpp:12 (commit 805f710). Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:900 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "cam",
@@ -2369,7 +2369,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Stops rendering script cameras with a catch-up blend; VISE shows it wraps 0x03CDBFD0 with the extra blend fields zeroed, taking bRenderIfPaused, distance, blendType and a bool flag.",
       "return_description": "",
-      "notes": "x64 ABI `b,f32,i32,b->`; evidence: 4 arg cells: bool render ([rax]!=0->cl), f32 distance (vmovss [rax+8]->xmm1), i32 p2 ([rax+10h]->r8d), bool p3 ([rax+18h]!=0->r9b); calls 0x143CDBFB0(), void; embedded hash 0x30F1AEAC73838008 at 0x143CD947E. Source: VISE/docs/natives-verified-1.0.2.1.md:70 (commit 1aba18c). VISE signature `(+0x00 BOOL bRenderIfPaused, +0x08 f32 distance, +0x10 i32 blendType, +0x18 BOOL bFlag) -> void`; evidence: CAMERA::STOP_RENDERING_SCRIPT_CAMS_USING_CATCH_UP Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:91 (commit 1aba18c). x64 ABI `b,f32,i32,b->`; evidence: 4 arg cells: bool render ([rax]!=0->cl), f32 distance (vmovss [rax+8]->xmm1), i32 p2 ([rax+10h]->r8d), bool p3 ([rax+18h]!=0->r9b); calls 0x143CDBFB0(), void; embedded hash 0x30F1AEAC73838008 at 0x143CD947E. Source: VISE/docs/natives-verified-1.0.2.1.md:70 (commit 1aba18c). VISE signature `(+0x00 BOOL bRenderIfPaused, +0x08 f32 distance, +0x10 i32 blendType, +0x18 BOOL bFlag) -> void`; evidence: CAMERA::STOP_RENDERING_SCRIPT_CAMS_USING_CATCH_UP Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:91 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Stops rendering script cameras with a catch-up blend; VISE shows it wraps 0x03CDBFD0 with the extra blend fields zeroed, taking bRenderIfPaused, distance, blendType and a bool flag. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:91 (commit 1aba18c). Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:902 (commit 1aba18c).",
+      "notes": "x64 ABI `b,f32,i32,b->`; evidence: 4 arg cells: bool render ([rax]!=0->cl), f32 distance (vmovss [rax+8]->xmm1), i32 p2 ([rax+10h]->r8d), bool p3 ([rax+18h]!=0->r9b); calls 0x143CDBFB0(), void; embedded hash 0x30F1AEAC73838008 at 0x143CD947E. Source: VISE/docs/natives-verified-1.0.2.1.md:70 (commit 1aba18c). VISE signature `(+0x00 BOOL bRenderIfPaused, +0x08 f32 distance, +0x10 i32 blendType, +0x18 BOOL bFlag) -> void`; evidence: CAMERA::STOP_RENDERING_SCRIPT_CAMS_USING_CATCH_UP Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:91 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Stops rendering script cameras with a catch-up blend; VISE shows it wraps 0x03CDBFD0 with the extra blend fields zeroed, taking bRenderIfPaused, distance, blendType and a bool flag. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:91 (commit 1aba18c). Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:902 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "cam",
@@ -2394,9 +2394,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Ragetools proposes _START_NEW_STORY_MODE: builds a story launch request with Mode (0x68155C83) string and newgame (0x2B57C86D) args and launches story000 via 0x142931c20, like _CONTINUE_STORY_MODE without the newgame arg.",
       "return_description": "",
-      "notes": "VISE signature `-> (0->0)`; evidence: Exclusive shared callee 0x02931C20 (fan-in=2, sz=221B) shared with MISC::_CONTINUE_STORY_MODE Source: VISE/docs/re-deep/discovered-unnamed-natives.md:356 (commit 1aba18c). x64 ABI `->`; evidence: Exclusive shared callee 0x02931C20 (fan-in=2, sz=221B) shared with MISC::_CONTINUE_STORY_MODE Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:373 (commit 1aba18c).",
+      "notes": "VISE signature `-> (0->0)`; evidence: Exclusive shared callee 0x02931C20 (fan-in=2, sz=221B) shared with MISC::_CONTINUE_STORY_MODE Source: VISE/docs/re-deep/discovered-unnamed-natives.md:356 (commit 1aba18c). x64 ABI `->`; evidence: Exclusive shared callee 0x02931C20 (fan-in=2, sz=221B) shared with MISC::_CONTINUE_STORY_MODE Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:373 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Ragetools proposes _START_NEW_STORY_MODE: builds a story launch request with Mode (0x68155C83) string and newgame (0x2B57C86D) args and launches story000 via 0x142931c20, like _CONTINUE_STORY_MODE without the newgame arg. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:57631-57648 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "cam",
@@ -2576,9 +2576,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Ragetools proposes _START_DOOR_SWING_CLOCKWISE: same door-swing body as _START_DOOR_SWING_AWAY_FROM_PLAYER (mode 6) but direction comes from door helper vfunc +0xa8; case 2 of the script door-swing switch.",
       "return_description": "",
-      "notes": "VISE signature `(Any door, float speed, BOOL toggle) -> void`; x64 ABI `u64,f32,b->`; evidence: p0 (door)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:240 (commit 1aba18c). x64 ABI `u64,f32,b->`; evidence: rage.tools exe-ghidra-medium Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:779 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:85821 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
+      "notes": "VISE signature `(Any door, float speed, BOOL toggle) -> void`; x64 ABI `u64,f32,b->`; evidence: p0 (door)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:240 (commit 1aba18c). x64 ABI `u64,f32,b->`; evidence: rage.tools exe-ghidra-medium Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:779 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:85821 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. DESCRIPTION NOTE (2026-12-20): Ragetools proposes _START_DOOR_SWING_CLOCKWISE: same door-swing body as _START_DOOR_SWING_AWAY_FROM_PLAYER (mode 6) but direction comes from door helper vfunc +0xa8; case 2 of the script door-swing switch. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:85821-85851 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "cam",
@@ -2739,7 +2739,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Locks or unlocks a world door through its lock bitmask: scripts call unlock as (id, true, 1, 0, 0) and lock with mask 1/value 1; a debug test cleared bit 0 on a locked garage door.",
       "return_description": "",
-      "notes": "x64 ABI `u64,b,i32,i32,i32->`; evidence: (door, true, mask, value, 0): the scripts' lock/unlock. Unlock = (id, true, 1, 0, 0); lock = mask 1, value 1. On a locked garage door (0x010010C3) it cleared bit 0 at once (0x010010C2). Called from a debug port, 2026-12-10. Source: VISE/docs/re-deep/world-doors-1.0.2.1.md:24 (commit 1aba18c). VISE signature `(Any door, BOOL scripted, int flagsToSet, int flagsMask, int flagsExtra) -> void`; x64 ABI `u64,b,i32,i32,i32->`; evidence: p0 (door)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:226 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:86488 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. Source: VISE/docs/re-deep/world-doors-1.0.2.1.md:24 (commit 1aba18c). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:226 (commit 1aba18c).",
+      "notes": "x64 ABI `u64,b,i32,i32,i32->`; evidence: (door, true, mask, value, 0): the scripts' lock/unlock. Unlock = (id, true, 1, 0, 0); lock = mask 1, value 1. On a locked garage door (0x010010C3) it cleared bit 0 at once (0x010010C2). Called from a debug port, 2026-12-10. Source: VISE/docs/re-deep/world-doors-1.0.2.1.md:24 (commit 1aba18c). VISE signature `(Any door, BOOL scripted, int flagsToSet, int flagsMask, int flagsExtra) -> void`; x64 ABI `u64,b,i32,i32,i32->`; evidence: p0 (door)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:226 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:86488 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
       "examples": [],
       "tags": [
         "cam",
@@ -2852,9 +2852,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Ragetools proposes _START_DOOR_SWING_COUNTERCLOCKWISE: twin of 0x20EC7702F599BCE0 using door helper vfunc +0xb0 instead of +0xa8 for swing direction; case 1 of the script door-swing switch.",
       "return_description": "",
-      "notes": "VISE signature `(Any door, float speed, BOOL toggle) -> void`; x64 ABI `u64,f32,b->`; evidence: p0 (door)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:241 (commit 1aba18c). x64 ABI `u64,f32,b->`; evidence: _START_DOOR_SWING_COUNTERCLOCKWISE Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:780 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:86686 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
+      "notes": "VISE signature `(Any door, float speed, BOOL toggle) -> void`; x64 ABI `u64,f32,b->`; evidence: p0 (door)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:241 (commit 1aba18c). x64 ABI `u64,f32,b->`; evidence: _START_DOOR_SWING_COUNTERCLOCKWISE Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:780 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:86686 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. DESCRIPTION NOTE (2026-12-20): Ragetools proposes _START_DOOR_SWING_COUNTERCLOCKWISE: twin of 0x20EC7702F599BCE0 using door helper vfunc +0xb0 instead of +0xa8 for swing direction; case 1 of the script door-swing switch. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:86686-86716 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "cam",
@@ -2952,9 +2952,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Starts a door swing away from the local player: resolves the 64-bit door id to its component, uses the player position when available (coord path) or mode 6, and sets target ratio/mode/flag fields; case 0 of the script door helper.",
       "return_description": "",
-      "notes": "VISE signature `(Any p0, float p1, BOOL p2) -> void`; x64 ABI `u64,f32,b->`; evidence: p0 (p0)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:238 (commit 1aba18c). x64 ABI `u64,f32,b->`; evidence: _START_DOOR_SWING_AWAY_FROM_PLAYER Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:777 (commit 1aba18c).",
+      "notes": "VISE signature `(Any p0, float p1, BOOL p2) -> void`; x64 ABI `u64,f32,b->`; evidence: p0 (p0)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:238 (commit 1aba18c). x64 ABI `u64,f32,b->`; evidence: _START_DOOR_SWING_AWAY_FROM_PLAYER Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:777 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Starts a door swing away from the local player: resolves the 64-bit door id to its component, uses the player position when available (coord path) or mode 6, and sets target ratio/mode/flag fields; case 0 of the script door helper. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:86840-86870 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "cam",
@@ -3006,9 +3006,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Ragetools proposes _RESET_GAMEPLAY_CAM_HEADING: reads the gameplay camera heading/pitch and resets only the heading (wrapped by 2pi), leaving pitch unchanged; heading half of _RESET_GAMEPLAY_CAM_HEADING_AND_PITCH.",
       "return_description": "",
-      "notes": "x64 ABI `->`; evidence: Embedded hash 0x4AFC387AA4203167 at 0x143CD627F; 0 args -> impl 0x143CDF000, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:865 (commit 1aba18c).",
+      "notes": "x64 ABI `->`; evidence: Embedded hash 0x4AFC387AA4203167 at 0x143CD627F; 0 args -> impl 0x143CDF000, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:865 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Ragetools proposes _RESET_GAMEPLAY_CAM_HEADING: reads the gameplay camera heading/pitch and resets only the heading (wrapped by 2pi), leaving pitch unchanged; heading half of _RESET_GAMEPLAY_CAM_HEADING_AND_PITCH. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:10510-10524 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "cam",
@@ -3082,9 +3082,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Ragetools proposes _GET_YEAR_FROM_SECONDS: splits a seconds value into days and time, adds the days to a date with a leap-year test, and returns the year field (+0xC); scripts feed it _GET_SECONDS_SINCE_BASE_YEAR and SET_CLOCK_DATE.",
       "return_description": "",
-      "notes": "VISE signature `(+0x00 i32 timestamp) -> i32`; evidence: CLOCK::_GET_YEAR_FROM_SECONDS Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:240 (commit 1aba18c).",
+      "notes": "VISE signature `(+0x00 i32 timestamp) -> i32`; evidence: CLOCK::_GET_YEAR_FROM_SECONDS Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:240 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Ragetools proposes _GET_YEAR_FROM_SECONDS: splits a seconds value into days and time, adds the days to a date with a leap-year test, and returns the year field (+0xC); scripts feed it _GET_SECONDS_SINCE_BASE_YEAR and SET_CLOCK_DATE. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:13038-13058 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "cam",
@@ -3130,9 +3130,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Ragetools proposes _START_DOOR_SWING_TOWARDS_POSITION: derives the swing direction from a coordinate in the door's frame and starts the shared door-swing path; case 3 of the script door-swing switch.",
       "return_description": "",
-      "notes": "VISE signature `(Any door, float speed, BOOL toggle, Vector3 coords) -> void`; x64 ABI `u64,f32,b,v3->`; evidence: p0 (door)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:242 (commit 1aba18c). x64 ABI `u64,f32,b,v3->`; evidence: _START_DOOR_SWING_TOWARDS_POSITION Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:781 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:87035 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus.",
+      "notes": "VISE signature `(Any door, float speed, BOOL toggle, Vector3 coords) -> void`; x64 ABI `u64,f32,b,v3->`; evidence: p0 (door)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:242 (commit 1aba18c). x64 ABI `u64,f32,b,v3->`; evidence: _START_DOOR_SWING_TOWARDS_POSITION Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:781 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:87035 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus. DESCRIPTION NOTE (2026-12-20): Ragetools proposes _START_DOOR_SWING_TOWARDS_POSITION: derives the swing direction from a coordinate in the door's frame and starts the shared door-swing path; case 3 of the script door-swing switch. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:87035-87072 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "cam",
@@ -3179,9 +3179,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Ragetools proposes _START_DOOR_SWING_AWAY_FROM_POSITION: resolves the door id and calls the coordinate swing path with the supplied vector (mode 6); case 4 of the script door helper.",
       "return_description": "",
-      "notes": "VISE signature `(Any p0, float p1, BOOL p2, Vector3 p3) -> void`; x64 ABI `u64,f32,b,v3->`; evidence: p0 (p0)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:239 (commit 1aba18c). x64 ABI `u64,f32,b,v3->`; evidence: _START_DOOR_SWING_AWAY_FROM_POSITION Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:778 (commit 1aba18c).",
+      "notes": "VISE signature `(Any p0, float p1, BOOL p2, Vector3 p3) -> void`; x64 ABI `u64,f32,b,v3->`; evidence: p0 (p0)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:239 (commit 1aba18c). x64 ABI `u64,f32,b,v3->`; evidence: _START_DOOR_SWING_AWAY_FROM_POSITION Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:778 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Ragetools proposes _START_DOOR_SWING_AWAY_FROM_POSITION: resolves the door id and calls the coordinate swing path with the supplied vector (mode 6); case 4 of the script door helper. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:87103-87138 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "cam",
@@ -3206,9 +3206,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Ragetools proposes _RESET_GAMEPLAY_CAM_PITCH: resets only the gameplay camera pitch (writes 0x149a627a4/a8), leaving heading unchanged; sorts just after _RESET_GAMEPLAY_CAM_HEADING.",
       "return_description": "",
-      "notes": "x64 ABI `->`; evidence: Embedded hash 0x57A5A5F896D33466 at 0x143CD62BF; 0 args -> impl 0x143CDEFF0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:866 (commit 1aba18c).",
+      "notes": "x64 ABI `->`; evidence: Embedded hash 0x57A5A5F896D33466 at 0x143CD62BF; 0 args -> impl 0x143CDEFF0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:866 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Ragetools proposes _RESET_GAMEPLAY_CAM_PITCH: resets only the gameplay camera pitch (writes 0x149a627a4/a8), leaving heading unchanged; sorts just after _RESET_GAMEPLAY_CAM_HEADING. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:10631-10645 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "cam",
@@ -3266,9 +3266,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Ragetools proposes _HAS_CAM_SCRIPT_RESOURCE: searches script handlers for a camera resource of type 0x12; a caller uses it after SET_CAM_ACTIVE(cam,false) to gate RENDER_SCRIPT_CAMS/DESTROY_CAM.",
       "return_description": "",
-      "notes": "x64 ABI `i32->b`; evidence: Embedded hash 0x5D51AD41BD033BA8 at 0x143CD3703; unpacks [rax+0x0]:i32 -> impl 0x143CE1770, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:829 (commit 1aba18c).",
+      "notes": "x64 ABI `i32->b`; evidence: Embedded hash 0x5D51AD41BD033BA8 at 0x143CD3703; unpacks [rax+0x0]:i32 -> impl 0x143CE1770, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:829 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Ragetools proposes _HAS_CAM_SCRIPT_RESOURCE: searches script handlers for a camera resource of type 0x12; a caller uses it after SET_CAM_ACTIVE(cam,false) to gate RENDER_SCRIPT_CAMS/DESTROY_CAM. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:10709-10729 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "cam",
@@ -3326,9 +3326,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Ragetools proposes _RESET_PED_WALLA_DENSITY: calls the core SET_PED_WALLA_DENSITY path with (-1.0, -1.0, 0), where negative values select defaults for the three density globals.",
       "return_description": "",
-      "notes": "x64 ABI `->`; evidence: Embedded hash 0x6A7450138E6A4C29 at 0x143CD633F; unpacks 0 args -> impl 0x143CDEFC0, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:656 (commit 1aba18c).",
+      "notes": "x64 ABI `->`; evidence: Embedded hash 0x6A7450138E6A4C29 at 0x143CD633F; unpacks 0 args -> impl 0x143CDEFC0, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:656 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Ragetools proposes _RESET_PED_WALLA_DENSITY: calls the core SET_PED_WALLA_DENSITY path with (-1.0, -1.0, 0), where negative values select defaults for the three density globals. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:104399-104413 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "cam",
@@ -3353,9 +3353,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Ragetools proposes _IS_IN_FULL_FIRST_PERSON_MODE: reads the gameplay camera director, true when field +0x98 == 2 or byte +0xd4 is set; scripts reset gameplay cam heading/pitch when true.",
       "return_description": "",
-      "notes": "x64 ABI `->b`; evidence: Embedded hash 0x6BA55EF6A2A154F5 at 0x143CD438E; 0 args -> impl 0x143CE11C0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:847 (commit 1aba18c).",
+      "notes": "x64 ABI `->b`; evidence: Embedded hash 0x6BA55EF6A2A154F5 at 0x143CD438E; 0 args -> impl 0x143CE11C0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:847 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Ragetools proposes _IS_IN_FULL_FIRST_PERSON_MODE: reads the gameplay camera director, true when field +0x98 == 2 or byte +0xd4 is set; scripts reset gameplay cam heading/pitch when true. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:10824-10840 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "cam",
@@ -3713,9 +3713,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Ragetools proposes _DISABLE_CAM_ATTACHMENT: resolves a cam handle, unlinks and frees the 0x70-byte body attach record at cam+0xd0 allocated by the entity-offset/current-position attach natives, then nulls it.",
       "return_description": "",
-      "notes": "x64 ABI `i32->`; evidence: Embedded hash 0x9302CBE369889FFA at 0x143CD01B9; unpacks [rax+0x0]:i32 -> impl 0x143CE3BD0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:808 (commit 1aba18c).",
+      "notes": "x64 ABI `i32->`; evidence: Embedded hash 0x9302CBE369889FFA at 0x143CD01B9; unpacks [rax+0x0]:i32 -> impl 0x143CE3BD0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:808 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Ragetools proposes _DISABLE_CAM_ATTACHMENT: resolves a cam handle, unlinks and frees the 0x70-byte body attach record at cam+0xd0 allocated by the entity-offset/current-position attach natives, then nulls it. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:11309-11331 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "cam",
@@ -3779,9 +3779,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Ragetools proposes _RESET_GAMEPLAY_CAM_HEADING_AND_PITCH: reads current heading/pitch, sets relative heading (wrapped by 2pi) and relative pitch with zero offsets on the gameplay camera, then updates it.",
       "return_description": "",
-      "notes": "VISE signature `-> (0->0)`; evidence: 2-hop exclusive callee 0x01B43DB0 via 0x01B43D40 (2hop_fanin=2, sz=150B) shared with CAMERA::_RESET_GAMEPLAY_CAM_PITCH Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:237 (commit 1aba18c). x64 ABI `->`; evidence: 2-hop exclusive callee 0x01B43DB0 via 0x01B43D40 (2hop_fanin=2, sz=150B) shared with CAMERA::_RESET_GAMEPLAY_CAM_PITCH Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:150 (commit 1aba18c).",
+      "notes": "VISE signature `-> (0->0)`; evidence: 2-hop exclusive callee 0x01B43DB0 via 0x01B43D40 (2hop_fanin=2, sz=150B) shared with CAMERA::_RESET_GAMEPLAY_CAM_PITCH Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:237 (commit 1aba18c). x64 ABI `->`; evidence: 2-hop exclusive callee 0x01B43DB0 via 0x01B43D40 (2hop_fanin=2, sz=150B) shared with CAMERA::_RESET_GAMEPLAY_CAM_PITCH Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:150 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Ragetools proposes _RESET_GAMEPLAY_CAM_HEADING_AND_PITCH: reads current heading/pitch, sets relative heading (wrapped by 2pi) and relative pitch with zero offsets on the gameplay camera, then updates it. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:11354-11368 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "cam",
@@ -3946,9 +3946,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Ragetools proposes _CREATE_COMBAT_GROUP: copies a script combat-group struct (name hash f_10, radii, ints, hash array f_50) into a 200-byte engine definition and registers it in the combat-group map.",
       "return_description": "",
-      "notes": "x64 ABI `u64->`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:544 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:110630 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
+      "notes": "x64 ABI `u64->`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:544 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:110630 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3. DESCRIPTION NOTE (2026-12-20): Ragetools proposes _CREATE_COMBAT_GROUP: copies a script combat-group struct (name hash f_10, radii, ints, hash array f_50) into a 200-byte engine definition and registers it in the combat-group map. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:110630-110650 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "cam",
@@ -4034,9 +4034,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Ragetools proposes _ASSOCIATE_DOOR_FLAGS_REQUEST_WITH_SCRIPT: the bool selects door flag bit 0x20 (level 8, owner +0xd4) or 0x40 (level 7, +0xd8); the door-flags request helper stamps the calling script into that owner field.",
       "return_description": "",
-      "notes": "VISE signature `(Any p0, BOOL p1, BOOL p2) -> void`; x64 ABI `u64,b,b->`; evidence: p0 (p0)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:205 (commit 1aba18c). x64 ABI `u64,b,b->`; evidence: _ASSOCIATE_DOOR_FLAGS_REQUEST_WITH_SCRIPT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:659 (commit 1aba18c).",
+      "notes": "VISE signature `(Any p0, BOOL p1, BOOL p2) -> void`; x64 ABI `u64,b,b->`; evidence: p0 (p0)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:205 (commit 1aba18c). x64 ABI `u64,b,b->`; evidence: _ASSOCIATE_DOOR_FLAGS_REQUEST_WITH_SCRIPT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:659 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Ragetools proposes _ASSOCIATE_DOOR_FLAGS_REQUEST_WITH_SCRIPT: the bool selects door flag bit 0x20 (level 8, owner +0xd4) or 0x40 (level 7, +0xd8); the door-flags request helper stamps the calling script into that owner field. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:89246-89276 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "cam",
@@ -4111,9 +4111,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Ragetools proposes _IS_IN_GAMEPLAY_CAM_VIEW_MODE: checks arg < 3 then compares it with the gameplay camera director's view mode field; scripts probe modes 0, 1 and 2 and set follow-ped view mode 0 when mode 0 is false.",
       "return_description": "",
-      "notes": "VISE signature `i32->b (1->1)`; evidence: Exclusive shared callee 0x05073C40 (fan-in=2, sz=144B) shared with CAMERA::_IS_IN_FULL_FIRST_PERSON_MODE Source: VISE/docs/re-deep/discovered-unnamed-natives.md:282 (commit 1aba18c). x64 ABI `i32->b`; evidence: Exclusive shared callee 0x05073C40 (fan-in=2, sz=144B) shared with CAMERA::_IS_IN_FULL_FIRST_PERSON_MODE Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:144 (commit 1aba18c).",
+      "notes": "VISE signature `i32->b (1->1)`; evidence: Exclusive shared callee 0x05073C40 (fan-in=2, sz=144B) shared with CAMERA::_IS_IN_FULL_FIRST_PERSON_MODE Source: VISE/docs/re-deep/discovered-unnamed-natives.md:282 (commit 1aba18c). x64 ABI `i32->b`; evidence: Exclusive shared callee 0x05073C40 (fan-in=2, sz=144B) shared with CAMERA::_IS_IN_FULL_FIRST_PERSON_MODE Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:144 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Ragetools proposes _IS_IN_GAMEPLAY_CAM_VIEW_MODE: checks arg < 3 then compares it with the gameplay camera director's view mode field; scripts probe modes 0, 1 and 2 and set follow-ped view mode 0 when mode 0 is false. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:11784-11804 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "cam",
@@ -4144,9 +4144,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Ragetools proposes _GET_SECONDS_FROM_SECONDS: fills the date-time struct from a seconds value and returns the seconds-within-minute field (+0x18, param % 60); part of the X_FROM_SECONDS clock family.",
       "return_description": "",
-      "notes": "VISE signature `(+0x00 i32 timestamp) -> i32`; evidence: CLOCK::_GET_SECONDS_FROM_SECONDS Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:235 (commit 1aba18c).",
+      "notes": "VISE signature `(+0x00 i32 timestamp) -> i32`; evidence: CLOCK::_GET_SECONDS_FROM_SECONDS Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:235 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Ragetools proposes _GET_SECONDS_FROM_SECONDS: fills the date-time struct from a seconds value and returns the seconds-within-minute field (+0x18, param % 60); part of the X_FROM_SECONDS clock family. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:13810-13830 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "cam",
@@ -4192,9 +4192,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Ragetools proposes _DEFER_SET_VEHICLE_ON_GROUND_PROPERLY: queues {Vehicle, bool, int, bool} records (stride 0x1c) into a deferred ring buffer flushed just before SET_VEHICLE_ON_GROUND_PROPERLY; 399 calls after deferred teleports.",
       "return_description": "",
-      "notes": "x64 ABI `h,b,i32,b->`; evidence: _DEFER_SET_VEHICLE_ON_GROUND_PROPERLY Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:443 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b,i32,b->`; evidence: _DEFER_SET_VEHICLE_ON_GROUND_PROPERLY Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:443 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Ragetools proposes _DEFER_SET_VEHICLE_ON_GROUND_PROPERLY: queues {Vehicle, bool, int, bool} records (stride 0x1c) into a deferred ring buffer flushed just before SET_VEHICLE_ON_GROUND_PROPERLY; 399 calls after deferred teleports. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:188289-188327 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "cam",
@@ -4253,9 +4253,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Ragetools proposes _RESET_DOOR_ENTITY_FLAG: resolves door id to door record, entity (+0x2C) and the entity door component, then clears byte +0x90; used right after the door-flags request on the same _GET_DOOR_FROM_HASH door.",
       "return_description": "",
-      "notes": "VISE signature `(Any door) -> void`; x64 ABI `u64->`; evidence: p0 (door)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:229 (commit 1aba18c). x64 ABI `u64->`; evidence: rage.tools exe-ghidra-adjudicated Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:732 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:89612 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-adjudicated.",
+      "notes": "VISE signature `(Any door) -> void`; x64 ABI `u64->`; evidence: p0 (door)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:229 (commit 1aba18c). x64 ABI `u64->`; evidence: rage.tools exe-ghidra-adjudicated Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:732 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:89612 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-adjudicated. DESCRIPTION NOTE (2026-12-20): Ragetools proposes _RESET_DOOR_ENTITY_FLAG: resolves door id to door record, entity (+0x2C) and the entity door component, then clears byte +0x90; used right after the door-flags request on the same _GET_DOOR_FROM_HASH door. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:89612-89632 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "cam",
@@ -4353,9 +4353,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Ragetools proposes _RESET_MILLISECONDS_PER_GAME_MINUTE: calls the setter with 5000, writing the milliseconds-per-game-minute global that GET_MILLISECONDS_PER_GAME_MINUTE reads; scripts call it after PAUSE_CLOCK cleanup.",
       "return_description": "",
-      "notes": "VISE signature `(*(none)*) -> void`; evidence: CLOCK::_RESET_MILLISECONDS_PER_GAME_MINUTE Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:220 (commit 1aba18c).",
+      "notes": "VISE signature `(*(none)*) -> void`; evidence: CLOCK::_RESET_MILLISECONDS_PER_GAME_MINUTE Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:220 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Ragetools proposes _RESET_MILLISECONDS_PER_GAME_MINUTE: calls the setter with 5000, writing the milliseconds-per-game-minute global that GET_MILLISECONDS_PER_GAME_MINUTE reads; scripts call it after PAUSE_CLOCK cleanup. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:13928-13942 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "cam",
@@ -4386,9 +4386,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Ragetools proposes _IS_CAMERA_DATA_DICT_LOADING: uses the camera data-dictionary table shared with _IS_CAM_DATA_DICT_LOADED but returns true while state < 2; call sites gate LOAD on !LOADED && !this.",
       "return_description": "",
-      "notes": "x64 ABI `i32->b`; evidence: Embedded hash 0xD6B5E3B63D7A02DE at 0x143CD3D03; unpacks [rax+0x0]:i32 -> impl 0x143CE13F0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:836 (commit 1aba18c).",
+      "notes": "x64 ABI `i32->b`; evidence: Embedded hash 0xD6B5E3B63D7A02DE at 0x143CD3D03; unpacks [rax+0x0]:i32 -> impl 0x143CE13F0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:836 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Ragetools proposes _IS_CAMERA_DATA_DICT_LOADING: uses the camera data-dictionary table shared with _IS_CAM_DATA_DICT_LOADED but returns true while state < 2; call sites gate LOAD on !LOADED && !this. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:12037-12057 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "cam",
@@ -4447,9 +4447,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Ragetools proposes _IS_BROKEN_DOOR: tests door record flags at +0x34 ((flags & 0x280000) == 0x80000); scripts check it beside _IS_DOOR_OPEN/IS_DOOR_CLOSED and fail or advance a door step when set.",
       "return_description": "",
-      "notes": "VISE signature `(Any doorId) -> BOOL`; x64 ABI `u64->b`; evidence: p0 (doorId)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:218 (commit 1aba18c). x64 ABI `u64->b`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:708 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:90046 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
+      "notes": "VISE signature `(Any doorId) -> BOOL`; x64 ABI `u64->b`; evidence: p0 (doorId)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:218 (commit 1aba18c). x64 ABI `u64->b`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:708 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:90046 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3. DESCRIPTION NOTE (2026-12-20): Ragetools proposes _IS_BROKEN_DOOR: tests door record flags at +0x34 ((flags & 0x280000) == 0x80000); scripts check it beside _IS_DOOR_OPEN/IS_DOOR_CLOSED and fail or advance a door step when set. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:90046-90066 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "cam",
@@ -4481,9 +4481,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Ragetools proposes _RESET_BUDDY_AREAS: zeroes the ped buddy-area count at +0x650 (list of 0x30-byte areas appended by _ADD_BUDDY_AREA, max 32) in the buddy component; scripts call it on partner/perschar peds in cleanup.",
       "return_description": "",
-      "notes": "VISE signature `h-> (2->0)`; evidence: Exact ECS/bitmask match (W/W) on CPedECS_C0E->+0x650 [DWORD] with PED::_ADD_BUDDY_AREA Source: VISE/docs/re-deep/discovered-unnamed-natives.md:133 (commit 1aba18c). VISE signature `Exact ECS/bitmask match (W/W) on CPedECS_C0E->+0x650 [DWORD] with PED::_ADD_BUDDY_AREA`; x64 ABI `h->`; evidence: PED::_RESET_BUDDY_AREAS Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:531 (commit 1aba18c).",
+      "notes": "VISE signature `h-> (2->0)`; evidence: Exact ECS/bitmask match (W/W) on CPedECS_C0E->+0x650 [DWORD] with PED::_ADD_BUDDY_AREA Source: VISE/docs/re-deep/discovered-unnamed-natives.md:133 (commit 1aba18c). VISE signature `Exact ECS/bitmask match (W/W) on CPedECS_C0E->+0x650 [DWORD] with PED::_ADD_BUDDY_AREA`; x64 ABI `h->`; evidence: PED::_RESET_BUDDY_AREAS Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:531 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Ragetools proposes _RESET_BUDDY_AREAS: zeroes the ped buddy-area count at +0x650 (list of 0x30-byte areas appended by _ADD_BUDDY_AREA, max 32) in the buddy component; scripts call it on partner/perschar peds in cleanup. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:115754-115777 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "cam",
@@ -4601,9 +4601,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Ragetools proposes _STOP_RENDERING_SCRIPT_CAMS_USING_BLEND: calls the same core as STOP_RENDERING_SCRIPT_CAMS_USING_CATCH_UP with two extra ints and a flag (used when either flag is nonzero); scripts pass (0,0,31,0,0) or (0,3,5,2,1).",
       "return_description": "",
-      "notes": "VISE signature `(+0x00 BOOL bRenderIfPaused, +0x08 f32 distance, +0x10 i32 blendType, +0x18 i32 p3, +0x20 i32 p4) -> void`; evidence: CAMERA::_STOP_RENDERING_SCRIPT_CAMS_USING_BLEND Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:92 (commit 1aba18c). VISE signature `b,f32,i32,i32,i32-> (5->0)`; evidence: Exclusive terminal callee 0x03CDBFD0 (fan-in=2, sz=208B) shared with CAMERA::STOP_RENDERING_SCRIPT_CAMS_USING_CATCH_UP Source: VISE/docs/re-deep/discovered-unnamed-natives.md:285 (commit 1aba18c).",
+      "notes": "VISE signature `(+0x00 BOOL bRenderIfPaused, +0x08 f32 distance, +0x10 i32 blendType, +0x18 i32 p3, +0x20 i32 p4) -> void`; evidence: CAMERA::_STOP_RENDERING_SCRIPT_CAMS_USING_BLEND Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:92 (commit 1aba18c). VISE signature `b,f32,i32,i32,i32-> (5->0)`; evidence: Exclusive terminal callee 0x03CDBFD0 (fan-in=2, sz=208B) shared with CAMERA::STOP_RENDERING_SCRIPT_CAMS_USING_CATCH_UP Source: VISE/docs/re-deep/discovered-unnamed-natives.md:285 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Ragetools proposes _STOP_RENDERING_SCRIPT_CAMS_USING_BLEND: calls the same core as STOP_RENDERING_SCRIPT_CAMS_USING_CATCH_UP with two extra ints and a flag (used when either flag is nonzero); scripts pass (0,0,31,0,0) or (0,3,5,2,1). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:12456-12496 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "cam",
@@ -4703,9 +4703,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "Replaces DO_SCREEN_FADE_OUT: submits a new screen-fade-out request (type 3) built from the request hash and fade parameters (8 arg cells).",
+      "description": "Queues an extended screen fade-out request built from a fade ID, duration, RGB color, flags and fade type; replaces DO_SCREEN_FADE_OUT.",
       "return_description": "",
-      "notes": "VISE signature `(+0x00 u32 requestIdHash, +0x08 i32 durationMs, +0x10 i32 p2, +0x18 i32 p3, +0x20 i32 p4, +0x28 BOOL p5, +0x30 i32 p6, +0x38 i32 p7) -> void`; evidence: 8 cells (0x40B). Replaces DO_SCREEN_FADE_OUT. Constructs FadeRequest (0x03CDEF00, vtable 0x06540C58) and submits type=3 into .data:0x0A9EC928 via 0x01DC53D0 ke... Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:105 (commit 1aba18c). x64 ABI `i32,i32,i32,i32,i32,b,i32,i32->`; evidence: Embedded hash 0xF9D89F596FC8A650 at 0x143CD3956; unpacks [rax+0x0]:i32, [rax+0x8]:i32, [rax+0x10]:i32, [rax+0x18]:i32, [rax+0x20]:i32, [rax+0x28]:b, [rax+0x30]:i32, [rax+0x38]:i32 -> impl 0x143CE15F0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:830 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:12641 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
+      "notes": "VISE signature `(+0x00 u32 requestIdHash, +0x08 i32 durationMs, +0x10 i32 p2, +0x18 i32 p3, +0x20 i32 p4, +0x28 BOOL p5, +0x30 i32 p6, +0x38 i32 p7) -> void`; evidence: 8 cells (0x40B). Replaces DO_SCREEN_FADE_OUT. Constructs FadeRequest (0x03CDEF00, vtable 0x06540C58) and submits type=3 into .data:0x0A9EC928 via 0x01DC53D0 ke... Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:105 (commit 1aba18c). x64 ABI `i32,i32,i32,i32,i32,b,i32,i32->`; evidence: Embedded hash 0xF9D89F596FC8A650 at 0x143CD3956; unpacks [rax+0x0]:i32, [rax+0x8]:i32, [rax+0x10]:i32, [rax+0x18]:i32, [rax+0x20]:i32, [rax+0x28]:b, [rax+0x30]:i32, [rax+0x38]:i32 -> impl 0x143CE15F0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:830 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:12641 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:12641-12700 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "cam",
@@ -4770,9 +4770,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Ragetools proposes _HAS_DOOR_BEEN_REGISTERED: looks a 64-bit door id up in the door map and returns whether the lookup result is nonzero; scripts gate door flag/open-ratio calls on it with a door from _GET_DOOR_FROM_HASH.",
       "return_description": "",
-      "notes": "VISE signature `(Any doorId) -> BOOL`; x64 ABI `u64->b`; evidence: p0 (doorId)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:215 (commit 1aba18c). x64 ABI `u64->b`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:700 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:90818 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
+      "notes": "VISE signature `(Any doorId) -> BOOL`; x64 ABI `u64->b`; evidence: p0 (doorId)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:215 (commit 1aba18c). x64 ABI `u64->b`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:700 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:90818 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3. DESCRIPTION NOTE (2026-12-20): Ragetools proposes _HAS_DOOR_BEEN_REGISTERED: looks a 64-bit door id up in the door map and returns whether the lookup result is nonzero; scripts gate door flag/open-ratio calls on it with a door from _GET_DOOR_FROM_HASH. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:90818-90840 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "cam",
@@ -4806,7 +4806,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Walks the camera data-dict list and returns true when an entry's +0x40 hash matches and its state at +0x10 is 3 (loaded); scripts check 'default_hint_cam' before calling _LOAD_CAMERA_DATA_DICT.",
       "return_description": "",
-      "notes": "x64 ABI `u32->b`; evidence: Embedded hash 0x1A708DE222F483A5 at 0x143CD3CA3; unpacks [rax+0x0]:u32 -> impl 0x143CE1410, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:835 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:9699 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra. x64 ABI `u32->b`; evidence: Embedded hash 0x1A708DE222F483A5 at 0x143CD3CA3; unpacks [rax+0x0]:u32 -> impl 0x143CE1410, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:835 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:9699 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra. DESCRIPTION NOTE (2026-12-20): Walks the camera data-dict list and returns true when an entry's +0x40 hash matches and its state at +0x10 is 3 (loaded); scripts check 'default_hint_cam' before calling _LOAD_CAMERA_DATA_DICT. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:9699-9721 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:835 (commit 1aba18c).",
+      "notes": "x64 ABI `u32->b`; evidence: Embedded hash 0x1A708DE222F483A5 at 0x143CD3CA3; unpacks [rax+0x0]:u32 -> impl 0x143CE1410, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:835 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:9699 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra. DESCRIPTION NOTE (2026-12-20): Walks the camera data-dict list and returns true when an entry's +0x40 hash matches and its state at +0x10 is 3 (loaded); scripts check 'default_hint_cam' before calling _LOAD_CAMERA_DATA_DICT. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:9699-9721 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:835 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "cam",
@@ -4883,7 +4883,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Inserts the ped id (+0x9C) with two flag bools into hash set +0x1790 of the local player's +0x10C8 component; the matching _UNFLAG_HEADSHOT_EXECUTE_SLOWCAM_PED native removes it. VISE/ragetools also label it _REGISTER_HEADSHOT_EXECUTE_SLOWCAM_PED.",
       "return_description": "",
-      "notes": "x64 ABI `h,b,b->`; evidence: Embedded hash 0x11C1E06D679085AE at 0x143CD58F3; unpacks [rax+0x0]:16B(h), [rax+0x10]:b, [rax+0x18]:b -> impl 0x143CDF8F0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:862 (commit 1aba18c). x64 ABI `h,b,b->`; evidence: Embedded hash 0x11C1E06D679085AE at 0x143CD58F3; unpacks [rax+0x0]:16B(h), [rax+0x10]:b, [rax+0x18]:b -> impl 0x143CDF8F0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:862 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Inserts the ped id (+0x9C) with two flag bools into hash set +0x1790 of the local player's +0x10C8 component; the matching _UNFLAG_HEADSHOT_EXECUTE_SLOWCAM_PED native removes it. VISE/ragetools also label it _REGISTER_HEADSHOT_EXECUTE_SLOWCAM_PED. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:9515-9547 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:862 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b,b->`; evidence: Embedded hash 0x11C1E06D679085AE at 0x143CD58F3; unpacks [rax+0x0]:16B(h), [rax+0x10]:b, [rax+0x18]:b -> impl 0x143CDF8F0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:862 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Inserts the ped id (+0x9C) with two flag bools into hash set +0x1790 of the local player's +0x10C8 component; the matching _UNFLAG_HEADSHOT_EXECUTE_SLOWCAM_PED native removes it. VISE/ragetools also label it _REGISTER_HEADSHOT_EXECUTE_SLOWCAM_PED. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:9515-9547 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:862 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "cam",
@@ -4921,7 +4921,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Validates the cam id and copies a script DOF parameter struct into the camera's DOF block at +0x280; VISE/ragetools pair it with _CLEAR_CAM_DOF_PARAMS and also name it _SET_CUSTOM_CAM_DOF_PARAMS.",
       "return_description": "",
-      "notes": "x64 ABI `i32,u64->`; evidence: Embedded hash 0x0B0E404D1B486BA1 at 0x143CD6B4D; unpacks [rax+0x0]:i32, [rax+0x8]:u64 -> impl 0x143CDE4F0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:881 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:9484 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. x64 ABI `i32,u64->`; evidence: Embedded hash 0x0B0E404D1B486BA1 at 0x143CD6B4D; unpacks [rax+0x0]:i32, [rax+0x8]:u64 -> impl 0x143CDE4F0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:881 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:9484 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. DESCRIPTION NOTE (2026-12-20): Validates the cam id and copies a script DOF parameter struct into the camera's DOF block at +0x280; VISE/ragetools pair it with _CLEAR_CAM_DOF_PARAMS and also name it _SET_CUSTOM_CAM_DOF_PARAMS. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:9484-9512 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:881 (commit 1aba18c).",
+      "notes": "x64 ABI `i32,u64->`; evidence: Embedded hash 0x0B0E404D1B486BA1 at 0x143CD6B4D; unpacks [rax+0x0]:i32, [rax+0x8]:u64 -> impl 0x143CDE4F0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:881 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:9484 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. DESCRIPTION NOTE (2026-12-20): Validates the cam id and copies a script DOF parameter struct into the camera's DOF block at +0x280; VISE/ragetools pair it with _CLEAR_CAM_DOF_PARAMS and also name it _SET_CUSTOM_CAM_DOF_PARAMS. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:9484-9512 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:881 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "cam",

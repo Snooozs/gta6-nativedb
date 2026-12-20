@@ -112,7 +112,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Creates a pickup entity from the game's pickup definition catalog; game scripts call it with a pickup type hash, position, flags and model hash. Returns a 16-byte handle.",
       "return_description": "",
-      "notes": "x64 ABI `u32,v3,i32,i32,b,u64,i32,f32,v3,i32->h`; evidence: Embedded hash 0xC22A05A7045F73AF at 0x144C12D60; unpacks u32 pickupHash [rax] + v3 pos [rax+8] + i32 [rax+18h] + i32 [rax+20h] + bool [rax+28h] + u64 modelHash [rax+30h] + i32 [rax+38h] + f32 [rax+40h] + v3 [rax+48h] + i32 [rax+58h] -> calls impl 0x144C204A0, stores 16-byte handle via vmovups at... Source: VISE/docs/natives-verified-1.0.2.1.md:174 (commit 1aba18c). Upstream note: \"No CREATE_PICKUP*, _CREATE_PICKUP_OBJECT_ASYNC or _SET_LOOT_CASH_AMOUNT call appears anywhere in the recording.\" Source: VISE/docs/re-deep/blips-and-cash-1.0.2.1.md:58 (commit 1aba18c). Upstream note: \"Scarlett Native 表没有确认的 CREATE_PICKUP / REMOVE_PICKUP 路由。唯一物件创建候选 0x5E25DF8A99A4AFA9 仍是 guess、void 返回；其异步 registry slot 由完成 callback 清理，没有证明返回 pickup/object handle 或登记至可遍历池。DOES_OBJECT_OF_TYPE_EXIST_AT_COORDS 只提供位置/半径/模型的存在查询，不能代替创建或归属追踪。\" Source: gta6master/analysis/pc-modifier-review.md:131 (commit c003f0b). Upstream note: \"2026-12-04 复查 PC pickup Drop 子系统的静态证据并写入单独分析段落。PC strings 确认独立创建/删除路由交叉检查、pickup list 验证、附近自建数量限制、地面/方向检查及“只清本工具生成且仍存在的 pickup”语义；Scarlett handler 表没有 CREATE_PICKUP 或 REMOVE_PICKUP 项，现有 OBJECT guess 也未证明返回句柄，因此未迁入。之后发现并修正 pending Ped 模型加载被清理时状态栏报告不明确的问题，新增取消提示。Windows x64 Release 全量构建和 CTest 2/2 通过，安装检查通过。DLL SHA-256 为...\" Source: gta6master/analysis/pc-modifier-review.md:234 (commit c003f0b). Upstream note: \"CREATE_PICKUP（0xC22A05A7045F73AF）也查自己的拾取物定义目录。它能创建符合定义的拾取实体，拾取物 key 到武器的对应关系仍待确认。\" Source: gta6master/analysis/weapon-acquisition-scarlett.md:55 (commit c003f0b). Code comment: \"B20, pickups: one made the way a game script makes its own (program e991e78d calls CREATE_PICKUP with pickup type\" Source: vicehook/tests/vhtest.cpp:796 (commit 805f710). Source: gta6master/analysis/weapon-acquisition-scarlett.md:55 (commit c003f0b). Source: vicehook/tests/vhtest.cpp:796 (commit 805f710).",
+      "notes": "x64 ABI `u32,v3,i32,i32,b,u64,i32,f32,v3,i32->h`; evidence: Embedded hash 0xC22A05A7045F73AF at 0x144C12D60; unpacks u32 pickupHash [rax] + v3 pos [rax+8] + i32 [rax+18h] + i32 [rax+20h] + bool [rax+28h] + u64 modelHash [rax+30h] + i32 [rax+38h] + f32 [rax+40h] + v3 [rax+48h] + i32 [rax+58h] -> calls impl 0x144C204A0, stores 16-byte handle via vmovups at... Source: VISE/docs/natives-verified-1.0.2.1.md:174 (commit 1aba18c). Upstream note: \"No CREATE_PICKUP*, _CREATE_PICKUP_OBJECT_ASYNC or _SET_LOOT_CASH_AMOUNT call appears anywhere in the recording.\" Source: VISE/docs/re-deep/blips-and-cash-1.0.2.1.md:58 (commit 1aba18c). Upstream note: \"Scarlett Native 表没有确认的 CREATE_PICKUP / REMOVE_PICKUP 路由。唯一物件创建候选 0x5E25DF8A99A4AFA9 仍是 guess、void 返回；其异步 registry slot 由完成 callback 清理，没有证明返回 pickup/object handle 或登记至可遍历池。DOES_OBJECT_OF_TYPE_EXIST_AT_COORDS 只提供位置/半径/模型的存在查询，不能代替创建或归属追踪。\" Source: gta6master/analysis/pc-modifier-review.md:131 (commit c003f0b). Upstream note: \"2026-12-04 复查 PC pickup Drop 子系统的静态证据并写入单独分析段落。PC strings 确认独立创建/删除路由交叉检查、pickup list 验证、附近自建数量限制、地面/方向检查及“只清本工具生成且仍存在的 pickup”语义；Scarlett handler 表没有 CREATE_PICKUP 或 REMOVE_PICKUP 项，现有 OBJECT guess 也未证明返回句柄，因此未迁入。之后发现并修正 pending Ped 模型加载被清理时状态栏报告不明确的问题，新增取消提示。Windows x64 Release 全量构建和 CTest 2/2 通过，安装检查通过。DLL SHA-256 为...\" Source: gta6master/analysis/pc-modifier-review.md:234 (commit c003f0b). Upstream note: \"CREATE_PICKUP（0xC22A05A7045F73AF）也查自己的拾取物定义目录。它能创建符合定义的拾取实体，拾取物 key 到武器的对应关系仍待确认。\" Source: gta6master/analysis/weapon-acquisition-scarlett.md:55 (commit c003f0b). Code comment: \"B20, pickups: one made the way a game script makes its own (program e991e78d calls CREATE_PICKUP with pickup type\" Source: vicehook/tests/vhtest.cpp:796 (commit 805f710).",
       "examples": [],
       "tags": [
         "object",
@@ -143,7 +143,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "OBJECT::DELETE_OBJECT (0x78DD3D9C6CE6EBD9) takes a pointer to a 16-byte entity handle and zeroes all 16 bytes via vmovups [rcx], xmm0.",
+      "description": "Deletes an object; it takes a pointer to a 16-byte object handle and zeroes all 16 bytes, so pass an aligned 16-byte buffer.",
       "return_description": "",
       "notes": "x64 ABI `u64->`; evidence: Embedded hash 0x78DD3D9C6CE6EBD9 at 0x144C12E1A; loads qword [rax] (pointer-to-handle) -> calls impl 0x1419BAF90, void. Source: VISE/docs/natives-verified-1.0.2.1.md:176 (commit 1aba18c). VISE signature `(+0x00 Entity_16B* objectHandlePtr) -> void`; evidence: OBJECT::DELETE_OBJECT Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:303 (commit 1aba18c). Upstream note: \"OBJECT::DELETE_OBJECT (0x78DD3D9C6CE6EBD9) takes a pointer to a 16-byte entity handle and zeroes all 16 bytes via vmovups [rcx], xmm0.\" Source: VISE/docs/modding-guide.md:463 (commit 1aba18c). Upstream note: \"Return Value vs DELETE_OBJECT Handle Size: CREATE_OBJECT* writes an 8-byte async handle (u64) to [ctx+8], whereas OBJECT::DELETE_OBJECT (0x04C12DE0 -> 0x019BAF90) takes a pointer to a 16-byte entity handle and zeroes all 16 bytes via vmovups [rcx], xmm0.\" Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:264 (commit 1aba18c). Upstream note: \"OBJECT::DELETE_OBJECT 16-BYTE ZERO WRITE:\" Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:34 (commit 1aba18c).",
       "examples": [],
@@ -226,7 +226,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Looks up a pickup handle in the pickup registry's list via the registry owner and returns whether a matching entry of type 6 exists.",
       "return_description": "",
-      "notes": "x64 ABI `h->b`; evidence: Embedded hash 0x52BF8B2E503E358A at 0x144C12F6E; unpacks [rax+0x0]:16B(h) -> impl 0x144C20390, ret b (movzx eax,al) -> [rsi+8]. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:400 (commit 1aba18c). Code comment: \"pickup_resolve: what DOES_PICKUP_EXIST asks, CPickup*(const handle16*): calls the registry's owner (+0x08), looks\" Source: vicehook/src/patterns.cpp:104 (commit 805f710). Code comment: \"The pickups: the registry DOES_PICKUP_EXIST looks a handle up in is a list (node +0x08 the entry, +0x10 the next);\" Source: vicehook/src/spawn.cpp:737 (commit 805f710). Source: vicehook/src/patterns.cpp:104 (commit 805f710). Source: vicehook/src/spawn.cpp:737 (commit 805f710).",
+      "notes": "x64 ABI `h->b`; evidence: Embedded hash 0x52BF8B2E503E358A at 0x144C12F6E; unpacks [rax+0x0]:16B(h) -> impl 0x144C20390, ret b (movzx eax,al) -> [rsi+8]. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:400 (commit 1aba18c). Code comment: \"pickup_resolve: what DOES_PICKUP_EXIST asks, CPickup*(const handle16*): calls the registry's owner (+0x08), looks\" Source: vicehook/src/patterns.cpp:104 (commit 805f710). Code comment: \"The pickups: the registry DOES_PICKUP_EXIST looks a handle up in is a list (node +0x08 the entry, +0x10 the next);\" Source: vicehook/src/spawn.cpp:737 (commit 805f710).",
       "examples": [],
       "tags": [
         "object",
@@ -383,7 +383,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Returns the closest matching object handle within radius of pos. In 1.0.2.1 cell 4 at +0x20 is unread - pass 0; VISE notes it is useful for grabbing the 16-byte Object handle of a just-spawned prop.",
       "return_description": "",
-      "notes": "x64 ABI `v3,f32,u64,b,b->h`; evidence: Embedded hash 0xB6C9BC961EBC05DD at 0x144C1335D; unpacks v3 coords [rax] + f32 radius [rax+10h] + u64 modelHash [rax+18h] + unused [rax+20h] + bool [rax+28h] -> calls impl 0x144C20020, stores 16-byte handle via vmovups at [rsi+8]. Source: VISE/docs/natives-verified-1.0.2.1.md:178 (commit 1aba18c). evidence: +0x00..+0x0F Vec3_16B pos, +0x10 f32 radius, +0x18 u64 modelHash64, +0x20 UNUSED(0), +0x28 BOOL bIsMission Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:131 (commit 1aba18c). Upstream note: \"OBJECT::GET_CLOSEST_OBJECT_OF_TYPE (0xB6C9BC961EBC05DD): cell 4 (+0x20) UNREAD — pass 0.\" Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:25 (commit 1aba18c). Upstream note: \"Recommended Object Spawner Discovery: Walk CModelInfo (0x076D5C98..0x076D5CD4, section 1.2) at runtime to enumerate all currently loaded object/prop u64 hashes ((CBaseModelInfo+0x52 & 2) != 0 or secondary bucket +0x48), spawn via OBJECT::CREATE_OBJECT_NO_OFFSET (remembering +0x28 = 0, scriptResId = 0), and capture the spawned 16-byte Object handle via...\" Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:149 (commit 1aba18c). Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:25 (commit 1aba18c). Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:131 (commit 1aba18c).",
+      "notes": "x64 ABI `v3,f32,u64,b,b->h`; evidence: Embedded hash 0xB6C9BC961EBC05DD at 0x144C1335D; unpacks v3 coords [rax] + f32 radius [rax+10h] + u64 modelHash [rax+18h] + unused [rax+20h] + bool [rax+28h] -> calls impl 0x144C20020, stores 16-byte handle via vmovups at [rsi+8]. Source: VISE/docs/natives-verified-1.0.2.1.md:178 (commit 1aba18c). evidence: +0x00..+0x0F Vec3_16B pos, +0x10 f32 radius, +0x18 u64 modelHash64, +0x20 UNUSED(0), +0x28 BOOL bIsMission Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:131 (commit 1aba18c). Upstream note: \"OBJECT::GET_CLOSEST_OBJECT_OF_TYPE (0xB6C9BC961EBC05DD): cell 4 (+0x20) UNREAD — pass 0.\" Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:25 (commit 1aba18c). Upstream note: \"Recommended Object Spawner Discovery: Walk CModelInfo (0x076D5C98..0x076D5CD4, section 1.2) at runtime to enumerate all currently loaded object/prop u64 hashes ((CBaseModelInfo+0x52 & 2) != 0 or secondary bucket +0x48), spawn via OBJECT::CREATE_OBJECT_NO_OFFSET (remembering +0x28 = 0, scriptResId = 0), and capture the spawned 16-byte Object handle via...\" Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:149 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "object",
@@ -445,7 +445,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "object",
           "type": "Entity",
           "description": ""
         }
@@ -459,7 +459,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `h->i32`; evidence: rage.tools model-verified Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:639 (commit 1aba18c).",
+      "notes": "x64 ABI `h->i32`; evidence: rage.tools model-verified Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:639 (commit 1aba18c). Source: RAGEngineer-GTAVI-Native-Database/natives.json:13077-13082 (commit 1dd0778).",
       "examples": [],
       "tags": [
         "object",
@@ -592,12 +592,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "pickupObject",
           "type": "Entity",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         }
@@ -611,7 +611,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Low-confidence analysis: toggles bit 29 of the object's +0x304 flag word via the pickup component path; scripts set it to 1 after activating physics on a dropped object and clear it when the player takes it.",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: _HIDE_OBJECT_WHEN_DETACHED Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:705 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:88327-88356 (commit 96ec79d).",
+      "notes": "x64 ABI `h,b->`; evidence: _HIDE_OBJECT_WHEN_DETACHED Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:705 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:88327-88356 (commit 96ec79d). Source: RAGEngineer-GTAVI-Native-Database/natives.json:13085-13091 (commit 1dd0778).",
       "examples": [],
       "tags": [
         "object",
@@ -778,7 +778,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Places an object on the ground; the 1.0.2.1 implementation probes 10.0m via 0x06159BD0/0x01A267B0. Kerosene calls it with (FALSE, FALSE) right after spawning a prop, before optionally freezing it.",
       "return_description": "",
-      "notes": "VISE signature `(+0x00..+0x0F Entity_16B object, +0x10 BOOL p1, +0x18 BOOL p2) -> BOOL`; evidence: OBJECT::PLACE_OBJECT_ON_GROUND_PROPERLY Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:304 (commit 1aba18c). evidence: +0x00..+0x0F Entity_16B object, +0x10 BOOL p1, +0x18 BOOL p2 Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:130 (commit 1aba18c). Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:130 (commit 1aba18c). Source: Kerosene/src/hashspawn.cpp:447 (commit 3b33474).",
+      "notes": "VISE signature `(+0x00..+0x0F Entity_16B object, +0x10 BOOL p1, +0x18 BOOL p2) -> BOOL`; evidence: OBJECT::PLACE_OBJECT_ON_GROUND_PROPERLY Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:304 (commit 1aba18c). evidence: +0x00..+0x0F Entity_16B object, +0x10 BOOL p1, +0x18 BOOL p2 Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:130 (commit 1aba18c). Source: Kerosene/src/hashspawn.cpp:447 (commit 3b33474).",
       "examples": [],
       "tags": [
         "object",
@@ -854,7 +854,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Pure void NOOP stub in 1.0.2.1 (profiler lock/unlock only, no implementation call); ragetools identifies it as _REMOVE_LOCAL_PLAYER_CONTROL_OVERRIDE, called with GET_PLAYER_INDEX().",
       "return_description": "",
-      "notes": "VISE signature `(Player player) -> void`; x64 ABI `i32->`; evidence: [noop_stub] Pure NOOP stub in 1.0.2.1 (no implementation callee; profiler enter/exit only). Upstream vi-natives confidence: rage.tools exe-ghidra-consensus. Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:186 (commit 1aba18c). x64 ABI `i32->`; evidence: PLAYER::_REMOVE_LOCAL_PLAYER_CONTROL_OVERRIDE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:217 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:130489 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus. Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:186 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:130489-130514 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
+      "notes": "VISE signature `(Player player) -> void`; x64 ABI `i32->`; evidence: [noop_stub] Pure NOOP stub in 1.0.2.1 (no implementation callee; profiler enter/exit only). Upstream vi-natives confidence: rage.tools exe-ghidra-consensus. Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:186 (commit 1aba18c). x64 ABI `i32->`; evidence: PLAYER::_REMOVE_LOCAL_PLAYER_CONTROL_OVERRIDE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:217 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:130489 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:130489-130514 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "object",
@@ -1097,7 +1097,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "pickup",
           "type": "Entity",
           "description": ""
         },
@@ -1116,7 +1116,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Despite the name, analysis reads this as an object fragment damage multiplier: it writes the fragment instance's +0x1d8 to value/3. Scripts call it right after the break-scale setter with 0, 1, 3 or 100.",
       "return_description": "",
-      "notes": "x64 ABI `h,f32->`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:768 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:88670 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:88670-88699 (commit 96ec79d).",
+      "notes": "x64 ABI `h,f32->`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:768 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:88670 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:88670-88699 (commit 96ec79d). Source: RAGEngineer-GTAVI-Native-Database/natives.json:13102-13108 (commit 1dd0778).",
       "examples": [],
       "tags": [
         "object",
@@ -1204,7 +1204,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "object",
           "type": "Entity",
           "description": ""
         },
@@ -1223,7 +1223,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Low-confidence analysis: sets bit 0x800 of the targeting component's +0x10 flags (the bit _SET_ENTITY_TARGETTABLE maps from mask bit 6/64); scripts clear it beside _SET_ENTITY_TARGETTABLE(e,1,4096).",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: _SET_OBJECT_TARGETTABLE_OPTION_6 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:773 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:87192-87221 (commit 96ec79d).",
+      "notes": "x64 ABI `h,b->`; evidence: _SET_OBJECT_TARGETTABLE_OPTION_6 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:773 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:87192-87221 (commit 96ec79d). Source: RAGEngineer-GTAVI-Native-Database/natives.json:13111-13117 (commit 1dd0778).",
       "examples": [],
       "tags": [
         "object",
@@ -1453,7 +1453,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Asynchronous object creation used by game scripts and Kerosene's Money Gun for cash props (VISE maps this hash to CREATE_OBJECT_NO_OFFSET); its +0x28 cell is unread padding - pass 0.",
       "return_description": "",
-      "notes": "x64 ABI `u64,v3,b,b,i32,b,b,i32,u64,i32->u64`; evidence: Embedded hash 0xB5D931480F975EE7 at 0x144C12A5A; unpacks u64 modelHash [rax] + v3 pos [rax+8] + bool isNetwork [rax+18h] + bool bScriptHostObj [rax+20h] + unused [rax+28h] + bool dynamic [rax+30h] + bool [rax+38h] + i32 [rax+40h] + u64 [rax+48h] + i32 [rax+50h] -> calls 0x144C22070 -> same core... Source: VISE/docs/natives-verified-1.0.2.1.md:173 (commit 1aba18c). evidence: (+0x00 u64 modelHash64, +0x08..+0x17 Vector3_packed_16B pos, +0x18 BOOL bRegisterAsNetworkObject, +0x20 BOOL bScriptHostObject, +0x28 UNUSED_PADDING_CELL unusedSlot5, +0x30 BOOL bDynamic, +0x38 BOOL bForceToBeObject, +0x40 u32 flagsOrP7, +0x48 u64 ownerOrCallbackHandle, +0x50 ... Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:302 (commit 1aba18c). Upstream note: \"Its flames are hard to see, so the torch effect (ent_amb_fire_torch) is put on the ped too, for a few seconds. - Money Gun: cash props (Cash Roll, Cash Clip, Cash Envelope, Marked Bills) made with VI_CREATE_OBJECT_ASYNC, the same call as ViceHook's spawnObject (vspawn::object, identical to the Spooner's in #106), with ViceHook's spawnObject as the fallback.\" Source: Kerosene/research/sandbox/NOTES.md:49-53 (commit 3b33474). Upstream note: \"OBJECT::CREATE_OBJECT_NO_OFFSET (0xB5D931480F975EE7): cell 5 (+0x28) UNREAD — pass 0.\" Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:24 (commit 1aba18c). Upstream note: \"The game build looks the same as yours: our handler addresses for VI_CREATE_PED_ASYNC (0x4BC8CF0) and VI_CREATE_OBJECT_ASYNC (0x4C129C0) match SPAWNING.md.\" Source: vicehook/docs/MONEY-LOOKS-MOVEMENT.md:14-18 (commit 805f710). Upstream note: \"VI_CREATE_OBJECT_ASYNC <key> here false false 0 false false 0 0 <token>.\" Source:... Source: Kerosene/research/sandbox/NOTES.md:49-53 (commit 3b33474). Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:24 (commit 1aba18c). Source: vicehook/docs/MONEY-LOOKS-MOVEMENT.md:14-18 (commit 805f710).",
+      "notes": "x64 ABI `u64,v3,b,b,i32,b,b,i32,u64,i32->u64`; evidence: Embedded hash 0xB5D931480F975EE7 at 0x144C12A5A; unpacks u64 modelHash [rax] + v3 pos [rax+8] + bool isNetwork [rax+18h] + bool bScriptHostObj [rax+20h] + unused [rax+28h] + bool dynamic [rax+30h] + bool [rax+38h] + i32 [rax+40h] + u64 [rax+48h] + i32 [rax+50h] -> calls 0x144C22070 -> same core... Source: VISE/docs/natives-verified-1.0.2.1.md:173 (commit 1aba18c). evidence: (+0x00 u64 modelHash64, +0x08..+0x17 Vector3_packed_16B pos, +0x18 BOOL bRegisterAsNetworkObject, +0x20 BOOL bScriptHostObject, +0x28 UNUSED_PADDING_CELL unusedSlot5, +0x30 BOOL bDynamic, +0x38 BOOL bForceToBeObject, +0x40 u32 flagsOrP7, +0x48 u64 ownerOrCallbackHandle, +0x50 ... Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:302 (commit 1aba18c). Upstream note: \"Its flames are hard to see, so the torch effect (ent_amb_fire_torch) is put on the ped too, for a few seconds. - Money Gun: cash props (Cash Roll, Cash Clip, Cash Envelope, Marked Bills) made with VI_CREATE_OBJECT_ASYNC, the same call as ViceHook's spawnObject (vspawn::object, identical to the Spooner's in #106), with ViceHook's spawnObject as the fallback.\" Source: Kerosene/research/sandbox/NOTES.md:49-53 (commit 3b33474). Upstream note: \"OBJECT::CREATE_OBJECT_NO_OFFSET (0xB5D931480F975EE7): cell 5 (+0x28) UNREAD — pass 0.\" Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:24 (commit 1aba18c). Upstream note: \"The game build looks the same as yours: our handler addresses for VI_CREATE_PED_ASYNC (0x4BC8CF0) and VI_CREATE_OBJECT_ASYNC (0x4C129C0) match SPAWNING.md.\" Source: vicehook/docs/MONEY-LOOKS-MOVEMENT.md:14-18 (commit 805f710). Upstream note: \"VI_CREATE_OBJECT_ASYNC <key> here false false 0 false false 0 0 <token>.\" Source:...",
       "examples": [],
       "tags": [
         "object",
@@ -1555,7 +1555,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "Resolves the object and creates its physics instance if component 0x144e258a0 is zero, returning whether it succeeded; sits with the object fragment/physics helpers.",
+      "description": "Ensures the object has a physics instance, creating one if needed, and returns whether it succeeded.",
       "return_description": "",
       "notes": "x64 ABI `h->b`; evidence: Embedded hash 0x0BEF5D03B6EBC651 at 0x144C1600E; unpacks [rax+0x0]:16B(h) -> impl 0x145E90780, ret b (movzx eax,al) -> [rsi+8]. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:423 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:85181-85206 (commit 96ec79d).",
       "examples": [],
@@ -1626,9 +1626,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Toggles bit 31 of the object component's +0x304 flags; a caller clears it after detaching an entity beside clearing fragment-break scale.",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: Embedded hash 0x0FF370C83441E757 at 0x144C171DB; unpacks [rax+0x0]:16B(h), [rax+0x10]:b -> impl 0x144C19D60, void. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:428 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b->`; evidence: Embedded hash 0x0FF370C83441E757 at 0x144C171DB; unpacks [rax+0x0]:16B(h), [rax+0x10]:b -> impl 0x144C19D60, void. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:428 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:85323-85350 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "object",
@@ -1699,9 +1699,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets pickup flag bit 56 of +0x28 on the entity's pickup component and refreshes the pickup when enabling; callers set it after validating a pickup weapon object.",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: _SET_ENTITY_FLAG_PICKUP_PLACED Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:750 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b->`; evidence: _SET_ENTITY_FLAG_PICKUP_PLACED Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:750 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:85612-85639 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "object",
@@ -1803,9 +1803,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Toggles bit 0 of byte +0xb8 on the object-only component; callers set 1 on a tagged prop before setting health 100 and entity proofs.",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: _SET_OBJECT_ENABLE_DAMAGE Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:766 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b->`; evidence: _SET_OBJECT_ENABLE_DAMAGE Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:766 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:86019-86046 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "object",
@@ -1853,7 +1853,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Empty NOOP stub in 1.0.2.1; game scripts call it on seated non-player peds or a networked vehicle after NETWORK_REQUEST_CONTROL with an int and two flags (ragetools alias _SET_ENTITY_GHOSTED_FOR_TEAM).",
       "return_description": "",
-      "notes": "VISE signature `(Entity p0, int p1, int p2, BOOL p3) -> void`; x64 ABI `h,i32,i32,b->`; evidence: [noop_stub] Pure NOOP stub in 1.0.2.1 (no implementation callee; profiler enter/exit only). Upstream vi-natives confidence: rage.tools iter2-stub. Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:145 (commit 1aba18c). x64 ABI `h,i32,i32,b->`; evidence: ENTITY::_SET_ENTITY_GHOSTED_FOR_TEAM Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1249 (commit 1aba18c). Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:145 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:18918-18957 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
+      "notes": "VISE signature `(Entity p0, int p1, int p2, BOOL p3) -> void`; x64 ABI `h,i32,i32,b->`; evidence: [noop_stub] Pure NOOP stub in 1.0.2.1 (no implementation callee; profiler enter/exit only). Upstream vi-natives confidence: rage.tools iter2-stub. Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:145 (commit 1aba18c). x64 ABI `h,i32,i32,b->`; evidence: ENTITY::_SET_ENTITY_GHOSTED_FOR_TEAM Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1249 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:18918-18957 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "object",
@@ -1923,9 +1923,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets bit 0x400000 of the object component's +0x10 flags (the bit mapped from mask bit 8 in SET_OBJECT_TARGETTABLE); scripts call it after focus registration.",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: _SET_OBJECT_TARGETTABLE_OPTION_8 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:774 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b->`; evidence: _SET_OBJECT_TARGETTABLE_OPTION_8 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:774 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:86097-86122 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "object",
@@ -1956,7 +1956,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "Inbox auto-refresh: unless feed+0x5a is 1, it re-requests the feed when more than a tunable 1800-second interval has elapsed and state +0x59 is 2; called before reading the inbox.",
+      "description": "Unless feed +0x5a is 1, re-requests the social-club inbox feed when the tunable refresh interval (1800 seconds) has elapsed and the feed state is 2.",
       "return_description": "",
       "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:147234 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `SOCIALCLUB::_SC_INBOX_MAYBE_REFRESH`; confidence `rage.tools exe-ghidra-medium`; handler RVA `0x04C16780`. ragetools research: Unless feed +0x5a == 1, when the time since +0x38 exceeds a tunable interval (0x16d3630e, 1800) and state +0x59 == 2, re-requests the feed (14323e7d0); scripts call it before reading the inbox and when access is granted. Source: VISE/profiles/natives.1.0.2.1.json:25721-25723 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:147234-147256 (commit 96ec79d). gta6master handler table lists image RVA `0x04C16780` (stub `72` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6716 (commit c003f0b). openRAGE script scan at RVA `0x04c16780` records args 1, returns 0, calls 7 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04c16780.json:2-8 (commit 1dbb94f).",
       "examples": [],
@@ -1996,9 +1996,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets pickup flag bit 20 of +0x28 on the entity's pickup component and refreshes the pickup when enabling; the arcade script uses it on a newly created pickup.",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: _SET_ENTITY_PICKUP_REGISTERED Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:751 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b->`; evidence: _SET_ENTITY_PICKUP_REGISTERED Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:751 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:86152-86179 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "object",
@@ -2182,9 +2182,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Stores the resolved state hash at +0x238 of the prop-state component and sets dirty bit 8 at +0x298; scripts pass hashes such as 'empty' or 'none'.",
       "return_description": "",
-      "notes": "x64 ABI `h,u32->`; evidence: Embedded hash 0x3C83482294263CEA at 0x144C13157; unpacks [rax+0x0]:16B(h), [rax+0x10]:u32 -> impl 0x144C20260, void. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:412 (commit 1aba18c).",
+      "notes": "x64 ABI `h,u32->`; evidence: Embedded hash 0x3C83482294263CEA at 0x144C13157; unpacks [rax+0x0]:16B(h), [rax+0x10]:u32 -> impl 0x144C20260, void. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:412 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:86656-86683 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "object",
@@ -2672,9 +2672,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Int twin of the object effect-param setters: looks up group<<32|name in the keyed param map, stores the value and marks the entry dirty.",
       "return_description": "",
-      "notes": "x64 ABI `h,u32,u32,i32->`; evidence: _SET_OBJECT_EFFECT_PARAM_INT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:765 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:88013 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
+      "notes": "x64 ABI `h,u32,u32,i32->`; evidence: _SET_OBJECT_EFFECT_PARAM_INT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:765 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:88013 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:88013-88050 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "object",
@@ -2821,9 +2821,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets bit 3 of +0xe0 in the object's ownership/crime-flag component and fires its change callback or queues it; scripts clear it on loot.",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: rage.tools exe-ghidra-consensus Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:761 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:88380 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus.",
+      "notes": "x64 ABI `h,b->`; evidence: rage.tools exe-ghidra-consensus Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:761 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:88380 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:88380-88407 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "object",
@@ -2860,7 +2860,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "Looks a hash up in persistent hash-list map 0x14aae3828 and returns true when its entry matches the category and is marked active; scripts gate with (id, 1).",
+      "description": "Looks up a hash in the persistent hash-list map and returns true when its entry matches the given category and is marked active. The category argument is read as a single byte, not an int.",
       "return_description": "",
       "notes": "VISE signature `(Hash p0, int p1) -> BOOL`; x64 ABI `u32,u8->b`; evidence: p1 (int p1 @ +0x8) is loaded as single low byte u8, not int. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:289 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:70675-70704 (commit 96ec79d).",
       "examples": [],
@@ -2930,7 +2930,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "When online manager slot 2 (0x14AAE3B68+0x20+2*0xF00) is not busy, sets its busy flag at +0x2DCB and requests a refresh in mode 3.",
       "return_description": "",
       "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `NETWORK::_DOWNLOAD_LIST_OF_ONLINE_ITEMS`; confidence `rage.tools estimate low`; handler RVA `0x04C12FE0`. ragetools research: LOW: online manager 0x14aae3b68 slot 2 (+0x20+2*0xf00): unless busy sets +0x2dcb and requests a refresh (143241e40 mode 3); 0x2721 reads the same slot. gamemodes calls it for feed 0xF10E895C beside _REFRESH_COMMERCE_SETTINGS. Source: VISE/profiles/natives.1.0.2.1.json:14538-14540 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:83895-83913 (commit 96ec79d). gta6master handler table lists image RVA `0x04C12FE0` (stub `62` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6559 (commit c003f0b). openRAGE script scan at RVA `0x04c12fe0` records args 0, returns 0, calls 5 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04c12fe0.json:2-8 (commit 1dbb94f).",
       "examples": [],
@@ -3052,9 +3052,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Writes a float into the object component's render-buffer keyed param map under key group<<32|name; scripts pass group 0x2DEEFADD with values 0..1.",
       "return_description": "",
-      "notes": "x64 ABI `h,u32,u32,f32->`; evidence: _SET_OBJECT_EFFECT_PARAM_FLOAT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:764 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:88584 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
+      "notes": "x64 ABI `h,u32,u32,f32->`; evidence: _SET_OBJECT_EFFECT_PARAM_FLOAT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:764 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:88584 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:88584-88621 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "object",
@@ -3086,9 +3086,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Checks whether entity component slot 0x14abbf41b is non-zero (same slot used by stored-entities and busy checks); scripts call it on tagged props and vehicles.",
       "return_description": "",
-      "notes": "x64 ABI `h->b`; evidence: rage.tools iter1-medium Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:704 (commit 1aba18c).",
+      "notes": "x64 ABI `h->b`; evidence: rage.tools iter1-medium Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:704 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:88624-88644 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "object",
@@ -3124,7 +3124,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "Toggles bit 0x400000 of the pickup's 64-bit flag word at +0x28 and refreshes pickup visibility; shares the pickup resolver used by BLOCK_PICKUP_FROM_PLAYER_COLLECTION and HIDE_PORTABLE_PICKUP_WHEN_DETACHED.",
+      "description": "Sets or clears the pickup's hidden-when-uncollectable flag and refreshes its visibility.",
       "return_description": "",
       "notes": "x64 ABI `h,b->`; evidence: rage.tools exe-ghidra-medium-official Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:655 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:88723 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium-official. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:88723-88750 (commit 96ec79d).",
       "examples": [],
@@ -3231,7 +3231,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "Clears a feed's new-message byte (+0x58) and resets every message using the bool, then calls 14323e660; called with (0xF10E895C, 1) on UI cleanup.",
+      "description": "Clears the feed's new-message flag and resets its messages using the supplied boolean; scripts call it on inbox UI cleanup.",
       "return_description": "",
       "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:147489 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus. Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `SOCIALCLUB::_SC_INBOX_CLEAR_NEW_MESSAGES`; confidence `rage.tools exe-ghidra-consensus`; handler RVA `0x04C165C0`. ragetools research: Finds the feed record, clears its byte +0x58 (the flag 0x0C0E reads, 0xC324 sets) and resets every message with the bool (14323e6a0), then 14323e660; called (0xF10E895C, 1) on UI cleanup. | blind second reading: _SC_INBOX_CLEAR_MESSAGES Source: VISE/profiles/natives.1.0.2.1.json:25696-25698 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:147489-147516 (commit 96ec79d). gta6master handler table lists image RVA `0x04C165C0` (stub `79` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6711 (commit c003f0b). openRAGE script scan at RVA `0x04c165c0` records args 2, returns 0, calls 1 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04c165c0.json:2-8 (commit 1dbb94f).",
       "examples": [],
@@ -3588,9 +3588,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Writes a bool into the object's render-buffer keyed param map under key group<<32|name; scripts pass group 0x2DEEFADD with name hashes.",
       "return_description": "",
-      "notes": "x64 ABI `h,u32,u32,b->`; evidence: _SET_OBJECT_EFFECT_PARAM_BOOL Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:763 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:90672 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
+      "notes": "x64 ABI `h,u32,u32,b->`; evidence: _SET_OBJECT_EFFECT_PARAM_BOOL Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:763 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:90672 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:90672-90707 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "object",

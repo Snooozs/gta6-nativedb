@@ -50,7 +50,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Returns the i32 network clock; in 1.0.2.1 it returns identical values to GET_NETWORK_TIME (both resolve to the same implementation at 0x1421469C0).",
       "return_description": "",
-      "notes": "Call site: \"| 0x1421469C0 | NETWORK::GET_NETWORK_TIME (0x605594B785AB7801 @ 0x04C13730), NETWORK::GET_NETWORK_TIME_ACCURATE (0x06DFF16076FDC044 @ 0x04C136E0) |\" Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:326 (commit 1aba18c). Call site: \"| 0x1421469C0 | NETWORK::GET_NETWORK_TIME (0x605594B785AB7801)<br>NETWORK::GET_NETWORK_TIME_ACCURATE (0x06DFF16076FDC044) | Both return identical i32 network clock |\" Source: VISE/docs/ragetools-diff-report.md:228 (commit 1aba18c). Source: VISE/docs/ragetools-diff-report.md:228 (commit 1aba18c). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:326 (commit 1aba18c).",
+      "notes": "Call site: \"| 0x1421469C0 | NETWORK::GET_NETWORK_TIME (0x605594B785AB7801 @ 0x04C13730), NETWORK::GET_NETWORK_TIME_ACCURATE (0x06DFF16076FDC044 @ 0x04C136E0) |\" Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:326 (commit 1aba18c). Call site: \"| 0x1421469C0 | NETWORK::GET_NETWORK_TIME (0x605594B785AB7801)<br>NETWORK::GET_NETWORK_TIME_ACCURATE (0x06DFF16076FDC044) | Both return identical i32 network clock |\" Source: VISE/docs/ragetools-diff-report.md:228 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "network",
@@ -207,7 +207,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "Returns 0 on 1.0.2.1: the handler makes no implementation call and writes hardcoded constant 0 (despite the name).",
+      "description": "On 1.0.2.1 this is a hardcoded stub that makes no implementation call and always returns 0, despite its name.",
       "return_description": "",
       "notes": "VISE signature `(Entity p0) -> int`; x64 ABI `h->i32`; evidence: 1.0.2.1 handler (73B) makes no impl call and writes hardcoded constant 0 directly to [ctx+8]. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:165 (commit 1aba18c).",
       "examples": [],
@@ -331,9 +331,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "Returns 0 in 1.0.2.1: the handler makes no implementation call and writes hardcoded constant 0; ViceHook's selftest also saw it answer 0 in story mode.",
+      "description": "On 1.0.2.1 this is a hardcoded stub that always returns 0; ViceHook's story-mode self-test also observed 0.",
       "return_description": "",
-      "notes": "VISE signature `() -> int`; x64 ABI `->i32`; evidence: 1.0.2.1 handler (73B) makes no impl call and writes hardcoded constant 0 directly to [ctx+8]. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:167 (commit 1aba18c). Upstream note: \"[19:36:27.119] selftest: drill: in story mode NETWORK_GET_THIS_SCRIPT_IS_NETWORK_SCRIPT answers 0\" Source: vicehook/docs/compat/larp-20261216-drill.txt:26 (commit 805f710). Upstream note: \"[19:34:30.119] selftest: drill: in story mode NETWORK_GET_THIS_SCRIPT_IS_NETWORK_SCRIPT answers 0\" Source: vicehook/docs/compat/victory-nvidia-20261216-drill.txt:26 (commit 805f710). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:167 (commit 1aba18c). Source: vicehook/docs/compat/larp-20261216-drill.txt:26 (commit 805f710). Source: vicehook/docs/compat/victory-nvidia-20261216-drill.txt:26 (commit 805f710).",
+      "notes": "VISE signature `() -> int`; x64 ABI `->i32`; evidence: 1.0.2.1 handler (73B) makes no impl call and writes hardcoded constant 0 directly to [ctx+8]. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:167 (commit 1aba18c). Upstream note: \"[19:36:27.119] selftest: drill: in story mode NETWORK_GET_THIS_SCRIPT_IS_NETWORK_SCRIPT answers 0\" Source: vicehook/docs/compat/larp-20261216-drill.txt:26 (commit 805f710). Upstream note: \"[19:34:30.119] selftest: drill: in story mode NETWORK_GET_THIS_SCRIPT_IS_NETWORK_SCRIPT answers 0\" Source: vicehook/docs/compat/victory-nvidia-20261216-drill.txt:26 (commit 805f710).",
       "examples": [],
       "tags": [
         "network",
@@ -447,7 +447,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Writes a gamer handle for a player; the 1.0.2.1 stub ignores the player argument cell and falls through to NETWORK_GET_LOCAL_HANDLE.",
       "return_description": "",
-      "notes": "x64 ABI `_,u64->`; evidence: Internal arg slot(s) completely unread by 1.0.2.1 stub while later slots ARE read: +0x0 (Any p0). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:204 (commit 1aba18c). Source: VISE/docs/ragetools-diff-report.md:229 (commit 1aba18c). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:204 (commit 1aba18c).",
+      "notes": "x64 ABI `_,u64->`; evidence: Internal arg slot(s) completely unread by 1.0.2.1 stub while later slots ARE read: +0x0 (Any p0). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:204 (commit 1aba18c). Source: VISE/docs/ragetools-diff-report.md:229 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "network",
@@ -1328,7 +1328,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "Clears the player-model fields at +0x27948 and looks up the given item hash in table 0x149a631e8, storing the model's bounds extent at +0x28120 (the size written by SET_SIZE_WIDTH).",
+      "description": "Clears the player-model fields and looks up the supplied item hash, storing the item's model bounds extent as the unit size (the value SET_SIZE_WIDTH writes). The argument is read as a 64-bit value.",
       "return_description": "",
       "notes": "VISE signature `(Hash p0) -> void (rage.tools iter2-medium)`; x64 ABI `u64->`; evidence: param_width_64bit_mismatch: p0 (Hash p0 @ +0x0) is loaded as full 64-bit qword (u64 pointer/64-bit hash/ID), not 32-bit Hash. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:124 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:82448-82470 (commit 96ec79d).",
       "examples": [],
@@ -1711,9 +1711,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Copies a 16-byte handle, queries privilege type 3 and returns true when granted; raises a system alert when mode is 0 and the handle is unresolved.",
       "return_description": "",
-      "notes": "x64 ABI `_,u64,i32->b`; evidence: Internal arg slot(s) completely unread by 1.0.2.1 stub while later slots ARE read: +0x0 (BOOL p0). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:206 (commit 1aba18c).",
+      "notes": "x64 ABI `_,u64,i32->b`; evidence: Internal arg slot(s) completely unread by 1.0.2.1 stub while later slots ARE read: +0x0 (BOOL p0). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:206 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:83368-83398 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "network",
@@ -1876,7 +1876,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "Resolves a volume (class 0x2a72c62b), builds a volume entry with flag byte 1 and stores it at spawn config +0x28108; shares helpers with ADD_VOLUME (role is a guess).",
+      "description": "Resolves the volume and stores it as a volume entry in the network spawn configuration; the exact role (limit or main volume) is uncertain.",
       "return_description": "",
       "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:83696 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus. Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `NETWORK::_NETWORK_SPAWN_CONFIG_SET_LIMIT_VOLUME`; confidence `rage.tools exe-ghidra-consensus`; handler RVA `0x04C15A10`. ragetools research: Resolves the volume (class 0x2a72c62b), builds a volume entry with flag byte 1 and stores it at spawn config +0x28108; shares the volume-entry helpers with _NETWORK_SPAWN_CONFIG_ADD_VOLUME; script passes its last config field f_94. The role (limit) is a guess. | blind second reading: _NETWORK_SPAWN_CONFIG_SET_MAIN_VOLUME Source: VISE/profiles/natives.1.0.2.1.json:14718-14720 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:83696-83718 (commit 96ec79d). gta6master handler table lists image RVA `0x04C15A10` (stub `72` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6677 (commit c003f0b). openRAGE script scan at RVA `0x04c15a10` records args 1, returns 0, calls 1 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04c15a10.json:2-8 (commit 1dbb94f).",
       "examples": [],
@@ -1973,7 +1973,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "Resets the whole spawn config (0x141d20660 on +0x27940); the game script calls it first of three resets before configuring and starting a search.",
+      "description": "Resets the entire network spawn configuration; scripts call it first before configuring and starting a spawn search.",
       "return_description": "",
       "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `NETWORK::_NETWORK_SPAWN_CONFIG_RESET`; confidence `rage.tools exe-behaviour-medium`; handler RVA `0x04C15770`. ragetools research: () -> 141d20660 on spawn config +0x27940 (the whole config); the first of the three resets the script makes before configuring and starting a search Source: VISE/profiles/natives.1.0.2.1.json:14688-14690 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:83914-83930 (commit 96ec79d). gta6master handler table lists image RVA `0x04C15770` (stub `62` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6669 (commit c003f0b). openRAGE script scan at RVA `0x04c15770` records args 0, returns 0, calls 1 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/04c15770.json:2-8 (commit 1dbb94f).",
       "examples": [],
@@ -2414,9 +2414,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "VISE names it _NETWORK_GET_DISPLAY_NAME_FROM_HANDLE: its impl clears the 64-byte out name and imports the handle, but the 1.0.2.1 handler discards the result and always returns 0.",
+      "description": "Clears the output name buffer and imports the gamer handle, but discards the result and always returns 0 in build 1.0.2.1 (the lookup is stripped).",
       "return_description": "",
-      "notes": "VISE signature `(Any* gamerHandle, Any* outName) -> int`; x64 ABI `u64,u64->i32`; evidence: 1.0.2.1 handler calls impl 0x144C1DF70, discards its return value, and unconditionally writes hardcoded constant 0 to [ctx+8]. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:186 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:84608 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:84608-84637 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:186 (commit 1aba18c).",
+      "notes": "VISE signature `(Any* gamerHandle, Any* outName) -> int`; x64 ABI `u64,u64->i32`; evidence: 1.0.2.1 handler calls impl 0x144C1DF70, discards its return value, and unconditionally writes hardcoded constant 0 to [ctx+8]. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:186 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:84608 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:84608-84637 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:84608-84637 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "network",

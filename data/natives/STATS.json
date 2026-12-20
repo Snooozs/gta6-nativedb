@@ -53,12 +53,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "missionHash",
           "type": "uint",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "goalHash",
           "type": "uint",
           "description": ""
         }
@@ -72,7 +72,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Reads bit 0 of the goal record's +0x10 byte (CHAL_IS_GOAL_ACTIVE reads bit 5 of the same byte); scripts test it alongside CHAL_IS_GOAL_ACTIVE when tracking progress.",
       "return_description": "",
-      "notes": "x64 ABI `u32,u32->b`; evidence: rage.tools exe-behaviour-medium Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1294 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:149297-149326 (commit 96ec79d).",
+      "notes": "x64 ABI `u32,u32->b`; evidence: rage.tools exe-behaviour-medium Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1294 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:149297-149326 (commit 96ec79d). Source: RAGEngineer-GTAVI-Native-Database/natives.json:25915-25921 (commit 1dd0778).",
       "examples": [],
       "tags": [
         "stats",
@@ -261,9 +261,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "Returns whether a stat id is valid, but calling it faulted (0xC0000005) and froze the game in Kerosene's test; statscan was removed from the lab.",
+      "description": "Returns whether a stat id is valid, but in Kerosene's 1.0.2.1 test calling it faulted (0xC0000005) and froze the game, so statscan was removed from the lab.",
       "return_description": "",
-      "notes": "x64 ABI `u64->b`; evidence: Embedded hash 0xE368BC003B701E68 at 0x144463F84; unpacks qword statIdPtr [rax] -> calls impl 0x14447C820, stores movzx bool at [rsi+8]. Source: VISE/docs/natives-verified-1.0.2.1.md:192 (commit 1aba18c). Upstream note: \"STAT_ID_IS_VALID faulted (0xC0000005) and froze the game. statscan was removed from the lab for 0.8.0 (code archived, see below).\" Source: Kerosene/research/cash/NOTES.md:17-18 (commit 3b33474). Source: Kerosene/research/cash/NOTES.md:17-18 (commit 3b33474). Source: VISE/docs/natives-verified-1.0.2.1.md:192 (commit 1aba18c).",
+      "notes": "x64 ABI `u64->b`; evidence: Embedded hash 0xE368BC003B701E68 at 0x144463F84; unpacks qword statIdPtr [rax] -> calls impl 0x14447C820, stores movzx bool at [rsi+8]. Source: VISE/docs/natives-verified-1.0.2.1.md:192 (commit 1aba18c). Upstream note: \"STAT_ID_IS_VALID faulted (0xC0000005) and froze the game. statscan was removed from the lab for 0.8.0 (code archived, see below).\" Source: Kerosene/research/cash/NOTES.md:17-18 (commit 3b33474).",
       "examples": [],
       "tags": [
         "stats",
@@ -377,7 +377,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Sets an int stat; the stat id argument is a 16-byte struct {kind, item, scope, index=-1} as noted by gta6master.",
       "return_description": "",
-      "notes": "x64 ABI `u64,i32->b`; evidence: Embedded hash 0x6A19A1115B220A20 at 0x1444640F7; unpacks qword statIdPtr [rax] + i32 value [rax+8] -> calls impl 0x14447C600, stores movzx bool at [rsi+8]. Source: VISE/docs/natives-verified-1.0.2.1.md:195 (commit 1aba18c). Upstream note: \"属性设置 hash 0xC9441974E6FA0BD7 参数为角色 key、属性编号和等级（0–100），同时设置编号 +30 的对应项。STAT_ID_SET_INT hash 0x6A19A1115B220A20 使用 16 字节 {kind, item, scope, index=-1}。\" Source: gta6master/analysis/ps5-feature-port.md:75 (commit c003f0b). Source: gta6master/analysis/ps5-feature-port.md:75 (commit c003f0b). Source: VISE/docs/natives-verified-1.0.2.1.md:195 (commit 1aba18c).",
+      "notes": "x64 ABI `u64,i32->b`; evidence: Embedded hash 0x6A19A1115B220A20 at 0x1444640F7; unpacks qword statIdPtr [rax] + i32 value [rax+8] -> calls impl 0x14447C600, stores movzx bool at [rsi+8]. Source: VISE/docs/natives-verified-1.0.2.1.md:195 (commit 1aba18c). Upstream note: \"属性设置 hash 0xC9441974E6FA0BD7 参数为角色 key、属性编号和等级（0–100），同时设置编号 +30 的对应项。STAT_ID_SET_INT hash 0x6A19A1115B220A20 使用 16 字节 {kind, item, scope, index=-1}。\" Source: gta6master/analysis/ps5-feature-port.md:75 (commit c003f0b).",
       "examples": [],
       "tags": [
         "stats",

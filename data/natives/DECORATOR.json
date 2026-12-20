@@ -190,9 +190,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "Registers a decorator type; all 17 DECORATOR natives operate on the singleton at 0x1492DF768 with registration lock byte at 0x1492DF760.",
+      "description": "Registers a decorator type on the shared decorator singleton; registration defaults to networked and tail-calls DECOR_REGISTER_NETWORKED.",
       "return_description": "",
-      "notes": "x64 ABI `i32,i32->`; evidence: Embedded hash 0xB1C3C94CF4DAC29B at 0x143CDA6CC (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32), +0x8 i32(d32) -> calls 0x143CDA920, returns void. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:537 (commit 1aba18c). Upstream note: \"DECORATOR Singleton & Registration Lock: All 17 DECORATOR:: natives operate on singleton [0x1492DF768] with registration lock byte [0x1492DF760] (DECOR_REGISTER_LOCK at 0x143CDA950).\" Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:173 (commit 1aba18c). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:173 (commit 1aba18c). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:537 (commit 1aba18c).",
+      "notes": "x64 ABI `i32,i32->`; evidence: Embedded hash 0xB1C3C94CF4DAC29B at 0x143CDA6CC (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32), +0x8 i32(d32) -> calls 0x143CDA920, returns void. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:537 (commit 1aba18c). Upstream note: \"DECORATOR Singleton & Registration Lock: All 17 DECORATOR:: natives operate on singleton [0x1492DF768] with registration lock byte [0x1492DF760] (DECOR_REGISTER_LOCK at 0x143CDA950).\" Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:173 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "decorator",
@@ -217,9 +217,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "Locks decorator registration (calls 0x143CDA950); all DECORATOR natives share the singleton at 0x1492DF768 and this lock byte at 0x1492DF760.",
+      "description": "Locks decorator registration on the shared decorator singleton used by all 17 DECORATOR natives.",
       "return_description": "",
-      "notes": "x64 ABI `->`; evidence: Embedded hash 0x973E4D2E393FF19E at 0x143CDA61F (cmp [rcx+10h],0 + js); unpacks no args -> calls 0x143CDA950, returns void. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:534 (commit 1aba18c). Upstream note: \"DECORATOR Singleton & Registration Lock: All 17 DECORATOR:: natives operate on singleton [0x1492DF768] with registration lock byte [0x1492DF760] (DECOR_REGISTER_LOCK at 0x143CDA950).\" Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:173 (commit 1aba18c). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:173 (commit 1aba18c). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:534 (commit 1aba18c).",
+      "notes": "x64 ABI `->`; evidence: Embedded hash 0x973E4D2E393FF19E at 0x143CDA61F (cmp [rcx+10h],0 + js); unpacks no args -> calls 0x143CDA950, returns void. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:534 (commit 1aba18c). Upstream note: \"DECORATOR Singleton & Registration Lock: All 17 DECORATOR:: natives operate on singleton [0x1492DF768] with registration lock byte [0x1492DF760] (DECOR_REGISTER_LOCK at 0x143CDA950).\" Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:173 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "decorator",
@@ -417,17 +417,17 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "entity",
           "type": "Entity",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "propertyName",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "timestamp",
           "type": "int",
           "description": ""
         }
@@ -441,7 +441,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Despite the name, analysis reads it as a string-decorator equality test: it reads the type-4 string decorator and returns whether its value equals the supplied hash; scripts test decorator 0xD1A4510E against hashes.",
       "return_description": "",
-      "notes": "VISE signature `h,i32,i32->b (4->1)`; evidence: Exclusive terminal callee 0x0267EA20 (fan-in=2, sz=51B) shared with DECORATOR::_DECOR_GET_STRING Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.md:320 (commit 1aba18c). x64 ABI `h,i32,i32->b`; evidence: Exclusive terminal callee 0x0267EA20 (fan-in=2, sz=51B) shared with DECORATOR::_DECOR_GET_STRING Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:186 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:17181-17215 (commit 96ec79d).",
+      "notes": "VISE signature `h,i32,i32->b (4->1)`; evidence: Exclusive terminal callee 0x0267EA20 (fan-in=2, sz=51B) shared with DECORATOR::_DECOR_GET_STRING Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.md:320 (commit 1aba18c). x64 ABI `h,i32,i32->b`; evidence: Exclusive terminal callee 0x0267EA20 (fan-in=2, sz=51B) shared with DECORATOR::_DECOR_GET_STRING Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:186 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:17181-17215 (commit 96ec79d). Source: RAGEngineer-GTAVI-Native-Database/natives.json:3754-3761 (commit 1dd0778).",
       "examples": [],
       "tags": [
         "decorator",
@@ -504,7 +504,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "Initializes decorator state for the current script thread: creates singleton 0x1492e0478 on first use and registers callbacks for the thread's type registry (+0x270).",
+      "description": "Initializes decorator state for the current script thread, creating the decorator singleton on first use and registering callbacks.",
       "return_description": "",
       "notes": "x64 ABI `->`; evidence: Embedded hash 0x59921BFD86FE1993 at 0x143CDA57F (cmp [rcx+10h],0 + js); unpacks no args -> calls 0x1457681B0, returns void. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:541 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:16831-16847 (commit 96ec79d).",
       "examples": [],
@@ -569,7 +569,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "Clears the decorator registration lock byte 0x1492DF760 to 0; scripts call it before _DECOR_REGISTER_NETWORKED and later call DECOR_REGISTER_LOCK to set it to 1.",
+      "description": "Clears the decorator registration lock, allowing networked decorator registration; scripts call DECOR_REGISTER_LOCK afterward to lock it again.",
       "return_description": "",
       "notes": "x64 ABI `->`; evidence: Embedded hash 0xB6D82EB7FC834996 at 0x143CDA70F (cmp [rcx+10h],0 + js); unpacks no args -> calls 0x143CDA910, returns void. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:535 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:17104-17120 (commit 96ec79d).",
       "examples": [],

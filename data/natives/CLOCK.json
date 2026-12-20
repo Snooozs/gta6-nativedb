@@ -107,9 +107,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the in-game date's day of month; Kerosene's lab command logs it alongside month and year before and after SET_CLOCK_DATE.",
       "return_description": "",
-      "notes": "VISE signature `(*(none)*) -> i32`; evidence: CLOCK::GET_CLOCK_DAY_OF_MONTH Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:212 (commit 1aba18c).",
+      "notes": "VISE signature `(*(none)*) -> i32`; evidence: CLOCK::GET_CLOCK_DAY_OF_MONTH Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:212 (commit 1aba18c). Source: Kerosene/src/lab.cpp:313-315 (commit 3b33474).",
       "examples": [],
       "tags": [
         "clock",
@@ -227,9 +227,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the in-game date's month; Kerosene's lab command logs it alongside day and year before and after SET_CLOCK_DATE.",
       "return_description": "",
-      "notes": "VISE signature `(*(none)*) -> i32`; evidence: CLOCK::GET_CLOCK_MONTH Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:213 (commit 1aba18c).",
+      "notes": "VISE signature `(*(none)*) -> i32`; evidence: CLOCK::GET_CLOCK_MONTH Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:213 (commit 1aba18c). Source: Kerosene/src/lab.cpp:313-315 (commit 3b33474).",
       "examples": [],
       "tags": [
         "clock",
@@ -287,9 +287,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the in-game date's year; Kerosene's lab command logs it alongside day and month before and after SET_CLOCK_DATE.",
       "return_description": "",
-      "notes": "VISE signature `(*(none)*) -> i32`; evidence: CLOCK::GET_CLOCK_YEAR Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:214 (commit 1aba18c).",
+      "notes": "VISE signature `(*(none)*) -> i32`; evidence: CLOCK::GET_CLOCK_YEAR Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:214 (commit 1aba18c). Source: Kerosene/src/lab.cpp:313-315 (commit 3b33474).",
       "examples": [],
       "tags": [
         "clock",
@@ -314,7 +314,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "Returns the current game-minute length in milliseconds (reads dword 0x147F028E4); gta6master snapshots it as the base for its clock-speed control.",
+      "description": "Returns the current game-minute length in milliseconds; gta6master reads it as the baseline for its clock-speed control.",
       "return_description": "",
       "notes": "x64 ABI `->i32`; evidence: 0 args; calls 0x14208DC30 and sign-extends eax via cdqe to [rsi+8]; embedded hash at 0x143CD252D (listed as WORLD::GET_MILLISECONDS_PER_GAME_MINUTE in natives.1.0.2.1.json). Source: VISE/docs/natives-verified-1.0.2.1.md:338 (commit 1aba18c). VISE signature `(*(none)*) -> i32`; evidence: CLOCK::GET_MILLISECONDS_PER_GAME_MINUTE Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:218 (commit 1aba18c). Upstream note: \"GET_MILLISECONDS_PER_GAME_MINUTE handler 0x143CD24F0 stores an integer return from 0x14208DC30; that thunk returns dword_147F028E4.\" Source: gta6master/analysis/native-analysis-scarlett-1.0.2.1.md:237 (commit c003f0b). Upstream note: \"当前 Scarlett Native 表确认 SET_MILLISECONDS_PER_GAME_MINUTE(0xB7253097FB1124C7, int ms) 与 GET_MILLISECONDS_PER_GAME_MINUTE(0x9AFE13AD1B3472ED)。gta6master 新增独立时钟速度控件，以启用时读到的毫秒数作为基准，按 原毫秒数 / 倍率 计算 Native 请求，之后要求整数读回完全一致。改倍率时沿用原始基准；若游戏或其他功能先改变当前间隔，则放弃快照，不覆盖新值。关闭和卸载时，仅在当前间隔仍等于最后写入值时恢复。\" Source: gta6master/analysis/pc-modifier-review.md:574 (commit c003f0b).",
       "examples": [],
@@ -530,9 +530,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "Returns seconds since the base year / Unix epoch from the game clock (VISE signature: -> i32); used by Kerosene's weather/time fix.",
+      "description": "Returns the game clock's current epoch seconds as an i32; Kerosene's weather time fix reads it as seconds since 1970.",
       "return_description": "",
-      "notes": "VISE signature `(*(none)*) -> i32`; evidence: CLOCK::_GET_SECONDS_SINCE_BASE_YEAR Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:229 (commit 1aba18c). Call site: \"VI_GET_CLOCK_EPOCH_SECONDS: the clock, seconds since 1970\" Source: Kerosene/src/weatherfix.cpp:82 (commit 3b33474).",
+      "notes": "VISE signature `(*(none)*) -> i32`; evidence: CLOCK::_GET_SECONDS_SINCE_BASE_YEAR Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:229 (commit 1aba18c). Call site: \"VI_GET_CLOCK_EPOCH_SECONDS: the clock, seconds since 1970\" Source: Kerosene/src/weatherfix.cpp:82 (commit 3b33474). DESCRIPTION REPLACEMENT NOTE (2026-12-20): VISE lists this as CLOCK::_GET_SECONDS_SINCE_BASE_YEAR, a no-argument i32 getter; Kerosene's weather fix reads the same hash as clock seconds since 1970.",
       "examples": [],
       "tags": [
         "clock",
@@ -568,7 +568,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "Candidate _ADD_VALUE_TO_TRACKED_ACTIVITY: finds the key in the tracked-activity map 0x1492dff90, inserts the int into the record's hash set (the one _ZERO_ACTIVITY_GUIDS empties) and marks it dirty.",
+      "description": "Adds an integer value to a tracked activity record's hash set and marks the record dirty; the activity is looked up by key.",
       "return_description": "",
       "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `MISC::_ADD_VALUE_TO_TRACKED_ACTIVITY`; confidence `rage.tools estimate low`; handler RVA `0x03CCD790`. ragetools research: LOW: 143ceb040 finds the key in tracked-activity map 0x1492dff90 (records _START_TRACKING_ACTIVITY creates), inserts the int into the record's hash set (the one _ZERO_ACTIVITY_GUIDS empties) and marks it dirty. Sorts after _ADD_TO_SECONDS_SINCE_BASE_YEAR. Source: VISE/profiles/natives.1.0.2.1.json:10218-10220 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:66099-66129 (commit 96ec79d). gta6master handler table lists image RVA `0x03CCD790` (stub `75` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:1024 (commit c003f0b). openRAGE script scan at RVA `0x03ccd790` records args 2, returns 0, calls 2 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/03ccd790.json:2-8 (commit 1dbb94f).",
       "examples": [],
@@ -703,7 +703,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "Sets the game-minute length in milliseconds (updates 0x07F028E4 area). gta6master uses it for clock speed, requires exact integer readback, and restores the original only if unchanged.",
+      "description": "Sets the game-minute length in milliseconds; gta6master's clock-speed control requires an exact integer readback and restores the original value only if it is unchanged.",
       "return_description": "",
       "notes": "x64 ABI `i32->`; evidence: Unpacks i32 msPerMin from [rax] into ecx and calls 0x143CDD800 (updates 0x07F028E4..0x07F028F0); embedded hash at 0x143CD77B9 (listed as WORLD::SET_MILLISECONDS_PER_GAME_MINUTE in natives.1.0.2.1.json). Source: VISE/docs/natives-verified-1.0.2.1.md:342 (commit 1aba18c). VISE signature `(+0x00 u32 msPerGameMinute) -> void`; evidence: CLOCK::_SET_MILLISECONDS_PER_GAME_MINUTE Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:219 (commit 1aba18c). Upstream note: \"当前 Scarlett Native 表确认 SET_MILLISECONDS_PER_GAME_MINUTE(0xB7253097FB1124C7, int ms) 与 GET_MILLISECONDS_PER_GAME_MINUTE(0x9AFE13AD1B3472ED)。gta6master 新增独立时钟速度控件，以启用时读到的毫秒数作为基准，按 原毫秒数 / 倍率 计算 Native 请求，之后要求整数读回完全一致。改倍率时沿用原始基准；若游戏或其他功能先改变当前间隔，则放弃快照，不覆盖新值。关闭和卸载时，仅在当前间隔仍等于最后写入值时恢复。\" Source: gta6master/analysis/pc-modifier-review.md:574 (commit c003f0b).",
       "examples": [],
