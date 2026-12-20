@@ -111,7 +111,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped whose blood value is changed."
         },
@@ -235,9 +235,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether a ped in combat can see the target ped; Kerosene wraps it as its canSee(ped, target) helper.",
       "return_description": "",
-      "notes": "x64 ABI `h,h->b`; evidence: PED::CAN_PED_IN_COMBAT_SEE_TARGET Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:245 (commit 1aba18c).",
+      "notes": "x64 ABI `h,h->b`; evidence: PED::CAN_PED_IN_COMBAT_SEE_TARGET Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:245 (commit 1aba18c). Source: Kerosene/src/engine_vicehook.cpp:446 (commit 3b33474).",
       "examples": [],
       "tags": [
         "ped",
@@ -327,7 +327,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped to clean."
         }
@@ -366,7 +366,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped to clean."
         },
@@ -410,7 +410,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped to clean."
         },
@@ -459,7 +459,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped to clean."
         }
@@ -498,7 +498,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped to dry. Works on the player ped."
         }
@@ -537,7 +537,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped whose flags are cleared."
         },
@@ -854,9 +854,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Checks whether a PedGroup exists; the 1.0.2.1 handler tests the group pointer global 0x05928500 for null, and VISE validates a group with it before creating or changing one.",
       "return_description": "",
-      "notes": "evidence: Checks 0x05928500 != nullptr Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:204 (commit 1aba18c). x64 ABI `h->b`; evidence: PED::DOES_GROUP_EXIST Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:260 (commit 1aba18c). Upstream note: \"constexpr uint64_t kSetEntityAsMissionEntity = 0xF7D1A79123E63D77ULL; constexpr uint64_t kGetPedGroupIndex = 0x4B18598A0E9D1ECCULL; constexpr uint64_t kCreateGroup = 0xF011E5C26FC8F141ULL; constexpr uint64_t kDoesGroupExist = 0x060BF4418394F3DDULL; constexpr uint64_t kSetPedAsGroupLeader = 0xAB9A0431D587E69FULL; constexpr uint64_t kSetPedAsGroupMember =...\" Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:259-267 (commit 1aba18c).",
+      "notes": "evidence: Checks 0x05928500 != nullptr Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:204 (commit 1aba18c). x64 ABI `h->b`; evidence: PED::DOES_GROUP_EXIST Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:260 (commit 1aba18c). Upstream note: \"constexpr uint64_t kSetEntityAsMissionEntity = 0xF7D1A79123E63D77ULL; constexpr uint64_t kGetPedGroupIndex = 0x4B18598A0E9D1ECCULL; constexpr uint64_t kCreateGroup = 0xF011E5C26FC8F141ULL; constexpr uint64_t kDoesGroupExist = 0x060BF4418394F3DDULL; constexpr uint64_t kSetPedAsGroupLeader = 0xAB9A0431D587E69FULL; constexpr uint64_t kSetPedAsGroupMember =...\" Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:259-267 (commit 1aba18c). Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:204 (commit 1aba18c). Source: VISE/plugins/vise-menu/src/trainer.cpp:6015-6016 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "ped",
@@ -887,9 +887,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "DB name differs from the handler: ragetools reads it as _CLEAR_PED_COMBAT_STANCE, clearing an override bit in ped component 0x47 that _ENABLE_PED_COMBAT_STANCE sets; scripts call it after CLEAR_PED_TASKS.",
       "return_description": "",
-      "notes": "x64 ABI `h->`; evidence: PED::_CLEAR_PED_COMBAT_STANCE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:515 (commit 1aba18c).",
+      "notes": "x64 ABI `h->`; evidence: PED::_CLEAR_PED_COMBAT_STANCE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:515 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:96404-96429 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "ped",
@@ -1236,9 +1236,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Reads one of a ped's combat tuning floats (id 0..84) from its combat component; Kerosene reads mapped ids to snapshot combat settings.",
       "return_description": "",
-      "notes": "evidence: +0x00 Ped(16B), +0x10 i32 id(0..84) Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:233 (commit 1aba18c). x64 ABI `h,i32->f32`; evidence: PED::GET_COMBAT_FLOAT Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:269 (commit 1aba18c).",
+      "notes": "evidence: +0x00 Ped(16B), +0x10 i32 id(0..84) Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:233 (commit 1aba18c). x64 ABI `h,i32->f32`; evidence: PED::GET_COMBAT_FLOAT Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:269 (commit 1aba18c). Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:233 (commit 1aba18c). Source: Kerosene/src/engine_vicehook.cpp:577-579 (commit 3b33474).",
       "examples": [],
       "tags": [
         "ped",
@@ -1520,9 +1520,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the ped currently jacking this ped; Kerosene tests whether the result exists, together with IS_PED_BEING_JACKED and GET_PED_IS_BEING_GRAPPLED, to start its struggle monitor.",
       "return_description": "",
-      "notes": "x64 ABI `h->h`; evidence: PED::GET_PEDS_JACKER Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:274 (commit 1aba18c).",
+      "notes": "x64 ABI `h->h`; evidence: PED::GET_PEDS_JACKER Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:274 (commit 1aba18c). Source: Kerosene/src/drivetrain.cpp:133-136 (commit 3b33474).",
       "examples": [],
       "tags": [
         "ped",
@@ -1586,7 +1586,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the leader ped handle of a PedGroup; the 1.0.2.1 handler reads it from group+0xE80.",
       "return_description": "",
       "notes": "evidence: PED::GET_PED_AS_GROUP_LEADER Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:211 (commit 1aba18c). x64 ABI `h->h`; evidence: PED::GET_PED_AS_GROUP_LEADER Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:276 (commit 1aba18c).",
       "examples": [],
@@ -1624,7 +1624,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the ped at the given index in a PedGroup; the handler reads group + 0x40 + index * 0xC0.",
       "return_description": "",
       "notes": "evidence: +0x00 PedGroup(16B), +0x10 i32 index Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:212 (commit 1aba18c). x64 ABI `h,i32->h`; evidence: PED::GET_PED_AS_GROUP_MEMBER Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:277 (commit 1aba18c).",
       "examples": [],
@@ -1683,12 +1683,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "variableName",
           "type": "int",
           "description": ""
         }
@@ -1702,7 +1702,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `h,i32->f32`; evidence: PED::GET_PED_BLACKBOARD_SCRIPT_FLOAT Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:280 (commit 1aba18c).",
+      "notes": "x64 ABI `h,i32->f32`; evidence: PED::GET_PED_BLACKBOARD_SCRIPT_FLOAT Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:280 (commit 1aba18c). Source: https://sixexplorer.com/natives/0xBACEE1485D602FF2 (accessed 2026-12-19).",
       "examples": [],
       "tags": [
         "ped",
@@ -1802,12 +1802,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "boneId",
           "type": "int",
           "description": ""
         }
@@ -1821,7 +1821,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Returns a bone's global index in the ped skeleton; vicehook notes the index counts the bones of all parts before the bone's own part.",
       "return_description": "",
-      "notes": "x64 ABI `h,i32->i32`; evidence: PED::GET_PED_BONE_INDEX Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:283 (commit 1aba18c). Code comment: \"their ped (GET_PED_BONE_INDEX's handler): push rsi; sub rsp, 0x20; call; test rax, rax; je; mov rsi, rax; mov rax,\" Source: vicehook/src/patterns.cpp:198 (commit 805f710). Code comment: \"index, as GET_PED_BONE_INDEX gives it, counts the bones of the parts before its own.\" Source: vicehook/src/pose.cpp:14 (commit 805f710).",
+      "notes": "x64 ABI `h,i32->i32`; evidence: PED::GET_PED_BONE_INDEX Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:283 (commit 1aba18c). Code comment: \"their ped (GET_PED_BONE_INDEX's handler): push rsi; sub rsp, 0x20; call; test rax, rax; je; mov rsi, rax; mov rax,\" Source: vicehook/src/patterns.cpp:198 (commit 805f710). Code comment: \"index, as GET_PED_BONE_INDEX gives it, counts the bones of the parts before its own.\" Source: vicehook/src/pose.cpp:14 (commit 805f710). Source: https://sixexplorer.com/natives/0x41A551CEC0BD72F7 (accessed 2026-12-19).",
       "examples": [],
       "tags": [
         "ped",
@@ -1885,9 +1885,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Reads the ped's combat movement mode; VISE lists it among CPedECS_C0F getters, and its setter writes the +0x15B0 field.",
       "return_description": "",
-      "notes": "x64 ABI `h->i32`; evidence: PED::GET_PED_COMBAT_MOVEMENT Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:285 (commit 1aba18c).",
+      "notes": "x64 ABI `h->i32`; evidence: PED::GET_PED_COMBAT_MOVEMENT Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:285 (commit 1aba18c). Source: VISE/docs/architecture/gta6-scarlett-ecs-reference.md:281 (commit 1aba18c). Source: VISE/docs/re-deep/inventory-weapons-combat-1.0.2.1.md:320 (commit 1aba18c). Source: Kerosene/src/engine_vicehook.cpp:581 (commit 3b33474).",
       "examples": [],
       "tags": [
         "ped",
@@ -1918,9 +1918,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Reads the ped's combat engagement range; VISE lists it among CPedECS_C0F getters and maps SET_PED_COMBAT_RANGE to the +0x15E8 field.",
       "return_description": "",
-      "notes": "x64 ABI `h->i32`; evidence: PED::GET_PED_COMBAT_RANGE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:286 (commit 1aba18c).",
+      "notes": "x64 ABI `h->i32`; evidence: PED::GET_PED_COMBAT_RANGE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:286 (commit 1aba18c). Source: VISE/docs/architecture/gta6-scarlett-ecs-reference.md:281 (commit 1aba18c). Source: VISE/docs/re-deep/inventory-weapons-combat-1.0.2.1.md:323 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "ped",
@@ -1939,7 +1939,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped whose flag is read."
         },
@@ -2115,9 +2115,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the ped's grapple state; Kerosene treats a value above 0 as grappling alongside GET_PED_IS_GRAPPLING and GET_PED_IS_BEING_GRAPPLED.",
       "return_description": "",
-      "notes": "x64 ABI `h->i32`; evidence: PED::GET_PED_GRAPPLE_STATE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:289 (commit 1aba18c).",
+      "notes": "x64 ABI `h->i32`; evidence: PED::GET_PED_GRAPPLE_STATE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:289 (commit 1aba18c). Source: Kerosene/src/sandbox.cpp:1604-1607 (commit 3b33474).",
       "examples": [],
       "tags": [
         "ped",
@@ -2181,9 +2181,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether the ped is being grappled; Kerosene masks the result with 0xff in its grapple predicate and checks it before GET_PEDS_JACKER in its drivetrain struggle monitor.",
       "return_description": "",
-      "notes": "x64 ABI `h->b`; evidence: PED::GET_PED_IS_BEING_GRAPPLED Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:290 (commit 1aba18c).",
+      "notes": "x64 ABI `h->b`; evidence: PED::GET_PED_IS_BEING_GRAPPLED Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:290 (commit 1aba18c). Source: Kerosene/src/sandbox.cpp:1604-1607 (commit 3b33474). Source: Kerosene/src/drivetrain.cpp:133-135 (commit 3b33474).",
       "examples": [],
       "tags": [
         "ped",
@@ -2247,9 +2247,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether the ped is grappling; Kerosene masks the result with 0xff in its grapple predicate alongside GET_PED_IS_BEING_GRAPPLED and GET_PED_GRAPPLE_STATE.",
       "return_description": "",
-      "notes": "x64 ABI `h->b`; evidence: PED::GET_PED_IS_GRAPPLING Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:292 (commit 1aba18c).",
+      "notes": "x64 ABI `h->b`; evidence: PED::GET_PED_IS_GRAPPLING Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:292 (commit 1aba18c). Source: Kerosene/src/sandbox.cpp:1604-1607 (commit 3b33474).",
       "examples": [],
       "tags": [
         "ped",
@@ -2771,7 +2771,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the seat index the ped is using; VISE's verified entry shows the handler returning i32 seatIndex (705 script calls in 1.0.2.1).",
       "return_description": "",
       "notes": "x64 ABI `h->i32`; evidence: Embedded hash 0xDDD5FF1AB18934A8 at 0x144BF4D56 (705 calls); resolves CPed* via 0x14526E340 -> calls 0x142146820, returns i32 seatIndex (cdqe) at [rsi+8]. Source: VISE/docs/natives-verified-1.0.2.1.md:277 (commit 1aba18c).",
       "examples": [],
@@ -2982,7 +2982,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped to test, for example the player ped or the partner ped."
         }
@@ -3126,9 +3126,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether the ped is being jacked; Kerosene checks it to start its drivetrain struggle monitor.",
       "return_description": "",
-      "notes": "x64 ABI `h->b`; evidence: PED::IS_PED_BEING_JACKED Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:314 (commit 1aba18c).",
+      "notes": "x64 ABI `h->b`; evidence: PED::IS_PED_BEING_JACKED Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:314 (commit 1aba18c). Source: Kerosene/src/drivetrain.cpp:133-136 (commit 3b33474).",
       "examples": [],
       "tags": [
         "ped",
@@ -3159,9 +3159,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether the ped is being stealth-killed; Kerosene's inTakedown helper checks it on the victim as one of its takedown indicators.",
       "return_description": "",
-      "notes": "x64 ABI `h->b`; evidence: PED::IS_PED_BEING_STEALTH_KILLED Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:315 (commit 1aba18c).",
+      "notes": "x64 ABI `h->b`; evidence: PED::IS_PED_BEING_STEALTH_KILLED Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:315 (commit 1aba18c). Source: Kerosene/src/sandbox.cpp:1616-1619 (commit 3b33474).",
       "examples": [],
       "tags": [
         "ped",
@@ -3235,9 +3235,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Ragetools candidate _IS_PED_BODY_STATE_PRESET_ACTIVE: checks whether the ped's 31-slot body-state byte table matches all (slot, value) pairs in a named preset hash; storyhubs gates item interaction on it.",
       "return_description": "",
-      "notes": "x64 ABI `h,u32->b`; evidence: PED::_IS_PED_BODY_STATE_PRESET_ACTIVE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:702 (commit 1aba18c).",
+      "notes": "x64 ABI `h,u32->b`; evidence: PED::_IS_PED_BODY_STATE_PRESET_ACTIVE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:702 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:105827-105858 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "ped",
@@ -3268,9 +3268,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether the ped is climbing; Kerosene wraps it fault-guarded and uses it to suspend jump and fall handling while climbing.",
       "return_description": "",
-      "notes": "x64 ABI `h->b`; evidence: PED::IS_PED_CLIMBING Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:317 (commit 1aba18c). Call site: \"IS_PED_CLIMBING (fault-guarded)\" Source: Kerosene/src/engine.h:144 (commit 3b33474).",
+      "notes": "x64 ABI `h->b`; evidence: PED::IS_PED_CLIMBING Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:317 (commit 1aba18c). Call site: \"IS_PED_CLIMBING (fault-guarded)\" Source: Kerosene/src/engine.h:144 (commit 3b33474). Source: Kerosene/src/engine_vicehook.cpp:305-307 (commit 3b33474). Source: Kerosene/src/player.cpp:350-353 (commit 3b33474).",
       "examples": [],
       "tags": [
         "ped",
@@ -3306,9 +3306,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether the ped is dead or dying; the handler ignores its trailing bool slot, and Kerosene warns calling it on every nearby ped each tick hung the game.",
       "return_description": "",
-      "notes": "x64 ABI `h,b->b`; evidence: Embedded hash 0x7736AFC7CCE82124 at 0x144BD007E (3547 calls, arg_cells=3); unpacks vmovups ped handle [rax] (trailing bool slot [rax+10h] ignored by handler) -> calls 0x142144F30, returns bool at [rsi+8]. Source: VISE/docs/natives-verified-1.0.2.1.md:278 (commit 1aba18c). Code comment: \"Change model wants them on foot\" Source: vicehook/menu/menu.cpp:937 (commit 805f710).",
+      "notes": "x64 ABI `h,b->b`; evidence: Embedded hash 0x7736AFC7CCE82124 at 0x144BD007E (3547 calls, arg_cells=3); unpacks vmovups ped handle [rax] (trailing bool slot [rax+10h] ignored by handler) -> calls 0x142144F30, returns bool at [rsi+8]. Source: VISE/docs/natives-verified-1.0.2.1.md:278 (commit 1aba18c). Code comment: \"Change model wants them on foot\" Source: vicehook/menu/menu.cpp:937 (commit 805f710). Source: VISE/docs/natives-verified-1.0.2.1.md:278 (commit 1aba18c). Source: Kerosene/src/engine_vicehook.cpp:347-348 (commit 3b33474).",
       "examples": [],
       "tags": [
         "ped",
@@ -3377,9 +3377,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether the ped is diving; Kerosene groups it with swimming, climbing and vaulting in its movement and fall-recovery gates.",
       "return_description": "",
-      "notes": "x64 ABI `h->b`; evidence: PED::IS_PED_DIVING Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:319 (commit 1aba18c).",
+      "notes": "x64 ABI `h->b`; evidence: PED::IS_PED_DIVING Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:319 (commit 1aba18c). Source: Kerosene/src/player.cpp:350-353 (commit 3b33474). Source: Kerosene/src/player.cpp:682-685 (commit 3b33474).",
       "examples": [],
       "tags": [
         "ped",
@@ -3557,9 +3557,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether a ped is facing another ped within an angle in degrees; Kerosene wraps it as facing(ped, other, degrees).",
       "return_description": "",
-      "notes": "x64 ABI `h,h,f32->b`; evidence: PED::IS_PED_FACING_PED Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:324 (commit 1aba18c).",
+      "notes": "x64 ABI `h,h,f32->b`; evidence: PED::IS_PED_FACING_PED Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:324 (commit 1aba18c). Source: Kerosene/src/engine_vicehook.cpp:435 (commit 3b33474).",
       "examples": [],
       "tags": [
         "ped",
@@ -3657,9 +3657,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether the ped is fatally injured; Kerosene warns that calling it (like IS_PED_DEAD_OR_DYING) for every nearby ped each tick hung the game.",
       "return_description": "",
-      "notes": "x64 ABI `h->b`; evidence: PED::IS_PED_FATALLY_INJURED Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:327 (commit 1aba18c). Call site: \"Never IS_PED_DEAD_OR_DYING / IS_PED_FATALLY_INJURED / IS_PED_IN_WRITHE here: called on every nearby ped\" Source: Kerosene/src/engine_vicehook.cpp:347 (commit 3b33474).",
+      "notes": "x64 ABI `h->b`; evidence: PED::IS_PED_FATALLY_INJURED Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:327 (commit 1aba18c). Call site: \"Never IS_PED_DEAD_OR_DYING / IS_PED_FATALLY_INJURED / IS_PED_IN_WRITHE here: called on every nearby ped\" Source: Kerosene/src/engine_vicehook.cpp:347 (commit 3b33474). Source: Kerosene/src/engine_vicehook.cpp:347-348 (commit 3b33474).",
       "examples": [],
       "tags": [
         "ped",
@@ -3690,9 +3690,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether the ped is fleeing; Kerosene polls it after TASK_FLEE_PED in its self-test and VISE clears a bodyguard's tasks when it reads true.",
       "return_description": "",
-      "notes": "x64 ABI `h->b`; evidence: PED::IS_PED_FLEEING Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:328 (commit 1aba18c).",
+      "notes": "x64 ABI `h->b`; evidence: PED::IS_PED_FLEEING Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:328 (commit 1aba18c). Source: Kerosene/src/selftest.cpp:99-104 (commit 3b33474). Source: VISE/plugins/vise-menu/src/trainer.cpp:6105-6107 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "ped",
@@ -3837,9 +3837,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Reports whether a ped belongs to a PedGroup (with a third bool argument); ViceHook checks it after recruiting a guard and Kerosene wraps it as inGroup.",
       "return_description": "",
-      "notes": "evidence: +0x00 Ped(16B), +0x10 PedGroup(16B), +0x20 BOOL bPending Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:209 (commit 1aba18c). x64 ABI `h,h,b->b`; evidence: Embedded hash 0xCB98EE6E644FE1C7 at 0x144BD08C2; unpacks [rax+0x0]:16B(h,2xqword), [rax+0x10]:16B(h), [rax+0x20]:b -> impl 0x144BE7A90 (entity resolve 0x14526E340), ret b (movzx eax,al) -> [rsi+8]. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:200 (commit 1aba18c).",
+      "notes": "evidence: +0x00 Ped(16B), +0x10 PedGroup(16B), +0x20 BOOL bPending Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:209 (commit 1aba18c). x64 ABI `h,h,b->b`; evidence: Embedded hash 0xCB98EE6E644FE1C7 at 0x144BD08C2; unpacks [rax+0x0]:16B(h,2xqword), [rax+0x10]:16B(h), [rax+0x20]:b -> impl 0x144BE7A90 (entity resolve 0x14526E340), ret b (movzx eax,al) -> [rsi+8]. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:200 (commit 1aba18c). Source: vicehook/menu/menu.cpp:4252 (commit 805f710). Source: Kerosene/src/engine_vicehook.cpp:449 (commit 3b33474). Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:209 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "ped",
@@ -3913,9 +3913,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Handler only reads a decision-maker flag byte (+0x10 bit 2); scripts test it on Jason and Lucia beside _IS_PED_DRUNK, so the name is not confirmed (a blind reading suggests _GET_IS_PED_HIGH).",
       "return_description": "",
-      "notes": "x64 ABI `h->b`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:597 (commit 1aba18c).",
+      "notes": "x64 ABI `h->b`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:597 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:109564-109588 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "ped",
@@ -3946,9 +3946,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether the ped is human; Kerosene uses it to reject animals when taking over a ped or picking nearby targets.",
       "return_description": "",
-      "notes": "x64 ABI `h->b` Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:333 (commit 1aba18c).",
+      "notes": "x64 ABI `h->b` Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:333 (commit 1aba18c). Source: Kerosene/src/game.cpp:806-808 (commit 3b33474). Source: Kerosene/src/peds.cpp:268-271 (commit 3b33474).",
       "examples": [],
       "tags": [
         "ped",
@@ -4065,9 +4065,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether a ped is in combat with a target ped; Kerosene notes it flickers during a chase and falls back to health loss, while ViceHook uses it in guard checks.",
       "return_description": "",
-      "notes": "x64 ABI `h,h->b`; evidence: Embedded hash 0x9959D871B7A60E03 at 0x143CD4717; resolves CPed* [rax] via 0x14526E340 + vmovups 16-byte target ped handle [rax+10h] -> calls 0x14208DB90, returns bool at [rsi+8]. Source: VISE/docs/natives-verified-1.0.2.1.md:280 (commit 1aba18c). Upstream note: \"GET_SCREEN_COORD_FROM_WORLD_COORD (NPC marker), own projection fallback from GET_FINAL_RENDERED_CAM_COORD / ROT / FOV, GET_PED_NEARBY_PEDS / VEHICLES (+ GET_CLOSEST_* ring fallback), GET_ENTITY_HEALTH / MAX_HEALTH, IS_PED_IN_COMBAT, IS_WAYPOINT_ACTIVE + _GET_WAYPOINT_COORDS (Teleport to Waypoint), GET_CLOCK_HOURS / MINUTES (verified-high), IS_PLAYER_FREE_AIMING...\" Source: Kerosene/research/visuals/NOTES.md:25-30 (commit 3b33474).",
+      "notes": "x64 ABI `h,h->b`; evidence: Embedded hash 0x9959D871B7A60E03 at 0x143CD4717; resolves CPed* [rax] via 0x14526E340 + vmovups 16-byte target ped handle [rax+10h] -> calls 0x14208DB90, returns bool at [rsi+8]. Source: VISE/docs/natives-verified-1.0.2.1.md:280 (commit 1aba18c). Upstream note: \"GET_SCREEN_COORD_FROM_WORLD_COORD (NPC marker), own projection fallback from GET_FINAL_RENDERED_CAM_COORD / ROT / FOV, GET_PED_NEARBY_PEDS / VEHICLES (+ GET_CLOSEST_* ring fallback), GET_ENTITY_HEALTH / MAX_HEALTH, IS_PED_IN_COMBAT, IS_WAYPOINT_ACTIVE + _GET_WAYPOINT_COORDS (Teleport to Waypoint), GET_CLOCK_HOURS / MINUTES (verified-high), IS_PLAYER_FREE_AIMING...\" Source: Kerosene/research/visuals/NOTES.md:25-30 (commit 3b33474). Source: Kerosene/src/visuals.cpp:347 (commit 3b33474). Source: Kerosene/src/bodyguards.cpp:1043-1046 (commit 3b33474). Source: vicehook/menu/pages/guards.cpp:69-71 (commit 805f710).",
       "examples": [],
       "tags": [
         "ped",
@@ -4169,9 +4169,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether the ped is in parachute free-fall; Kerosene skips its stuck-fall recovery while it is true.",
       "return_description": "",
-      "notes": "x64 ABI `h->b`; evidence: PED::IS_PED_IN_PARACHUTE_FREE_FALL Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:338 (commit 1aba18c).",
+      "notes": "x64 ABI `h->b`; evidence: PED::IS_PED_IN_PARACHUTE_FREE_FALL Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:338 (commit 1aba18c). Source: Kerosene/src/player.cpp:682-686 (commit 3b33474).",
       "examples": [],
       "tags": [
         "ped",
@@ -4459,9 +4459,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether the ped is on foot; Kerosene gates jump takeover and fall handling on it and logs it with movement state.",
       "return_description": "",
-      "notes": "x64 ABI `h->b`; evidence: Embedded hash 0x4C80A64DFE011982 at 0x144BD12E7; resolves CPed* via 0x14526E340 -> calls 0x142144AF0, returns bool at [rsi+8]. Source: VISE/docs/natives-verified-1.0.2.1.md:282 (commit 1aba18c).",
+      "notes": "x64 ABI `h->b`; evidence: Embedded hash 0x4C80A64DFE011982 at 0x144BD12E7; resolves CPed* via 0x14526E340 -> calls 0x142144AF0, returns bool at [rsi+8]. Source: VISE/docs/natives-verified-1.0.2.1.md:282 (commit 1aba18c). Source: Kerosene/src/player.cpp:808-810 (commit 3b33474). Source: Kerosene/src/lab.cpp:1169-1172 (commit 3b33474).",
       "examples": [],
       "tags": [
         "ped",
@@ -4599,7 +4599,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped to check."
         }
@@ -4996,9 +4996,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether the ped is swimming; Kerosene wraps it fault-guarded and uses it to block jumps/animal takeoffs and skip lift and fall-recovery logic in water.",
       "return_description": "",
-      "notes": "x64 ABI `h->b`; evidence: PED::IS_PED_SWIMMING Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:358 (commit 1aba18c). Call site: \"IS_PED_SWIMMING (fault-guarded)\" Source: Kerosene/src/engine.h:147 (commit 3b33474).",
+      "notes": "x64 ABI `h->b`; evidence: PED::IS_PED_SWIMMING Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:358 (commit 1aba18c). Call site: \"IS_PED_SWIMMING (fault-guarded)\" Source: Kerosene/src/engine.h:147 (commit 3b33474). Source: Kerosene/src/engine_vicehook.cpp:329-331 (commit 3b33474). Source: Kerosene/src/player.cpp:683-685 (commit 3b33474). Source: Kerosene/src/animals.cpp:279-281 (commit 3b33474).",
       "examples": [],
       "tags": [
         "ped",
@@ -5095,9 +5095,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether the ped is in action mode; VISE reads it before clearing action mode with SET_PED_USING_ACTION_MODE when toggling god-mode.",
       "return_description": "",
-      "notes": "x64 ABI `h->b`; evidence: PED::IS_PED_USING_ACTION_MODE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:361 (commit 1aba18c).",
+      "notes": "x64 ABI `h->b`; evidence: PED::IS_PED_USING_ACTION_MODE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:361 (commit 1aba18c). Source: VISE/plugins/vise-menu/src/trainer.cpp:2846-2851 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "ped",
@@ -5242,9 +5242,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether the ped is vaulting; Kerosene wraps it fault-guarded and includes it in its movement and fall-recovery gates.",
       "return_description": "",
-      "notes": "x64 ABI `h->b`; evidence: PED::IS_PED_VAULTING Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:365 (commit 1aba18c). Call site: \"IS_PED_VAULTING (fault-guarded)\" Source: Kerosene/src/engine.h:145 (commit 3b33474).",
+      "notes": "x64 ABI `h->b`; evidence: PED::IS_PED_VAULTING Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:365 (commit 1aba18c). Call site: \"IS_PED_VAULTING (fault-guarded)\" Source: Kerosene/src/engine.h:145 (commit 3b33474). Source: Kerosene/src/engine_vicehook.cpp:313-315 (commit 3b33474). Source: Kerosene/src/player.cpp:350-353 (commit 3b33474).",
       "examples": [],
       "tags": [
         "ped",
@@ -5505,9 +5505,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Registers a target ped on a ped; Kerosene passes TRUE as the third argument in its registerTarget helper.",
       "return_description": "",
-      "notes": "x64 ABI `h,h,b->`; evidence: PED::REGISTER_TARGET Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:376 (commit 1aba18c).",
+      "notes": "x64 ABI `h,h,b->`; evidence: PED::REGISTER_TARGET Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:376 (commit 1aba18c). Source: Kerosene/src/engine_vicehook.cpp:432 (commit 3b33474).",
       "examples": [],
       "tags": [
         "ped",
@@ -5538,7 +5538,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Destroys a script PedGroup; VISE's spawning guide labels the handler's effect as destroying the script group.",
       "return_description": "",
       "notes": "evidence: 0x04BD3F00 -> 0x05E8EF70 Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:203 (commit 1aba18c). x64 ABI `h->` Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:378 (commit 1aba18c).",
       "examples": [],
@@ -5576,9 +5576,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Clears the ped's defensive area; Kerosene's clearDefensiveArea helper calls it with FALSE.",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: PED::REMOVE_PED_DEFENSIVE_AREA Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:379 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b->`; evidence: PED::REMOVE_PED_DEFENSIVE_AREA Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:379 (commit 1aba18c). Source: Kerosene/src/engine_vicehook.cpp:436 (commit 3b33474).",
       "examples": [],
       "tags": [
         "ped",
@@ -5609,9 +5609,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Detaches a ped from its group; VISE's spawning table lists it as detaching the ped, and ViceHook calls it before dismissing a guard.",
       "return_description": "",
-      "notes": "evidence: PED::REMOVE_PED_FROM_GROUP Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:208 (commit 1aba18c). x64 ABI `h->`; evidence: Embedded hash 0x04EB943D128BFF80 at 0x144BD4434; unpacks [rax+0x0]:16B(h) -> impl 0x144BE5690, void. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:201 (commit 1aba18c).",
+      "notes": "evidence: PED::REMOVE_PED_FROM_GROUP Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:208 (commit 1aba18c). x64 ABI `h->`; evidence: Embedded hash 0x04EB943D128BFF80 at 0x144BD4434; unpacks [rax+0x0]:16B(h) -> impl 0x144BE5690, void. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:201 (commit 1aba18c). Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:208 (commit 1aba18c). Source: vicehook/menu/pages/guards.cpp:112-115 (commit 805f710).",
       "examples": [],
       "tags": [
         "ped",
@@ -5975,9 +5975,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Handler matches _RESET_PED_SCENARIO_EXIT_BLEND rather than a damage modifier: it resets a ped component 0x39 scenario-exit blend to 1.0 and clears a flag bit; hostage scripts set -1.0 or reset.",
       "return_description": "",
-      "notes": "x64 ABI `h->`; evidence: PED::_RESET_PED_SCENARIO_EXIT_BLEND Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:823 (commit 1aba18c).",
+      "notes": "x64 ABI `h->`; evidence: PED::_RESET_PED_SCENARIO_EXIT_BLEND Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:823 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:95543-95567 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "ped",
@@ -6089,9 +6089,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets a ped combat tuning float by id (0..84), writing CPedCombatComponent+0x1628 + id*4; Kerosene applies mapped float ids in its combat profile.",
       "return_description": "",
-      "notes": "evidence: +0x00 Ped(16B), +0x10 i32 id(0..84), +0x18 f32 Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:232 (commit 1aba18c). x64 ABI `h,i32,f32->`; evidence: Embedded hash 0xBE1267E300BE4B4E at 0x143CD6A4C; unpacks [rax+0x0]:16B(h), [rax+0x10]:i32, [rax+0x18]:f32 -> impl 0x14208DAD0, void. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:204 (commit 1aba18c).",
+      "notes": "evidence: +0x00 Ped(16B), +0x10 i32 id(0..84), +0x18 f32 Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:232 (commit 1aba18c). x64 ABI `h,i32,f32->`; evidence: Embedded hash 0xBE1267E300BE4B4E at 0x143CD6A4C; unpacks [rax+0x0]:16B(h), [rax+0x10]:i32, [rax+0x18]:f32 -> impl 0x14208DAD0, void. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:204 (commit 1aba18c). Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:232 (commit 1aba18c). Source: Kerosene/src/engine_vicehook.cpp:568-569 (commit 3b33474).",
       "examples": [],
       "tags": [
         "ped",
@@ -6110,7 +6110,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped whose corpse is affected."
         },
@@ -6166,9 +6166,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Turns ambient random police spawning on or off; Kerosene notes patrols stop but police sent for a wanted level still come, and re-calls FALSE every 0.75 s while disabled.",
       "return_description": "",
-      "notes": "x64 ABI `b->`; evidence: PED::SET_CREATE_RANDOM_COPS Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:394 (commit 1aba18c).",
+      "notes": "x64 ABI `b->`; evidence: PED::SET_CREATE_RANDOM_COPS Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:394 (commit 1aba18c). Source: Kerosene/src/world.cpp:325-327 (commit 3b33474). Source: Kerosene/src/world.cpp:438 (commit 3b33474).",
       "examples": [],
       "tags": [
         "ped",
@@ -6204,9 +6204,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets the ped's driving ability; Kerosene's autodrive sets it to 1.0 for the player-driver steering path.",
       "return_description": "",
-      "notes": "x64 ABI `h,f32->`; evidence: PED::SET_DRIVER_ABILITY Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:395 (commit 1aba18c).",
+      "notes": "x64 ABI `h,f32->`; evidence: PED::SET_DRIVER_ABILITY Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:395 (commit 1aba18c). Source: Kerosene/src/autodrive.cpp:218-222 (commit 3b33474).",
       "examples": [],
       "tags": [
         "ped",
@@ -6242,9 +6242,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets the ped's driving aggressiveness; Kerosene's autodrive passes its configured aggression value.",
       "return_description": "",
-      "notes": "x64 ABI `h,f32->`; evidence: PED::SET_DRIVER_AGGRESSIVENESS Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:396 (commit 1aba18c).",
+      "notes": "x64 ABI `h,f32->`; evidence: PED::SET_DRIVER_AGGRESSIVENESS Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:396 (commit 1aba18c). Source: Kerosene/src/autodrive.cpp:218-222 (commit 3b33474).",
       "examples": [],
       "tags": [
         "ped",
@@ -6437,9 +6437,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Handler reads as _FORCE_AI_INCAPACITATION_LIMIT: makes the ped incapacitatable and writes a limit into component 0x15; scripts pass 0, 1, 2 or 10 on enemies.",
       "return_description": "",
-      "notes": "VISE signature `h,i32-> (3->0)`; evidence: 2-hop exclusive callee 0x00B44F40 via 0x01BBB550 (2hop_fanin=2, sz=1370B) shared with PED::_FORCE_AI_INCAPACITATION \\ Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:113 (commit 1aba18c). x64 ABI `h,i32->`; evidence: 2-hop exclusive callee 0x00B44F40 via 0x01BBB550 (2hop_fanin=2, sz=1370B) shared with PED::_FORCE_AI_INCAPACITATION \\ Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:521 (commit 1aba18c).",
+      "notes": "VISE signature `h,i32-> (3->0)`; evidence: 2-hop exclusive callee 0x00B44F40 via 0x01BBB550 (2hop_fanin=2, sz=1370B) shared with PED::_FORCE_AI_INCAPACITATION \\ Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:113 (commit 1aba18c). x64 ABI `h,i32->`; evidence: 2-hop exclusive callee 0x00B44F40 via 0x01BBB550 (2hop_fanin=2, sz=1370B) shared with PED::_FORCE_AI_INCAPACITATION \\ Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:521 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:106589-106620 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "ped",
@@ -6523,7 +6523,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets a PedGroup's formation spacing from three floats; VISE's spawning table labels its effect as formation spacing.",
       "return_description": "",
       "notes": "evidence: +0x00 PedGroup(16B), +0x10 f32 sp, +0x18 f32 s1, +0x20 f32 s2 Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:214 (commit 1aba18c). x64 ABI `h,f32,f32,f32->`; evidence: PED::SET_GROUP_FORMATION_SPACING Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:402 (commit 1aba18c).",
       "examples": [],
@@ -6829,9 +6829,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Handler matches _SET_PED_BLEEDOUT_TIME: stores a bleedout time in ped component slot 3 and resets its elapsed timer when it crosses from <=0 to >0; scripts pass 5, 90, 120 or 1000.",
       "return_description": "",
-      "notes": "x64 ABI `h,f32->`; evidence: rage.tools exe-ghidra-consensus Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:890 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:118416 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus.",
+      "notes": "x64 ABI `h,f32->`; evidence: rage.tools exe-ghidra-consensus Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:890 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:118416 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:118416-118445 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "ped",
@@ -7127,7 +7127,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped to change."
         },
@@ -7171,7 +7171,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped to change."
         },
@@ -7237,9 +7237,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Allows or forbids a group member teleporting to its leader; VISE says the handler sets bit 28 of [0x04FA1860+0xE40], and Kerosene wraps it as setGroupTeleport.",
       "return_description": "",
-      "notes": "evidence: +0x00 Ped(16B), +0x10 PedGroup(16B), +0x20 BOOL Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:216 (commit 1aba18c). x64 ABI `h,h,b->`; evidence: Embedded hash 0x4C0DB9B8D1D0BDBF at 0x144BD848A; unpacks [rax+0x0]:16B(h), [rax+0x10]:16B(h), [rax+0x20]:b -> impl 0x144BE1A70, void. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:208 (commit 1aba18c). Upstream note: \"constexpr uint64_t kSetPedAsGroupMember = 0x9A24CE4A60CB7F01ULL; constexpr uint64_t kSetGroupFormation = 0x508173E131D0A03CULL; constexpr uint64_t kSetGroupSeparationRange = 0x73011B1BBEFD387AULL; constexpr uint64_t kSetPedCanTeleportToLeader = 0x4C0DB9B8D1D0BDBFULL; constexpr uint64_t kSetPedConfigFlag = 0x40BE3B9CE6EC01B3ULL; constexpr uint64_t kSetPedKeepTask =...\" Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:264-272 (commit 1aba18c).",
+      "notes": "evidence: +0x00 Ped(16B), +0x10 PedGroup(16B), +0x20 BOOL Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:216 (commit 1aba18c). x64 ABI `h,h,b->`; evidence: Embedded hash 0x4C0DB9B8D1D0BDBF at 0x144BD848A; unpacks [rax+0x0]:16B(h), [rax+0x10]:16B(h), [rax+0x20]:b -> impl 0x144BE1A70, void. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:208 (commit 1aba18c). Upstream note: \"constexpr uint64_t kSetPedAsGroupMember = 0x9A24CE4A60CB7F01ULL; constexpr uint64_t kSetGroupFormation = 0x508173E131D0A03CULL; constexpr uint64_t kSetGroupSeparationRange = 0x73011B1BBEFD387AULL; constexpr uint64_t kSetPedCanTeleportToLeader = 0x4C0DB9B8D1D0BDBFULL; constexpr uint64_t kSetPedConfigFlag = 0x40BE3B9CE6EC01B3ULL; constexpr uint64_t kSetPedKeepTask =...\" Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:264-272 (commit 1aba18c). Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:216 (commit 1aba18c). Source: Kerosene/src/engine_vicehook.cpp:452 (commit 3b33474).",
       "examples": [],
       "tags": [
         "ped",
@@ -7437,9 +7437,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets the ped's combat movement mode, writing CPedCombatComponent+0x15B0; Kerosene applies a mapped movement value in its combat profile.",
       "return_description": "",
-      "notes": "evidence: +0x00 Ped(16B), +0x10 i32 movement Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:230 (commit 1aba18c). x64 ABI `h,i32->`; evidence: Embedded hash 0x65042FA8B2635EFF at 0x143CD7D22; unpacks [rax+0x0]:16B(h,2xqword), [rax+0x10]:i32 -> impl 0x145DAD230 (entity resolve 0x14526E340), void. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:210 (commit 1aba18c).",
+      "notes": "evidence: +0x00 Ped(16B), +0x10 i32 movement Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:230 (commit 1aba18c). x64 ABI `h,i32->`; evidence: Embedded hash 0x65042FA8B2635EFF at 0x143CD7D22; unpacks [rax+0x0]:16B(h,2xqword), [rax+0x10]:i32 -> impl 0x145DAD230 (entity resolve 0x14526E340), void. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:210 (commit 1aba18c). Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:230 (commit 1aba18c). Source: Kerosene/src/engine_vicehook.cpp:561 (commit 3b33474).",
       "examples": [],
       "tags": [
         "ped",
@@ -7475,9 +7475,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets the ped's combat engagement range, writing CPedCombatComponent+0x15E8; Kerosene applies a mapped range in its combat profile.",
       "return_description": "",
-      "notes": "evidence: Writes CPedCombatComponent+0x15E8 Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:231 (commit 1aba18c). x64 ABI `h,i32->`; evidence: Embedded hash 0x4DC1B684C39F98B8 at 0x143CD7DA2; unpacks [rax+0x0]:16B(h,2xqword), [rax+0x10]:i32 -> impl 0x145DAD200 (entity resolve 0x14526E340), void. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:211 (commit 1aba18c).",
+      "notes": "evidence: Writes CPedCombatComponent+0x15E8 Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:231 (commit 1aba18c). x64 ABI `h,i32->`; evidence: Embedded hash 0x4DC1B684C39F98B8 at 0x143CD7DA2; unpacks [rax+0x0]:16B(h,2xqword), [rax+0x10]:i32 -> impl 0x145DAD200 (entity resolve 0x14526E340), void. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:211 (commit 1aba18c). Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:231 (commit 1aba18c). Source: Kerosene/src/engine_vicehook.cpp:562 (commit 3b33474).",
       "examples": [],
       "tags": [
         "ped",
@@ -7496,7 +7496,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped whose flag is changed."
         },
@@ -7729,9 +7729,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Handler matches _SET_PED_FALL_HEIGHT_THRESHOLD: stores -1..50 in ped component 0x33 (+0xcb0); scripts pass 5, 15, 50 or -1 to reset, and a bridgejumpers' 165 is rejected.",
       "return_description": "",
-      "notes": "x64 ABI `h,f32->`; evidence: PED::_SET_PED_FALL_HEIGHT_THRESHOLD Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:915 (commit 1aba18c).",
+      "notes": "x64 ABI `h,f32->`; evidence: PED::_SET_PED_FALL_HEIGHT_THRESHOLD Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:915 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:108368-108398 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "ped",
@@ -7810,9 +7810,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets the ped's flee attributes from an attribute mask and bool; VISE calls it with (0, false) when preparing a guard ped.",
       "return_description": "",
-      "notes": "Upstream flag: third-party name contradicts binary layout ordering. x64 ABI `h,i32,b->`; evidence: PED::SET_PED_FLEE_ATTRIBUTES Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:424 (commit 1aba18c).",
+      "notes": "Upstream flag: third-party name contradicts binary layout ordering. x64 ABI `h,i32,b->`; evidence: PED::SET_PED_FLEE_ATTRIBUTES Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:424 (commit 1aba18c). Source: VISE/plugins/vise-menu/src/trainer.cpp:6053-6055 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "ped",
@@ -8396,9 +8396,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets the ped's default (home) relationship group hash; Kerosene's ped::setHomeSide wraps it when copying a ped's side.",
       "return_description": "",
-      "notes": "x64 ABI `h,u32->`; evidence: PED::SET_PED_RELATIONSHIP_GROUP_DEFAULT_HASH Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:437 (commit 1aba18c). Upstream note: \"the CLawBehavior flag bits), ped::setHomeSide (SET_PED_RELATIONSHIP_GROUP_DEFAULT_HASH) and\" Source: Kerosene/CHANGELOG.md:3785 (commit 3b33474).",
+      "notes": "x64 ABI `h,u32->`; evidence: PED::SET_PED_RELATIONSHIP_GROUP_DEFAULT_HASH Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:437 (commit 1aba18c). Upstream note: \"the CLawBehavior flag bits), ped::setHomeSide (SET_PED_RELATIONSHIP_GROUP_DEFAULT_HASH) and\" Source: Kerosene/CHANGELOG.md:3785 (commit 3b33474). Source: Kerosene/CHANGELOG.md:3783-3786 (commit 3b33474). Source: Kerosene/src/engine_vicehook.cpp:440 (commit 3b33474).",
       "examples": [],
       "tags": [
         "ped",
@@ -8473,9 +8473,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets the ped's shoot rate; Kerosene pairs it with SET_PED_ACCURACY inside its setAim helper.",
       "return_description": "",
-      "notes": "x64 ABI `h,i32->`; evidence: PED::SET_PED_SHOOT_RATE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:438 (commit 1aba18c).",
+      "notes": "x64 ABI `h,i32->`; evidence: PED::SET_PED_SHOOT_RATE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:438 (commit 1aba18c). Source: Kerosene/src/engine_vicehook.cpp:371-374 (commit 3b33474).",
       "examples": [],
       "tags": [
         "ped",
@@ -8494,17 +8494,17 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "pos",
           "type": "Vector3",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "lookIntensity",
           "type": "int",
           "description": ""
         }
@@ -8518,7 +8518,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `h,v3,i32->b`; evidence: PED::SET_PED_SHOULD_PLAY_COMBAT_SCENARIO_EXIT Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:439 (commit 1aba18c).",
+      "notes": "x64 ABI `h,v3,i32->b`; evidence: PED::SET_PED_SHOULD_PLAY_COMBAT_SCENARIO_EXIT Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:439 (commit 1aba18c). Source: https://sixexplorer.com/natives/0x81C4E1157FDF6D4F (accessed 2026-12-19).",
       "examples": [],
       "tags": [
         "ped",
@@ -8883,9 +8883,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets the ped's target-loss response; Kerosene applies a mapped value from its combat profile.",
       "return_description": "",
-      "notes": "x64 ABI `h,i32->`; evidence: PED::SET_PED_TARGET_LOSS_RESPONSE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:448 (commit 1aba18c).",
+      "notes": "x64 ABI `h,i32->`; evidence: PED::SET_PED_TARGET_LOSS_RESPONSE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:448 (commit 1aba18c). Source: Kerosene/src/engine_vicehook.cpp:562-563 (commit 3b33474).",
       "examples": [],
       "tags": [
         "ped",
@@ -8921,9 +8921,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets the ped's outgoing damage multiplier against the player; VISE finds the value at +0x08 of the damage-modifier record, read on the attacker when the victim is the player.",
       "return_description": "",
-      "notes": "Upstream flag: third-party name contradicts binary layout ordering. x64 ABI `h,f32->`; evidence: PED::SET_PED_TO_PLAYER_WEAPON_DAMAGE_MODIFIER Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:449 (commit 1aba18c).",
+      "notes": "Upstream flag: third-party name contradicts binary layout ordering. x64 ABI `h,f32->`; evidence: PED::SET_PED_TO_PLAYER_WEAPON_DAMAGE_MODIFIER Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:449 (commit 1aba18c). Source: VISE/docs/re-deep/inventory-weapons-combat-1.0.2.1.md:292 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "ped",
@@ -9002,9 +9002,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Turns the ped's action mode on or off with a duration in ms; VISE clears it with (ped, false, -1) and notes its duration dword sits at +0x148 beside the player-invincible latch.",
       "return_description": "",
-      "notes": "x64 ABI `h,b,i32->`; evidence: PED::SET_PED_USING_ACTION_MODE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:450 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b,i32->`; evidence: PED::SET_PED_USING_ACTION_MODE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:450 (commit 1aba18c). Source: VISE/plugins/vise-menu/src/trainer.cpp:2841-2851 (commit 1aba18c). Source: VISE/plugins/vise-menu/src/natives.hpp:36 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "ped",
@@ -9023,7 +9023,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped. It is looked up and ignored."
         }
@@ -9037,7 +9037,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Does nothing in this build: the handler only resolves the ped it is given and returns.",
       "return_description": "",
-      "notes": "VISE signature `(Ped ped) -> void`; x64 ABI `h->`; evidence: [noop_stub] Pure NOOP stub in 1.0.2.1 (no implementation callee; profiler enter/exit only, resolves ped/entity handle via 0x14526E340 then discards it). Upstream vi-natives confidence: verified-medium. Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:82 (commit 1aba18c). x64 ABI `h->`; evidence: PED::SET_PED_WETNESS_ENABLED_THIS_FRAME Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:451 (commit 1aba18c). Upstream note: \"12 dead PED stubs (11 resolve the CPed* handle via 0x14526E340 and discard it; PED::IS_PED_AIMING_FROM_COVER skips even the handle lookup): IS_PED_AIMING_FROM_COVER, IS_PED_BEING_HOGTIED, IS_PED_DUCKING, IS_PED_GOING_INTO_COVER, _IS_LANDING, _IS_PED_COWERING (all 6 write hardcoded 0 to [ctx+8]), plus SET_PED_PLAYS_HEAD_ON_HORN_ANIM_WHEN_DIES_IN_VEHICLE,...\" Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:30 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:118469 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-medium. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "notes": "VISE signature `(Ped ped) -> void`; x64 ABI `h->`; evidence: [noop_stub] Pure NOOP stub in 1.0.2.1 (no implementation callee; profiler enter/exit only, resolves ped/entity handle via 0x14526E340 then discards it). Upstream vi-natives confidence: verified-medium. Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:82 (commit 1aba18c). x64 ABI `h->`; evidence: PED::SET_PED_WETNESS_ENABLED_THIS_FRAME Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:451 (commit 1aba18c). Upstream note: \"12 dead PED stubs (11 resolve the CPed* handle via 0x14526E340 and discard it; PED::IS_PED_AIMING_FROM_COVER skips even the handle lookup): IS_PED_AIMING_FROM_COVER, IS_PED_BEING_HOGTIED, IS_PED_DUCKING, IS_PED_GOING_INTO_COVER, _IS_LANDING, _IS_PED_COWERING (all 6 write hardcoded 0 to [ctx+8]), plus SET_PED_PLAYS_HEAD_ON_HORN_ANIM_WHEN_DIES_IN_VEHICLE,...\" Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:30 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:118469 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-medium. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:118469 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:82 (commit 1aba18c).",
       "examples": [
         {
           "lang": "lua",
@@ -9062,7 +9062,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped to wet."
         },
@@ -9149,7 +9149,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped whose ragdoll triggers are blocked."
         },
@@ -9324,9 +9324,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Handler reads as _SET_STAMINA_REGEN_RATE: writes a float to the stamina component (+0x98); scripts pass -1 * max stamina beside setting stamina recharge to 0, or 0 in a club mission.",
       "return_description": "",
-      "notes": "x64 ABI `h,f32->`; evidence: PED::_SET_STAMINA_REGEN_RATE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:981 (commit 1aba18c).",
+      "notes": "x64 ABI `h,f32->`; evidence: PED::_SET_STAMINA_REGEN_RATE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:981 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:115291-115322 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "ped",
@@ -9719,7 +9719,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped whose armour is read."
         },
@@ -9763,7 +9763,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped whose armour is read."
         },
@@ -9840,7 +9840,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped."
         },
@@ -10033,9 +10033,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _SET_PED_MELEE_ONLY: toggles a melee-component bit and dirty flag (creating the component when true); called in couchloader.cs right after TASK_MELEE.",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: PED::_SET_PED_MELEE_ONLY Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:937 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b->`; evidence: PED::_SET_PED_MELEE_ONLY Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:937 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:94206-94235 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "ped",
@@ -10060,9 +10060,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate CLEAR_POP_CONTROL_SPHERE: clears the script-priority population focus sphere (byte and priority overrides) when override 4 is active; scripts call its setter with (pos, 20, 20) beside LOAD_SCENE_START_SPHERE.",
       "return_description": "",
-      "notes": "x64 ABI `->`; evidence: PED::CLEAR_POP_CONTROL_SPHERE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:252 (commit 1aba18c).",
+      "notes": "x64 ABI `->`; evidence: PED::CLEAR_POP_CONTROL_SPHERE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:252 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:94335-94353 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "ped",
@@ -10098,9 +10098,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _SET_ROBBERY_IGNORES_PED: sets a bool on the robbery ped component; heist scripts set 1 after _SET_PED_ROLE(ped, 2) for crew, 0 for hostages, and hidden peds get 1.",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: PED::_SET_ROBBERY_IGNORES_PED Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:971 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b->`; evidence: PED::_SET_ROBBERY_IGNORES_PED Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:971 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:94381-94410 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "ped",
@@ -10136,9 +10136,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _HAS_RELATIONSHIP_GROUP_PED: looks a relationship group up by hash and tests whether the ped is a member using its member list; scripts add the ped when false and the group exists.",
       "return_description": "",
-      "notes": "x64 ABI `h,i32->b`; evidence: PED::_HAS_RELATIONSHIP_GROUP_PED Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:682 (commit 1aba18c).",
+      "notes": "x64 ABI `h,i32->b`; evidence: PED::_HAS_RELATIONSHIP_GROUP_PED Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:682 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:94456-94483 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "ped",
@@ -10174,9 +10174,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _SET_PRESET_OUTFIT_FOR_PED: validates an outfit preset hash in the preset map and stores it on ped component 0x20, returning true on success; 0 clears it.",
       "return_description": "",
-      "notes": "evidence: LIVE. Validates presetOutfitHash32 in g_PresetOutfitCatalog (0x0AB567B8/0x0AB567C0 via 0x014739B0; passing 0 clears). Writes [comp + 0x314] = hash. Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:164 (commit 1aba18c). x64 ABI `h,u32->b`; evidence: Embedded hash 0x047A20AA90AD25A6 at 0x144BDB311; unpacks [rax+0x0]:16B(h), [rax+0x10]:u32 -> impl 0x144BDF7D0, ret b (movzx eax,al) -> [rsi+8]. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:247 (commit 1aba18c).",
+      "notes": "evidence: LIVE. Validates presetOutfitHash32 in g_PresetOutfitCatalog (0x0AB567B8/0x0AB567C0 via 0x014739B0; passing 0 clears). Writes [comp + 0x314] = hash. Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:164 (commit 1aba18c). x64 ABI `h,u32->b`; evidence: Embedded hash 0x047A20AA90AD25A6 at 0x144BDB311; unpacks [rax+0x0]:16B(h), [rax+0x10]:u32 -> impl 0x144BDF7D0, ret b (movzx eax,al) -> [rsi+8]. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:247 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:94484-94513 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "ped",
@@ -10324,9 +10324,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _IS_PED_RESPONDING_TO_ANY_EVENT: true when the ped's current event type (from its decision maker or running task) is non-zero and not 0x2d, 0x48 or 0x7d.",
       "return_description": "",
-      "notes": "VISE signature `h->b (2->1)`; evidence: Exact ECS/bitmask match (R/R) on CPedECS_C46->+0x350->+0x68 [DWORD] with PED::IS_PED_RESPONDING_TO_THREAT Source: VISE/docs/re-deep/discovered-unnamed-natives.md:146 (commit 1aba18c). VISE signature `Exact ECS/bitmask match (R/R) on CPedECS_C46->+0x350->+0x68 [DWORD] with PED::IS_PED_RESPONDING_TO_THREAT`; x64 ABI `h->b`; evidence: PED::_IS_PED_RESPONDING_TO_ANY_EVENT Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:544 (commit 1aba18c).",
+      "notes": "VISE signature `h->b (2->1)`; evidence: Exact ECS/bitmask match (R/R) on CPedECS_C46->+0x350->+0x68 [DWORD] with PED::IS_PED_RESPONDING_TO_THREAT Source: VISE/docs/re-deep/discovered-unnamed-natives.md:146 (commit 1aba18c). VISE signature `Exact ECS/bitmask match (R/R) on CPedECS_C46->+0x350->+0x68 [DWORD] with PED::IS_PED_RESPONDING_TO_THREAT`; x64 ABI `h->b`; evidence: PED::_IS_PED_RESPONDING_TO_ANY_EVENT Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:544 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:94913-94935 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "ped",
@@ -10367,9 +10367,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _GET_HAS_PED_RECEIVED_EVENT_RECENTLY: checks the ped's event history for an event type below 0x124 received within the given milliseconds; scripts use 10000 or 1000 ms.",
       "return_description": "",
-      "notes": "x64 ABI `h,i32,i32->b`; evidence: PED::_GET_HAS_PED_RECEIVED_EVENT_RECENTLY Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:594 (commit 1aba18c).",
+      "notes": "x64 ABI `h,i32,i32->b`; evidence: PED::_GET_HAS_PED_RECEIVED_EVENT_RECENTLY Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:594 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:94936-94968 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "ped",
@@ -10510,9 +10510,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _GET_PED_UNDERWATER_BREATH_CONSUMED: returns the consumed underwater-breath float (+0x5F14); scripts test it <= 0 before IS_PED_SWIMMING, and its twin returns max minus it.",
       "return_description": "",
-      "notes": "x64 ABI `h->f32`; evidence: PED::_GET_PED_UNDERWATER_BREATH_CONSUMED Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:658 (commit 1aba18c).",
+      "notes": "x64 ABI `h->f32`; evidence: PED::_GET_PED_UNDERWATER_BREATH_CONSUMED Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:658 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:95049-95073 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "ped",
@@ -10548,9 +10548,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _SET_ENTITY_VULNERABLE_TO_EXECUTION: writes a byte in the ped damage-modifier record (created when true, looked up when false); scripts set 1 near the headshot slow-cam and on peds at 99 health.",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: PED::_SET_ENTITY_VULNERABLE_TO_EXECUTION Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:859 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b->`; evidence: PED::_SET_ENTITY_VULNERABLE_TO_EXECUTION Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:859 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:95074-95103 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "ped",
@@ -10718,9 +10718,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _SET_PED_MELEE_ABILITY: stores a melee ability hash on the melee component (0 resets to 0x0251DF52) and updates an IK key; distinct from SET_PED_MIN_GROUND_TIME_FOR_STUNGUN.",
       "return_description": "",
-      "notes": "x64 ABI `h,u32->`; evidence: PED::_SET_PED_MELEE_ABILITY Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:931 (commit 1aba18c).",
+      "notes": "x64 ABI `h,u32->`; evidence: PED::_SET_PED_MELEE_ABILITY Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:931 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:95223-95250 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "ped",
@@ -10789,9 +10789,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _CLEAR_PED_TARGET_ACTION_DISABLE_MULTIPLE_FLAGS: takes a ped and int array and clears every listed bit of the target-action disable set that SET/CLEAR_PED_TARGET_ACTION_DISABLE_FLAG modify.",
       "return_description": "",
-      "notes": "VISE signature `h,u64-> (3->0)`; evidence: Deep 3-hop ECS/bitmask match (R/R) on CPedECS_C2A->+0x620 [DWORD] with PED::CLEAR_PED_TARGET_ACTION_DISABLE_FLAG Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:132 (commit 1aba18c). VISE signature `Deep 3-hop ECS/bitmask match (R/R) on CPedECS_C2A->+0x620 [DWORD] with PED::CLEAR_PED_TARGET_ACTION_DISABLE_FLAG`; x64 ABI `h,u64->`; evidence: PED::_CLEAR_PED_TARGET_ACTION_DISABLE_MULTIPLE_FLAGS Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:564 (commit 1aba18c).",
+      "notes": "VISE signature `h,u64-> (3->0)`; evidence: Deep 3-hop ECS/bitmask match (R/R) on CPedECS_C2A->+0x620 [DWORD] with PED::CLEAR_PED_TARGET_ACTION_DISABLE_FLAG Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:132 (commit 1aba18c). VISE signature `Deep 3-hop ECS/bitmask match (R/R) on CPedECS_C2A->+0x620 [DWORD] with PED::CLEAR_PED_TARGET_ACTION_DISABLE_FLAG`; x64 ABI `h,u64->`; evidence: PED::_CLEAR_PED_TARGET_ACTION_DISABLE_MULTIPLE_FLAGS Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:564 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:95307-95336 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "ped",
@@ -10843,7 +10843,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped whose clothing wetness to read."
         }
@@ -10882,7 +10882,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped whose hair wetness is set."
         },
@@ -10943,9 +10943,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _IS_PED_MELEE_FLAG_SET: tests bit n of the melee/brawling bitset; introboatchase tests bit 18 and then clears it with the twin native.",
       "return_description": "",
-      "notes": "x64 ABI `h,i32->b`; evidence: rage.tools exe-ghidra-adjudicated Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:717 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:95601 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-adjudicated.",
+      "notes": "x64 ABI `h,i32->b`; evidence: rage.tools exe-ghidra-adjudicated Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:717 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:95601 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-adjudicated. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:95601-95628 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "ped",
@@ -11048,9 +11048,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _RESET_PED_DRUNKNESS: resets the ped's drunkenness channel to 0 via the same writer _SET_PED_DRUNKNESS uses; scripts call it beside _ANIMPOSTFX_STOP_STACKHASH_POSTFX and _SET_PED_DRUNKNESS.",
       "return_description": "",
-      "notes": "VISE signature `h-> (2->0)`; evidence: Exclusive terminal callee 0x0143F130 (fan-in=2, sz=102B) shared with PED::_SET_PED_DRUNKNESS Source: VISE/docs/re-deep/discovered-unnamed-natives.md:121 (commit 1aba18c). x64 ABI `h->`; evidence: Exclusive terminal callee 0x0143F130 (fan-in=2, sz=102B) shared with PED::_SET_PED_DRUNKNESS Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:503 (commit 1aba18c).",
+      "notes": "VISE signature `h-> (2->0)`; evidence: Exclusive terminal callee 0x0143F130 (fan-in=2, sz=102B) shared with PED::_SET_PED_DRUNKNESS Source: VISE/docs/re-deep/discovered-unnamed-natives.md:121 (commit 1aba18c). x64 ABI `h->`; evidence: Exclusive terminal callee 0x0143F130 (fan-in=2, sz=102B) shared with PED::_SET_PED_DRUNKNESS Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:503 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:95734-95756 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "ped",
@@ -11069,7 +11069,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped whose collision ragdoll flag is set."
         },
@@ -11193,9 +11193,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate CLEAR_AREA_OF_PEDS: queries peds within a radius and deletes each that passes ownership/mission filters; scripts clear 200 m around the camera or 10 m around a vehicle.",
       "return_description": "",
-      "notes": "evidence: Called as (point, radius, false, ...) it removed nothing on a street. Source: VISE/docs/re-deep/entity-lifecycle-1.0.2.1.md:126 (commit 1aba18c). evidence: +0x00 Vec3(16B), +0x10 f32 radius, +0x18 BOOL, +0x20 BOOL, +0x28 i32 flags Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:457 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:58370 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium-official.",
+      "notes": "evidence: Called as (point, radius, false, ...) it removed nothing on a street. Source: VISE/docs/re-deep/entity-lifecycle-1.0.2.1.md:126 (commit 1aba18c). evidence: +0x00 Vec3(16B), +0x10 f32 radius, +0x18 BOOL, +0x20 BOOL, +0x28 i32 flags Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:457 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:58370 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium-official. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:58370-58412 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "ped",
@@ -11227,9 +11227,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _GET_PED_DESIRED_HEADING: returns the ped's desired heading (motion-component direction, falling back to entity forward), or -1000 with no ped; scripts pass it to TASK_WANDER_STANDARD.",
       "return_description": "",
-      "notes": "x64 ABI `h->f32`; evidence: rage.tools exe-behaviour-medium Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:625 (commit 1aba18c).",
+      "notes": "x64 ABI `h->f32`; evidence: rage.tools exe-behaviour-medium Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:625 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:96247-96269 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "ped",
@@ -11248,7 +11248,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped whose visual wetness range is set."
         },
@@ -11347,9 +11347,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _IS_PED_TARGETTING_ANYTHING: for the player checks the player-info target handle and state, for AI checks aiming plus a task target slot; scripts test it on the player ped when control is on.",
       "return_description": "",
-      "notes": "x64 ABI `h->b`; evidence: PED::_IS_PED_TARGETTING_ANYTHING Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:730 (commit 1aba18c).",
+      "notes": "x64 ABI `h->b`; evidence: PED::_IS_PED_TARGETTING_ANYTHING Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:730 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:96328-96352 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "ped",
@@ -11451,9 +11451,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _GET_PED_KILLER: reads the damage record's source entity and weapon hash for a ped/vehicle/object, mapping a vehicle source to its driver; scripts compare it with the player and unarmed.",
       "return_description": "",
-      "notes": "x64 ABI `h,u64->h`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:645 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:96771 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
+      "notes": "x64 ABI `h,u64->h`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:645 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:96771 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:96771-96800 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "ped",
@@ -11517,9 +11517,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _SET_PED_GROUND_VEHICLE: converts the ped position into a vehicle's frame and sets that vehicle as the ped's ground physical (with boat/model flag handling); called after teleporting a ped onto a vehicle.",
       "return_description": "",
-      "notes": "VISE signature `h,h-> (4->0)`; evidence: 2-hop exclusive callee 0x009B4560 via 0x012364D0 (2hop_fanin=2, sz=1708B) shared with PED::_IS_PED_LYING_DOWN \\ Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:118 (commit 1aba18c). x64 ABI `h,h->`; evidence: 2-hop exclusive callee 0x009B4560 via 0x012364D0 (2hop_fanin=2, sz=1708B) shared with PED::_IS_PED_LYING_DOWN \\ Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:526 (commit 1aba18c).",
+      "notes": "VISE signature `h,h-> (4->0)`; evidence: 2-hop exclusive callee 0x009B4560 via 0x012364D0 (2hop_fanin=2, sz=1708B) shared with PED::_IS_PED_LYING_DOWN \\ Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:118 (commit 1aba18c). x64 ABI `h,h->`; evidence: 2-hop exclusive callee 0x009B4560 via 0x012364D0 (2hop_fanin=2, sz=1708B) shared with PED::_IS_PED_LYING_DOWN \\ Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:526 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:96925-96952 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "ped",
@@ -11565,9 +11565,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _SET_PED_GAMEPLAY_RESPONSE_FLAG: sets or clears a bit (with a word-selector slot) in the ped component 0x20 bitset; its getter reads both words with a default-table fallback.",
       "return_description": "",
-      "notes": "evidence: +0x00 Ped(16B), +0x10 i32 id, +0x18 BOOL val, +0x20 BOOL slot Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:224 (commit 1aba18c). x64 ABI `h,i32,b,b->`; evidence: PED::_SET_PED_GAMEPLAY_RESPONSE_FLAG Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:918 (commit 1aba18c).",
+      "notes": "evidence: +0x00 Ped(16B), +0x10 i32 id, +0x18 BOOL val, +0x20 BOOL slot Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:224 (commit 1aba18c). x64 ABI `h,i32,b,b->`; evidence: PED::_SET_PED_GAMEPLAY_RESPONSE_FLAG Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:918 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:97033-97070 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "ped",
@@ -11613,9 +11613,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _SET_PED_GAMEPLAY_FLAG: sets or clears a bit in a second ped component 0x20 bitset (word selector picks the word); its getter ORs both words and a clear zeroes them.",
       "return_description": "",
-      "notes": "evidence: +0x00 Ped(16B), +0x10 i32 id, +0x18 BOOL val, +0x20 BOOL slot Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:222 (commit 1aba18c). x64 ABI `h,i32,b,b->`; evidence: PED::_SET_PED_GAMEPLAY_FLAG Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:917 (commit 1aba18c).",
+      "notes": "evidence: +0x00 Ped(16B), +0x10 i32 id, +0x18 BOOL val, +0x20 BOOL slot Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:222 (commit 1aba18c). x64 ABI `h,i32,b,b->`; evidence: PED::_SET_PED_GAMEPLAY_FLAG Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:917 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:97071-97108 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "ped",
@@ -11646,9 +11646,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _CLEAR_PED_MAX_MOVE_BLEND_RATIO: clears the max move-blend ratio byte; scripts call SET_PED_MAX_MOVE_BLEND_RATIO(ped, 1.0) in one branch and this clear in the other.",
       "return_description": "",
-      "notes": "x64 ABI `h->`; evidence: PED::_CLEAR_PED_MAX_MOVE_BLEND_RATIO Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:518 (commit 1aba18c).",
+      "notes": "x64 ABI `h->`; evidence: PED::_CLEAR_PED_MAX_MOVE_BLEND_RATIO Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:518 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:97313-97335 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "ped",
@@ -11684,9 +11684,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _SET_PED_STAMINA_ENABLED: toggles the ped's stamina-enabled bit in component 0x33; scripts set it while restoring max move blend and stamina recharge to normal.",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:954 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:97499 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
+      "notes": "x64 ABI `h,b->`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:954 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:97499 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:97499-97528 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "ped",
@@ -11718,9 +11718,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _GET_PED_CURRENT_SPEED: reads a float speed (+0x144); scripts test the player's value > 3.0 to widen an IS_PED_FACING_PED angle or before speech, consistent with m/s.",
       "return_description": "",
-      "notes": "x64 ABI `h->f32`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:620 (commit 1aba18c).",
+      "notes": "x64 ABI `h->f32`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:620 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:97605-97627 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "ped",
@@ -11843,7 +11843,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped whose gameplay flag is read."
         },
@@ -11932,9 +11932,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _GET_PED_UNDERWATER_BREATH_REMAINING: returns a max breath value minus the consumed float (+0x5F14); scripts compare it with 1.0 and 50.0 for the player and set a blackboard float.",
       "return_description": "",
-      "notes": "x64 ABI `h->f32`; evidence: PED::_GET_PED_UNDERWATER_BREATH_REMAINING Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:659 (commit 1aba18c).",
+      "notes": "x64 ABI `h->f32`; evidence: PED::_GET_PED_UNDERWATER_BREATH_REMAINING Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:659 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:97861-97885 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "ped",
@@ -11997,9 +11997,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate SET_PED_CAN_BE_INCAPACITATED: writes a bool into component 0x15 (created on demand) and refuses to enable while a linked player entity is set; scripts call it on scripted peds.",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: rage.tools exe-behaviour+list-medium Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:409 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b->`; evidence: rage.tools exe-behaviour+list-medium Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:409 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:97931-97958 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "ped",
@@ -12199,9 +12199,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _CREATE_PED_ASYNC_FROM_POPULATION_SET: looks a set hash up in the population-set store, picks a model with its RNG, then runs the create-ped core and returns an async task handle.",
       "return_description": "",
-      "notes": "VISE signature `Same as _CREATE_PED_WITH_FLAGS (+0x00 u32 popSetHash32 -> 0x006DFD70 -> 0x0115ABC0)`; evidence: PED::_CREATE_PED_POPULATION_SET Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:115 (commit 1aba18c). VISE signature `(Hash populationSet, Vector3 coords, float heading, BOOL p3, BOOL p4, BOOL p5, Any models, BOOL p7, float rotation, Any cancelToken, int typeHandle) -> Any`; x64 ABI `u32,v3,f32,b,b,b,u64,b,v2,u64,i32->u64`; evidence: [any_concrete_type_upgrade] models@+0x38: Any -... Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:96 (commit 1aba18c). Upstream note: \"Classic PED::CREATE_PED does not exist in 1.0.2.1; ped spawning uses PED::_CREATE_PED_OUTFIT (0xC3A8018F37C83A00), _CREATE_PED_OUTFIT_VARIANT (0x84FAC91ED5FE7B56), _CREATE_PED_VARIANT (0xCF902F3C2A90438D), _CREATE_PED_WITH_FLAGS (0x0565F19B487129C6), or _CREATE_PED_POPULATION_SET (0x2871A7B6560A108E).\" Source: VISE/docs/re-deep/scarlett-1.0.2.1-assets.md:84 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:98078 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
+      "notes": "VISE signature `Same as _CREATE_PED_WITH_FLAGS (+0x00 u32 popSetHash32 -> 0x006DFD70 -> 0x0115ABC0)`; evidence: PED::_CREATE_PED_POPULATION_SET Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:115 (commit 1aba18c). VISE signature `(Hash populationSet, Vector3 coords, float heading, BOOL p3, BOOL p4, BOOL p5, Any models, BOOL p7, float rotation, Any cancelToken, int typeHandle) -> Any`; x64 ABI `u32,v3,f32,b,b,b,u64,b,v2,u64,i32->u64`; evidence: [any_concrete_type_upgrade] models@+0x38: Any -... Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:96 (commit 1aba18c). Upstream note: \"Classic PED::CREATE_PED does not exist in 1.0.2.1; ped spawning uses PED::_CREATE_PED_OUTFIT (0xC3A8018F37C83A00), _CREATE_PED_OUTFIT_VARIANT (0x84FAC91ED5FE7B56), _CREATE_PED_VARIANT (0xCF902F3C2A90438D), _CREATE_PED_WITH_FLAGS (0x0565F19B487129C6), or _CREATE_PED_POPULATION_SET (0x2871A7B6560A108E).\" Source: VISE/docs/re-deep/scarlett-1.0.2.1-assets.md:84 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:98078 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:98078-98152 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "ped",
@@ -12233,9 +12233,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _GET_CURRENT_DEFENSE_AGAINST_PLAYERS_MODIFIER: reads +4 of the ped damage-modifier record (default 1.0); scripts read it and then set it to 0.75 when below that.",
       "return_description": "",
-      "notes": "x64 ABI `h->f32`; evidence: PED::_GET_CURRENT_DEFENSE_AGAINST_PLAYERS_MODIFIER Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:584 (commit 1aba18c).",
+      "notes": "x64 ABI `h->f32`; evidence: PED::_GET_CURRENT_DEFENSE_AGAINST_PLAYERS_MODIFIER Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:584 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:98153-98175 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "ped",
@@ -12462,9 +12462,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _RESET_PED_LIMB_HEALTH: rescales the ped's per-part health entries (0x44-byte entries) to its current max health; called with SET_ENTITY_HEALTH(GET_PED_MAX_HEALTH) and _RESET_PED_STAMINA.",
       "return_description": "",
-      "notes": "x64 ABI `h->`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:818 (commit 1aba18c).",
+      "notes": "x64 ABI `h->`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:818 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:98679-98703 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "ped",
@@ -12495,9 +12495,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _GET_COMBAT_GROUP_SIZE: looks a combat group hash up in the combat-group map and returns its size field (+0xe8); scripts test whether it is <1 or >=1.",
       "return_description": "",
-      "notes": "x64 ABI `u32->u32`; evidence: PED::_GET_COMBAT_GROUP_SIZE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:582 (commit 1aba18c).",
+      "notes": "x64 ABI `u32->u32`; evidence: PED::_GET_COMBAT_GROUP_SIZE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:582 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:98704-98726 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "ped",
@@ -12856,9 +12856,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _SET_RELATIONSHIP_GROUP_MEMORY_TIME: finds a relationship group by hash and stores a float memory time; scripts pass 28800.0 or 60000.0 right after SET_RELATIONSHIP_GROUP_AFFECTS_WANTED_LEVEL.",
       "return_description": "",
-      "notes": "x64 ABI `u32,f32->`; evidence: PED::_SET_RELATIONSHIP_GROUP_MEMORY_TIME Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:969 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:99230 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
+      "notes": "x64 ABI `u32,f32->`; evidence: PED::_SET_RELATIONSHIP_GROUP_MEMORY_TIME Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:969 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:99230 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:99230-99257 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "ped",
@@ -12878,7 +12878,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped."
         },
@@ -13083,9 +13083,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _SET_DAMAGE_MODIFIER_FOR_DAMAGE_TYPE: sets a per-damage-type float (19 entries of 0xc bytes) in the ped damage-modifier component; the damage calculation multiplies the attacker's damage by it.",
       "return_description": "",
-      "notes": "x64 ABI `h,i32,f32->`; evidence: PED::_SET_DAMAGE_MODIFIER_FOR_DAMAGE_TYPE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:845 (commit 1aba18c).",
+      "notes": "x64 ABI `h,i32,f32->`; evidence: PED::_SET_DAMAGE_MODIFIER_FOR_DAMAGE_TYPE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:845 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:99552-99584 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "ped",
@@ -13277,7 +13277,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped."
         },
@@ -13376,9 +13376,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _SET_PED_MELEE_LOCK_ON_RANGE: sets a melee target-range float on the melee component (dirty bit 0x800); scripts pass 2.35..15.0 right after REGISTER_TARGET or SET_PED_USING_ACTION_MODE.",
       "return_description": "",
-      "notes": "x64 ABI `h,f32->`; evidence: PED::_SET_PED_MELEE_TARGET_RANGE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:939 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:99821 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus.",
+      "notes": "x64 ABI `h,f32->`; evidence: PED::_SET_PED_MELEE_TARGET_RANGE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:939 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:99821 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:99821-99850 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "ped",
@@ -13967,17 +13967,17 @@
       "ret_cells": 3,
       "params": [
         {
-          "name": "p0",
+          "name": "pos",
           "type": "Vector3",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "radius",
           "type": "float",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "flags",
           "type": "int",
           "description": ""
         }
@@ -14323,7 +14323,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped whose wetness is read."
         }
@@ -14887,7 +14887,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped to ragdoll."
         },
@@ -16393,7 +16393,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "scriptHash",
           "type": "int",
           "description": ""
         }
@@ -16407,7 +16407,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `u32->`; evidence: Embedded hash 0x72B00F2F7F2ACB0B at 0x144BCF299; unpacks [rax+0x0]:u32 -> impl 0x144BE8580, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:890 (commit 1aba18c).",
+      "notes": "x64 ABI `u32->`; evidence: Embedded hash 0x72B00F2F7F2ACB0B at 0x144BCF299; unpacks [rax+0x0]:u32 -> impl 0x144BE8580, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:890 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:142261 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "ped",
@@ -21444,7 +21444,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped whose dirt level is read."
         }
@@ -22464,7 +22464,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped whose wetness level is set."
         },
@@ -22551,14 +22551,14 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
-          "description": ""
+          "description": "The ped whose wear decals are cleared. Scripts pass the player ped."
         },
         {
-          "name": "p1",
+          "name": "zone",
           "type": "int",
-          "description": ""
+          "description": "Index of the body zone to clear. Scripts use 17, 5 and 8."
         }
       ],
       "builds": {
@@ -22570,7 +22570,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "VISE signature `h,i32-> (3->0)`; evidence: Rare ECS component CPedECS_C36 (fan-in=6) shared with PED::CLEAR_PED_BLOOD_DAMAGE_BY_ZONE, PED::CLEAR_PED_DAMAGE_DECAL_BY_ZONE Source: VISE/docs/re-deep/discovered-unnamed-natives.md:138 (commit 1aba18c). x64 ABI `h,i32->`; evidence: Rare ECS component CPedECS_C36 (fan-in=6) shared with PED::CLEAR_PED_BLOOD_DAMAGE_BY_ZONE, PED::CLEAR_PED_DAMAGE_DECAL_BY_ZONE Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:536 (commit 1aba18c).",
+      "notes": "VISE signature `h,i32-> (3->0)`; evidence: Rare ECS component CPedECS_C36 (fan-in=6) shared with PED::CLEAR_PED_BLOOD_DAMAGE_BY_ZONE, PED::CLEAR_PED_DAMAGE_DECAL_BY_ZONE Source: VISE/docs/re-deep/discovered-unnamed-natives.md:138 (commit 1aba18c). x64 ABI `h,i32->`; evidence: Rare ECS component CPedECS_C36 (fan-in=6) shared with PED::CLEAR_PED_BLOOD_DAMAGE_BY_ZONE, PED::CLEAR_PED_DAMAGE_DECAL_BY_ZONE Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:536 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:118947 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "ped",
@@ -23405,9 +23405,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Counts free slots in the ped pool; vicehook's pattern notes show it as the pool capacity minus the used count stored at pool header +0x10.",
       "return_description": "",
-      "notes": "x64 ABI `->u32`; evidence: PED::_GET_NUM_FREE_SLOTS_IN_PED_POOL Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:606 (commit 1aba18c). Code comment: \"ped_pool: the global pointing at the ped pool's header, read by what _GET_NUM_FREE_SLOTS_IN_PED_POOL counts:\" Source: vicehook/src/patterns.cpp:89 (commit 805f710).",
+      "notes": "x64 ABI `->u32`; evidence: PED::_GET_NUM_FREE_SLOTS_IN_PED_POOL Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:606 (commit 1aba18c). Code comment: \"ped_pool: the global pointing at the ped pool's header, read by what _GET_NUM_FREE_SLOTS_IN_PED_POOL counts:\" Source: vicehook/src/patterns.cpp:89 (commit 805f710). Source: vicehook/src/patterns.cpp:89-91 (commit 805f710).",
       "examples": [],
       "tags": [
         "ped",
@@ -23594,7 +23594,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": ""
         }
@@ -23606,9 +23606,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Reads a ped's brawling style hash; Kerosene records it on a ped takeover and restores it so the punches, kicks and grapples stay with the ped (animals keep their own).",
       "return_description": "",
-      "notes": "x64 ABI `h->i32`; evidence: PED::_GET_PED_BRAWLING_STYLE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:617 (commit 1aba18c).",
+      "notes": "x64 ABI `h->i32`; evidence: PED::_GET_PED_BRAWLING_STYLE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:617 (commit 1aba18c). Source: https://sixexplorer.com/natives/0xBBA013AE1394A641 (accessed 2026-12-19). Source: Kerosene/src/asplayer.cpp:7-10 (commit 3b33474). Source: Kerosene/src/asplayer.cpp:57 (commit 3b33474).",
       "examples": [],
       "tags": [
         "ped",
@@ -23644,9 +23644,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Reads one of a ped's 163 combat attribute bools from CPedCombatComponent+0x15C8; Kerosene loops through them to compare two peds.",
       "return_description": "",
-      "notes": "evidence: +0x00 Ped(16B), +0x10 i32 attr(0..162) Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:228 (commit 1aba18c). x64 ABI `h,i32->b`; evidence: Embedded hash 0x91D61B1C33D4DFA6 at 0x143CD2A91; unpacks [rax+0x0]:16B(h), [rax+0x10]:i32 -> impl 0x143CE1CE0, ret b (movzx eax,al) -> [rsi+8]. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:223 (commit 1aba18c).",
+      "notes": "evidence: +0x00 Ped(16B), +0x10 i32 attr(0..162) Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:228 (commit 1aba18c). x64 ABI `h,i32->b`; evidence: Embedded hash 0x91D61B1C33D4DFA6 at 0x143CD2A91; unpacks [rax+0x0]:16B(h), [rax+0x10]:i32 -> impl 0x143CE1CE0, ret b (movzx eax,al) -> [rsi+8]. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:223 (commit 1aba18c). Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:228 (commit 1aba18c). Source: Kerosene/src/asplayer.cpp:132-135 (commit 3b33474).",
       "examples": [],
       "tags": [
         "ped",
@@ -23926,7 +23926,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped to measure."
         }
@@ -23977,9 +23977,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Reads the ped's interaction personality hash; Kerosene captures it when swapping to a ped and restores it on the original.",
       "return_description": "",
-      "notes": "x64 ABI `h->i32`; evidence: PED::_GET_PED_INTERACTION_PERSONALITY Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:642 (commit 1aba18c).",
+      "notes": "x64 ABI `h->i32`; evidence: PED::_GET_PED_INTERACTION_PERSONALITY Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:642 (commit 1aba18c). Source: Kerosene/src/asplayer.cpp:55 (commit 3b33474). Source: Kerosene/src/asplayer.cpp:162-163 (commit 3b33474).",
       "examples": [],
       "tags": [
         "ped",
@@ -24152,9 +24152,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the ped's current stamina; ViceHook's self-test drains stamina with _CHANGE_PED_STAMINA, reads this before and after _RESTORE_PED_STAMINA(100), and checks it rose.",
       "return_description": "",
-      "notes": "x64 ABI `h->f32`; evidence: Embedded hash 0x76C5574A88A5E358 at 0x144BCD927; unpacks vmovups ped handle [rax] -> calls 0x145E8F300, writes f32 via vmovss dword ptr [rax],xmm0 to [rsi+8]. Source: VISE/docs/natives-verified-1.0.2.1.md:294 (commit 1aba18c).",
+      "notes": "x64 ABI `h->f32`; evidence: Embedded hash 0x76C5574A88A5E358 at 0x144BCD927; unpacks vmovups ped handle [rax] -> calls 0x145E8F300, writes f32 via vmovss dword ptr [rax],xmm0 to [rsi+8]. Source: VISE/docs/natives-verified-1.0.2.1.md:294 (commit 1aba18c). Source: vicehook/menu/menu.cpp:4668-4674 (commit 805f710).",
       "examples": [],
       "tags": [
         "ped",
@@ -24386,7 +24386,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped to check."
         }
@@ -24688,9 +24688,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _IS_PED_USING_ACTION_MODE_2: handler shares the action-mode core with IS_PED_USING_ACTION_MODE and reads the ped's move-blend component; matches GTA V's WantsToUseActionMode.",
       "return_description": "",
-      "notes": "x64 ABI `h->b`; evidence: PED::IS_PED_WANTING_TO_USE_ACTION_MODE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:366 (commit 1aba18c).",
+      "notes": "x64 ABI `h->b`; evidence: PED::IS_PED_WANTING_TO_USE_ACTION_MODE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:366 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:101908-101932 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "ped",
@@ -25162,12 +25162,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "variableName",
           "type": "int",
           "description": ""
         }
@@ -25181,7 +25181,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `h,i32->`; evidence: PED::_REMOVE_PED_BLACKBOARD_INT Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:787 (commit 1aba18c).",
+      "notes": "x64 ABI `h,i32->`; evidence: PED::_REMOVE_PED_BLACKBOARD_INT Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:787 (commit 1aba18c). Source: https://sixexplorer.com/natives/0x587EC1987E48ABD7 (accessed 2026-12-19).",
       "examples": [],
       "tags": [
         "ped",
@@ -25692,9 +25692,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Scales the ped's health regeneration rate; VISE's menu slider describes it as the health recharge multiplier over 0.0x..10.0x.",
       "return_description": "",
-      "notes": "x64 ABI `h,f32->`; evidence: Embedded hash 0x57C5EAAF21E4E6F8 at 0x144BD7209; unpacks vmovups ped handle [rax] + vmovss f32 multiplier [rax+10h] -> calls 0x145B12AF0, void. Source: VISE/docs/natives-verified-1.0.2.1.md:298 (commit 1aba18c).",
+      "notes": "x64 ABI `h,f32->`; evidence: Embedded hash 0x57C5EAAF21E4E6F8 at 0x144BD7209; unpacks vmovups ped handle [rax] + vmovss f32 multiplier [rax+10h] -> calls 0x145B12AF0, void. Source: VISE/docs/natives-verified-1.0.2.1.md:298 (commit 1aba18c). Source: VISE/plugins/vise-menu/src/trainer.cpp:23050-23053 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "ped",
@@ -26019,9 +26019,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets a ped's brawling style hash (the punches, kicks and grapples it knows); Kerosene restores it on a protagonist swap and leaves animals with their own style.",
       "return_description": "",
-      "notes": "x64 ABI `h,u32->`; evidence: PED::_SET_PED_BRAWLING_STYLE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:891 (commit 1aba18c). Call site: \"keeps it per ped (_GET / _SET_PED_BRAWLING_STYLE, a getter/setter pair on the same ped field, VISE's 1.0.2.1 notes),\" Source: Kerosene/src/asplayer.cpp:9 (commit 3b33474). Call site: \"an animal keeps its own (Animal Controls)\" Source: Kerosene/src/asplayer.cpp:97 (commit 3b33474).",
+      "notes": "x64 ABI `h,u32->`; evidence: PED::_SET_PED_BRAWLING_STYLE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:891 (commit 1aba18c). Call site: \"keeps it per ped (_GET / _SET_PED_BRAWLING_STYLE, a getter/setter pair on the same ped field, VISE's 1.0.2.1 notes),\" Source: Kerosene/src/asplayer.cpp:9 (commit 3b33474). Call site: \"an animal keeps its own (Animal Controls)\" Source: Kerosene/src/asplayer.cpp:97 (commit 3b33474). Source: Kerosene/src/asplayer.cpp:7-10 (commit 3b33474). Source: Kerosene/src/asplayer.cpp:97 (commit 3b33474).",
       "examples": [],
       "tags": [
         "ped",
@@ -26133,7 +26133,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets a ped combat behaviour hash; Kerosene tried joaat('GUARD_PRO') for bodyguard profiles in a lab experiment (removed).",
       "return_description": "",
       "notes": "x64 ABI `h,u32->`; evidence: PED::_SET_PED_COMBAT_BEHAVIOUR Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:896 (commit 1aba18c). Upstream note: \"_SET_PED_COMBAT_BEHAVIOUR(ped, joaat(\"GUARD_PRO\")) (lab bg profile, removed).\" Source: Kerosene/research/bodyguards/POLICE.md:19 (commit 3b33474).",
       "examples": [],
@@ -26516,9 +26516,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets the ped's health config hash; Kerosene applies its player health config to non-animal takeovers.",
       "return_description": "",
-      "notes": "x64 ABI `h,u32->`; evidence: Embedded hash 0xFC4BC5C80947D031 at 0x144BD91C2; unpacks 16-byte ped handle (CPed* via 0x14526E340) + u32 configHash [rax+10h] (7/7 resolved in names-native-hash-slots.tsv) -> calls impl 0x144BE1040, void. Source: VISE/docs/natives-verified-1.0.2.1.md:185 (commit 1aba18c).",
+      "notes": "x64 ABI `h,u32->`; evidence: Embedded hash 0xFC4BC5C80947D031 at 0x144BD91C2; unpacks 16-byte ped handle (CPed* via 0x14526E340) + u32 configHash [rax+10h] (7/7 resolved in names-native-hash-slots.tsv) -> calls impl 0x144BE1040, void. Source: VISE/docs/natives-verified-1.0.2.1.md:185 (commit 1aba18c). Source: Kerosene/src/asplayer.cpp:100 (commit 3b33474).",
       "examples": [],
       "tags": [
         "ped",
@@ -26696,19 +26696,19 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
-          "description": ""
+          "description": "The ped whose ragdoll data is changed."
         },
         {
-          "name": "p1",
+          "name": "boneTag",
           "type": "int",
-          "description": ""
+          "description": "Tag of the bone to scale, as accepted by GetPedBoneIndex (the game scripts pass 38142)."
         },
         {
-          "name": "p2",
+          "name": "scale",
           "type": "Vector3",
-          "description": ""
+          "description": "Scale vector stored for that bone."
         }
       ],
       "builds": {
@@ -26718,9 +26718,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Stores a scale vector for one bone of the ped's skeleton in ragdoll data, visible only while ragdolled; an unknown bone tag stores nothing, and one script calls it with bone tag 38142.",
       "return_description": "",
-      "notes": "evidence: +0x00 Ped(16B), +0x10 i32 bone, +0x18 Vec3(16B) Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:243 (commit 1aba18c). x64 ABI `h,i32,v3->`; evidence: Embedded hash 0x703C39E53E856B33 at 0x144BDA552; unpacks [rax+0x0]:16B(h,2xqword), [rax+0x10]:i32, [rax+0x18]:16B(v3) -> impl 0x144BE0290 (entity resolve 0x14526E340), void. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:245 (commit 1aba18c).",
+      "notes": "evidence: +0x00 Ped(16B), +0x10 i32 bone, +0x18 Vec3(16B) Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:243 (commit 1aba18c). x64 ABI `h,i32,v3->`; evidence: Embedded hash 0x703C39E53E856B33 at 0x144BDA552; unpacks [rax+0x0]:16B(h,2xqword), [rax+0x10]:i32, [rax+0x18]:16B(v3) -> impl 0x144BE0290 (entity resolve 0x14526E340), void. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:245 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:104810 (commit 96ec79d). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:104810-104841 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "ped",
@@ -26777,7 +26777,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped to make wet."
         },
@@ -26864,7 +26864,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": ""
         },
@@ -26883,7 +26883,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `h,i32->`; evidence: PED::_SET_REMOVE_PED_NETWORKED Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:970 (commit 1aba18c).",
+      "notes": "x64 ABI `h,i32->`; evidence: PED::_SET_REMOVE_PED_NETWORKED Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:970 (commit 1aba18c). Source: https://sixexplorer.com/natives/0x0AA5AD4EC65D03A5 (accessed 2026-12-19).",
       "examples": [],
       "tags": [
         "ped",
@@ -26952,9 +26952,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Scales stamina drain; VISE's slider text says 0.0x means no drain, 1.0x normal and 2.0x double drain.",
       "return_description": "",
-      "notes": "x64 ABI `h,f32->`; evidence: Embedded hash 0x7A276DB410A5C2DD at 0x144BDB899; unpacks vmovups ped handle [rax] + vmovss f32 multiplier [rax+10h] -> calls 0x144BDF440, void. Source: VISE/docs/natives-verified-1.0.2.1.md:299 (commit 1aba18c).",
+      "notes": "x64 ABI `h,f32->`; evidence: Embedded hash 0x7A276DB410A5C2DD at 0x144BDB899; unpacks vmovups ped handle [rax] + vmovss f32 multiplier [rax+10h] -> calls 0x144BDF440, void. Source: VISE/docs/natives-verified-1.0.2.1.md:299 (commit 1aba18c). Source: VISE/plugins/vise-menu/src/trainer.cpp:23131-23134 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "ped",
@@ -26990,9 +26990,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Scales stamina recovery speed; VISE's slider describes a 0.5x..10.0x range for stamina recharge multiplier.",
       "return_description": "",
-      "notes": "x64 ABI `h,f32->`; evidence: Embedded hash 0xC5754B5BCBA36066 at 0x144BDB8F9; unpacks vmovups ped handle [rax] + vmovss f32 multiplier [rax+10h] -> calls 0x145E8EC00, void. Source: VISE/docs/natives-verified-1.0.2.1.md:300 (commit 1aba18c).",
+      "notes": "x64 ABI `h,f32->`; evidence: Embedded hash 0xC5754B5BCBA36066 at 0x144BDB8F9; unpacks vmovups ped handle [rax] + vmovss f32 multiplier [rax+10h] -> calls 0x145E8EC00, void. Source: VISE/docs/natives-verified-1.0.2.1.md:300 (commit 1aba18c). Source: VISE/plugins/vise-menu/src/trainer.cpp:23151-23154 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "ped",

@@ -15,7 +15,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "entity",
           "type": "Entity",
           "description": "The entity to check, normally a ped."
         },
@@ -39,7 +39,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Tells whether a ped is currently running a task driven by an anim scene, optionally for one specific scene.",
       "return_description": "True if the entity runs a task of one of the selected kinds (and of the given scene, if one is given), false otherwise.",
-      "notes": "Upstream flag: third-party name contradicts binary layout ordering. VISE signature `(+0x00..+0x0F Entity_16B entity, +0x10 u32 p1, +0x18..+0x27 scrGuid_or_Vec3 p2) -> BOOL`; evidence: Resolves CPhysical via 0x00350170 and queries 0x0162C200. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:336 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:593 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-descriptive. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "notes": "Upstream flag: third-party name contradicts binary layout ordering. VISE signature `(+0x00..+0x0F Entity_16B entity, +0x10 u32 p1, +0x18..+0x27 scrGuid_or_Vec3 p2) -> BOOL`; evidence: Resolves CPhysical via 0x00350170 and queries 0x0162C200. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:336 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:593 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-descriptive. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:593 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:336 (commit 1aba18c).",
       "examples": [
         {
           "lang": "lua",
@@ -64,12 +64,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "archetypeHash",
           "type": "int",
           "description": ""
         }

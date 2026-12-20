@@ -106,7 +106,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "stackHash",
           "type": "uint",
           "description": ""
         }
@@ -172,9 +172,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether the tracked-point pool has a free slot (count != capacity); scripts check it before CREATE_TRACKED_POINT/SET_TRACKED_POINT_INFO.",
       "return_description": "",
-      "notes": "x64 ABI `->b`; evidence: Embedded hash 0x9A94E2D4E005DF1F at 0x143C05CAE (cmp [rcx+10h],0 + js); unpacks no args -> calls 0x1413919B0, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:185 (commit 1aba18c).",
+      "notes": "x64 ABI `->b`; evidence: Embedded hash 0x9A94E2D4E005DF1F at 0x143C05CAE (cmp [rcx+10h],0 + js); unpacks no args -> calls 0x1413919B0, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:185 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:34702-34718 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "graphics",
@@ -346,9 +346,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Looks up a script area by id and returns bit 0x10 of its +0x61 flags, the bit REMOVE_NAVMESH_BLOCKING_AREA checks; scripts remove the area only when it is set.",
       "return_description": "",
-      "notes": "x64 ABI `i32->b`; evidence: Embedded hash 0x9A14672A29C1B934 at 0x144BC9823; unpacks [rax+0x0]:i32 -> impl 0x144BED0B0, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:500 (commit 1aba18c).",
+      "notes": "x64 ABI `i32->b`; evidence: Embedded hash 0x9A14672A29C1B934 at 0x144BC9823; unpacks [rax+0x0]:i32 -> impl 0x144BED0B0, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:500 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:93125-93149 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "graphics",
@@ -650,7 +650,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "stackHash",
           "type": "int",
           "description": ""
         }
@@ -662,9 +662,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Queues an anim post-FX request (type 3, hash plus viewport id) on the post-FX queue; scripts call it when the effect's stackhash is playing.",
       "return_description": "",
-      "notes": "VISE signature `u32-> (1->0)`; evidence: 2-hop exclusive callee 0x05180BD0 via 0x02910600 (2hop_fanin=3, sz=86B) shared with GRAPHICS::_ANIMPOSTFX_GET_STACKHASH Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:307 (commit 1aba18c). VISE signature `(+0x00 u32 stackHash) -> void`; evidence: GRAPHICS::_FORCE_FINISH_ANIMPOSTFX_STACKHASH Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:63 (commit 1aba18c).",
+      "notes": "VISE signature `u32-> (1->0)`; evidence: 2-hop exclusive callee 0x05180BD0 via 0x02910600 (2hop_fanin=3, sz=86B) shared with GRAPHICS::_ANIMPOSTFX_GET_STACKHASH Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:307 (commit 1aba18c). VISE signature `(+0x00 u32 stackHash) -> void`; evidence: GRAPHICS::_FORCE_FINISH_ANIMPOSTFX_STACKHASH Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:63 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:30829-30853 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "graphics",
@@ -905,9 +905,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns global DAT_148617fcc multiplied by 24.0, used as the upper sunset hour bound for the daylight check (hours < value - 1).",
       "return_description": "",
-      "notes": "VISE signature `(*(none)*) -> f32`; evidence: CLOCK::_GET_SUNSET_TIME Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:224 (commit 1aba18c).",
+      "notes": "VISE signature `(*(none)*) -> f32`; evidence: CLOCK::_GET_SUNSET_TIME Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:224 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:13909-13925 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "graphics",
@@ -1182,7 +1182,7 @@
           "description": "Handle of a looped particle effect, as returned by the _START_PTFX_LOOPED_* natives. A value of 0 or below is ignored."
         },
         {
-          "name": "p1",
+          "name": "unused",
           "type": "bool",
           "description": "Not read by the handler. Scripts pass true or false."
         }
@@ -1196,7 +1196,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Releases a looped particle effect handle returned by the _START_PTFX_LOOPED_* natives, after it was stopped with STOP_PARTICLE_FX_LOOPED.",
       "return_description": "",
-      "notes": "VISE signature `(int ptfxHandle, BOOL unused) -> void`; x64 ABI `i32->`; evidence: Stub ignores trailing cell(s) (reads 1/2 script cells) -> calls impl 0x143C296C0. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:167 (commit 1aba18c). x64 ABI `i32->`; evidence: Embedded hash 0x863676D6BA6A670A at 0x143C11509; unpacks [rax+0x0]:i32 (ignores trailing 1 cell(s)) -> impl 0x143C296C0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:685 (commit 1aba18c). Upstream note: \"The SDK natives that go with them work as named: STOP_PARTICLE_FX_LOOPED, REMOVE_PARTICLE_FX, DOES_PARTICLE_FX_LOOPED_EXIST, SET_PARTICLE_FX_LOOPED_OFFSETS / _SCALE.\" Source: Kerosene/research/sandbox/NOTES.md:74-75 (commit 3b33474). Upstream note: \"Likewise, looped PTFX management natives (STOP_PARTICLE_FX_LOOPED, REMOVE_PARTICLE_FX, SET_PARTICLE_FX_LOOPED_COLOUR, SET_PARTICLE_FX_LOOPED_EVOLUTION, _SET_PARTICLE_FX_LOOPED_INSTANCE_DATA) all ignore their trailing legacy boolean slot.\" Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:31 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:33921 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: corroborated.",
+      "notes": "VISE signature `(int ptfxHandle, BOOL unused) -> void`; x64 ABI `i32->`; evidence: Stub ignores trailing cell(s) (reads 1/2 script cells) -> calls impl 0x143C296C0. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:167 (commit 1aba18c). x64 ABI `i32->`; evidence: Embedded hash 0x863676D6BA6A670A at 0x143C11509; unpacks [rax+0x0]:i32 (ignores trailing 1 cell(s)) -> impl 0x143C296C0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:685 (commit 1aba18c). Upstream note: \"The SDK natives that go with them work as named: STOP_PARTICLE_FX_LOOPED, REMOVE_PARTICLE_FX, DOES_PARTICLE_FX_LOOPED_EXIST, SET_PARTICLE_FX_LOOPED_OFFSETS / _SCALE.\" Source: Kerosene/research/sandbox/NOTES.md:74-75 (commit 3b33474). Upstream note: \"Likewise, looped PTFX management natives (STOP_PARTICLE_FX_LOOPED, REMOVE_PARTICLE_FX, SET_PARTICLE_FX_LOOPED_COLOUR, SET_PARTICLE_FX_LOOPED_EVOLUTION, _SET_PARTICLE_FX_LOOPED_INSTANCE_DATA) all ignore their trailing legacy boolean slot.\" Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:31 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:33921 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: corroborated. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:33921 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:167 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "graphics",
@@ -1818,7 +1818,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets the script GFX draw order; 1.0.2.1 clamps the order to 11 or below and indexes a lookup table with it.",
       "return_description": "",
       "notes": "x64 ABI `i32->`; evidence: Embedded hash 0xE374C7EB303387C6 at 0x143C15F59; unpacks [rax+0x0]:i32 -> impl 0x143C23EE0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:709 (commit 1aba18c). Upstream note: \"UV-Textured 2D Sprites & Bink Overlays (GRAPHICS::, TU 0x03C0xxxx): GRAPHICS::DRAW_SPRITE_ARX_WITH_UV (0x7EA9CE4910A25596 @ 0x03C07C20, u64,u64,f32x5,i32x5,f32x4->, impl 0x143C34910), GRAPHICS::_DRAW_SPRITE_WITH_UV (0x8D4DB9B0A2CE7065 @ 0x03C07D40, u64,u64,f32x5,i32x4,f32x4->, impl 0x143C345D0), GRAPHICS::_DRAW_SCRIPT_SPRITE_WITH_UV (0x9F47B86CD5A28148 @ 0x03C07B10,...\" Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:18 (commit 1aba18c).",
       "examples": [],
@@ -1872,7 +1872,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "strength",
           "type": "float",
           "description": ""
         }
@@ -1948,7 +1948,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "transitionTimeSeconds",
           "type": "float",
           "description": ""
         }
@@ -1981,12 +1981,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "modifierHash",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "transitionTimeSeconds",
           "type": "float",
           "description": ""
         }
@@ -2292,9 +2292,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Gets or creates the portable-entity component and sets/clears bit 0 of its flags (+0x10), notifying listeners; scripts use it for whether an entity can be stolen/carried.",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: ENTITY::_SET_PORTABLE_ENTITY_STEALABLE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1289 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b->`; evidence: ENTITY::_SET_PORTABLE_ENTITY_STEALABLE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1289 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:17715-17742 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "graphics",
@@ -2335,9 +2335,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets a looped particle FX emitter size; when the bool is set it stores the 16-byte vector into the emitter's size field, matching GTA V's (id, isOverridden, overrideSize).",
       "return_description": "",
-      "notes": "x64 ABI `i32,b,h->`; evidence: Embedded hash 0x0D96F281DFAF76C5 at 0x143C1811F (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32), +0x8 b(setne), +0x10 h(16B) -> calls 0x143C21A20, returns void. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:237 (commit 1aba18c).",
+      "notes": "x64 ABI `i32,b,h->`; evidence: Embedded hash 0x0D96F281DFAF76C5 at 0x143C1811F (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32), +0x8 b(setne), +0x10 h(16B) -> calls 0x143C21A20, returns void. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:237 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:31121-31153 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "graphics",
@@ -2388,9 +2388,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Builds and registers a prefetch frustum descriptor with default timings (500/5000 ms, 0.001) and returns an id; scripts pass a position, direction, 30-60, 0.1, 10.",
       "return_description": "",
-      "notes": "VISE signature `v3,v3,f32,f32,f32->u64 (7->1)`; evidence: Exclusive shared callee 0x051D17A0 (fan-in=3, sz=790B) shared with STREAMING::_UPDATE_SCRIPTED_PREFETCH_FRUSTUM Source: VISE/docs/re-deep/discovered-unnamed-natives.md:446 (commit 1aba18c). x64 ABI `v3,v3,f32,f32,f32->u64`; evidence: Exclusive shared callee 0x051D17A0 (fan-in=3, sz=790B) shared with STREAMING::_UPDATE_SCRIPTED_PREFETCH_FRUSTUM Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:749 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:150999 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
+      "notes": "VISE signature `v3,v3,f32,f32,f32->u64 (7->1)`; evidence: Exclusive shared callee 0x051D17A0 (fan-in=3, sz=790B) shared with STREAMING::_UPDATE_SCRIPTED_PREFETCH_FRUSTUM Source: VISE/docs/re-deep/discovered-unnamed-natives.md:446 (commit 1aba18c). x64 ABI `v3,v3,f32,f32,f32->u64`; evidence: Exclusive shared callee 0x051D17A0 (fan-in=3, sz=790B) shared with STREAMING::_UPDATE_SCRIPTED_PREFETCH_FRUSTUM Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:749 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:150999 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:150999-151041 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "graphics",
@@ -2691,9 +2691,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Looks up portable-entity component 0x2f and sets/clears bit 5 of its flags, notifying listeners; scripts toggle it alongside carrying flags.",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: ENTITY::_SET_PORTABLE_ENTITY_CARRY_ENABLED Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1286 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b->`; evidence: ENTITY::_SET_PORTABLE_ENTITY_CARRY_ENABLED Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1286 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:19105-19132 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "graphics",
@@ -2739,9 +2739,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Looks up a compound by hash and sets or clears a bit in its flag bitset, queueing a script event with the hash, bit and bool.",
       "return_description": "",
-      "notes": "VISE signature `i32,i32,b,i32-> (4->0)`; evidence: 2-hop exclusive callee 0x00410BE0 via 0x02AFA850 (2hop_fanin=2, sz=223B) shared with MISC::_SET_DISCOVERED_CONTENT_LOCATION \\ Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:258 (commit 1aba18c). x64 ABI `i32,i32,b,i32->`; evidence: 2-hop exclusive callee 0x00410BE0 via 0x02AFA850 (2hop_fanin=2, sz=223B) shared with MISC::_SET_DISCOVERED_CONTENT_LOCATION \\ Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:399 (commit 1aba18c).",
+      "notes": "VISE signature `i32,i32,b,i32-> (4->0)`; evidence: 2-hop exclusive callee 0x00410BE0 via 0x02AFA850 (2hop_fanin=2, sz=223B) shared with MISC::_SET_DISCOVERED_CONTENT_LOCATION \\ Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:258 (commit 1aba18c). x64 ABI `i32,i32,b,i32->`; evidence: 2-hop exclusive callee 0x00410BE0 via 0x02AFA850 (2hop_fanin=2, sz=223B) shared with MISC::_SET_DISCOVERED_CONTENT_LOCATION \\ Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:399 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:62126-62161 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "graphics",
@@ -3000,9 +3000,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Scales trail alpha by the given float and adds a decal point; it is the same function ADD_PETROL_TRAIL_DECAL_INFO calls.",
       "return_description": "",
-      "notes": "VISE signature `v3,f32-> (3->0)`; evidence: Exclusive terminal callee 0x039D2580 (fan-in=2, sz=653B) shared with GRAPHICS::ADD_PETROL_TRAIL_DECAL_INFO Source: VISE/docs/re-deep/discovered-unnamed-natives.md:295 (commit 1aba18c). x64 ABI `v3,f32->`; evidence: Exclusive terminal callee 0x039D2580 (fan-in=2, sz=653B) shared with GRAPHICS::ADD_PETROL_TRAIL_DECAL_INFO Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:241 (commit 1aba18c).",
+      "notes": "VISE signature `v3,f32-> (3->0)`; evidence: Exclusive terminal callee 0x039D2580 (fan-in=2, sz=653B) shared with GRAPHICS::ADD_PETROL_TRAIL_DECAL_INFO Source: VISE/docs/re-deep/discovered-unnamed-natives.md:295 (commit 1aba18c). x64 ABI `v3,f32->`; evidence: Exclusive terminal callee 0x039D2580 (fan-in=2, sz=653B) shared with GRAPHICS::ADD_PETROL_TRAIL_DECAL_INFO Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:241 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:32291-32316 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "graphics",
@@ -3091,9 +3091,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Gets or creates targeting component 0x3b and sets/clears bit 0 of its flags with change callback; scripts clear it beside SET_OBJECT_TARGETTABLE(0).",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: ENTITY::_SET_SHOULD_ENTITY_BE_TARGETTABLE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1292 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b->`; evidence: ENTITY::_SET_SHOULD_ENTITY_BE_TARGETTABLE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1292 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:20618-20645 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "graphics",
@@ -3149,9 +3149,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Builds a prefetch frustum descriptor from position, direction, FOV/near/far and seconds (clamped to 60 s), registers it and returns an id.",
       "return_description": "",
-      "notes": "VISE signature `v3,v3,f32,f32,f32,f32-> (8->0)`; evidence: Exclusive shared callee 0x051D17A0 (fan-in=3, sz=790B) shared with STREAMING::_UPDATE_SCRIPTED_PREFETCH_FRUSTUM Source: VISE/docs/re-deep/discovered-unnamed-natives.md:445 (commit 1aba18c). x64 ABI `v3,v3,f32,f32,f32,f32->`; evidence: Exclusive shared callee 0x051D17A0 (fan-in=3, sz=790B) shared with STREAMING::_UPDATE_SCRIPTED_PREFETCH_FRUSTUM Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:748 (commit 1aba18c).",
+      "notes": "VISE signature `v3,v3,f32,f32,f32,f32-> (8->0)`; evidence: Exclusive shared callee 0x051D17A0 (fan-in=3, sz=790B) shared with STREAMING::_UPDATE_SCRIPTED_PREFETCH_FRUSTUM Source: VISE/docs/re-deep/discovered-unnamed-natives.md:445 (commit 1aba18c). x64 ABI `v3,v3,f32,f32,f32,f32->`; evidence: Exclusive shared callee 0x051D17A0 (fan-in=3, sz=790B) shared with STREAMING::_UPDATE_SCRIPTED_PREFETCH_FRUSTUM Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:748 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:151602-151647 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "graphics",
@@ -3316,9 +3316,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns a sunrise time in hours as global DAT_148617fc4 * 24.0; scripts derive daylight as hours > this + 1 and below the sunset time minus 1.",
       "return_description": "",
-      "notes": "VISE signature `(*(none)*) -> f32`; evidence: CLOCK::_GET_SUNRISE_TIME Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:223 (commit 1aba18c).",
+      "notes": "VISE signature `(*(none)*) -> f32`; evidence: CLOCK::_GET_SUNRISE_TIME Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:223 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:13142-13156 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "graphics",
@@ -3454,12 +3454,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "compoundHash",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "phaseHash",
           "type": "int",
           "description": ""
         }
@@ -3546,12 +3546,12 @@
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "x",
           "type": "float",
           "description": ""
         },
         {
-          "name": "p3",
+          "name": "y",
           "type": "float",
           "description": ""
         },
@@ -3596,7 +3596,7 @@
           "description": ""
         },
         {
-          "name": "p12",
+          "name": "u1",
           "type": "float",
           "description": ""
         },
@@ -3606,7 +3606,7 @@
           "description": ""
         },
         {
-          "name": "p14",
+          "name": "u2",
           "type": "float",
           "description": ""
         },
@@ -3805,9 +3805,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Stores a BOOL into a compound's +0x90 byte when it changes and posts a compound event; the getter reads that same byte.",
       "return_description": "",
-      "notes": "VISE signature `u32,b-> (2->0)`; evidence: Exclusive shared callee 0x0270B370 (fan-in=4, sz=132B) shared with MISC::_CONFIRM_TASK_OF_COMPOUND, MISC::_NOTIFY_TASK_OF_COMPOUND_FA... Source: VISE/docs/re-deep/discovered-unnamed-natives.md:338 (commit 1aba18c). x64 ABI `u32,b->`; evidence: Exclusive shared callee 0x0270B370 (fan-in=4, sz=132B) shared with MISC::_CONFIRM_TASK_OF_COMPOUND, MISC::_NOTIFY_TASK_OF_COMPOUND_FAILED Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:355 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:70127 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools r1-medium.",
+      "notes": "VISE signature `u32,b-> (2->0)`; evidence: Exclusive shared callee 0x0270B370 (fan-in=4, sz=132B) shared with MISC::_CONFIRM_TASK_OF_COMPOUND, MISC::_NOTIFY_TASK_OF_COMPOUND_FA... Source: VISE/docs/re-deep/discovered-unnamed-natives.md:338 (commit 1aba18c). x64 ABI `u32,b->`; evidence: Exclusive shared callee 0x0270B370 (fan-in=4, sz=132B) shared with MISC::_CONFIRM_TASK_OF_COMPOUND, MISC::_NOTIFY_TASK_OF_COMPOUND_FAILED Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:355 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:70127 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools r1-medium. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:70127-70154 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "graphics",
@@ -3837,12 +3837,12 @@
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "x",
           "type": "float",
           "description": ""
         },
         {
-          "name": "p3",
+          "name": "y",
           "type": "float",
           "description": ""
         },
@@ -3882,7 +3882,7 @@
           "description": ""
         },
         {
-          "name": "p11",
+          "name": "u1",
           "type": "float",
           "description": ""
         },
@@ -3892,7 +3892,7 @@
           "description": ""
         },
         {
-          "name": "p13",
+          "name": "u2",
           "type": "float",
           "description": ""
         },
@@ -4019,9 +4019,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Projects an entity's on-screen extents using the camera FOV/aspect and returns true if either extent is at least the given threshold.",
       "return_description": "",
-      "notes": "VISE signature `h,f32->b (3->1)`; evidence: Exclusive terminal callee 0x036AA660 (fan-in=2, sz=1678B) shared with ENTITY::_GET_NORMALIZED_SCREEN_SIZE_OF_ENTITY Source: VISE/docs/re-deep/discovered-unnamed-natives.md:244 (commit 1aba18c). x64 ABI `h,f32->b`; evidence: Exclusive terminal callee 0x036AA660 (fan-in=2, sz=1678B) shared with ENTITY::_GET_NORMALIZED_SCREEN_SIZE_OF_ENTITY Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:196 (commit 1aba18c).",
+      "notes": "VISE signature `h,f32->b (3->1)`; evidence: Exclusive terminal callee 0x036AA660 (fan-in=2, sz=1678B) shared with ENTITY::_GET_NORMALIZED_SCREEN_SIZE_OF_ENTITY Source: VISE/docs/re-deep/discovered-unnamed-natives.md:244 (commit 1aba18c). x64 ABI `h,f32->b`; evidence: Exclusive terminal callee 0x036AA660 (fan-in=2, sz=1678B) shared with ENTITY::_GET_NORMALIZED_SCREEN_SIZE_OF_ENTITY Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:196 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:24099-24124 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "graphics",
@@ -4050,12 +4050,12 @@
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "x",
           "type": "float",
           "description": ""
         },
         {
-          "name": "p3",
+          "name": "y",
           "type": "float",
           "description": ""
         },
@@ -4095,7 +4095,7 @@
           "description": ""
         },
         {
-          "name": "p11",
+          "name": "u1",
           "type": "float",
           "description": ""
         },
@@ -4105,7 +4105,7 @@
           "description": ""
         },
         {
-          "name": "p13",
+          "name": "u2",
           "type": "float",
           "description": ""
         },
@@ -4208,9 +4208,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Updates a scripted prefetch frustum handle from a copied camera frame with new position/direction basis and FOV/near/far, then re-registers it.",
       "return_description": "",
-      "notes": "VISE signature `(Any lightHandle, Vector3 position, Vector3 direction, float p3, float p4, float p5) -> void`; x64 ABI `u64,v3,v3,f32,f32,f32->`; evidence: Upgrades vi-natives Any slot(s) to concrete x64 types: lightHandle@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:176 (commit 1aba18c). x64 ABI `u64,v3,v3,f32,f32,f32->`; evidence: Embedded hash 0xA199544B1C8095C8 at 0x143C183F2; unpacks [rax+0x0]:u64, [rax+0x8]:16B(v3), [rax+0x18]:16B(v3), [rax+0x28]:f32, [rax+0x30]:f32, [rax+0x38]:f32 -> impl 0x143C217C0, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:349 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:152529 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools r1-high.",
+      "notes": "VISE signature `(Any lightHandle, Vector3 position, Vector3 direction, float p3, float p4, float p5) -> void`; x64 ABI `u64,v3,v3,f32,f32,f32->`; evidence: Upgrades vi-natives Any slot(s) to concrete x64 types: lightHandle@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:176 (commit 1aba18c). x64 ABI `u64,v3,v3,f32,f32,f32->`; evidence: Embedded hash 0xA199544B1C8095C8 at 0x143C183F2; unpacks [rax+0x0]:u64, [rax+0x8]:16B(v3), [rax+0x18]:16B(v3), [rax+0x28]:f32, [rax+0x30]:f32, [rax+0x38]:f32 -> impl 0x143C217C0, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:349 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:152529 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools r1-high. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:152529-152576 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "graphics",
@@ -4779,9 +4779,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Gets or creates portable-entity component 0x2f and sets/clears bit 2 of its flags, notifying listeners; scripts use it for droppability.",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: ENTITY::_SET_PORTABLE_ENTITY_DROPPABLE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1288 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b->`; evidence: ENTITY::_SET_PORTABLE_ENTITY_DROPPABLE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1288 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:26302-26329 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "graphics",
@@ -4838,7 +4838,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "modifierHash",
           "type": "int",
           "description": ""
         }
@@ -4850,9 +4850,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Maps a 32-bit timecycle modifier hash to an index stored beside strength and resets the transition index to -1.",
       "return_description": "",
-      "notes": "VISE signature `u32-> (1->0)`; evidence: Exclusive terminal callee 0x00682040 (fan-in=2, sz=73B) shared with GRAPHICS::SET_TRANSITION_TIMECYCLE_MODIFIER Source: VISE/docs/re-deep/discovered-unnamed-natives.md:303 (commit 1aba18c). VISE signature `(+0x00 u32 modifierHash) -> void`; evidence: GRAPHICS::_SET_TIMECYCLE_MODIFIER_BY_HASH Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:45 (commit 1aba18c).",
+      "notes": "VISE signature `u32-> (1->0)`; evidence: Exclusive terminal callee 0x00682040 (fan-in=2, sz=73B) shared with GRAPHICS::SET_TRANSITION_TIMECYCLE_MODIFIER Source: VISE/docs/re-deep/discovered-unnamed-natives.md:303 (commit 1aba18c). VISE signature `(+0x00 u32 modifierHash) -> void`; evidence: GRAPHICS::_SET_TIMECYCLE_MODIFIER_BY_HASH Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:45 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:36771-36793 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "graphics",
@@ -5002,9 +5002,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Writes text built from 8 ints into an entity text component slot using %d, with space separators when the BOOL is set and -2 as '-' / -1 skipped.",
       "return_description": "",
-      "notes": "VISE signature `h,i32,b,i32,i32,i32,i32,i32,i32,i32,i32-> (12->0)`; evidence: Binary strings: d0@0x03C237D0:\"%s%d\" Source: VISE/docs/re-deep/discovered-unnamed-natives.md:259 (commit 1aba18c). x64 ABI `h,i32,b,i32,i32,i32,i32,i32,i32,i32,i32->`; evidence: Binary strings: d0@0x03C237D0:\"%s%d\" Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:211 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:27507 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
+      "notes": "VISE signature `h,i32,b,i32,i32,i32,i32,i32,i32,i32,i32-> (12->0)`; evidence: Binary strings: d0@0x03C237D0:\"%s%d\" Source: VISE/docs/re-deep/discovered-unnamed-natives.md:259 (commit 1aba18c). x64 ABI `h,i32,b,i32,i32,i32,i32,i32,i32,i32,i32->`; evidence: Binary strings: d0@0x03C237D0:\"%s%d\" Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:211 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:27507 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:27507-27577 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "graphics",
@@ -5057,12 +5057,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "x",
           "type": "float",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "y",
           "type": "float",
           "description": ""
         },
@@ -5079,9 +5079,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Writes centre (x, y), radius and radius squared into the 5-slot prefetch-area ring shared with _ADD_PREFETCH_FRUSTUM_TIMED.",
       "return_description": "",
-      "notes": "x64 ABI `f32,f32,f32->`; evidence: Embedded hash 0xEB4BDA9D2F48B992 at 0x143C04C85; unpacks [rax+0x0]:f32, [rax+0x8]:f32, [rax+0x10]:f32 -> impl 0x143C38510, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:281 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:153313 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
+      "notes": "x64 ABI `f32,f32,f32->`; evidence: Embedded hash 0xEB4BDA9D2F48B992 at 0x143C04C85; unpacks [rax+0x0]:f32, [rax+0x8]:f32, [rax+0x10]:f32 -> impl 0x143C38510, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:281 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:153313 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:153313-153345 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "graphics",
@@ -5123,9 +5123,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Writes a string into the same entity text component slot as _SET_SIGN_TEXT_DIGITS; the string comes from a localized text lookup of the hash, empty when missing.",
       "return_description": "",
-      "notes": "VISE signature `h,i32,u32-> (4->0)`; evidence: 2-hop exclusive callee 0x0079E350 via 0x01F657F0 (2hop_fanin=4, sz=74B) shared with ENTITY::_SET_SIGN_TEXT_DIGITS \\ Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:221 (commit 1aba18c). x64 ABI `h,i32,u32->`; evidence: 2-hop exclusive callee 0x0079E350 via 0x01F657F0 (2hop_fanin=4, sz=74B) shared with ENTITY::_SET_SIGN_TEXT_DIGITS \\ Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:217 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:27946 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
+      "notes": "VISE signature `h,i32,u32-> (4->0)`; evidence: 2-hop exclusive callee 0x0079E350 via 0x01F657F0 (2hop_fanin=4, sz=74B) shared with ENTITY::_SET_SIGN_TEXT_DIGITS \\ Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:221 (commit 1aba18c). x64 ABI `h,i32,u32->`; evidence: 2-hop exclusive callee 0x0079E350 via 0x01F657F0 (2hop_fanin=4, sz=74B) shared with ENTITY::_SET_SIGN_TEXT_DIGITS \\ Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:217 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:27946 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:27946-27976 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "graphics",
@@ -5622,17 +5622,17 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "volumeHandle",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "modifierType",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "flags",
           "type": "int",
           "description": ""
         },
@@ -5670,7 +5670,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "effectNameHash",
           "type": "int",
           "description": ""
         }
@@ -5715,9 +5715,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Looks up an anim post-FX by hash in the active list and returns true while it is not finished; scripts test it before playing or stopping the same stackhash.",
       "return_description": "",
-      "notes": "VISE signature `(+0x00 u32 stackHash) -> BOOL`; evidence: GRAPHICS::_IS_ANIMPOSTFX_STACKHASH_PLAYING Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:62 (commit 1aba18c). x64 ABI `u32->b`; evidence: Embedded hash 0x651F95D81107C58A at 0x143C0D633; unpacks [rax+0x0]:u32 -> impl 0x143C2CD90, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:665 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:33164 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
+      "notes": "VISE signature `(+0x00 u32 stackHash) -> BOOL`; evidence: GRAPHICS::_IS_ANIMPOSTFX_STACKHASH_PLAYING Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:62 (commit 1aba18c). x64 ABI `u32->b`; evidence: Embedded hash 0x651F95D81107C58A at 0x143C0D633; unpacks [rax+0x0]:u32 -> impl 0x143C2CD90, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:665 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:33164 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:33164-33186 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "graphics",
@@ -5749,9 +5749,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Starts an anim post-FX tag via the post-FX play routine with type 0x14 and strength 1.0; scripts call it after the stackhash is not playing and before setting strength.",
       "return_description": "",
-      "notes": "VISE signature `(+0x00 u32 stackHash) -> void`; evidence: GRAPHICS::_PLAY_ANIMPOSTFX_STACKHASH Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:57 (commit 1aba18c). x64 ABI `u32->`; evidence: Embedded hash 0x4750A74C6472A2B3 at 0x143C0FCB9; unpacks [rax+0x0]:u32 -> impl 0x145DAABF0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:673 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:32266 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
+      "notes": "VISE signature `(+0x00 u32 stackHash) -> void`; evidence: GRAPHICS::_PLAY_ANIMPOSTFX_STACKHASH Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:57 (commit 1aba18c). x64 ABI `u32->`; evidence: Embedded hash 0x4750A74C6472A2B3 at 0x143C0FCB9; unpacks [rax+0x0]:u32 -> impl 0x145DAABF0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:673 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:32266 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:32266-32288 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "graphics",
@@ -5771,7 +5771,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "stackHash",
           "type": "uint",
           "description": ""
         }
@@ -5783,9 +5783,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Preloads an anim post-FX by hash using the same 0x14 post-FX slot used by play and release; shared/gamemode scripts call it for effect hashes.",
       "return_description": "",
-      "notes": "VISE signature `(+0x00 u32 stackHash) -> void`; evidence: GRAPHICS::_PRELOAD_POSTFX Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:65 (commit 1aba18c). x64 ABI `u32->`; evidence: Embedded hash 0xD4042B270C1FC6CD at 0x143C0FD59; unpacks [rax+0x0]:u32 -> impl 0x145B13C40, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:675 (commit 1aba18c).",
+      "notes": "VISE signature `(+0x00 u32 stackHash) -> void`; evidence: GRAPHICS::_PRELOAD_POSTFX Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:65 (commit 1aba18c). x64 ABI `u32->`; evidence: Embedded hash 0xD4042B270C1FC6CD at 0x143C0FD59; unpacks [rax+0x0]:u32 -> impl 0x145B13C40, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:675 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:36450-36472 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "graphics",
@@ -5804,17 +5804,17 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "stackHash",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "slotOrMode",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "potency",
           "type": "float",
           "description": ""
         }
@@ -5826,9 +5826,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Queues an anim post-FX command setting a float potency for a hash and index; photo mode uses it with slider values from 0 to 2.",
       "return_description": "",
-      "notes": "VISE signature `(+0x00 u32 stackHash, +0x08 i32 slotOrMode, +0x10 f32 potency) -> void`; evidence: GRAPHICS::_SET_ANIMPOSTFX_USER_POTENCY Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:70 (commit 1aba18c). x64 ABI `u32,i32,f32->`; evidence: Embedded hash 0xE923AD9F068D0F54 at 0x143C126A1; unpacks [rax+0x0]:u32, [rax+0x8]:i32, [rax+0x10]:f32 -> impl 0x143C28620, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:698 (commit 1aba18c).",
+      "notes": "VISE signature `(+0x00 u32 stackHash, +0x08 i32 slotOrMode, +0x10 f32 potency) -> void`; evidence: GRAPHICS::_SET_ANIMPOSTFX_USER_POTENCY Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:70 (commit 1aba18c). x64 ABI `u32,i32,f32->`; evidence: Embedded hash 0xE923AD9F068D0F54 at 0x143C126A1; unpacks [rax+0x0]:u32, [rax+0x8]:i32, [rax+0x10]:f32 -> impl 0x143C28620, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:698 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:37114-37148 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "graphics",
@@ -5864,9 +5864,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Queues an anim post-FX command setting a named effect's float strength; scripts lerp the value over time to fade effects.",
       "return_description": "",
-      "notes": "VISE signature `(+0x00 u32 stackHash, +0x08 f32 strength) -> void`; evidence: GRAPHICS::_SET_ANIMPOSTFX_STRENGTH Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:68 (commit 1aba18c). x64 ABI `u32,f32->`; evidence: Embedded hash 0xA4D48DB9354B22D2 at 0x143C125CE; unpacks [rax+0x0]:u32, [rax+0x8]:f32 -> impl 0x143C28660, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:696 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:35029 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
+      "notes": "VISE signature `(+0x00 u32 stackHash, +0x08 f32 strength) -> void`; evidence: GRAPHICS::_SET_ANIMPOSTFX_STRENGTH Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:68 (commit 1aba18c). x64 ABI `u32,f32->`; evidence: Embedded hash 0xA4D48DB9354B22D2 at 0x143C125CE; unpacks [rax+0x0]:u32, [rax+0x8]:f32 -> impl 0x143C28660, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:696 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:35029 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:35029-35056 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "graphics",
@@ -5886,7 +5886,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "stackHash",
           "type": "uint",
           "description": ""
         }
@@ -5898,9 +5898,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Queues a stop command for an anim post-FX identified by stack hash; scripts pair it with the stackhash play native, e.g. for bullettime or player_healthlow.",
       "return_description": "",
-      "notes": "VISE signature `(+0x00 u32 stackHash) -> void`; evidence: GRAPHICS::_STOP_ANIMPOSTFX_STACKHASH Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:59 (commit 1aba18c). x64 ABI `u32->`; evidence: Embedded hash 0x0A91EC79125A3413 at 0x143C173A9; unpacks [rax+0x0]:u32 -> impl 0x143C227E0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:724 (commit 1aba18c).",
+      "notes": "VISE signature `(+0x00 u32 stackHash) -> void`; evidence: GRAPHICS::_STOP_ANIMPOSTFX_STACKHASH Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:59 (commit 1aba18c). x64 ABI `u32->`; evidence: Embedded hash 0x0A91EC79125A3413 at 0x143C173A9; unpacks [rax+0x0]:u32 -> impl 0x143C227E0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:724 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:30972-30994 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "graphics",
@@ -5919,7 +5919,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "tagHash",
           "type": "int",
           "description": ""
         }
@@ -5931,9 +5931,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Queues a stop command for anim post-FX entries matching a tag hash; scripts pass effect tag hashes such as those used in arcade game scripts.",
       "return_description": "",
-      "notes": "VISE signature `(+0x00 u32 tagHash) -> void`; evidence: GRAPHICS::_STOP_ALL_ANIMPOSTFX_BY_TAG Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:61 (commit 1aba18c). x64 ABI `u32->`; evidence: Embedded hash 0xABE54678528B3DD5 at 0x143C17319; unpacks [rax+0x0]:u32 -> impl 0x143C227F0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:722 (commit 1aba18c).",
+      "notes": "VISE signature `(+0x00 u32 tagHash) -> void`; evidence: GRAPHICS::_STOP_ALL_ANIMPOSTFX_BY_TAG Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:61 (commit 1aba18c). x64 ABI `u32->`; evidence: Embedded hash 0xABE54678528B3DD5 at 0x143C17319; unpacks [rax+0x0]:u32 -> impl 0x143C227F0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:722 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:35192-35214 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "graphics",
@@ -5969,9 +5969,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Blocks or unblocks a pickup placement light: sets the pickup light component state (+0x174) and bit 1 at +0x24, with an Object fallback.",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: Embedded hash 0xEE61E22EAF3EBCD7 at 0x143C05E6B (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B), +0x10 b(setne) -> calls 0x143C36680, returns void. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:203 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b->`; evidence: Embedded hash 0xEE61E22EAF3EBCD7 at 0x143C05E6B (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B), +0x10 b(setne) -> calls 0x143C36680, returns void. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:203 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:37342-37370 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "graphics",
@@ -6029,9 +6029,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the screen aspect ratio as float(width)/float(height) from two global resolution values, matching GTA V's GET_SCREEN_ASPECT_RATIO.",
       "return_description": "",
-      "notes": "x64 ABI `->f32`; evidence: Embedded hash 0xF9F0FE6C20641BA6 at 0x143C0C557; 0 args -> impl 0x143C2DD60, ret f32 (f32) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:659 (commit 1aba18c).",
+      "notes": "x64 ABI `->f32`; evidence: Embedded hash 0xF9F0FE6C20641BA6 at 0x143C0C557; 0 args -> impl 0x143C2DD60, ret f32 (f32) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:659 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:37754-37771 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "graphics",
@@ -6056,9 +6056,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Counts local photos in the photo store that match the current owner; scripts pair it with GET_MAX_NUMBER_OF_LOCAL_PHOTOS.",
       "return_description": "",
-      "notes": "x64 ABI `->i32`; evidence: Embedded hash 0x84E2FFF3873A9475 at 0x143C0932D; 0 args -> impl 0x143C31380, ret i32 (cdqe_i32) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:650 (commit 1aba18c).",
+      "notes": "x64 ABI `->i32`; evidence: Embedded hash 0x84E2FFF3873A9475 at 0x143C0932D; 0 args -> impl 0x143C31380, ret i32 (cdqe_i32) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:650 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:33887-33901 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "graphics",

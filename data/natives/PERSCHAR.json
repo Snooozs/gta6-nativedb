@@ -225,7 +225,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped to look up, for example PlayerPedId(); nil is the null entity."
         }
@@ -381,9 +381,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Kerosene uses it to detect a down persistent story character; when true it logs that the character is down, calls _REVIVE_PERSCHAR and waits 200 ms before polling for the ped.",
       "return_description": "",
-      "notes": "x64 ABI `h->b`; evidence: _IS_PERSISTENT_CHARACTER_DEAD Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1058 (commit 1aba18c).",
+      "notes": "x64 ABI `h->b`; evidence: _IS_PERSISTENT_CHARACTER_DEAD Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1058 (commit 1aba18c). Source: Kerosene/src/game.cpp:971 (commit 3b33474).",
       "examples": [],
       "tags": [
         "perschar",
@@ -513,9 +513,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Kerosene calls it after _IS_PERSISTENT_CHARACTER_DEAD reports the persistent character down, then waits 200 ms before polling _GET_PERSCHAR_PED_INDEX.",
       "return_description": "",
-      "notes": "x64 ABI `h->b`; evidence: rage.tools listing-guess Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1085 (commit 1aba18c).",
+      "notes": "x64 ABI `h->b`; evidence: rage.tools listing-guess Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1085 (commit 1aba18c). Source: Kerosene/src/game.cpp:973 (commit 3b33474).",
       "examples": [],
       "tags": [
         "perschar",

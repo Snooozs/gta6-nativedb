@@ -68,7 +68,7 @@
           "description": "Buffer of at least 28 bytes that receives the effect record. Left untouched when the key does not exist."
         },
         {
-          "name": "p2",
+          "name": "unused",
           "type": "int",
           "description": "Always 0 in scripts; the game ignores it."
         }
@@ -117,7 +117,7 @@
           "description": "Buffer of at least 36 bytes that receives the item record. Left untouched when the key does not exist."
         },
         {
-          "name": "p2",
+          "name": "unused",
           "type": "int",
           "description": "Always 0 in scripts; the game ignores it."
         }
@@ -211,9 +211,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the u16 shop-overrides count at +0x20 of the cost-DB entry (stride 40) for an item; it is the count twin of 0xF1F90ECDD790EABF and used as the loop bound in shared scripts.",
       "return_description": "",
-      "notes": "x64 ABI `u32,u32->i32`; evidence: ITEMDATABASE::_ITEMDATABASE_GET_ITEM_SHOP_OVERRIDES_COUNT Source: VISE/docs/re-deep/gunshop-catalog-1.0.2.1.md:118 (commit 1aba18c). x64 ABI `u32,i32->u32`; evidence: _ITEMDATABASE_GET_ITEM_SHOP_OVERRIDES_COUNT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1183 (commit 1aba18c).",
+      "notes": "x64 ABI `u32,u32->i32`; evidence: ITEMDATABASE::_ITEMDATABASE_GET_ITEM_SHOP_OVERRIDES_COUNT Source: VISE/docs/re-deep/gunshop-catalog-1.0.2.1.md:118 (commit 1aba18c). x64 ABI `u32,i32->u32`; evidence: _ITEMDATABASE_GET_ITEM_SHOP_OVERRIDES_COUNT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1183 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:46647-46676 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "itemdatabase",
@@ -249,9 +249,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the item tint index: binary-searches a 12-byte-entry table for the item and returns +4, or -1 if not found; scripts feed the result to OBJECT::SET_OBJECT_TINT_INDEX.",
       "return_description": "",
-      "notes": "VISE signature `i32,i32->i32 (2->1)`; evidence: Exclusive shared callee 0x052D3CD0 (fan-in=3, sz=138B) shared with ITEMDATABASE::_ITEMDATABASE_GET_ITEM_COMPATIBLE_SLOTS, ITEMDATABASE::_ITEMDATABASE_GET_ITEM_FITS_SLOTS Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.md:220 (commit 1aba18c). x64 ABI `i32,i32->i32`; evidence: Exclusive shared callee 0x052D3CD0 (fan-in=3, sz=138B) shared with ITEMDATABASE::_ITEMDATABASE_GET_ITEM_COMPATIBLE_SLOTS, ITEMDATABASE::_ITEMDATABASE_GET_ITEM_FITS_SLOTS Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:300 (commit 1aba18c).",
+      "notes": "VISE signature `i32,i32->i32 (2->1)`; evidence: Exclusive shared callee 0x052D3CD0 (fan-in=3, sz=138B) shared with ITEMDATABASE::_ITEMDATABASE_GET_ITEM_COMPATIBLE_SLOTS, ITEMDATABASE::_ITEMDATABASE_GET_ITEM_FITS_SLOTS Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.md:220 (commit 1aba18c). x64 ABI `i32,i32->i32`; evidence: Exclusive shared callee 0x052D3CD0 (fan-in=3, sz=138B) shared with ITEMDATABASE::_ITEMDATABASE_GET_ITEM_COMPATIBLE_SLOTS, ITEMDATABASE::_ITEMDATABASE_GET_ITEM_FITS_SLOTS Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:300 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:46762-46789 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "itemdatabase",
@@ -330,9 +330,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Looks up a bundle in the cost database and fills its price-modifier array using the same writer as item/award price modifiers; scripts call it on a bundle and filter entries with modifier check 0xD60F.",
       "return_description": "",
-      "notes": "x64 ABI `u32,u64,i32->b`; evidence: _ITEMDATABASE_GET_BUNDLE_PRICE_MODIFIERS Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1168 (commit 1aba18c).",
+      "notes": "x64 ABI `u32,u64,i32->b`; evidence: _ITEMDATABASE_GET_BUNDLE_PRICE_MODIFIERS Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1168 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:47268-47300 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "itemdatabase",
@@ -361,7 +361,7 @@
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "unused",
           "type": "int",
           "description": ""
         }
@@ -373,9 +373,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Binary-searches the award table and copies the award's item-hash array into a script array; scripts iterate the returned list.",
       "return_description": "",
-      "notes": "x64 ABI `u32,u64,i32->b`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1155 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:47426 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
+      "notes": "x64 ABI `u32,u64,i32->b`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1155 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:47426 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:47426-47460 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "itemdatabase",
@@ -503,9 +503,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the item hash at index in the award database's +0x30 record's 12-byte entry list; scripts loop index up to the accompanying count and compare with an item hash.",
       "return_description": "",
-      "notes": "x64 ABI `u32,i32,i32->i32`; evidence: _ITEMDATABASE_GET_AWARD_POOL_ITEM_AT_INDEX Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1157 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:48143 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
+      "notes": "x64 ABI `u32,i32,i32->i32`; evidence: _ITEMDATABASE_GET_AWARD_POOL_ITEM_AT_INDEX Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1157 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:48143 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:48143-48177 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "itemdatabase",
@@ -552,9 +552,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Fills bundle item info for an index: checks index < u16 +0x20, copies the 0x30-byte entry (item hash, flags, index) and its cost list into the output; scripts loop over bundle items.",
       "return_description": "",
-      "notes": "VISE signature `u32,i32,u64,i32->b (4->1)`; evidence: Exclusive shared callee 0x033397F0 (fan-in=4, sz=99B) shared with ITEMDATABASE::_ITEMDATABASE_IS_BUNDLE_VALID Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.md:223 (commit 1aba18c). x64 ABI `u32,i32,u64,i32->b`; evidence: Exclusive shared callee 0x033397F0 (fan-in=4, sz=99B) shared with ITEMDATABASE::_ITEMDATABASE_IS_BUNDLE_VALID Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:303 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:48349 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
+      "notes": "VISE signature `u32,i32,u64,i32->b (4->1)`; evidence: Exclusive shared callee 0x033397F0 (fan-in=4, sz=99B) shared with ITEMDATABASE::_ITEMDATABASE_IS_BUNDLE_VALID Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.md:223 (commit 1aba18c). x64 ABI `u32,i32,u64,i32->b`; evidence: Exclusive shared callee 0x033397F0 (fan-in=4, sz=99B) shared with ITEMDATABASE::_ITEMDATABASE_IS_BUNDLE_VALID Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:303 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:48349 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:48349-48388 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "itemdatabase",
@@ -634,9 +634,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the u16 item count at +0x18 of the award database's +0x30 record; scripts use it as the loop bound for 0x8F4C0D000EAB7E44.",
       "return_description": "",
-      "notes": "x64 ABI `u32,i32->u32`; evidence: _ITEMDATABASE_GET_AWARD_POOL_ITEM_COUNT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1158 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:48808 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
+      "notes": "x64 ABI `u32,i32->u32`; evidence: _ITEMDATABASE_GET_AWARD_POOL_ITEM_COUNT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1158 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:48808 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:48808-48837 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "itemdatabase",
@@ -678,9 +678,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Fills a 64-byte bundle info struct for a bundle key; callers first check _ITEMDATABASE_IS_BUNDLE_VALID and then scan the returned struct array for an item.",
       "return_description": "",
-      "notes": "VISE signature `i32,u64,i32->b (3->1)`; evidence: Exclusive shared callee 0x033397F0 (fan-in=4, sz=99B) shared with ITEMDATABASE::_ITEMDATABASE_IS_BUNDLE_VALID Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.md:222 (commit 1aba18c). x64 ABI `i32,u64,i32->b`; evidence: Exclusive shared callee 0x033397F0 (fan-in=4, sz=99B) shared with ITEMDATABASE::_ITEMDATABASE_IS_BUNDLE_VALID Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:302 (commit 1aba18c).",
+      "notes": "VISE signature `i32,u64,i32->b (3->1)`; evidence: Exclusive shared callee 0x033397F0 (fan-in=4, sz=99B) shared with ITEMDATABASE::_ITEMDATABASE_IS_BUNDLE_VALID Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.md:222 (commit 1aba18c). x64 ABI `i32,u64,i32->b`; evidence: Exclusive shared callee 0x033397F0 (fan-in=4, sz=99B) shared with ITEMDATABASE::_ITEMDATABASE_IS_BUNDLE_VALID Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:302 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:48838-48870 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "itemdatabase",
@@ -779,9 +779,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Builds shop cost info using the same acquire-cost core as _GET_ACQUIRE_COST_BY_INDEX; when quantity is non-zero it applies price modifiers and scales amounts. Shops read cost_shop_default.",
       "return_description": "",
-      "notes": "x64 ABI `u32,u32,u64,u32,u32,u32->b`; evidence: ITEMDATABASE::_ITEMDATABASE_GET_ITEM_SHOP_COST Source: VISE/docs/re-deep/gunshop-catalog-1.0.2.1.md:117 (commit 1aba18c). x64 ABI `u32,i32,u64,i32,i32,u32->b`; evidence: _ITEMDATABASE_GET_ITEM_SHOP_COST Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1181 (commit 1aba18c).",
+      "notes": "x64 ABI `u32,u32,u64,u32,u32,u32->b`; evidence: ITEMDATABASE::_ITEMDATABASE_GET_ITEM_SHOP_COST Source: VISE/docs/re-deep/gunshop-catalog-1.0.2.1.md:117 (commit 1aba18c). x64 ABI `u32,i32,u64,i32,i32,u32->b`; evidence: _ITEMDATABASE_GET_ITEM_SHOP_COST Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1181 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:49021-49070 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "itemdatabase",
@@ -827,9 +827,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Copies the cost-DB shop-override entry for an item into a cost array; the count from 0x007D089A5F4A8CBA bounds the loop.",
       "return_description": "",
-      "notes": "x64 ABI `u32,u32,u64->b`; evidence: ITEMDATABASE::_ITEMDATABASE_GET_ITEM_SHOP_OVERRIDE_INFO Source: VISE/docs/re-deep/gunshop-catalog-1.0.2.1.md:119 (commit 1aba18c). x64 ABI `u32,i32,u64,i32->b`; evidence: _ITEMDATABASE_GET_ITEM_SHOP_OVERRIDE_INFO Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1184 (commit 1aba18c).",
+      "notes": "x64 ABI `u32,u32,u64->b`; evidence: ITEMDATABASE::_ITEMDATABASE_GET_ITEM_SHOP_OVERRIDE_INFO Source: VISE/docs/re-deep/gunshop-catalog-1.0.2.1.md:119 (commit 1aba18c). x64 ABI `u32,i32,u64,i32->b`; evidence: _ITEMDATABASE_GET_ITEM_SHOP_OVERRIDE_INFO Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1184 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:49199-49238 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "itemdatabase",
@@ -870,9 +870,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Looks up a price-modifier record and fills {typeHash, hash array, pair array} into the output buffer.",
       "return_description": "",
-      "notes": "x64 ABI `u32,u64,i32->b`; evidence: _ITEMDATABASE_GET_ITEM_SHOP_MODIFIER_INFO Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1182 (commit 1aba18c).",
+      "notes": "x64 ABI `u32,u64,i32->b`; evidence: _ITEMDATABASE_GET_ITEM_SHOP_MODIFIER_INFO Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1182 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:49267-49301 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "itemdatabase",
@@ -913,9 +913,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Looks up item subsets by root key and optional child path and returns a script array of node children (0x11B-byte nodes); scripts size loops by the returned Length.",
       "return_description": "",
-      "notes": "VISE signature `(Hash p0, Any p1, int p2) -> Any`; x64 ABI `u32,u64,i32->u64`; evidence: p1 (p1)@+0x8: Any -> u64 (mov rdx, qword ptr [rax + 8]); return: Any -> u64 (raw q64 -> [rsi+8]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:199 (commit 1aba18c). x64 ABI `u32,u64,i32->u64`; evidence: _ITEMDATABASE_GET_ITEM_SUBSETS Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1187 (commit 1aba18c).",
+      "notes": "VISE signature `(Hash p0, Any p1, int p2) -> Any`; x64 ABI `u32,u64,i32->u64`; evidence: p1 (p1)@+0x8: Any -> u64 (mov rdx, qword ptr [rax + 8]); return: Any -> u64 (raw q64 -> [rsi+8]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:199 (commit 1aba18c). x64 ABI `u32,u64,i32->u64`; evidence: _ITEMDATABASE_GET_ITEM_SUBSETS Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1187 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:49335-49369 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "itemdatabase",
@@ -1123,7 +1123,7 @@
           "description": "Buffer of at least 12 bytes that receives the entry: item key, amount, and another hash. Left untouched when the call returns false."
         },
         {
-          "name": "p3",
+          "name": "unused",
           "type": "int",
           "description": "Always 0 in scripts; the game ignores it."
         }
@@ -1457,9 +1457,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Fills the index-th acquire cost for an item; scripts loop i < _ITEMDATABASE_GET_ACQUIRE_COSTS_COUNT(item) and compare the result to cost_shop_default. The name was chosen to sort before the count.",
       "return_description": "",
-      "notes": "x64 ABI `u32,i32,u64,i32,i32->b`; evidence: _ITEMDATABASE_GET_ACQUIRE_COST_BY_INDEX Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1154 (commit 1aba18c).",
+      "notes": "x64 ABI `u32,i32,u64,i32,i32->b`; evidence: _ITEMDATABASE_GET_ACQUIRE_COST_BY_INDEX Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1154 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:48304-48348 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "itemdatabase",
@@ -1495,9 +1495,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "In 1.0.2.1 both this and _ITEMDATABASE_GET_BUNDLE_ACQUIRE_COSTS_COUNT (0x96D4162485CA58D5) resolve to the identical acquire-costs count helper at 0x1420A0680, so their count queries behave the same.",
       "return_description": "",
-      "notes": "x64 ABI `u32,u32->i32`; evidence: ITEMDATABASE::_ITEMDATABASE_GET_ACQUIRE_COSTS_COUNT Source: VISE/docs/re-deep/gunshop-catalog-1.0.2.1.md:121 (commit 1aba18c). x64 ABI `i32,u32->u32`; evidence: _ITEMDATABASE_GET_ACQUIRE_COSTS_COUNT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1153 (commit 1aba18c).",
+      "notes": "x64 ABI `u32,u32->i32`; evidence: ITEMDATABASE::_ITEMDATABASE_GET_ACQUIRE_COSTS_COUNT Source: VISE/docs/re-deep/gunshop-catalog-1.0.2.1.md:121 (commit 1aba18c). x64 ABI `i32,u32->u32`; evidence: _ITEMDATABASE_GET_ACQUIRE_COSTS_COUNT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1153 (commit 1aba18c). Source: VISE/docs/ragetools-diff-report.md:230 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "itemdatabase",
@@ -1538,9 +1538,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Looks up the key in the cost database and fills an array of award cost/price modifiers using the same writer as _GET_ITEM_PRICE_MODIFIERS; scripts filter the result with 0xD60F (whether a price modifier applies).",
       "return_description": "",
-      "notes": "x64 ABI `u32,u64,i32->b`; evidence: _ITEMDATABASE_GET_AWARD_PRICE_MODIFIERS Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1159 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:47579 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
+      "notes": "x64 ABI `u32,u64,i32->b`; evidence: _ITEMDATABASE_GET_AWARD_PRICE_MODIFIERS Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1159 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:47579 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:47579-47613 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "itemdatabase",
@@ -1577,9 +1577,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the u16 award item count at +0x20 of the award record (lookup shared with the FILLOUT_AWARD_* natives); scripts use it as the loop bound for _ITEMDATABASE_FILLOUT_AWARD_ITEM_INFO.",
       "return_description": "",
-      "notes": "x64 ABI `u32,i32->u32`; evidence: _ITEMDATABASE_GET_AWARD_ITEM_COUNT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1156 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:47986 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
+      "notes": "x64 ABI `u32,i32->u32`; evidence: _ITEMDATABASE_GET_AWARD_ITEM_COUNT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1156 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:47986 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:47986-48015 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "itemdatabase",
@@ -1664,9 +1664,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Looks up the bundle key in the cost database and fills its index-th acquire cost; scripts loop i < _ITEMDATABASE_GET_BUNDLE_ACQUIRE_COSTS_COUNT(bundle).",
       "return_description": "",
-      "notes": "x64 ABI `u32,i32,u64,i32->b`; evidence: _ITEMDATABASE_GET_BUNDLE_ACQUIRE_COST_BY_INDEX Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1162 (commit 1aba18c).",
+      "notes": "x64 ABI `u32,i32,u64,i32->b`; evidence: _ITEMDATABASE_GET_BUNDLE_ACQUIRE_COST_BY_INDEX Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1162 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:47301-47340 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "itemdatabase",
@@ -1702,9 +1702,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "In 1.0.2.1 this and _ITEMDATABASE_GET_ACQUIRE_COSTS_COUNT (0x6D2FBEBBFE02252C) resolve to the identical acquire-costs count helper at 0x1420A0680, so their count queries behave the same.",
       "return_description": "",
-      "notes": "x64 ABI `i32,u32->u32`; evidence: _ITEMDATABASE_GET_BUNDLE_ACQUIRE_COSTS_COUNT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1161 (commit 1aba18c).",
+      "notes": "x64 ABI `i32,u32->u32`; evidence: _ITEMDATABASE_GET_BUNDLE_ACQUIRE_COSTS_COUNT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1161 (commit 1aba18c). Source: VISE/docs/ragetools-diff-report.md:230 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "itemdatabase",
@@ -1740,9 +1740,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Resolves an item record, looks up its +0x14 hash in the item database's +0x20 table and returns the entry id; scripts treat 0 as an empty list.",
       "return_description": "",
-      "notes": "x64 ABI `i32,u32->i32`; evidence: _ITEMDATABASE_GET_BUNDLE_ID Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1163 (commit 1aba18c).",
+      "notes": "x64 ABI `i32,u32->i32`; evidence: _ITEMDATABASE_GET_BUNDLE_ID Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1163 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:49239-49266 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "itemdatabase",
@@ -1783,9 +1783,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Looks up an id in the item database's +0x20 table (not the bundle database) and returns the root child count, or descends a supplied path array of hashes level by level and returns that node's child count.",
       "return_description": "",
-      "notes": "x64 ABI `i32,u64,i32->i32`; evidence: _ITEMDATABASE_GET_BUNDLE_ITEM_COUNT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1165 (commit 1aba18c).",
+      "notes": "x64 ABI `i32,u64,i32->i32`; evidence: _ITEMDATABASE_GET_BUNDLE_ITEM_COUNT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1165 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:49302-49334 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "itemdatabase",
@@ -2170,9 +2170,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether the award-table lookup succeeds (no flag read); scripts pass (award, 0) as an existence check before claiming. VISE notes it fits RDR2's GET_PRIORITY_ACCESS_AWARD placement.",
       "return_description": "",
-      "notes": "x64 ABI `u32,i32->b`; evidence: _ITEMDATABASE_IS_AWARD_VALID Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1191 (commit 1aba18c).",
+      "notes": "x64 ABI `u32,i32->b`; evidence: _ITEMDATABASE_IS_AWARD_VALID Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1191 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:48601-48630 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "itemdatabase",

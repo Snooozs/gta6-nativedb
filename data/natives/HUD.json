@@ -108,7 +108,7 @@
       "ret_cells": 3,
       "params": [
         {
-          "name": "p0",
+          "name": "blipHandle",
           "type": "int",
           "description": ""
         }
@@ -141,12 +141,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "entity",
           "type": "Entity",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "blipIndexOrFilter",
           "type": "uint",
           "description": ""
         }
@@ -179,17 +179,17 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "worldPos",
           "type": "Vector3",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "outScreenX",
           "type": "Any",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "outScreenY",
           "type": "Any",
           "description": ""
         }
@@ -255,9 +255,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Closes the active mission HUD/menu state and resets its flags; scripts call it immediately before _DATABINDING_UNREGISTER_OBJECT.",
       "return_description": "",
-      "notes": "x64 ABI `->`; evidence: Embedded hash 0x450048896ACC781D at 0x1444CC2DF; 0 args -> impl 0x1444D1790, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:359 (commit 1aba18c).",
+      "notes": "x64 ABI `->`; evidence: Embedded hash 0x450048896ACC781D at 0x1444CC2DF; 0 args -> impl 0x1444D1790, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:359 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:39103-39120 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "hud",
@@ -391,12 +391,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "blipHandle",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "scale",
           "type": "float",
           "description": ""
         }
@@ -695,9 +695,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Resolves a blip and applies a name label built with the same helper SET_BLIP_NAME_TO_PLAYER_NAME uses; shared scripts pass the blip and stored entity.",
       "return_description": "",
-      "notes": "VISE signature `i32-> (3->0)`; evidence: Shared .rdata vtable 0x063162A0 (fan-in=5) with MAP::SET_BLIP_NAME_TO_PLAYER_NAME, MAP::SET_BLIP_SPRITE \\ Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.md:120 (commit 1aba18c). x64 ABI `i32->`; evidence: Shared .rdata vtable 0x063162A0 (fan-in=5) with MAP::SET_BLIP_NAME_TO_PLAYER_NAME, MAP::SET_BLIP_SPRITE \\ Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:335 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:54943 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
+      "notes": "VISE signature `i32-> (3->0)`; evidence: Shared .rdata vtable 0x063162A0 (fan-in=5) with MAP::SET_BLIP_NAME_TO_PLAYER_NAME, MAP::SET_BLIP_SPRITE \\ Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.md:120 (commit 1aba18c). x64 ABI `i32->`; evidence: Shared .rdata vtable 0x063162A0 (fan-in=5) with MAP::SET_BLIP_NAME_TO_PLAYER_NAME, MAP::SET_BLIP_SPRITE \\ Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:335 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:54943 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:54943-54970 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "hud",
@@ -857,9 +857,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Polls fishing task 0x1bb, writes the task's +0x3cc value to the out int and returns whether the task is running.",
       "return_description": "",
-      "notes": "x64 ABI `h,u64->b`; evidence: Embedded hash 0xC0DFB7B3685F237B at 0x1444BE782 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B), +0x10 u64(q64) -> calls 0x1444F61E0, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:478 (commit 1aba18c).",
+      "notes": "x64 ABI `h,u64->b`; evidence: Embedded hash 0xC0DFB7B3685F237B at 0x1444BE782 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B), +0x10 u64(q64) -> calls 0x1444F61E0, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:478 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:166532-166557 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "hud",
@@ -963,9 +963,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Resolves a script area and its name hash, then registers that script area with the given minimap fog-of-war layer hash on the map manager.",
       "return_description": "",
-      "notes": "x64 ABI `i32,u32->`; evidence: Embedded hash 0xD914996C71387FF6 at 0x1444C275C; unpacks [rax+0x0]:i32, [rax+0x8]:u32 -> impl 0x1444EF3C0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:567 (commit 1aba18c).",
+      "notes": "x64 ABI `i32,u32->`; evidence: Embedded hash 0xD914996C71387FF6 at 0x1444C275C; unpacks [rax+0x0]:i32, [rax+0x8]:u32 -> impl 0x1444EF3C0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:567 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:56410-56435 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "hud",
@@ -1001,9 +1001,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets a walk-and-talk preset index on the follow-and-converse (0xDD) or lead (0xDE) task, or on the player's walk-with component; scripts toggle 1/0.",
       "return_description": "",
-      "notes": "x64 ABI `h,i32->`; evidence: Embedded hash 0xEA9D86AA43C6E811 at 0x1444C4037 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B), +0x10 i32(d32) -> calls 0x1444ED520, returns void. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:472 (commit 1aba18c).",
+      "notes": "x64 ABI `h,i32->`; evidence: Embedded hash 0xEA9D86AA43C6E811 at 0x1444C4037 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B), +0x10 i32(d32) -> calls 0x1444ED520, returns void. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:472 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:169710-169735 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "hud",
@@ -1022,7 +1022,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "distance",
           "type": "float",
           "description": ""
         }
@@ -1088,27 +1088,27 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "colorHash",
           "type": "uint",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "outR",
           "type": "Any",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "outG",
           "type": "Any",
           "description": ""
         },
         {
-          "name": "p3",
+          "name": "outB",
           "type": "Any",
           "description": ""
         },
         {
-          "name": "p4",
+          "name": "outA",
           "type": "Any",
           "description": ""
         }
@@ -1153,9 +1153,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Removes the entry matching the handle from the registered horizontal-orientation prompt list and marks it dirty; scripts call it once during cleanup.",
       "return_description": "",
-      "notes": "x64 ABI `i32->`; evidence: Embedded hash 0xBEBD6CD59F6ACA73 at 0x1444FBB59; unpacks [rax+0x0]:i32 -> impl 0x14451D070, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:415 (commit 1aba18c).",
+      "notes": "x64 ABI `i32->`; evidence: Embedded hash 0xBEBD6CD59F6ACA73 at 0x1444FBB59; unpacks [rax+0x0]:i32 -> impl 0x14451D070, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:415 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:41604-41624 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "hud",
@@ -1267,9 +1267,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Resolves an entity reference and stores it with a zero offset in the prompt context, sharing the writer used by _UI_PROMPT_CONTEXT_SET_POINT.",
       "return_description": "",
-      "notes": "x64 ABI `i32,h->`; evidence: Embedded hash 0x998BDC41B2EF8BF9 at 0x14450AD67; unpacks [rax+0x0]:i32, [rax+0x8]:16B(h) -> impl 0x14450CC50, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:417 (commit 1aba18c).",
+      "notes": "x64 ABI `i32,h->`; evidence: Embedded hash 0x998BDC41B2EF8BF9 at 0x14450AD67; unpacks [rax+0x0]:i32, [rax+0x8]:16B(h) -> impl 0x14450CC50, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:417 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:40795-40822 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "hud",
@@ -1366,9 +1366,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns bit 0 of the prompt's +0xc0 flags bitset, the same bit _UI_PROMPT_SET_ENABLED writes.",
       "return_description": "",
-      "notes": "x64 ABI `i32->b`; evidence: Embedded hash 0x4A7480D7F2FF1220 at 0x14450B0E3; unpacks [rax+0x0]:i32 -> impl 0x14450C940, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:427 (commit 1aba18c).",
+      "notes": "x64 ABI `i32->b`; evidence: Embedded hash 0x4A7480D7F2FF1220 at 0x14450B0E3; unpacks [rax+0x0]:i32 -> impl 0x14450C940, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:427 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:39246-39268 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "hud",
@@ -1525,9 +1525,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Resolves the prompt and appends it to the UI prompt manager's registered list unless manager flag +0xc7c bit 3 is set; it is the last call in the prompt builder.",
       "return_description": "",
-      "notes": "x64 ABI `i32->`; evidence: Embedded hash 0x5DD527460855D969 at 0x14450AF09; unpacks [rax+0x0]:i32 -> impl 0x14450CB50, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:422 (commit 1aba18c).",
+      "notes": "x64 ABI `i32->`; evidence: Embedded hash 0x5DD527460855D969 at 0x14450AF09; unpacks [rax+0x0]:i32 -> impl 0x14450CB50, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:422 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:39504-39526 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "hud",

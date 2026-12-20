@@ -15,12 +15,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "interiorId",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "entitySetHash",
           "type": "int",
           "description": ""
         },
@@ -63,7 +63,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "entity",
           "type": "Entity",
           "description": ""
         }
@@ -188,7 +188,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "pos",
           "type": "Vector3",
           "description": ""
         }
@@ -221,12 +221,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "pos",
           "type": "Vector3",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "mloNameHash64",
           "type": "Any",
           "description": ""
         }
@@ -259,7 +259,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "pos",
           "type": "Vector3",
           "description": ""
         }
@@ -292,7 +292,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "entity",
           "type": "Entity",
           "description": "The entity (ped, vehicle or object) to query."
         }
@@ -306,7 +306,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Returns the handle of the interior the given entity is currently in, or 0 when the entity is not inside any interior.",
       "return_description": "The interior handle the entity is in, or 0 if it is not in an interior or the entity is invalid.",
-      "notes": "VISE signature `(+0x00..+0x0F Entity_16B entity) -> i32`; evidence: INTERIOR::GET_INTERIOR_FROM_ENTITY Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:210 (commit 1aba18c). x64 ABI `h->i32`; evidence: Embedded hash 0xA89B909E4BE89767 at 0x143E85E4D; unpacks [rax+0x0]:16B(h) -> impl 0x1407BA550 (CPhysical* resolve (0x1407BA630)), ret i32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:442 (commit 1aba18c). Code comment: \"The parts expect to start outdoors on open ground. larp's save starts in a high-rise interior (z 194), where the game sets no wanted level, a car has no room and a real armchair keeps a sit going (M29 larp runs, 2026-12-17), so the player starts from the beach where VIctory's save starts, whichever save is loaded.\" Source: vicehook/menu/menu.cpp:4791-4794 (commit 805f710). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:43349 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-medium. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "notes": "VISE signature `(+0x00..+0x0F Entity_16B entity) -> i32`; evidence: INTERIOR::GET_INTERIOR_FROM_ENTITY Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:210 (commit 1aba18c). x64 ABI `h->i32`; evidence: Embedded hash 0xA89B909E4BE89767 at 0x143E85E4D; unpacks [rax+0x0]:16B(h) -> impl 0x1407BA550 (CPhysical* resolve (0x1407BA630)), ret i32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:442 (commit 1aba18c). Code comment: \"The parts expect to start outdoors on open ground. larp's save starts in a high-rise interior (z 194), where the game sets no wanted level, a car has no room and a real armchair keeps a sit going (M29 larp runs, 2026-12-17), so the player starts from the beach where VIctory's save starts, whichever save is loaded.\" Source: vicehook/menu/menu.cpp:4791-4794 (commit 805f710). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:43349 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-medium. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:43349 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:210 (commit 1aba18c).",
       "examples": [
         {
           "lang": "lua",
@@ -358,17 +358,17 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "interiorId",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "outPos16B",
           "type": "Any",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "outNameHash64",
           "type": "Any",
           "description": ""
         }
@@ -401,7 +401,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "entity",
           "type": "Entity",
           "description": ""
         }
@@ -434,7 +434,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "entity",
           "type": "Entity",
           "description": ""
         }
@@ -467,7 +467,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "pos",
           "type": "Vector3",
           "description": ""
         }
@@ -500,12 +500,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "interiorId",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "entitySetHash",
           "type": "int",
           "description": ""
         }
@@ -538,7 +538,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "interiorId",
           "type": "int",
           "description": ""
         }
@@ -604,7 +604,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "interiorId",
           "type": "int",
           "description": ""
         }
@@ -637,7 +637,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "interiorId",
           "type": "int",
           "description": ""
         }
@@ -670,12 +670,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "entity",
           "type": "Entity",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "interiorId",
           "type": "int",
           "description": ""
         }
@@ -708,7 +708,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "interiorId",
           "type": "int",
           "description": ""
         }
@@ -758,9 +758,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Resolves an inventory id to an entity: looks up its 16-byte guid in the owner's weapon component, else scans the object pool for matching +0x2010 guid; returns that entity.",
       "return_description": "",
-      "notes": "x64 ABI `i32,u64->h`; evidence: _WEAPON_GET_OBJECT_FROM_INVENTORY_ITEM Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:874 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:196269 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-adjudicated.",
+      "notes": "x64 ABI `i32,u64->h`; evidence: _WEAPON_GET_OBJECT_FROM_INVENTORY_ITEM Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:874 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:196269 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-adjudicated. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:196269-196296 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "interior",
@@ -780,7 +780,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "mloNameHash64",
           "type": "Any",
           "description": ""
         }
@@ -792,9 +792,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Finds an interior by its 64-bit MLO name hash and returns the interior handle; literals are 64-bit hashes, and scripts pair it with interior entity-set calls.",
       "return_description": "",
-      "notes": "VISE signature `(+0x00 u64 mloNameHash64) -> i32`; evidence: INTERIOR::_GET_INTERIOR_BY_NAME_HASH Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:196 (commit 1aba18c). x64 ABI `u64->i32`; evidence: Embedded hash 0xABBC7BD3B2060572 at 0x143E85DE3; unpacks [rax+0x0]:u64 -> impl 0x143EB1550, ret i32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:458 (commit 1aba18c).",
+      "notes": "VISE signature `(+0x00 u64 mloNameHash64) -> i32`; evidence: INTERIOR::_GET_INTERIOR_BY_NAME_HASH Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:196 (commit 1aba18c). x64 ABI `u64->i32`; evidence: Embedded hash 0xABBC7BD3B2060572 at 0x143E85DE3; unpacks [rax+0x0]:u64 -> impl 0x143EB1550, ret i32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:458 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:43402-43424 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "interior",
@@ -917,12 +917,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "interiorId",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "entitySetHash",
           "type": "int",
           "description": ""
         }

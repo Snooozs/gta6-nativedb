@@ -15,12 +15,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "bDisableVehicles",
           "type": "bool",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "bDisablePeds",
           "type": "bool",
           "description": ""
         }
@@ -151,7 +151,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "vehicle",
           "type": "Entity",
           "description": ""
         }
@@ -163,9 +163,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the number of vehicle prop sets: 8 when the vehicle has a prop-set component, otherwise 0; callers loop 0..result with _GET_VEHICLE_PROP_SET.",
       "return_description": "",
-      "notes": "VISE signature `(+0x00..+0x0F Entity_16B vehicle) -> i32`; evidence: PROPSET::_GET_NUM_VEHICLE_PROP_SETS Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:310 (commit 1aba18c).",
+      "notes": "VISE signature `(+0x00..+0x0F Entity_16B vehicle) -> i32`; evidence: PROPSET::_GET_NUM_VEHICLE_PROP_SETS Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:310 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:138320-138342 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "population",
@@ -258,9 +258,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Creates an avoidance restriction over a volume with population mask 0x1FFFFE00 and type 4; scripts call it beside _CLEAR_VOLUME_AREA. Quirk: the 1.0.2.1 stub unpacks only 7 cells, ignoring the trailing BOOL p7.",
       "return_description": "",
-      "notes": "VISE signature `(Volume p0, Hash p1, int p2, Hash p3, Hash p4, Hash p5, int p6, BOOL p7) -> void`; x64 ABI `i32,u32,i32,u32,u32,u32,i32->`; evidence: Stub only unpacks 7 cell(s), ignoring 1 trailing cell(s) passed by scripts (handlers.tsv=8 cells, vi-natives=8 cells). Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:128 (commit 1aba18c). x64 ABI `i32,u32,i32,u32,u32,u32,i32->`; evidence: Embedded hash 0x6B1BD1794A92BE59 at 0x1444FBD3D; unpacks [rax+0x0]:i32, [rax+0x8]:u32, [rax+0x10]:i32, [rax+0x18]:u32, [rax+0x20]:u32, [rax+0x28]:u32, [rax+0x30]:i32 -> impl 0x145C038F0, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:564 (commit 1aba18c).",
+      "notes": "VISE signature `(Volume p0, Hash p1, int p2, Hash p3, Hash p4, Hash p5, int p6, BOOL p7) -> void`; x64 ABI `i32,u32,i32,u32,u32,u32,i32->`; evidence: Stub only unpacks 7 cell(s), ignoring 1 trailing cell(s) passed by scripts (handlers.tsv=8 cells, vi-natives=8 cells). Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:128 (commit 1aba18c). x64 ABI `i32,u32,i32,u32,u32,u32,i32->`; evidence: Embedded hash 0x6B1BD1794A92BE59 at 0x1444FBD3D; unpacks [rax+0x0]:i32, [rax+0x8]:u32, [rax+0x10]:i32, [rax+0x18]:u32, [rax+0x20]:u32, [rax+0x28]:u32, [rax+0x30]:i32 -> impl 0x145C038F0, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:564 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:136778-136837 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "population",

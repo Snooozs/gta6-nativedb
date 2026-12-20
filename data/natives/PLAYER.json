@@ -456,9 +456,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Misleading baseline name: VISE/ragetools identify this as LAW::_GET_WITNESS_INFO_FOR_PED: it resolves the ped's player-info, finds a pooled record and copies position, ids and flag bits into an out struct.",
       "return_description": "",
-      "notes": "x64 ABI `h,u64->`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:939 (commit 1aba18c).",
+      "notes": "x64 ABI `h,u64->`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:939 (commit 1aba18c). x64 ABI `h,u64->`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:939 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Misleading baseline name: VISE/ragetools identify this as LAW::_GET_WITNESS_INFO_FOR_PED: it resolves the ped's player-info, finds a pooled record and copies position, ids and flag bits into an out struct. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:52954-52982 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:939 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "player",
@@ -521,9 +521,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "VISE/ragetools identify this as _IS_GAMEPLAY_VEHICLE_LOCOMOTION_STATE_ACTIVE: it reads ped property 0xDD068F98 and returns true when it is 5 or 6; introprologue calls it after GET_VEHICLE_PED_IS_USING returns a live vehicle.",
       "return_description": "",
-      "notes": "x64 ABI `->b`; evidence: PLAYER::_IS_GAMEPLAY_VEHICLE_LOCOMOTION_STATE_ACTIVE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1490 (commit 1aba18c).",
+      "notes": "x64 ABI `->b`; evidence: PLAYER::_IS_GAMEPLAY_VEHICLE_LOCOMOTION_STATE_ACTIVE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1490 (commit 1aba18c). x64 ABI `->b`; evidence: PLAYER::_IS_GAMEPLAY_VEHICLE_LOCOMOTION_STATE_ACTIVE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1490 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): VISE/ragetools identify this as _IS_GAMEPLAY_VEHICLE_LOCOMOTION_STATE_ACTIVE: it reads ped property 0xDD068F98 and returns true when it is 5 or 6; introprologue calls it after GET_VEHICLE_PED_IS_USING returns a live vehicle. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:132976-132993 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1490 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "player",
@@ -587,9 +587,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether the local player is free-aiming; Kerosene uses it as playerAiming() and to gate its crosshair 'Only When Aiming' option and aim cones.",
       "return_description": "",
-      "notes": "x64 ABI `i32->b`; evidence: PLAYER::IS_PLAYER_FREE_AIMING Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1328 (commit 1aba18c). Upstream note: \"GET_SCREEN_COORD_FROM_WORLD_COORD (NPC marker), own projection fallback from GET_FINAL_RENDERED_CAM_COORD / ROT / FOV, GET_PED_NEARBY_PEDS / VEHICLES (+ GET_CLOSEST_* ring fallback), GET_ENTITY_HEALTH / MAX_HEALTH, IS_PED_IN_COMBAT, IS_WAYPOINT_ACTIVE + _GET_WAYPOINT_COORDS (Teleport to Waypoint), GET_CLOCK_HOURS / MINUTES (verified-high), IS_PLAYER_FREE_AIMING...\" Source: Kerosene/research/visuals/NOTES.md:25-30 (commit 3b33474).",
+      "notes": "x64 ABI `i32->b`; evidence: PLAYER::IS_PLAYER_FREE_AIMING Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1328 (commit 1aba18c). Upstream note: \"GET_SCREEN_COORD_FROM_WORLD_COORD (NPC marker), own projection fallback from GET_FINAL_RENDERED_CAM_COORD / ROT / FOV, GET_PED_NEARBY_PEDS / VEHICLES (+ GET_CLOSEST_* ring fallback), GET_ENTITY_HEALTH / MAX_HEALTH, IS_PED_IN_COMBAT, IS_WAYPOINT_ACTIVE + _GET_WAYPOINT_COORDS (Teleport to Waypoint), GET_CLOCK_HOURS / MINUTES (verified-high), IS_PLAYER_FREE_AIMING...\" Source: Kerosene/research/visuals/NOTES.md:25-30 (commit 3b33474). x64 ABI `i32->b`; evidence: PLAYER::IS_PLAYER_FREE_AIMING Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1328 (commit 1aba18c). Upstream note: \"GET_SCREEN_COORD_FROM_WORLD_COORD (NPC marker), own projection fallback from GET_FINAL_RENDERED_CAM_COORD / ROT / FOV, GET_PED_NEARBY_PEDS / VEHICLES (+ GET_CLOSEST_* ring fallback), GET_ENTITY_HEALTH / MAX_HEALTH, IS_PED_IN_COMBAT, IS_WAYPOINT_ACTIVE + _GET_WAYPOINT_COORDS (Teleport to Waypoint), GET_CLOCK_HOURS / MINUTES (verified-high), IS_PLAYER_FREE_AIMING...\" Source: Kerosene/research/visuals/NOTES.md:25-30 (commit 3b33474). DESCRIPTION NOTE (2026-12-20): Returns whether the local player is free-aiming; Kerosene uses it as playerAiming() and to gate its crosshair 'Only When Aiming' option and aim cones. Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1328 (commit 1aba18c). Source: Kerosene/src/engine_vicehook.cpp:212 (commit 3b33474). Source: Kerosene/research/visuals/NOTES.md:28 (commit 3b33474).",
       "examples": [],
       "tags": [
         "player",
@@ -902,9 +902,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether the ped's special ability in the given slot is enabled; Kerosene passes kFocusSlot to test whether Focus is on, and VISE publishes the verified slot-argument signature.",
       "return_description": "",
-      "notes": "x64 ABI `h,i32->b`; evidence: Embedded hash 0xA062B76B21937A68 at 0x1445039CE (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B->resolve(0x14526E340)), +0x10 i32(d32) -> calls 0x144515620, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:328 (commit 1aba18c). Call site: \"IS_SPECIAL_ABILITY_ENABLED, VI_CHARGE_..., VI_GET_..._AMOUNT\" Source: Kerosene/src/player.cpp:995 (commit 3b33474). Upstream note: \"Infinite Focus toggle & verified special-ability native signatures (issue #197): adds an Infinite Focus toggle to vise-menu's Player section (persisted in vise-menu-settings.json, skips story-locked characters) and publishes verified 1.0.2.1 slot-argument signatures for PLAYER::IS_SPECIAL_ABILITY_ENABLED,...\" Source: VISE/CHANGELOG.md:283 (commit 1aba18c).",
+      "notes": "x64 ABI `h,i32->b`; evidence: Embedded hash 0xA062B76B21937A68 at 0x1445039CE (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B->resolve(0x14526E340)), +0x10 i32(d32) -> calls 0x144515620, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:328 (commit 1aba18c). Call site: \"IS_SPECIAL_ABILITY_ENABLED, VI_CHARGE_..., VI_GET_..._AMOUNT\" Source: Kerosene/src/player.cpp:995 (commit 3b33474). Upstream note: \"Infinite Focus toggle & verified special-ability native signatures (issue #197): adds an Infinite Focus toggle to vise-menu's Player section (persisted in vise-menu-settings.json, skips story-locked characters) and publishes verified 1.0.2.1 slot-argument signatures for PLAYER::IS_SPECIAL_ABILITY_ENABLED,...\" Source: VISE/CHANGELOG.md:283 (commit 1aba18c). x64 ABI `h,i32->b`; evidence: Embedded hash 0xA062B76B21937A68 at 0x1445039CE (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B->resolve(0x14526E340)), +0x10 i32(d32) -> calls 0x144515620, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:328 (commit 1aba18c). Call site: \"IS_SPECIAL_ABILITY_ENABLED, VI_CHARGE_..., VI_GET_..._AMOUNT\" Source: Kerosene/src/player.cpp:995 (commit 3b33474). Upstream note: \"Infinite Focus toggle & verified special-ability native signatures (issue #197): adds an Infinite Focus toggle to vise-menu's Player section (persisted in vise-menu-settings.json, skips story-locked characters) and publishes verified 1.0.2.1 slot-argument signatures for PLAYER::IS_SPECIAL_ABILITY_ENABLED,...\" Source: VISE/CHANGELOG.md:283 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Returns whether the ped's special ability in the given slot is enabled; Kerosene passes kFocusSlot to test whether Focus is on, and VISE publishes the verified slot-argument signature. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:328 (commit 1aba18c). Source: Kerosene/src/player.cpp:998 (commit 3b33474). Source: VISE/CHANGELOG.md:283 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "player",
@@ -1281,9 +1281,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Misleading baseline name: VISE/ragetools identify this as LAW::_SET_AMBIENT_LAW_IGNORE_PED: it sets bit 4 of the ped's law-component flags and, when set, rebuilds the default-jurisdiction record (+0xCC00); pay-n-spray sets it beside _SET_CUSTOM_LAW_DISPATCH_RESPONSE.",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: rage.tools exe-ghidra-consensus Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:969 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:53979 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus.",
+      "notes": "x64 ABI `h,b->`; evidence: rage.tools exe-ghidra-consensus Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:969 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:53979 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus. x64 ABI `h,b->`; evidence: rage.tools exe-ghidra-consensus Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:969 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:53979 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus. DESCRIPTION NOTE (2026-12-20): Misleading baseline name: VISE/ragetools identify this as LAW::_SET_AMBIENT_LAW_IGNORE_PED: it sets bit 4 of the ped's law-component flags and, when set, rebuilds the default-jurisdiction record (+0xCC00); pay-n-spray sets it beside _SET_CUSTOM_LAW_DISPATCH_RESPONSE. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:53979-54006 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:969 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "player",
@@ -2030,9 +2030,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "VISE identifies this zero-argument native as VEHICLE::GET_LAST_DRIVEN_VEHICLE: it returns the 16-byte Vehicle handle of the last vehicle the player drove.",
       "return_description": "",
-      "notes": "x64 ABI `->h`; evidence: disasm confirms embedded hash 0x4696A1E656B0C1F5; 0 args -> calls impl 0x144AB1610, writes 16B vehicle handle via vmovups to [rsi+8] Source: VISE/docs/natives-verified-1.0.2.1.md:223 (commit 1aba18c).",
+      "notes": "x64 ABI `->h`; evidence: disasm confirms embedded hash 0x4696A1E656B0C1F5; 0 args -> calls impl 0x144AB1610, writes 16B vehicle handle via vmovups to [rsi+8] Source: VISE/docs/natives-verified-1.0.2.1.md:223 (commit 1aba18c). x64 ABI `->h`; evidence: disasm confirms embedded hash 0x4696A1E656B0C1F5; 0 args -> calls impl 0x144AB1610, writes 16B vehicle handle via vmovups to [rsi+8] Source: VISE/docs/natives-verified-1.0.2.1.md:223 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): VISE identifies this zero-argument native as VEHICLE::GET_LAST_DRIVEN_VEHICLE: it returns the 16-byte Vehicle handle of the last vehicle the player drove. Source: VISE/docs/natives-verified-1.0.2.1.md:223 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:178766-178782 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "player",
@@ -2287,12 +2287,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "zoneHash",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "outFlags",
           "type": "Any",
           "description": ""
         }
@@ -2363,7 +2363,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "player",
           "type": "int",
           "description": ""
         }
@@ -2377,7 +2377,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `i32->`; evidence: PLAYER::_RESET_PLAYER_AUTO_DEPLOY_HEIGHT Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1575 (commit 1aba18c).",
+      "notes": "x64 ABI `i32->`; evidence: PLAYER::_RESET_PLAYER_AUTO_DEPLOY_HEIGHT Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1575 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:123160 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "player",
@@ -2686,7 +2686,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped whose outfit is requested. The null entity or an entity that is not a ped gives an already finished task with an empty handle."
         },
@@ -7639,7 +7639,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "value",
           "type": "float",
           "description": ""
         }
@@ -7653,7 +7653,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `h,f32->`; evidence: PED::_SET_MODIFIER_FOR_DRIVER_RECKLESSNESS Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:878 (commit 1aba18c).",
+      "notes": "x64 ABI `h,f32->`; evidence: PED::_SET_MODIFIER_FOR_DRIVER_RECKLESSNESS Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:878 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:102962 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "player",
@@ -8156,7 +8156,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "seasonDayOrOffset",
           "type": "int",
           "description": ""
         }
@@ -10649,7 +10649,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "propsetHash",
           "type": "int",
           "description": ""
         }
@@ -12016,7 +12016,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped the appearance is requested for. Its model decides which body type, and therefore which kit entries, are used. Scripts never pass the player characters."
         },
@@ -12876,7 +12876,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "zoneHash",
           "type": "int",
           "description": ""
         },
@@ -12886,7 +12886,7 @@
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "outDisplayInfo",
           "type": "Any",
           "description": ""
         }
@@ -14013,12 +14013,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "zoneHash",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "outCategory",
           "type": "Any",
           "description": ""
         }
@@ -17933,9 +17933,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets the INCOMING damage modifier float at +0x00 of the ped damage-modifier component (default 1.0f), read on the victim during damage resolution at 0x03BA552C.",
       "return_description": "",
-      "notes": "x64 ABI `i32,f32->`; evidence: PLAYER::_SET_AI_PLAYER_DEFENSE_MODIFIER_AGAINST_AI Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1590 (commit 1aba18c).",
+      "notes": "x64 ABI `i32,f32->`; evidence: PLAYER::_SET_AI_PLAYER_DEFENSE_MODIFIER_AGAINST_AI Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1590 (commit 1aba18c). x64 ABI `i32,f32->`; evidence: PLAYER::_SET_AI_PLAYER_DEFENSE_MODIFIER_AGAINST_AI Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1590 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Sets the INCOMING damage modifier float at +0x00 of the ped damage-modifier component (default 1.0f), read on the victim during damage resolution at 0x03BA552C. Source: VISE/docs/re-deep/inventory-weapons-combat-1.0.2.1.md:290 (commit 1aba18c). Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1590 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "player",

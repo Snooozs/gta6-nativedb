@@ -27,7 +27,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Activates audio slow-motion mode; unlike GTA V's string argument, GTA VI passes the mode as a hash.",
       "return_description": "",
       "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x04BF0730, 39 script call sites, 1 arg cells, 0 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted gta5 hash 0xD01005D2BA2EB778 (ACTIVATE_AUDIO_SLOWMO_MODE). sixexplorer signature metadata supplies parameter names: p0=mode. sixexplorer signature notes: mode: GTA V takes a string; GTA VI passes its hash. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:3614-3636 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x45D148872FEFFA2D (accessed 2026-12-19).",
       "examples": [],
@@ -257,7 +257,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Deactivates audio slow-motion mode; in GTA VI the mode argument is a hash rather than GTA V's string.",
       "return_description": "",
       "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x04BF3490, 80 script call sites, 1 arg cells, 0 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted gta5 hash 0xDDC635D5B3262C56 (DEACTIVATE_AUDIO_SLOWMO_MODE). sixexplorer signature metadata supplies parameter names: p0=mode. sixexplorer signature notes: mode: GTA V takes a string; GTA VI passes its hash. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:3846-3868 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x4CD9D3A92239CA2A (accessed 2026-12-19).",
       "examples": [],
@@ -1080,7 +1080,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "1.0.2.1 PLAY_PAIN ignores its trailing argument cell, unpacking 5 of the 6 script cells before calling implementation 0x144C0DA60.",
       "return_description": "",
       "notes": "Upstream flag: third-party name contradicts binary layout ordering. VISE signature `(Ped p0, int p1, float p2, BOOL p3, BOOL p4) -> void`; x64 ABI `h,i32,f32,b->`; evidence: Stub ignores trailing cell(s) (reads 5/6 script cells) -> calls impl 0x144C0DA60. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:216 (commit 1aba18c). x64 ABI `h,i32,f32,b->`; evidence: Embedded hash 0xFC75A31343651E99 at 0x144BF2E94; unpacks [rax+0x0]:16B(h), [rax+0x10]:i32, [rax+0x18]:f32, [rax+0x20]:b (ignores trailing 1 cell(s)) -> impl 0x144C0DA60, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:964 (commit 1aba18c).",
       "examples": [],
@@ -1145,9 +1145,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Validates the script audio context and clears law-report flag 0x14a9fbdd4 to 0; scripts call it immediately before CANCEL_ALL_POLICE_REPORTS.",
       "return_description": "",
-      "notes": "VISE signature `(*(none)*) -> void`; evidence: Resolves audio slot in g_audioNorthController (.data:0x0AAEC160) and calls 0x04865380. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:350 (commit 1aba18c).",
+      "notes": "VISE signature `(*(none)*) -> void`; evidence: Resolves audio slot in g_audioNorthController (.data:0x0AAEC160) and calls 0x04865380. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:350 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:2312-2329 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "audio",
@@ -1235,17 +1235,17 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ambientZoneHash",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "bEnabled",
           "type": "bool",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "bForceUpdate",
           "type": "bool",
           "description": ""
         }
@@ -1257,7 +1257,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets an ambient audio zone's enabled state and optional force-update flag; GTA VI takes the zone as a u32 JOAAT32 hash (not a string) and applies it through the audio controller.",
       "return_description": "",
       "notes": "VISE signature `(+0x00 u32 ambientZoneHash (JOAAT32 — NOT string!), +0x08 BOOL bEnabled, +0x10 BOOL bForceUpdate) -> void`; evidence: Takes u32 JOAAT32 ambientZoneHash (NOT string!). Operates on g_audioNorthController (.data:0x0AAEC160 + 0x210 + slot*0x1D0) via 0x04861E40. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:342 (commit 1aba18c).",
       "examples": [],
@@ -1451,7 +1451,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "VISE evidence contradicts the name: the handler resolves the vehicle and sets audio flag 0x18 through a helper embedding joaat32('Radio'), not a siren driver check.",
       "return_description": "",
       "notes": "evidence: CONTRADICTS model-verified-medium guess SET_SIREN_BYPASS_MP_DRIVER_CHECK: calls ResolveVehicle + audio flag 0x18 + 0x0183B510 embedding joaat32('Radio') Source: VISE/docs/re-deep/discovered-unnamed-natives.md:54 (commit 1aba18c). VISE signature `h,b-> (3->0)`; evidence: CONTRADICTS model-verified-medium guess SET_SIREN_BYPASS_MP_DRIVER_CHECK: calls ResolveVehicle + audio flag 0x18 + 0x0183B510 embedding joaat32('Radio') Source: VISE/docs/re-deep/discovered-unnamed-natives.md:478 (commit 1aba18c). Upstream note: \"siren natives left are IS_VEHICLE_SIREN_ON, IS_VEHICLE_SIREN_AUDIO_ON, SET_VEHICLE_ACT_AS_IF_HAS_SIREN_ON (did nothing for the siren), SET_SIREN_WITH_NO_DRIVER, SET_VEHICLE_HAS_MUTED_SIRENS, SET_SIREN_BYPASS_MP_DRIVER_CHECK.\" Source: Kerosene/research/vehicles/NOTES.md:213-214 (commit 3b33474).",
       "examples": [],
@@ -1926,9 +1926,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Shuts down the current background-script set, marks it pending and issues a reload request; matches RDR3 _BG_RELOAD_ALL_BACKGROUND_SCRIPTS.",
       "return_description": "",
-      "notes": "x64 ABI `->`; evidence: Embedded hash 0x05E7E4A941827EB3 at 0x144BF257F; unpacks 0 args -> impl 0x144C0E6A0, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:864 (commit 1aba18c).",
+      "notes": "x64 ABI `->`; evidence: Embedded hash 0x05E7E4A941827EB3 at 0x144BF257F; unpacks 0 args -> impl 0x144C0E6A0, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:864 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:138725-138742 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "audio",
@@ -2091,9 +2091,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Looks up a radio settings hash and applies the parsed station/genre/track-list struct to an ambient emitter; scripts then set that emitter's volume.",
       "return_description": "",
-      "notes": "VISE signature `u32,u64->b (2->1)`; evidence: 2-hop exclusive callee 0x0246FB50 via 0x04C05810 (2hop_fanin=4, sz=271B) shared with AUDIO::_CHANGE_ENTITY_RADIO_STATION \\ Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:298 (commit 1aba18c). x64 ABI `u32,u64->b`; evidence: 2-hop exclusive callee 0x0246FB50 via 0x04C05810 (2hop_fanin=4, sz=271B) shared with AUDIO::_CHANGE_ENTITY_RADIO_STATION \\ Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:132 (commit 1aba18c).",
+      "notes": "VISE signature `u32,u64->b (2->1)`; evidence: 2-hop exclusive callee 0x0246FB50 via 0x04C05810 (2hop_fanin=4, sz=271B) shared with AUDIO::_CHANGE_ENTITY_RADIO_STATION \\ Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:298 (commit 1aba18c). x64 ABI `u32,u64->b`; evidence: 2-hop exclusive callee 0x0246FB50 via 0x04C05810 (2hop_fanin=4, sz=271B) shared with AUDIO::_CHANGE_ENTITY_RADIO_STATION \\ Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:132 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:1975-2000 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "audio",
@@ -2174,9 +2174,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Registers a radio-emitter tune callback (type 2) whose delegate receives the station; scripts compare or store the tuned station hash.",
       "return_description": "",
-      "notes": "x64 ABI `h,u64->i32`; evidence: Embedded hash 0x0EBE4BD680AD8903 at 0x144BF0E06; unpacks [rax+0x0]:16B(h), [rax+0x10]:u64 [stack-guard shr,9] -> impl 0x14591AD50, ret i32 (cdqe_i32) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:939 (commit 1aba18c).",
+      "notes": "x64 ABI `h,u64->i32`; evidence: Embedded hash 0x0EBE4BD680AD8903 at 0x144BF0E06; unpacks [rax+0x0]:16B(h), [rax+0x10]:u64 [stack-guard shr,9] -> impl 0x14591AD50, ret i32 (cdqe_i32) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:939 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:2036-2061 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "audio",
@@ -2283,9 +2283,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Registers a radio-emitter toggle callback (type 3) whose delegate receives a bool; scripts use 0/1 to clear or set their vehicle radio-on flag.",
       "return_description": "",
-      "notes": "x64 ABI `h,u64->i32`; evidence: Embedded hash 0x162F83ECA6218A46 at 0x144BF0D36; unpacks [rax+0x0]:16B(h), [rax+0x10]:u64 [stack-guard shr,9] -> impl 0x145E90170, ret i32 (cdqe_i32) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:938 (commit 1aba18c).",
+      "notes": "x64 ABI `h,u64->i32`; evidence: Embedded hash 0x162F83ECA6218A46 at 0x144BF0D36; unpacks [rax+0x0]:16B(h), [rax+0x10]:u64 [stack-guard shr,9] -> impl 0x145E90170, ret i32 (cdqe_i32) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:938 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:2180-2207 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "audio",
@@ -2310,9 +2310,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the player death type from global 14aac1a90: 4 for a vehicle killer, 1 for weapon 0x4C9EF866, 2/3 from flags, else 0; scripts map 0..4 to wasted stingers.",
       "return_description": "",
-      "notes": "x64 ABI `->i32`; evidence: PLAYER::_GET_PLAYER_DEATH_TYPE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1441 (commit 1aba18c).",
+      "notes": "x64 ABI `->i32`; evidence: PLAYER::_GET_PLAYER_DEATH_TYPE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1441 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:124146-124162 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "audio",
@@ -2450,9 +2450,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets the trigger byte (+0x31) of an audio asset-item slot in the 32-slot pool; scripts pass the item id from _AUDIO_ASSET_ITEM_CREATE.",
       "return_description": "",
-      "notes": "x64 ABI `i32->`; evidence: Embedded hash 0x1D7887320A03644B at 0x144BF1949; unpacks [rax+0x0]:i32 -> impl 0x144C0F850, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:951 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:2388 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
+      "notes": "x64 ABI `i32->`; evidence: Embedded hash 0x1D7887320A03644B at 0x144BF1949; unpacks [rax+0x0]:i32 -> impl 0x144C0F850, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:951 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:2388 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:2388-2410 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "audio",
@@ -2640,9 +2640,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Given a conversation id and line index, returns milliseconds to the end of that line, or 0 when the conversation is not playing or the line is out of range.",
       "return_description": "",
-      "notes": "VISE signature `i32,i32->i32 (2->1)`; evidence: 2-hop exclusive callee 0x050E54A0 via 0x02AA4630 (2hop_fanin=4, sz=79B) shared with AUDIO::IS_SCRIPTED_CONVERSATION_PLAYING, AUDIO::_IS_ANY_SPEECH_OR_CONVERSATION_PLAYING Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:297 (commit 1aba18c). x64 ABI `i32,i32->i32`; evidence: 2-hop exclusive callee 0x050E54A0 via 0x02AA4630 (2hop_fanin=4, sz=79B) shared with AUDIO::IS_SCRIPTED_CONVERSATION_PLAYING, AUDIO::_IS_ANY_SPEECH_OR_CONVERSATION_PLAYING Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:131 (commit 1aba18c).",
+      "notes": "VISE signature `i32,i32->i32 (2->1)`; evidence: 2-hop exclusive callee 0x050E54A0 via 0x02AA4630 (2hop_fanin=4, sz=79B) shared with AUDIO::IS_SCRIPTED_CONVERSATION_PLAYING, AUDIO::_IS_ANY_SPEECH_OR_CONVERSATION_PLAYING Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:297 (commit 1aba18c). x64 ABI `i32,i32->i32`; evidence: 2-hop exclusive callee 0x050E54A0 via 0x02AA4630 (2hop_fanin=4, sz=79B) shared with AUDIO::IS_SCRIPTED_CONVERSATION_PLAYING, AUDIO::_IS_ANY_SPEECH_OR_CONVERSATION_PLAYING Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:131 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:2703-2728 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "audio",
@@ -2673,9 +2673,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Preloads a scripted conversation by id: sets load-request bit 4 and returns the load result (0 failed, 1 loaded, 2 pending, or 2 when not found).",
       "return_description": "",
-      "notes": "x64 ABI `i32->i32`; evidence: Embedded hash 0x2CD66CE71C0564AB at 0x144BF72A2; unpacks [rax+0x0]:i32 -> impl 0x144C05A00, ret i32 (cdqe_i32) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1043 (commit 1aba18c).",
+      "notes": "x64 ABI `i32->i32`; evidence: Embedded hash 0x2CD66CE71C0564AB at 0x144BF72A2; unpacks [rax+0x0]:i32 -> impl 0x144C05A00, ret i32 (cdqe_i32) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1043 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:2731-2751 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "audio",
@@ -2749,9 +2749,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Resolves a ped, builds a suspect report and pushes it to the law-report queue; scripts call it in crime branches of wanted/robbery scripts.",
       "return_description": "",
-      "notes": "VISE signature `h,b->b (3->1)`; evidence: 2-hop exclusive callee 0x05CAB660 via 0x01E3C730 (2hop_fanin=2, sz=446B) shared with AUDIO::_QUEUE_LAW_REPORT_INCIDENT_AT_COORDS Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:293 (commit 1aba18c). x64 ABI `h,b->b`; evidence: 2-hop exclusive callee 0x05CAB660 via 0x01E3C730 (2hop_fanin=2, sz=446B) shared with AUDIO::_QUEUE_LAW_REPORT_INCIDENT_AT_COORDS Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:123 (commit 1aba18c).",
+      "notes": "VISE signature `h,b->b (3->1)`; evidence: 2-hop exclusive callee 0x05CAB660 via 0x01E3C730 (2hop_fanin=2, sz=446B) shared with AUDIO::_QUEUE_LAW_REPORT_INCIDENT_AT_COORDS Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:293 (commit 1aba18c). x64 ABI `h,b->b`; evidence: 2-hop exclusive callee 0x05CAB660 via 0x01E3C730 (2hop_fanin=2, sz=446B) shared with AUDIO::_QUEUE_LAW_REPORT_INCIDENT_AT_COORDS Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:123 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:2849-2874 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "audio",
@@ -2782,9 +2782,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Marks a sound-set sound to play from the frontend; the update path looks up its hash in the parent set and creates the sound without position.",
       "return_description": "",
-      "notes": "x64 ABI `i32->`; evidence: Embedded hash 0x313C58355FADCAEA at 0x144BF1BA9; unpacks [rax+0x0]:i32 -> impl 0x144C0F5C0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:952 (commit 1aba18c).",
+      "notes": "x64 ABI `i32->`; evidence: Embedded hash 0x313C58355FADCAEA at 0x144BF1BA9; unpacks [rax+0x0]:i32 -> impl 0x144C0F5C0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:952 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:2877-2897 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "audio",
@@ -2847,9 +2847,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Resolves an entity, parses a radio-settings struct (station, genre, track list, flags) and applies it as a radio override to that entity's emitter.",
       "return_description": "",
-      "notes": "VISE signature `h,u64->b (3->1)`; evidence: 2-hop exclusive callee 0x0246FB50 via 0x04C05810 (2hop_fanin=4, sz=271B) shared with AUDIO::_CHANGE_ENTITY_RADIO_STATION \\ Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:299 (commit 1aba18c). evidence: 3 cells (0x18B): +0x00 Entity entity (16B handle), +0x10 void* overrideStructPtr Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:189 (commit 1aba18c).",
+      "notes": "VISE signature `h,u64->b (3->1)`; evidence: 2-hop exclusive callee 0x0246FB50 via 0x04C05810 (2hop_fanin=4, sz=271B) shared with AUDIO::_CHANGE_ENTITY_RADIO_STATION \\ Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:299 (commit 1aba18c). evidence: 3 cells (0x18B): +0x00 Entity entity (16B handle), +0x10 void* overrideStructPtr Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:189 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:2947-2974 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "audio",
@@ -3027,9 +3027,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets an entity emitter's radio volume: clamps the float to 0..1 and applies it through the audio emitter path; returns a BOOL result.",
       "return_description": "",
-      "notes": "VISE signature `h,f32,b->b (4->1)`; evidence: Cracked JOAAT32: d2@0x0183B510:0x6E24E5B7=\"Radio\" Source: VISE/docs/re-deep/discovered-unnamed-natives.md:476 (commit 1aba18c). evidence: 4 cells (0x20B): +0x00 Entity entity (16B handle), +0x10 f32 volume, +0x18 BOOL flag Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:174 (commit 1aba18c).",
+      "notes": "VISE signature `h,f32,b->b (4->1)`; evidence: Cracked JOAAT32: d2@0x0183B510:0x6E24E5B7=\"Radio\" Source: VISE/docs/re-deep/discovered-unnamed-natives.md:476 (commit 1aba18c). evidence: 4 cells (0x20B): +0x00 Entity entity (16B handle), +0x10 f32 volume, +0x18 BOOL flag Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:174 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:3155-3187 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "audio",
@@ -3153,9 +3153,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Creates or finds a scripted conversation for a conversation id and hash, stamps the owning thread, and returns true if this thread owns it.",
       "return_description": "",
-      "notes": "x64 ABI `i32,i32->b`; evidence: Embedded hash 0x424921CA61574C02 at 0x144BF3346; unpacks [rax+0x0]:i32, [rax+0x8]:i32 -> impl 0x144C0C4B0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:969 (commit 1aba18c).",
+      "notes": "x64 ABI `i32,i32->b`; evidence: Embedded hash 0x424921CA61574C02 at 0x144BF3346; unpacks [rax+0x0]:i32, [rax+0x8]:i32 -> impl 0x144C0C4B0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:969 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:3422-3447 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "audio",
@@ -3191,9 +3191,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Registers a delegate callback (type 5) on an existing conversation id and returns a listener handle, or -1 on failure.",
       "return_description": "",
-      "notes": "VISE signature `i32,u64->i32 (2->1)`; evidence: Exclusive shared callee 0x04C10210 (fan-in=4, sz=99B) shared with AUDIO::_ADD_RADIO_STATION_CALLBACK Source: VISE/docs/re-deep/discovered-unnamed-natives.md:480 (commit 1aba18c). x64 ABI `i32,u64->i32`; evidence: Exclusive shared callee 0x04C10210 (fan-in=4, sz=99B) shared with AUDIO::_ADD_RADIO_STATION_CALLBACK Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:126 (commit 1aba18c).",
+      "notes": "VISE signature `i32,u64->i32 (2->1)`; evidence: Exclusive shared callee 0x04C10210 (fan-in=4, sz=99B) shared with AUDIO::_ADD_RADIO_STATION_CALLBACK Source: VISE/docs/re-deep/discovered-unnamed-natives.md:480 (commit 1aba18c). x64 ABI `i32,u64->i32`; evidence: Exclusive shared callee 0x04C10210 (fan-in=4, sz=99B) shared with AUDIO::_ADD_RADIO_STATION_CALLBACK Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:126 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:3480-3505 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "audio",
@@ -3269,9 +3269,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Builds a vehicle and street description from submitted data and queues a vehicle-on-street law report; scripts pass GET_STREET_NAME_AT_COORD.",
       "return_description": "",
-      "notes": "VISE signature `h,h,u32->b (5->1)`; evidence: AUDIO::_QUEUE_LAW_REPORT_VEHICLE_ON_STREET Source: VISE/docs/re-deep/discovered-unnamed-natives.md:473 (commit 1aba18c). x64 ABI `h,h,u32->b`; evidence: AUDIO::_QUEUE_LAW_REPORT_VEHICLE_ON_STREET Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:111 (commit 1aba18c).",
+      "notes": "VISE signature `h,h,u32->b (5->1)`; evidence: AUDIO::_QUEUE_LAW_REPORT_VEHICLE_ON_STREET Source: VISE/docs/re-deep/discovered-unnamed-natives.md:473 (commit 1aba18c). x64 ABI `h,h,u32->b`; evidence: AUDIO::_QUEUE_LAW_REPORT_VEHICLE_ON_STREET Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:111 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:3579-3611 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "audio",
@@ -3384,9 +3384,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Adds a ped to an AI group: removes it from any old group, stores the group handle on the ped and fills the first free member slot.",
       "return_description": "",
-      "notes": "VISE signature `h,i32,h-> (5->0)`; evidence: Shared .rdata vtable 0x06248880 (fan-in=6) with PED::_REMOVE_MEMBER_FROM_AI_GROUPS Source: VISE/docs/re-deep/discovered-unnamed-natives.md:126 (commit 1aba18c). x64 ABI `h,i32,h->`; evidence: Shared .rdata vtable 0x06248880 (fan-in=6) with PED::_REMOVE_MEMBER_FROM_AI_GROUPS Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:508 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:101116 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
+      "notes": "VISE signature `h,i32,h-> (5->0)`; evidence: Shared .rdata vtable 0x06248880 (fan-in=6) with PED::_REMOVE_MEMBER_FROM_AI_GROUPS Source: VISE/docs/re-deep/discovered-unnamed-natives.md:126 (commit 1aba18c). x64 ABI `h,i32,h->`; evidence: Shared .rdata vtable 0x06248880 (fan-in=6) with PED::_REMOVE_MEMBER_FROM_AI_GROUPS Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:508 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:101116 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:101116-101146 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "audio",
@@ -3683,9 +3683,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the context hash of the speech a ped is currently playing, or 0 when silent; scripts compare it with literal speech hashes after IS_AMBIENT_SPEECH_PLAYING.",
       "return_description": "",
-      "notes": "VISE signature `(ped) -> hash: context playing now, 0 when silent. Changes per line on the player and on AI peds, including mission dialogue. [called] 2026-12-07`; evidence: _GET_PLAYING_SPEECH_CONTEXT Source: VISE/docs/re-deep/ambient-speech-1.0.2.1.md:14 (commit 1aba18c). VISE signature `h->u32 (2->1)`; evidence: Exclusive terminal callee 0x051DC3C0 (fan-in=2, sz=895B) shared with AUDIO::PLAY_PED_AMBIENT_SPEECH_NATIVE Source: VISE/docs/re-deep/discovered-unnamed-natives.md:468 (commit 1aba18c).",
+      "notes": "VISE signature `(ped) -> hash: context playing now, 0 when silent. Changes per line on the player and on AI peds, including mission dialogue. [called] 2026-12-07`; evidence: _GET_PLAYING_SPEECH_CONTEXT Source: VISE/docs/re-deep/ambient-speech-1.0.2.1.md:14 (commit 1aba18c). VISE signature `h->u32 (2->1)`; evidence: Exclusive terminal callee 0x051DC3C0 (fan-in=2, sz=895B) shared with AUDIO::PLAY_PED_AMBIENT_SPEECH_NATIVE Source: VISE/docs/re-deep/discovered-unnamed-natives.md:468 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:4141-4161 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "audio",
@@ -3781,9 +3781,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Creates a scripted conversation for a conversation id and dialogue hash (or returns true if already owned by this thread) and stamps the owning thread.",
       "return_description": "",
-      "notes": "x64 ABI `i32,i32->b`; evidence: Embedded hash 0x584C4944E94361AA at 0x144BF32E6; unpacks [rax+0x0]:i32, [rax+0x8]:i32 -> impl 0x144C0C580, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:968 (commit 1aba18c).",
+      "notes": "x64 ABI `i32,i32->b`; evidence: Embedded hash 0x584C4944E94361AA at 0x144BF32E6; unpacks [rax+0x0]:i32, [rax+0x8]:i32 -> impl 0x144C0C580, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:968 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:4186-4211 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "audio",
@@ -3819,9 +3819,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Registers an anim scene under a name hash in a locked global map when not already present; callers create the scene with the same hash before registering it.",
       "return_description": "",
-      "notes": "VISE signature `i32,u64-> (2->0)`; evidence: Exclusive shared callee 0x03158F80 (fan-in=2, sz=411B) shared with ANIMSCENE::_IS_ANIM_SCENE_REGISTERED Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.md:285 (commit 1aba18c). x64 ABI `i32,u64->`; evidence: Exclusive shared callee 0x03158F80 (fan-in=2, sz=411B) shared with ANIMSCENE::_IS_ANIM_SCENE_REGISTERED Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:74 (commit 1aba18c).",
+      "notes": "VISE signature `i32,u64-> (2->0)`; evidence: Exclusive shared callee 0x03158F80 (fan-in=2, sz=411B) shared with ANIMSCENE::_IS_ANIM_SCENE_REGISTERED Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.md:285 (commit 1aba18c). x64 ABI `i32,u64->`; evidence: Exclusive shared callee 0x03158F80 (fan-in=2, sz=411B) shared with ANIMSCENE::_IS_ANIM_SCENE_REGISTERED Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:74 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:645-670 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "audio",
@@ -4100,9 +4100,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Copies a station's 0x18-byte record (station hash, default hash, qword, dword) from the engine station table into a caller-supplied buffer; callers pass a 24-byte buffer.",
       "return_description": "",
-      "notes": "evidence: Populates station metadata struct via 0x02462970 from audRadioAudioEntity->stations[+0x08], count [+0x10]. Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:156 (commit 1aba18c). VISE signature `(int p0, Any p1) -> void`; x64 ABI `i32,u64->`; evidence: Upgrades vi-natives Any slot(s) to concrete x64 types: p1@+0x8: Any -> u64 (mov rdx, qword ptr [rax + 8]). Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:220 (commit 1aba18c).",
+      "notes": "evidence: Populates station metadata struct via 0x02462970 from audRadioAudioEntity->stations[+0x08], count [+0x10]. Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:156 (commit 1aba18c). VISE signature `(int p0, Any p1) -> void`; x64 ABI `i32,u64->`; evidence: Upgrades vi-natives Any slot(s) to concrete x64 types: p1@+0x8: Any -> u64 (mov rdx, qword ptr [rax + 8]). Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:220 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:4499-4524 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "audio",
@@ -4583,9 +4583,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Resolves an entity, packs its handle into speech parameters and submits them to the speech manager, as the entity variant of PLAY_AMBIENT_SPEECH_FROM_POSITION_NATIVE.",
       "return_description": "",
-      "notes": "x64 ABI `h,u64->b`; evidence: Embedded hash 0x752A35F2866CD4A8 at 0x144BF2F67; unpacks [rax+0x0]:16B(h), [rax+0x10]:u64 [stack-guard shr,9] -> impl 0x144C0D940, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:965 (commit 1aba18c).",
+      "notes": "x64 ABI `h,u64->b`; evidence: Embedded hash 0x752A35F2866CD4A8 at 0x144BF2F67; unpacks [rax+0x0]:16B(h), [rax+0x10]:u64 [stack-guard shr,9] -> impl 0x144C0D940, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:965 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:4987-5014 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "audio",
@@ -4967,9 +4967,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Marks a scripted conversation as playing by id (sets request bits 4 and 8) and returns its mapped state, or 5 when no conversation exists.",
       "return_description": "",
-      "notes": "x64 ABI `i32->u32`; evidence: Embedded hash 0x8B8397A4EF56FD70 at 0x144BF7182; unpacks [rax+0x0]:i32 -> impl 0x144C05AA0, ret u32 (zext32_u32) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1041 (commit 1aba18c).",
+      "notes": "x64 ABI `i32->u32`; evidence: Embedded hash 0x8B8397A4EF56FD70 at 0x144BF7182; unpacks [rax+0x0]:i32 -> impl 0x144C05AA0, ret u32 (zext32_u32) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1041 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:5505-5525 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "audio",
@@ -5098,9 +5098,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Adds a streamed vehicle entry request for a ped (vehicle, model/asset hash, flags, seat+1) to ped component 10 unless the hash is already listed.",
       "return_description": "",
-      "notes": "VISE signature `(Ped p0, Hash p1, Vehicle p2, int p3, int p4, Any p5) -> BOOL`; x64 ABI `h,u32,h,i32,i32,i32->b`; evidence: [any_concrete_type_upgrade] p5@+0x38: Any -> i32/u32 Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:87 (commit 1aba18c). x64 ABI `h,u32,h,i32,i32,i32->b`; evidence: PED::_ADD_STREAMED_VEHICLE_ENTRY_REQUEST_FOR_PED Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:476 (commit 1aba18c).",
+      "notes": "VISE signature `(Ped p0, Hash p1, Vehicle p2, int p3, int p4, Any p5) -> BOOL`; x64 ABI `h,u32,h,i32,i32,i32->b`; evidence: [any_concrete_type_upgrade] p5@+0x38: Any -> i32/u32 Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:87 (commit 1aba18c). x64 ABI `h,u32,h,i32,i32,i32->b`; evidence: PED::_ADD_STREAMED_VEHICLE_ENTRY_REQUEST_FOR_PED Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:476 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:108099-108147 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "audio",
@@ -5209,9 +5209,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Applies a radio-settings struct to the local player's own emitter from the radio map; scripts pick a genre per player character.",
       "return_description": "",
-      "notes": "VISE signature `u64->b (1->1)`; evidence: 2-hop exclusive callee 0x01704FA0 via 0x014E4FC0 (2hop_fanin=2, sz=413B) shared with AUDIO::_PUSH_PLAYER_RADIO_OVERRIDE \\ Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:290 (commit 1aba18c). evidence: 1 cell (0x08B): +0x00 void* overrideStructPtr Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:192 (commit 1aba18c).",
+      "notes": "VISE signature `u64->b (1->1)`; evidence: 2-hop exclusive callee 0x01704FA0 via 0x014E4FC0 (2hop_fanin=2, sz=413B) shared with AUDIO::_PUSH_PLAYER_RADIO_OVERRIDE \\ Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:290 (commit 1aba18c). evidence: 1 cell (0x08B): +0x00 void* overrideStructPtr Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:192 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:5744-5764 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "audio",
@@ -5242,9 +5242,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Removes a speech-event override (event 1..96) from the calling script's audio list and unlinks it from the global list; paired with _SPEECH_EVENT_ADD_SCRIPT_OVERRIDE.",
       "return_description": "",
-      "notes": "x64 ABI `i32->`; evidence: Embedded hash 0x920E2B0799F57078 at 0x144BF9999; unpacks [rax+0x0]:i32 -> impl 0x141985900, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1086 (commit 1aba18c).",
+      "notes": "x64 ABI `i32->`; evidence: Embedded hash 0x920E2B0799F57078 at 0x144BF9999; unpacks [rax+0x0]:i32 -> impl 0x141985900, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1086 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:5767-5790 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "audio",
@@ -5275,9 +5275,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Scans live AI groups for the group whose member list contains the ped and returns that group's handle; scripts pass it to _ADD_ITEM_TO_AI_GROUP_SECTION.",
       "return_description": "",
-      "notes": "VISE signature `h->h (2->2)`; evidence: Exclusive terminal callee 0x05453850 (fan-in=2, sz=142B) shared with PED::_IS_PED_PART_OF_AI_GROUP Source: VISE/docs/re-deep/discovered-unnamed-natives.md:130 (commit 1aba18c). x64 ABI `h->h`; evidence: Exclusive terminal callee 0x05453850 (fan-in=2, sz=142B) shared with PED::_IS_PED_PART_OF_AI_GROUP Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:512 (commit 1aba18c).",
+      "notes": "VISE signature `h->h (2->2)`; evidence: Exclusive terminal callee 0x05453850 (fan-in=2, sz=142B) shared with PED::_IS_PED_PART_OF_AI_GROUP Source: VISE/docs/re-deep/discovered-unnamed-natives.md:130 (commit 1aba18c). x64 ABI `h->h`; evidence: Exclusive terminal callee 0x05453850 (fan-in=2, sz=142B) shared with PED::_IS_PED_PART_OF_AI_GROUP Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:512 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:108542-108564 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "audio",
@@ -5367,7 +5367,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "modeHash",
           "type": "int",
           "description": ""
         }
@@ -5439,9 +5439,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Allocates an AI group from the AI-group pool, registers it with the script and returns a 2-cell handle; scripts then add members to it.",
       "return_description": "",
-      "notes": "VISE signature `->h (0->2)`; evidence: Shared .rdata vtable 0x066FE0D0 (fan-in=4) with OBJECT::CREATE_PICKUP, OBJECT::CREATE_PICKUP_ROTATE Source: VISE/docs/re-deep/discovered-unnamed-natives.md:128 (commit 1aba18c). x64 ABI `->h`; evidence: Shared .rdata vtable 0x066FE0D0 (fan-in=4) with OBJECT::CREATE_PICKUP, OBJECT::CREATE_PICKUP_ROTATE Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:510 (commit 1aba18c).",
+      "notes": "VISE signature `->h (0->2)`; evidence: Shared .rdata vtable 0x066FE0D0 (fan-in=4) with OBJECT::CREATE_PICKUP, OBJECT::CREATE_PICKUP_ROTATE Source: VISE/docs/re-deep/discovered-unnamed-natives.md:128 (commit 1aba18c). x64 ABI `->h`; evidence: Shared .rdata vtable 0x066FE0D0 (fan-in=4) with OBJECT::CREATE_PICKUP, OBJECT::CREATE_PICKUP_ROTATE Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:510 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:109589-109605 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "audio",
@@ -5482,9 +5482,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Adds or updates a speech-event override (event 1..96, mode, bool) in the calling script's audio list and links it into the sorted global list.",
       "return_description": "",
-      "notes": "x64 ABI `i32,i32,b->`; evidence: Embedded hash 0xA029C510F280295A at 0x144BF9944; unpacks [rax+0x0]:i32, [rax+0x8]:i32, [rax+0x10]:b -> impl 0x144C02970, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1085 (commit 1aba18c).",
+      "notes": "x64 ABI `i32,i32,b->`; evidence: Embedded hash 0xA029C510F280295A at 0x144BF9944; unpacks [rax+0x0]:i32, [rax+0x8]:i32, [rax+0x10]:b -> impl 0x144C02970, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1085 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:6199-6232 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "audio",
@@ -5582,9 +5582,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Requests loading of an audio soundbank by hash/index through the soundbank pool's load path.",
       "return_description": "",
-      "notes": "VISE signature `i32-> (1->0)`; evidence: 2-hop exclusive callee 0x04E665B0 via 0x00A7DF00 (2hop_fanin=2, sz=1288B) shared with AUDIO::_PLAY_VEHICLE_AUDIO_EVENT Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:286 (commit 1aba18c). x64 ABI `i32->`; evidence: 2-hop exclusive callee 0x04E665B0 via 0x00A7DF00 (2hop_fanin=2, sz=1288B) shared with AUDIO::_PLAY_VEHICLE_AUDIO_EVENT Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:116 (commit 1aba18c).",
+      "notes": "VISE signature `i32-> (1->0)`; evidence: 2-hop exclusive callee 0x04E665B0 via 0x00A7DF00 (2hop_fanin=2, sz=1288B) shared with AUDIO::_PLAY_VEHICLE_AUDIO_EVENT Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:286 (commit 1aba18c). x64 ABI `i32->`; evidence: 2-hop exclusive callee 0x04E665B0 via 0x00A7DF00 (2hop_fanin=2, sz=1288B) shared with AUDIO::_PLAY_VEHICLE_AUDIO_EVENT Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:116 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:6468-6488 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "audio",
@@ -5825,9 +5825,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Resets section 0 of an AI group, removes all members from last to first with their release state, and leaves the group itself alive.",
       "return_description": "",
-      "notes": "VISE signature `h,b-> (3->0)`; evidence: Shared .rdata vtable 0x06248880 (fan-in=6) with PED::_REMOVE_MEMBER_FROM_AI_GROUPS Source: VISE/docs/re-deep/discovered-unnamed-natives.md:127 (commit 1aba18c). x64 ABI `h,b->`; evidence: Shared .rdata vtable 0x06248880 (fan-in=6) with PED::_REMOVE_MEMBER_FROM_AI_GROUPS Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:509 (commit 1aba18c).",
+      "notes": "VISE signature `h,b-> (3->0)`; evidence: Shared .rdata vtable 0x06248880 (fan-in=6) with PED::_REMOVE_MEMBER_FROM_AI_GROUPS Source: VISE/docs/re-deep/discovered-unnamed-natives.md:127 (commit 1aba18c). x64 ABI `h,b->`; evidence: Shared .rdata vtable 0x06248880 (fan-in=6) with PED::_REMOVE_MEMBER_FROM_AI_GROUPS Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:509 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:112182-112210 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "audio",
@@ -6220,9 +6220,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Creates and seats a ped inside a vehicle asynchronously: checks the model is loaded and the seat is valid, then returns a task-like handle.",
       "return_description": "",
-      "notes": "evidence: +0x00 Veh(16B), +0x10 u32 archHash32, +0x18 i32 seat(-1=drv), +0x20/+0x28/+0x30 BOOLs, +0x38 u64 cb, +0x40 i32 resId(0) Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:116 (commit 1aba18c). VISE signature `(Vehicle p0, int p1, int p2, BOOL p3, BOOL p4, BOOL p5, Any p6, int p7) -> Any`; x64 ABI `h,i32,i32,b,b,b,u64,i32->u64`; evidence: [any_concrete_type_upgrade] p6@+0x38: Any -> u64; return: Any -> u64 (u64 (raw 64-bit mov [ret], rax)) Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:95 (commit 1aba18c).",
+      "notes": "evidence: +0x00 Veh(16B), +0x10 u32 archHash32, +0x18 i32 seat(-1=drv), +0x20/+0x28/+0x30 BOOLs, +0x38 u64 cb, +0x40 i32 resId(0) Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:116 (commit 1aba18c). VISE signature `(Vehicle p0, int p1, int p2, BOOL p3, BOOL p4, BOOL p5, Any p6, int p7) -> Any`; x64 ABI `h,i32,i32,b,b,b,u64,i32->u64`; evidence: [any_concrete_type_upgrade] p6@+0x38: Any -> u64; return: Any -> u64 (u64 (raw 64-bit mov [ret], rax)) Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:95 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:113089-113144 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "audio",
@@ -6525,9 +6525,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Enables or clears a ped combat-stance override bit in component 0x47; scripts save/restore it with combat attributes 28/61.",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: PED::_ENABLE_PED_COMBAT_STANCE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:564 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b->`; evidence: PED::_ENABLE_PED_COMBAT_STANCE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:564 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:115128-115155 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "audio",
@@ -6714,9 +6714,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns milliseconds remaining until the end of the last line of a conversation, or 0 when not playing/not found; scripts wait for conversations nearing their end.",
       "return_description": "",
-      "notes": "x64 ABI `i32->i32`; evidence: Embedded hash 0xE70B727DD6A7A614 at 0x144BF2D02; unpacks [rax+0x0]:i32 -> impl 0x144C0E010, ret i32 (cdqe_i32) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:961 (commit 1aba18c).",
+      "notes": "x64 ABI `i32->i32`; evidence: Embedded hash 0xE70B727DD6A7A614 at 0x144BF2D02; unpacks [rax+0x0]:i32 -> impl 0x144C0E010, ret i32 (cdqe_i32) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:961 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:7984-8004 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "audio",
@@ -6779,9 +6779,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Builds a crime record from a crime hash and entity, wraps it as a type-5 law report and queues it to the law-report queue.",
       "return_description": "",
-      "notes": "VISE signature `u32,h->b (3->1)`; evidence: 2-hop exclusive callee 0x05B3BA70 via 0x05B3B830 (2hop_fanin=3, sz=119B) shared with AUDIO::_QUEUE_LAW_REPORT_SUSPECT_VEHICLE Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:291 (commit 1aba18c). x64 ABI `u32,h->b`; evidence: 2-hop exclusive callee 0x05B3BA70 via 0x05B3B830 (2hop_fanin=3, sz=119B) shared with AUDIO::_QUEUE_LAW_REPORT_SUSPECT_VEHICLE Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:121 (commit 1aba18c).",
+      "notes": "VISE signature `u32,h->b (3->1)`; evidence: 2-hop exclusive callee 0x05B3BA70 via 0x05B3B830 (2hop_fanin=3, sz=119B) shared with AUDIO::_QUEUE_LAW_REPORT_SUSPECT_VEHICLE Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:291 (commit 1aba18c). x64 ABI `u32,h->b`; evidence: 2-hop exclusive callee 0x05B3BA70 via 0x05B3B830 (2hop_fanin=3, sz=119B) shared with AUDIO::_QUEUE_LAW_REPORT_SUSPECT_VEHICLE Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:121 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:8110-8135 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "audio",
@@ -6929,9 +6929,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Removes every member of an AI group using the group cleanup path, marks the group dead and zeroes the caller's handle.",
       "return_description": "",
-      "notes": "VISE signature `u64,b-> (2->0)`; evidence: Shared .rdata vtable 0x06248880 (fan-in=6) with PED::_REMOVE_MEMBER_FROM_AI_GROUPS Source: VISE/docs/re-deep/discovered-unnamed-natives.md:129 (commit 1aba18c). x64 ABI `u64,b->`; evidence: Shared .rdata vtable 0x06248880 (fan-in=6) with PED::_REMOVE_MEMBER_FROM_AI_GROUPS Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:511 (commit 1aba18c).",
+      "notes": "VISE signature `u64,b-> (2->0)`; evidence: Shared .rdata vtable 0x06248880 (fan-in=6) with PED::_REMOVE_MEMBER_FROM_AI_GROUPS Source: VISE/docs/re-deep/discovered-unnamed-natives.md:129 (commit 1aba18c). x64 ABI `u64,b->`; evidence: Shared .rdata vtable 0x06248880 (fan-in=6) with PED::_REMOVE_MEMBER_FROM_AI_GROUPS Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:511 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:116930-116957 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "audio",
@@ -7055,9 +7055,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Resolves an AI group and appends a script-object item built from its type hash to the requested section (section < 4).",
       "return_description": "",
-      "notes": "x64 ABI `h,u64,i32->`; evidence: PED::_ADD_ITEM_TO_AI_GROUP_SECTION Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:468 (commit 1aba18c).",
+      "notes": "x64 ABI `h,u64,i32->`; evidence: PED::_ADD_ITEM_TO_AI_GROUP_SECTION Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:468 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:117136-117166 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "audio",
@@ -7320,9 +7320,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Copies a speech-parameters struct with the same builders PLAY_PED_AMBIENT_SPEECH_NATIVE uses and submits it to the speech manager, returning success.",
       "return_description": "",
-      "notes": "VISE signature `u64,b->b (2->1)`; evidence: Exclusive shared callee 0x00E81040 (fan-in=2, sz=91B) shared with AUDIO::_PLAY_SOUND_FROM_SCRIPTED_PED_AMBIENT_SPEECH Source: VISE/docs/re-deep/discovered-unnamed-natives.md:460 (commit 1aba18c). x64 ABI `u64,b->b`; evidence: Exclusive shared callee 0x00E81040 (fan-in=2, sz=91B) shared with AUDIO::_PLAY_SOUND_FROM_SCRIPTED_PED_AMBIENT_SPEECH Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:98 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:8520 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
+      "notes": "VISE signature `u64,b->b (2->1)`; evidence: Exclusive shared callee 0x00E81040 (fan-in=2, sz=91B) shared with AUDIO::_PLAY_SOUND_FROM_SCRIPTED_PED_AMBIENT_SPEECH Source: VISE/docs/re-deep/discovered-unnamed-natives.md:460 (commit 1aba18c). x64 ABI `u64,b->b`; evidence: Exclusive shared callee 0x00E81040 (fan-in=2, sz=91B) shared with AUDIO::_PLAY_SOUND_FROM_SCRIPTED_PED_AMBIENT_SPEECH Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:98 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:8520 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:8520-8547 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "audio",
@@ -7364,9 +7364,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Packs a script object array (int/float/bool/hash/localised string) and stores it under a group and key in the blackboard typed map.",
       "return_description": "",
-      "notes": "VISE signature `u32,u32,u64-> (3->0)`; evidence: Binary strings: d0@0x04C109D0:\"Rage.fwLocalisedStringScript\" Source: VISE/docs/re-deep/discovered-unnamed-natives.md:455 (commit 1aba18c). x64 ABI `u32,u32,u64->`; evidence: Binary strings: d0@0x04C109D0:\"Rage.fwLocalisedStringScript\" Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:93 (commit 1aba18c). Upstream note: \".\\scripts\\vise-manage.ps1 lookup GET_PLAYER_PED --kind native .\\scripts\\vise-manage.ps1 lookup 0xF03D6B0B7AB5351B --kind native\" Source: VISE/docs/installer-cli.md:185-186 (commit 1aba18c).",
+      "notes": "VISE signature `u32,u32,u64-> (3->0)`; evidence: Binary strings: d0@0x04C109D0:\"Rage.fwLocalisedStringScript\" Source: VISE/docs/re-deep/discovered-unnamed-natives.md:455 (commit 1aba18c). x64 ABI `u32,u32,u64->`; evidence: Binary strings: d0@0x04C109D0:\"Rage.fwLocalisedStringScript\" Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:93 (commit 1aba18c). Upstream note: \".\\scripts\\vise-manage.ps1 lookup GET_PLAYER_PED --kind native .\\scripts\\vise-manage.ps1 lookup 0xF03D6B0B7AB5351B --kind native\" Source: VISE/docs/installer-cli.md:185-186 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:8580-8613 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "audio",
@@ -7402,9 +7402,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether a radio station's track list hash is unlocked by checking it against the station's track-list fields; scripts skip setup when true.",
       "return_description": "",
-      "notes": "VISE signature `u32,u32->b (2->1)`; evidence: 2-hop exclusive callee 0x001CBA40 via 0x02461D10 (2hop_fanin=3, sz=102B) shared with AUDIO::LOCK_RADIO_STATION_TRACK_LIST, AUDIO::UNLOCK_RADIO_STATION_TRACK_LIST Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:289 (commit 1aba18c). x64 ABI `u32,u32->b`; evidence: 2-hop exclusive callee 0x001CBA40 via 0x02461D10 (2hop_fanin=3, sz=102B) shared with AUDIO::LOCK_RADIO_STATION_TRACK_LIST, AUDIO::UNLOCK_RADIO_STATION_TRACK_LIST Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:119 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:8616 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
+      "notes": "VISE signature `u32,u32->b (2->1)`; evidence: 2-hop exclusive callee 0x001CBA40 via 0x02461D10 (2hop_fanin=3, sz=102B) shared with AUDIO::LOCK_RADIO_STATION_TRACK_LIST, AUDIO::UNLOCK_RADIO_STATION_TRACK_LIST Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:289 (commit 1aba18c). x64 ABI `u32,u32->b`; evidence: 2-hop exclusive callee 0x001CBA40 via 0x02461D10 (2hop_fanin=3, sz=102B) shared with AUDIO::LOCK_RADIO_STATION_TRACK_LIST, AUDIO::UNLOCK_RADIO_STATION_TRACK_LIST Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:119 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:8616 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:8616-8643 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "audio",
@@ -7479,9 +7479,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Tunes a static/ambient world radio emitter (resolved by hash) to a radio station hash and sends the associated bool flag.",
       "return_description": "",
-      "notes": "VISE signature `i32,i32,b->b (3->1)`; evidence: 2-hop exclusive callee 0x04870930 via 0x0246FB50 (2hop_fanin=2, sz=436B) shared with AUDIO::_CHANGE_ENTITY_RADIO_STATION \\ Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:287 (commit 1aba18c). evidence: Tunes a static/ambient world radio emitter by hash to a RadioStationSettings (type 0x36) hash. Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:162 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:8694 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools r1-medium.",
+      "notes": "VISE signature `i32,i32,b->b (3->1)`; evidence: 2-hop exclusive callee 0x04870930 via 0x0246FB50 (2hop_fanin=2, sz=436B) shared with AUDIO::_CHANGE_ENTITY_RADIO_STATION \\ Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:287 (commit 1aba18c). evidence: Tunes a static/ambient world radio emitter by hash to a RadioStationSettings (type 0x36) hash. Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:162 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:8694 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools r1-medium. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:8694-8726 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "audio",
@@ -7677,7 +7677,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "bCurrentThreadOnly",
           "type": "bool",
           "description": ""
         }
@@ -7689,9 +7689,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether any scripted conversation is ongoing; with the bool set, restricts the check to conversations owned by the calling script thread.",
       "return_description": "",
-      "notes": "VISE signature `(+0x00 BOOL bCurrentThreadOnly) -> BOOL`; evidence: Queries g_scriptedSpeechMgr (.data:0x0AB739C0) via 0x02AA6C70, passing active scrThreadId when arg0!=0. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:347 (commit 1aba18c). x64 ABI `b->b`; evidence: Embedded hash 0xF9B42C6F01A39E88 at 0x144BF53E7; unpacks [rax+0x0]:b -> impl 0x144C07940, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1013 (commit 1aba18c).",
+      "notes": "VISE signature `(+0x00 BOOL bCurrentThreadOnly) -> BOOL`; evidence: Queries g_scriptedSpeechMgr (.data:0x0AB739C0) via 0x02AA6C70, passing active scrThreadId when arg0!=0. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:347 (commit 1aba18c). x64 ABI `b->b`; evidence: Embedded hash 0xF9B42C6F01A39E88 at 0x144BF53E7; unpacks [rax+0x0]:b -> impl 0x144C07940, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1013 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:8839-8859 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "audio",
@@ -7843,9 +7843,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Registers a scripted music-event callback for a music manager hash and returns a handle, or -1 on failure; it pairs with _REMOVE_SCRIPTED_MUSIC_EVENT_CALLBACK.",
       "return_description": "",
-      "notes": "VISE signature `u32,u64->i32 (2->1)`; evidence: Exclusive shared callee 0x04C10210 (fan-in=4, sz=99B) shared with AUDIO::_ADD_RADIO_STATION_CALLBACK Source: VISE/docs/re-deep/discovered-unnamed-natives.md:482 (commit 1aba18c). x64 ABI `u32,u64->i32`; evidence: Exclusive shared callee 0x04C10210 (fan-in=4, sz=99B) shared with AUDIO::_ADD_RADIO_STATION_CALLBACK Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:128 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:9018 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
+      "notes": "VISE signature `u32,u64->i32 (2->1)`; evidence: Exclusive shared callee 0x04C10210 (fan-in=4, sz=99B) shared with AUDIO::_ADD_RADIO_STATION_CALLBACK Source: VISE/docs/re-deep/discovered-unnamed-natives.md:482 (commit 1aba18c). x64 ABI `u32,u64->i32`; evidence: Exclusive shared callee 0x04C10210 (fan-in=4, sz=99B) shared with AUDIO::_ADD_RADIO_STATION_CALLBACK Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:128 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:9018 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:9018-9043 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "audio",
@@ -7877,9 +7877,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Removes every dialogue-manager history entry matching the given conversation id and invalidates it; scripts call it on a conversation handle before IS_SCRIPTED_CONVERSATION_PLAYING.",
       "return_description": "",
-      "notes": "x64 ABI `i32->`; evidence: Embedded hash 0xCADBD4B810AEDBD1 at 0x144BF2979; unpacks [rax+0x0]:i32 -> impl 0x144C0E300, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:958 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:7515 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
+      "notes": "x64 ABI `i32->`; evidence: Embedded hash 0xCADBD4B810AEDBD1 at 0x144BF2979; unpacks [rax+0x0]:i32 -> impl 0x144C0E300, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:958 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:7515 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:7515-7537 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "audio",
@@ -7982,9 +7982,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns true if any conversation passes the _IS_PED_IN_ANY_CONVERSATION test (state 6, or state 7 with flag 0x8), optionally restricted to conversations owned by the calling thread.",
       "return_description": "",
-      "notes": "x64 ABI `b->b`; evidence: Embedded hash 0x0FE6A1905D353621 at 0x144BF5567; unpacks [rax+0x0]:b -> impl 0x1421467E0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1017 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:2064 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
+      "notes": "x64 ABI `b->b`; evidence: Embedded hash 0x0FE6A1905D353621 at 0x144BF5567; unpacks [rax+0x0]:b -> impl 0x1421467E0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1017 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:2064 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:2064-2086 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "audio",
@@ -8087,9 +8087,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Looks up the conversation by id and returns true when request flag 0x218 bit 4 is set and its state (+0x19c) is 7; scripts use it to gate restarting or pausing conversations.",
       "return_description": "",
-      "notes": "x64 ABI `i32->b`; evidence: Embedded hash 0xF5F5E1980FE3A8F1 at 0x144BF69B3; unpacks [rax+0x0]:i32 -> impl 0x144C06360, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1032 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:8669 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium-official.",
+      "notes": "x64 ABI `i32->b`; evidence: Embedded hash 0xF5F5E1980FE3A8F1 at 0x144BF69B3; unpacks [rax+0x0]:i32 -> impl 0x144C06360, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1032 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:8669 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium-official. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:8669-8691 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "audio",
@@ -8239,9 +8239,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Looks up a music event by 32-bit hash in the music manager and triggers it; it shares the lookup path with PREPARE_MUSIC_EVENT and CANCEL_MUSIC_EVENT, which also take hashes in GTA VI.",
       "return_description": "",
-      "notes": "x64 ABI `u32->b`; evidence: Embedded hash 0x4B2BD70BFA29E6A0 at 0x144BFA2F3; unpacks [rax+0x0]:u32 -> impl 0x144BFB840, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1091 (commit 1aba18c). x64 ABI `u32->b`; evidence: Embedded hash 0x4B2BD70BFA29E6A0 at 0x144BFA2F3; unpacks [rax+0x0]:u32 -> impl 0x144BFB840, ret b (movzx eax,al) -> [rsi+8]. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:443 (commit 1aba18c).",
+      "notes": "x64 ABI `u32->b`; evidence: Embedded hash 0x4B2BD70BFA29E6A0 at 0x144BFA2F3; unpacks [rax+0x0]:u32 -> impl 0x144BFB840, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1091 (commit 1aba18c). x64 ABI `u32->b`; evidence: Embedded hash 0x4B2BD70BFA29E6A0 at 0x144BFA2F3; unpacks [rax+0x0]:u32 -> impl 0x144BFB840, ret b (movzx eax,al) -> [rsi+8]. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:443 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:3797-3820 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "audio",

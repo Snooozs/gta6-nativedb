@@ -210,7 +210,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "entity",
           "type": "Entity",
           "description": "The door object entity to identify."
         }
@@ -456,7 +456,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped whose worn outfit is copied, usually the player or a persistent character's ped."
         },
@@ -1024,7 +1024,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "typeId",
           "type": "Any",
           "description": ""
         }
@@ -1248,7 +1248,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped the crime record is attached to. The null entity makes the native return 0."
         },
@@ -1272,7 +1272,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Records a crime described by a faction trace info object against a ped for a faction, and returns the id of the record created.",
       "return_description": "The id of the crime record created, or 0 when nothing was recorded.",
-      "notes": "VISE signature `(Entity ped, Any* factionTraceInfo, Any recordId) -> Any`; x64 ABI `h,u64,u64->u64`; evidence: p2 (Any recordId @ +0x18) confirmed as 64-bit u64 pointer/value (mov r64, qword). Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:59 (commit 1aba18c). VISE signature `(Entity ped, Any* factionTraceInfo, Any recordId) -> Any`; x64 ABI `h,u64,u64->u64`; evidence: Return (Any) confirmed as full 64-bit u64 (mov qword [rcx], rax). Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:60 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:49634 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
+      "notes": "VISE signature `(Entity ped, Any* factionTraceInfo, Any recordId) -> Any`; x64 ABI `h,u64,u64->u64`; evidence: p2 (Any recordId @ +0x18) confirmed as 64-bit u64 pointer/value (mov r64, qword). Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:59 (commit 1aba18c). VISE signature `(Entity ped, Any* factionTraceInfo, Any recordId) -> Any`; x64 ABI `h,u64,u64->u64`; evidence: Return (Any) confirmed as full 64-bit u64 (mov qword [rcx], rax). Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:60 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:49634 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:49634 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:59 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "_unnamed",
@@ -1767,7 +1767,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "blockBitmask",
           "type": "int",
           "description": ""
         }
@@ -2339,17 +2339,17 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "x",
           "type": "float",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "y",
           "type": "float",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "z",
           "type": "float",
           "description": ""
         },
@@ -3032,7 +3032,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "timestamp",
           "type": "int",
           "description": ""
         }
@@ -4298,7 +4298,7 @@
           "description": "The player index, from `GET_PLAYER_INDEX`."
         },
         {
-          "name": "p1",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped the player takes over."
         },
@@ -6316,12 +6316,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "regionHash",
           "type": "uint",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "colorHash",
           "type": "uint",
           "description": ""
         }
@@ -6675,7 +6675,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "entity",
           "type": "Entity",
           "description": ""
         }
@@ -7156,7 +7156,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped whose law record is used, usually the player ped."
         },
@@ -7200,7 +7200,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Tells whether the law would recognise a ped dressed in a given outfit. Returns 3 when the recognition score of that outfit reaches the threshold, otherwise 1.",
       "return_description": "3 when the outfit is recognised (score of at least 0.5), otherwise 1.",
-      "notes": "VISE signature `(Ped ped, int outfitHandle, Hash lawFaction, BOOL incidentActive, Any unused, BOOL p5, BOOL p6) -> int`; x64 ABI `h,i32,u32,b,b,b->u32`; evidence: Stub skips internal arg cell(s) +0x28 (p4: Any unused) while reading later cells up to +0x38 (scripts pass 8 cells). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:157 (commit 1aba18c). x64 ABI `h,i32,u32,b,b,b->u32`; evidence: _GET_RECOGNITION_BY_LAW_OF_PED_WITH_OUTFIT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:924 (commit 1aba18c). Upstream note: \"All 6 LAW::_GET_RECOGNITION_* natives (0x030E16E5AB6D70F9, 0x10C356DB91BC37FE, 0x13862361F7FDA81F, 0x6D33F1CC8C1FB6A6, 0xB436A07F7A99227E, 0xC89881405AB31556) skip an internal middle slot (+0x20 on 7-cell variants, +0x28 on 8-cell variants), reading the remaining two BOOL cells after the gap.\" Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:94 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:49914 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-descriptive. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "notes": "VISE signature `(Ped ped, int outfitHandle, Hash lawFaction, BOOL incidentActive, Any unused, BOOL p5, BOOL p6) -> int`; x64 ABI `h,i32,u32,b,b,b->u32`; evidence: Stub skips internal arg cell(s) +0x28 (p4: Any unused) while reading later cells up to +0x38 (scripts pass 8 cells). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:157 (commit 1aba18c). x64 ABI `h,i32,u32,b,b,b->u32`; evidence: _GET_RECOGNITION_BY_LAW_OF_PED_WITH_OUTFIT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:924 (commit 1aba18c). Upstream note: \"All 6 LAW::_GET_RECOGNITION_* natives (0x030E16E5AB6D70F9, 0x10C356DB91BC37FE, 0x13862361F7FDA81F, 0x6D33F1CC8C1FB6A6, 0xB436A07F7A99227E, 0xC89881405AB31556) skip an internal middle slot (+0x20 on 7-cell variants, +0x28 on 8-cell variants), reading the remaining two BOOL cells after the gap.\" Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:94 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:49914 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-descriptive. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:49914 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:157 (commit 1aba18c).",
       "examples": [
         {
           "lang": "lua",
@@ -7422,7 +7422,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped, or persistent character's ped, whose restricted items are taken off."
         }
@@ -7968,7 +7968,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "weatherHash",
           "type": "int",
           "description": ""
         }
@@ -8374,7 +8374,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped whose appearance is checked, usually the player ped."
         },
@@ -8389,7 +8389,7 @@
           "description": "Whether a law incident is active for the ped, usually the result of IsLawIncidentActive."
         },
         {
-          "name": "p3",
+          "name": "unused",
           "type": "bool",
           "description": "Not read by the native; scripts pass 0 or the incident flag again."
         },
@@ -8413,7 +8413,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Tells whether the law currently recognises a ped by its appearance. Returns 3 when the recognition score reaches the threshold, otherwise 1.",
       "return_description": "3 when the law recognises the ped (score of at least 0.5), otherwise 1.",
-      "notes": "evidence: 0x13862361F7FDA81F (APPEARANCE), 0xB436A07F7A99227E (IDENTITY), 0x030E16E5AB6D70F9 (VEHICLE) Source: VISE/docs/re-deep/law-peds-world-1.0.2.1.md:200 (commit 1aba18c). VISE signature `(Ped ped, int lawFaction, BOOL incidentActive, BOOL unused, BOOL p4, BOOL p5) -> int`; x64 ABI `h,i32,b,b,b->u32`; evidence: Stub skips internal arg cell(s) +0x20 (p3: BOOL unused) while reading later cells up to +0x30 (scripts pass 7 cells). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:158 (commit 1aba18c). Upstream note: \"All 6 LAW::_GET_RECOGNITION_* natives (0x030E16E5AB6D70F9, 0x10C356DB91BC37FE, 0x13862361F7FDA81F, 0x6D33F1CC8C1FB6A6, 0xB436A07F7A99227E, 0xC89881405AB31556) skip an internal middle slot (+0x20 on 7-cell variants, +0x28 on 8-cell variants), reading the remaining two BOOL cells after the gap.\" Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:94 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:49969 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-descriptive. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "notes": "evidence: 0x13862361F7FDA81F (APPEARANCE), 0xB436A07F7A99227E (IDENTITY), 0x030E16E5AB6D70F9 (VEHICLE) Source: VISE/docs/re-deep/law-peds-world-1.0.2.1.md:200 (commit 1aba18c). VISE signature `(Ped ped, int lawFaction, BOOL incidentActive, BOOL unused, BOOL p4, BOOL p5) -> int`; x64 ABI `h,i32,b,b,b->u32`; evidence: Stub skips internal arg cell(s) +0x20 (p3: BOOL unused) while reading later cells up to +0x30 (scripts pass 7 cells). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:158 (commit 1aba18c). Upstream note: \"All 6 LAW::_GET_RECOGNITION_* natives (0x030E16E5AB6D70F9, 0x10C356DB91BC37FE, 0x13862361F7FDA81F, 0x6D33F1CC8C1FB6A6, 0xB436A07F7A99227E, 0xC89881405AB31556) skip an internal middle slot (+0x20 on 7-cell variants, +0x28 on 8-cell variants), reading the remaining two BOOL cells after the gap.\" Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:94 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:49969 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-descriptive. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:49969 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:158 (commit 1aba18c).",
       "examples": [
         {
           "lang": "lua",
@@ -8705,12 +8705,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "inOutTimestamp",
           "type": "Any",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "seconds",
           "type": "int",
           "description": ""
         }
@@ -10535,7 +10535,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped whose current appearance is read."
         },
@@ -13280,7 +13280,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped whose wetness mesh component receives the flag."
         },
@@ -15119,17 +15119,17 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "worldHeadingRad",
           "type": "float",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "interpScale",
           "type": "float",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "bFlag",
           "type": "bool",
           "description": ""
         }
@@ -17906,39 +17906,39 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "collection",
           "type": "int",
-          "description": ""
+          "description": "Handle of the destination outfit collection, as returned by `_REQUEST_OUTFIT_COLLECTION`. -1 is rejected."
         },
         {
-          "name": "p1",
+          "name": "sourceOutfits",
           "type": "Any",
-          "description": ""
+          "description": "Script array of `DynamicOutfitHandle` values: the outfits or collections whose items are copied into the destination."
         },
         {
-          "name": "p2",
+          "name": "appearancesA",
           "type": "Any",
-          "description": ""
+          "description": "Script array of `CharacterAppearanceHandle` values (12 bytes each); usually empty."
         },
         {
-          "name": "p3",
+          "name": "appearancesB",
           "type": "Any",
-          "description": ""
+          "description": "Second script array of `CharacterAppearanceHandle` values (12 bytes each); usually empty."
         },
         {
-          "name": "p4",
+          "name": "flag",
           "type": "bool",
-          "description": ""
+          "description": "Boolean option passed through to the fill task; scripts pass true in most calls and a per-outfit field in the others."
         },
         {
-          "name": "p5",
+          "name": "cancellationToken",
           "type": "Any",
-          "description": ""
+          "description": "Cancellation token of the calling async script; scripts test it after the await to know whether the work was abandoned."
         },
         {
-          "name": "p6",
+          "name": "taskType",
           "type": "int",
-          "description": ""
+          "description": "Runtime type handle of `Task<DynamicOutfitHandle>`, which tells the game what kind of task to create."
         }
       ],
       "builds": {
@@ -17950,7 +17950,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `i32,u64,u64,u64,b,u64,i32->u64`; evidence: (int collection, Any sourceOutfits, Any appearancesA, Any appearancesB, BOOL flag, Any cancellationToken, int taskType) -> Any Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:105 (commit 1aba18c).",
+      "notes": "x64 ABI `i32,u64,u64,u64,b,u64,i32->u64`; evidence: (int collection, Any sourceOutfits, Any appearancesA, Any appearancesB, BOOL flag, Any cancellationToken, int taskType) -> Any Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:105 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:60630 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "_unnamed",
@@ -18212,7 +18212,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped whose low level-of-detail ragdoll is suppressed. The player is ignored."
         },
@@ -18895,7 +18895,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "durationSeconds",
           "type": "float",
           "description": ""
         }
@@ -20463,7 +20463,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         }
@@ -21333,7 +21333,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "fastTravelDestHash",
           "type": "int",
           "description": ""
         }
@@ -21663,12 +21663,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "inOutTimestamp",
           "type": "Any",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "year",
           "type": "int",
           "description": ""
         }
@@ -22344,7 +22344,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped that receives the appearance. Scripts never pass Jason or Lucia."
         },
@@ -22373,7 +22373,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Applies an appearance item key, obtained from an outfit request, to a ped and refreshes the ped's look. Returns false when the key is not valid.",
       "return_description": "True when the key was valid and the appearance was applied, false when the key was refused or the ped could not be resolved.",
-      "notes": "VISE signature `(Ped ped, Any itemKey, int itemKeyFlags, BOOL modeFlag) -> BOOL`; x64 ABI `h,u64,i32,b->b`; evidence: p1 (Any itemKey @ +0x10) confirmed as 64-bit u64 pointer/value (mov r64, qword). Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:70 (commit 1aba18c). x64 ABI `h,u64,i32,b->b`; evidence: Embedded hash 0x33E80177B03DA5B6 at 0x143E82A98 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B), +0x10 u64(q64), +0x18 i32(d32), +0x20 b(setne) -> calls 0x143EB8F90, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:372 (commit 1aba18c). Upstream note: \"_0x33E80177B03DA5B6 (Ped, key bytes 0-7, key bytes 8-11, BOOL) -> BOOL (impl 0x03EB8F90, 5 argument cells): resolves the ped from its reference (0x0526E340), checks the key (0x00369730), calls 0x019E4E60 with mode 2 - flag (TRUE: 1, as 0x02F800E0) and empty delegates, then records the piece in the ped's look record (0x012E8B80).\" Source: Kerosene/research/wardrobe/NOTES.md:182-184 (commit 3b33474). Upstream note: \"wearOnPed): the key as 0x02F800E0 builds it; if not loaded, 0x007A0E80 with empty delegates (0x02F800E0's own fire-and-forget form), asked again every second and polled every frame for up to 6 s; the categories the piece replaces taken off with 0x027AB720 (clothing only on a ped with both body layers or a story character, accessories and hair always; the wardrobe category's...\" Source: Kerosene/research/wardrobe/NOTES.md:193-200 (commit 3b33474). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:44097 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-adjudicated. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "notes": "VISE signature `(Ped ped, Any itemKey, int itemKeyFlags, BOOL modeFlag) -> BOOL`; x64 ABI `h,u64,i32,b->b`; evidence: p1 (Any itemKey @ +0x10) confirmed as 64-bit u64 pointer/value (mov r64, qword). Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:70 (commit 1aba18c). x64 ABI `h,u64,i32,b->b`; evidence: Embedded hash 0x33E80177B03DA5B6 at 0x143E82A98 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B), +0x10 u64(q64), +0x18 i32(d32), +0x20 b(setne) -> calls 0x143EB8F90, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:372 (commit 1aba18c). Upstream note: \"_0x33E80177B03DA5B6 (Ped, key bytes 0-7, key bytes 8-11, BOOL) -> BOOL (impl 0x03EB8F90, 5 argument cells): resolves the ped from its reference (0x0526E340), checks the key (0x00369730), calls 0x019E4E60 with mode 2 - flag (TRUE: 1, as 0x02F800E0) and empty delegates, then records the piece in the ped's look record (0x012E8B80).\" Source: Kerosene/research/wardrobe/NOTES.md:182-184 (commit 3b33474). Upstream note: \"wearOnPed): the key as 0x02F800E0 builds it; if not loaded, 0x007A0E80 with empty delegates (0x02F800E0's own fire-and-forget form), asked again every second and polled every frame for up to 6 s; the categories the piece replaces taken off with 0x027AB720 (clothing only on a ped with both body layers or a story character, accessories and hair always; the wardrobe category's...\" Source: Kerosene/research/wardrobe/NOTES.md:193-200 (commit 3b33474). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:44097 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-adjudicated. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:44097 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:70 (commit 1aba18c).",
       "examples": [
         {
           "lang": "lua",
@@ -22854,7 +22854,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "timestamp",
           "type": "int",
           "description": ""
         }
@@ -23233,7 +23233,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "suspend",
           "type": "bool",
           "description": ""
         }
@@ -23548,12 +23548,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "junctionId",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "durationMs",
           "type": "int",
           "description": ""
         }
@@ -23833,12 +23833,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "x",
           "type": "float",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "y",
           "type": "Any",
           "description": ""
         }
@@ -24681,12 +24681,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "sceneHash",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "bFlag",
           "type": "bool",
           "description": ""
         }
@@ -29102,7 +29102,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped whose wetness shader entries are refreshed."
         }
@@ -31900,7 +31900,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "vehicle",
           "type": "Entity",
           "description": "The vehicle whose script tasks are inspected."
         },
@@ -31910,7 +31910,7 @@
           "description": "Script task number to look up, such as 206 for _TASK_VEHICLE_DRIVE_TO_POINT_2."
         },
         {
-          "name": "p2",
+          "name": "unused",
           "type": "bool",
           "description": "Ignored by the native; scripts pass 0 or 1."
         }
@@ -32323,7 +32323,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "weatherHash",
           "type": "int",
           "description": ""
         }
@@ -33832,7 +33832,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "object",
           "type": "Any",
           "description": "Address of the script-owned UI object whose fields were modified."
         }
@@ -33846,7 +33846,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Tells the UI event system that several fields of a script-owned UI object changed at once, so the whole object is re-read instead of notifying field by field.",
       "return_description": "",
-      "notes": "VISE signature `(Any object) -> void`; x64 ABI `u64->`; evidence: Upgrades vi-natives Any slot(s) to concrete x64 types: object@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:138 (commit 1aba18c). x64 ABI `u64->`; evidence: Embedded hash 0x507C851CDE6B95C6 at 0x1444CCB47; unpacks [rax+0x0]:u64 [stack-guard shr,9] -> impl 0x1444D1190, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:499 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:172073 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-behaviour-medium. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "notes": "VISE signature `(Any object) -> void`; x64 ABI `u64->`; evidence: Upgrades vi-natives Any slot(s) to concrete x64 types: object@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:138 (commit 1aba18c). x64 ABI `u64->`; evidence: Embedded hash 0x507C851CDE6B95C6 at 0x1444CCB47; unpacks [rax+0x0]:u64 [stack-guard shr,9] -> impl 0x1444D1190, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:499 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:172073 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-behaviour-medium. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:172073 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:138 (commit 1aba18c).",
       "examples": [
         {
           "lang": "lua",
@@ -35879,22 +35879,22 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "dayFraction",
           "type": "float",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "outHours",
           "type": "Any",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "outMinutes",
           "type": "Any",
           "description": ""
         },
         {
-          "name": "p3",
+          "name": "outSeconds",
           "type": "Any",
           "description": ""
         }
@@ -36979,17 +36979,17 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "pos",
           "type": "Vector3",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "zoneTypeHash",
           "type": "uint",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "outZoneHashScriptArray",
           "type": "Any",
           "description": ""
         }
@@ -37953,12 +37953,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "nodeId",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "bReturnInMph",
           "type": "bool",
           "description": ""
         }
@@ -38861,7 +38861,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "regionHash",
           "type": "uint",
           "description": ""
         }
@@ -39205,7 +39205,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "chapterHash",
           "type": "int",
           "description": ""
         }
@@ -40260,12 +40260,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "stackHash",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "durationMs",
           "type": "int",
           "description": ""
         }
@@ -41592,12 +41592,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "eventHandle",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "bKeepAlive",
           "type": "bool",
           "description": ""
         }
@@ -42574,7 +42574,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped whose model information is tested."
         },
@@ -43132,7 +43132,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped to check."
         }
@@ -45540,7 +45540,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped whose blood pools are enabled or disabled."
         },
@@ -45584,7 +45584,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped whose recognition is checked, usually the player."
         },
@@ -45628,7 +45628,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Tells whether a law faction would recognise a ped from an outfit collection: returns 3 when the faction's knowledge of that ped matches the outfit well enough (score of 0.5 or more), 1 otherwise.",
       "return_description": "3 when the faction recognises the ped in this outfit, 1 otherwise.",
-      "notes": "VISE signature `(Ped ped, int outfitCollection, int lawFaction, BOOL incidentActive, Any p4, BOOL p5, BOOL p6) -> int`; x64 ABI `h,i32,i32,b,b,b->u32`; evidence: Stub skips internal arg cell(s) +0x28 (p4: Any p4) while reading later cells up to +0x38 (scripts pass 8 cells). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:161 (commit 1aba18c). x64 ABI `h,i32,i32,b,b,b->u32`; evidence: _GET_RECOGNITION_STATE_FOR_PED_WITH_OUTFIT_BY_LAW Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:928 (commit 1aba18c). Upstream note: \"All 6 LAW::_GET_RECOGNITION_* natives (0x030E16E5AB6D70F9, 0x10C356DB91BC37FE, 0x13862361F7FDA81F, 0x6D33F1CC8C1FB6A6, 0xB436A07F7A99227E, 0xC89881405AB31556) skip an internal middle slot (+0x20 on 7-cell variants, +0x28 on 8-cell variants), reading the remaining two BOOL cells after the gap.\" Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:94 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:51386 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-medium. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "notes": "VISE signature `(Ped ped, int outfitCollection, int lawFaction, BOOL incidentActive, Any p4, BOOL p5, BOOL p6) -> int`; x64 ABI `h,i32,i32,b,b,b->u32`; evidence: Stub skips internal arg cell(s) +0x28 (p4: Any p4) while reading later cells up to +0x38 (scripts pass 8 cells). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:161 (commit 1aba18c). x64 ABI `h,i32,i32,b,b,b->u32`; evidence: _GET_RECOGNITION_STATE_FOR_PED_WITH_OUTFIT_BY_LAW Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:928 (commit 1aba18c). Upstream note: \"All 6 LAW::_GET_RECOGNITION_* natives (0x030E16E5AB6D70F9, 0x10C356DB91BC37FE, 0x13862361F7FDA81F, 0x6D33F1CC8C1FB6A6, 0xB436A07F7A99227E, 0xC89881405AB31556) skip an internal middle slot (+0x20 on 7-cell variants, +0x28 on 8-cell variants), reading the remaining two BOOL cells after the gap.\" Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:94 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:51386 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-medium. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:51386 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:161 (commit 1aba18c).",
       "examples": [
         {
           "lang": "lua",
@@ -46632,12 +46632,12 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "immediately",
           "type": "bool",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "coords",
           "type": "Vector3",
           "description": ""
         }
@@ -46651,7 +46651,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `h,b,v3->`; evidence: Embedded hash 0x6F9534D741E19A55 at 0x1444BDE5A; unpacks [rax+0x0]:16B(h), [rax+0x10]:b, [rax+0x18]:16B(v3) -> impl 0x145E536B0, void. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:280 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b,v3->`; evidence: Embedded hash 0x6F9534D741E19A55 at 0x1444BDE5A; unpacks [rax+0x0]:16B(h), [rax+0x10]:b, [rax+0x18]:16B(v3) -> impl 0x145E536B0, void. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:280 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:160969 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "_unnamed",
@@ -46794,7 +46794,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "threadId",
           "type": "int",
           "description": ""
         }
@@ -47455,7 +47455,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "mode",
           "type": "int",
           "description": ""
         }
@@ -47488,7 +47488,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped whose worn items are checked."
         },
@@ -50842,12 +50842,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "interiorId",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "entitySetHash",
           "type": "int",
           "description": ""
         }
@@ -51886,12 +51886,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "inOutTimestamp",
           "type": "Any",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "month",
           "type": "int",
           "description": ""
         }
@@ -52073,19 +52073,19 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "collection",
           "type": "int",
-          "description": ""
+          "description": "Handle of the outfit collection whose kits are loaded, as returned by `_REQUEST_OUTFIT_COLLECTION`. -1 is rejected."
         },
         {
-          "name": "p1",
+          "name": "cancellationToken",
           "type": "Any",
-          "description": ""
+          "description": "Cancellation token of the calling async script; scripts test it after the await to know whether the work was abandoned."
         },
         {
-          "name": "p2",
+          "name": "taskType",
           "type": "int",
-          "description": ""
+          "description": "Runtime type handle of `Task<DynamicOutfitHandle>`, which tells the game what kind of task to create."
         }
       ],
       "builds": {
@@ -52097,7 +52097,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "evidence: Same task-object and token scheme with the outfit type hash. Without the fetch task first, the add task ends at once with 0xFFFF in the low 16 bits of its result at +0x28 (the collection it worked on; 0xFFFF = none). The status byte at +0x12 is a u8 and is not... Source: VISE/docs/re-deep/entity-lifecycle-1.0.2.1.md:48 (commit 1aba18c). evidence: (collection, cancelToken, taskType); an async task (section 2). Source: VISE/docs/re-deep/outfits-and-peds-tasks-1.0.2.1.md:22 (commit 1aba18c). Upstream note: \"The script API around it is: _0xF3C87E2F9F2FF6B1() makes a look inventory (0x01AD8D40, type 6), _0x445E49C55E96BD9E fills it, _0x7CB2C44217AD78A0(inv, ptr, callback) builds it (0x027993D0), _0xCB938A84ADA7AA53(ped, inv, ptr, callback) puts it on the ped (0x027782F0 -> 0x019E4E60, needs the build finished: look inventory +0x7C/+0x7D), _0x8D7FC24751107432(inv) frees it.\" Source: Kerosene/research/wardrobe/NOTES.md:106-114 (commit 3b33474).",
+      "notes": "evidence: Same task-object and token scheme with the outfit type hash. Without the fetch task first, the add task ends at once with 0xFFFF in the low 16 bits of its result at +0x28 (the collection it worked on; 0xFFFF = none). The status byte at +0x12 is a u8 and is not... Source: VISE/docs/re-deep/entity-lifecycle-1.0.2.1.md:48 (commit 1aba18c). evidence: (collection, cancelToken, taskType); an async task (section 2). Source: VISE/docs/re-deep/outfits-and-peds-tasks-1.0.2.1.md:22 (commit 1aba18c). Upstream note: \"The script API around it is: _0xF3C87E2F9F2FF6B1() makes a look inventory (0x01AD8D40, type 6), _0x445E49C55E96BD9E fills it, _0x7CB2C44217AD78A0(inv, ptr, callback) builds it (0x027993D0), _0xCB938A84ADA7AA53(ped, inv, ptr, callback) puts it on the ped (0x027782F0 -> 0x019E4E60, needs the build finished: look inventory +0x7C/+0x7D), _0x8D7FC24751107432(inv) frees it.\" Source: Kerosene/research/wardrobe/NOTES.md:106-114 (commit 3b33474). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:68730 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "_unnamed",
@@ -54270,7 +54270,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "gameModeHash",
           "type": "int",
           "description": ""
         }
@@ -56504,7 +56504,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped whose appearance is read."
         },
@@ -57028,7 +57028,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped whose outfit receives the dirt preset."
         },
@@ -57458,7 +57458,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "entity",
           "type": "Entity",
           "description": "The entity to move."
         },
@@ -59258,7 +59258,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "timestamp",
           "type": "int",
           "description": ""
         }
@@ -59291,7 +59291,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "durationSeconds",
           "type": "float",
           "description": ""
         }
@@ -61847,7 +61847,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped whose outfit dirt amount is set."
         },
@@ -62977,7 +62977,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped whose worn items are checked."
         },
@@ -63158,7 +63158,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "colorHash",
           "type": "int",
           "description": ""
         }
@@ -65345,7 +65345,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         }
@@ -65359,7 +65359,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `b->`; evidence: Embedded hash 0x9C03F8DA7678F4D7 at 0x1444CDFFD; unpacks [rax+0x0]:b -> impl 0x1444CF090, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:402 (commit 1aba18c).",
+      "notes": "x64 ABI `b->`; evidence: Embedded hash 0x9C03F8DA7678F4D7 at 0x1444CDFFD; unpacks [rax+0x0]:b -> impl 0x1444CF090, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:402 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:40860 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "_unnamed",
@@ -66086,17 +66086,17 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "relHeadingRad",
           "type": "float",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "relPitchRad",
           "type": "float",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "interpScale",
           "type": "float",
           "description": ""
         }
@@ -68311,34 +68311,34 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "collection",
           "type": "int",
-          "description": ""
+          "description": "Handle of the destination outfit collection, as returned by `_REQUEST_OUTFIT_COLLECTION`. -1 is rejected."
         },
         {
-          "name": "p1",
+          "name": "sourceOutfits",
           "type": "Any",
-          "description": ""
+          "description": "Script array of `DynamicOutfitHandle` values: the outfits or collections whose items are copied into the destination."
         },
         {
-          "name": "p2",
+          "name": "appearances",
           "type": "Any",
-          "description": ""
+          "description": "Script array of `CharacterAppearanceHandle` values (12 bytes each) stored on the destination collection; usually empty."
         },
         {
-          "name": "p3",
+          "name": "flag",
           "type": "bool",
-          "description": ""
+          "description": "Boolean option passed through to the copy of the source items; scripts pass 0 in most calls."
         },
         {
-          "name": "p4",
+          "name": "cancellationToken",
           "type": "Any",
-          "description": ""
+          "description": "Cancellation token of the calling async script; scripts test it after the await to know whether the work was abandoned."
         },
         {
-          "name": "p5",
+          "name": "taskType",
           "type": "int",
-          "description": ""
+          "description": "Runtime type handle of `Task<DynamicOutfitHandle>`, which tells the game what kind of task to create."
         }
       ],
       "builds": {
@@ -68350,7 +68350,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `i32,u64,u64,b,u64,i32->u64`; evidence: (int collection, Any sourceOutfits, Any appearances, BOOL flag, Any cancellationToken, int taskType) -> Any Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:119 (commit 1aba18c).",
+      "notes": "x64 ABI `i32,u64,u64,b,u64,i32->u64`; evidence: (int collection, Any sourceOutfits, Any appearances, BOOL flag, Any cancellationToken, int taskType) -> Any Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:119 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:72749 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "_unnamed",
@@ -71342,7 +71342,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "event",
           "type": "uint",
           "description": ""
         }
@@ -71356,7 +71356,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `u32->`; evidence: rage.tools estimate low Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1348 (commit 1aba18c).",
+      "notes": "x64 ABI `u32->`; evidence: rage.tools estimate low Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1348 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:149577 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "_unnamed",
@@ -71688,7 +71688,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "handle",
           "type": "Any",
           "description": ""
         }
@@ -71702,7 +71702,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "VISE signature `(Any handle) -> void`; x64 ABI `u64->`; evidence: p0 (Any handle @ +0x0) confirmed as 64-bit u64 (u64(q64)). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:97 (commit 1aba18c). x64 ABI `u64->`; evidence: Embedded hash 0xAD59FE9380432403 at 0x143CD57BA (cmp [rcx+10h],0 + js); unpacks +0x0 u64(q64) -> calls 0x143CDFC90, returns void. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:334 (commit 1aba18c).",
+      "notes": "VISE signature `(Any handle) -> void`; x64 ABI `u64->`; evidence: p0 (Any handle @ +0x0) confirmed as 64-bit u64 (u64(q64)). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:97 (commit 1aba18c). x64 ABI `u64->`; evidence: Embedded hash 0xAD59FE9380432403 at 0x143CD57BA (cmp [rcx+10h],0 + js); unpacks +0x0 u64(q64) -> calls 0x143CDFC90, returns void. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:334 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:144074 (commit 96ec79d). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:97 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "_unnamed",
@@ -72660,12 +72660,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "inOutTimestamp",
           "type": "Any",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "seconds",
           "type": "int",
           "description": ""
         }
@@ -72972,7 +72972,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "weatherHash",
           "type": "int",
           "description": ""
         }
@@ -73005,12 +73005,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "regionHash",
           "type": "uint",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "bEnabled",
           "type": "bool",
           "description": ""
         }
@@ -73418,19 +73418,19 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "inventoryId",
           "type": "int",
-          "description": ""
+          "description": "Id of the inventory, for example the one `_INVENTORY_GET_INVENTORY_ID_FROM_PED` returns for a ped."
         },
         {
-          "name": "p1",
+          "name": "itemId",
           "type": "int",
-          "description": ""
+          "description": "Id of the kit item inside that inventory, as given by an inventory change event."
         },
         {
-          "name": "p2",
+          "name": "outInfo",
           "type": "Any",
-          "description": ""
+          "description": "A 16-byte buffer that receives four integers (see Behaviour); the second one is the number of kit entries."
         }
       ],
       "builds": {
@@ -73442,7 +73442,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `i32,i32,u64->b`; evidence: Embedded hash 0xB16211843394CBCF at 0x143E89FAA (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32), +0x8 i32(d32), +0x10 u64(q64) -> calls 0x143EA8570, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:377 (commit 1aba18c).",
+      "notes": "x64 ABI `i32,i32,u64->b`; evidence: Embedded hash 0xB16211843394CBCF at 0x143E89FAA (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32), +0x8 i32(d32), +0x10 u64(q64) -> calls 0x143EA8570, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:377 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:45376 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "_unnamed",
@@ -75007,22 +75007,22 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "eventGroup",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "eventIndex",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "outStructPtr",
           "type": "Any",
           "description": ""
         },
         {
-          "name": "p3",
+          "name": "outStructSizeQwords",
           "type": "int",
           "description": ""
         }
@@ -75414,7 +75414,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped whose worn outfit is copied."
         },
@@ -76371,7 +76371,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "sceneHash",
           "type": "int",
           "description": ""
         }
@@ -76626,7 +76626,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         }
@@ -76640,7 +76640,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `b->`; evidence: Embedded hash 0xB819FB65FCC30E80 at 0x1444CD85D; unpacks [rax+0x0]:b -> impl 0x1444CF3E0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:379 (commit 1aba18c).",
+      "notes": "x64 ABI `b->`; evidence: Embedded hash 0xB819FB65FCC30E80 at 0x1444CD85D; unpacks [rax+0x0]:b -> impl 0x1444CF3E0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:379 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:41419 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "_unnamed",
@@ -77343,7 +77343,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped to inspect; the player ped works."
         },
@@ -79335,7 +79335,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "state",
           "type": "int",
           "description": ""
         }
@@ -79753,12 +79753,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "player",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "index",
           "type": "int",
           "description": ""
         }
@@ -79772,7 +79772,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `i32,i32->`; evidence: PLAYER::_CLEAR_PLAYER_CHARACTER_STATE_REQUEST_SLOT Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1404 (commit 1aba18c).",
+      "notes": "x64 ABI `i32,i32->`; evidence: PLAYER::_CLEAR_PLAYER_CHARACTER_STATE_REQUEST_SLOT Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1404 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:132381 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "_unnamed",
@@ -80025,7 +80025,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "vehicle",
           "type": "Entity",
           "description": ""
         }
@@ -80335,7 +80335,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "timestamp",
           "type": "int",
           "description": ""
         }
@@ -82398,7 +82398,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "unused",
           "type": "Any",
           "description": ""
         }
@@ -82432,12 +82432,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "inOutTimestamp",
           "type": "Any",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "day",
           "type": "int",
           "description": ""
         }
@@ -82503,7 +82503,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "bEnable",
           "type": "bool",
           "description": ""
         }
@@ -82944,7 +82944,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped whose appearance is copied, usually the player or a persistent character's ped."
         },
@@ -84607,7 +84607,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped whose kit is checked, usually the player."
         },
@@ -84651,7 +84651,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Returns how well a law faction recognises a ped by one clothing kit, as a value from 0 to 1; 0 when the faction has no record of that kit on that ped.",
       "return_description": "A value from 0.0 to 1.0: how strongly the faction recognises the ped by this kit; 0.0 when it has no record.",
-      "notes": "VISE signature `(Ped ped, int kit, int lawFaction, BOOL incidentActive, BOOL p4, BOOL p5, BOOL p6) -> float`; x64 ABI `h,i32,i32,b,b,b->f32`; evidence: Stub skips internal arg cell(s) +0x28 (p4: BOOL p4) while reading later cells up to +0x38 (scripts pass 8 cells). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:162 (commit 1aba18c). x64 ABI `h,i32,i32,b,b,b->f32`; evidence: _GET_RECOGNITION_VALUE_FOR_PED_KIT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:929 (commit 1aba18c). Upstream note: \"All 6 LAW::_GET_RECOGNITION_* natives (0x030E16E5AB6D70F9, 0x10C356DB91BC37FE, 0x13862361F7FDA81F, 0x6D33F1CC8C1FB6A6, 0xB436A07F7A99227E, 0xC89881405AB31556) skip an internal middle slot (+0x20 on 7-cell variants, +0x28 on 8-cell variants), reading the remaining two BOOL cells after the gap.\" Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:94 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:53322 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-medium. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime.",
+      "notes": "VISE signature `(Ped ped, int kit, int lawFaction, BOOL incidentActive, BOOL p4, BOOL p5, BOOL p6) -> float`; x64 ABI `h,i32,i32,b,b,b->f32`; evidence: Stub skips internal arg cell(s) +0x28 (p4: BOOL p4) while reading later cells up to +0x38 (scripts pass 8 cells). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:162 (commit 1aba18c). x64 ABI `h,i32,i32,b,b,b->f32`; evidence: _GET_RECOGNITION_VALUE_FOR_PED_KIT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:929 (commit 1aba18c). Upstream note: \"All 6 LAW::_GET_RECOGNITION_* natives (0x030E16E5AB6D70F9, 0x10C356DB91BC37FE, 0x13862361F7FDA81F, 0x6D33F1CC8C1FB6A6, 0xB436A07F7A99227E, 0xC89881405AB31556) skip an internal middle slot (+0x20 on 7-cell variants, +0x28 on 8-cell variants), reading the remaining two BOOL cells after the gap.\" Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:94 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:53322 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-medium. Examples are generic Lua snippets from the cited upstream ragetools documentation; verify wrapper syntax against your Lua runtime. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:53322 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:162 (commit 1aba18c).",
       "examples": [
         {
           "lang": "lua",
@@ -86224,7 +86224,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped that receives the outfit. Scripts pass the player's ped, a persistent character's ped or a mission ped."
         },
@@ -87932,12 +87932,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "handlerHash",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "outPtr",
           "type": "Any",
           "description": ""
         }
@@ -90427,7 +90427,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped whose armour record is changed."
         },
@@ -93389,7 +93389,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped to take the kit off."
         },
@@ -94415,7 +94415,7 @@
           "description": ""
         },
         {
-          "name": "p3",
+          "name": "outArray",
           "type": "Any",
           "description": ""
         }
@@ -95917,7 +95917,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "stackHash",
           "type": "int",
           "description": ""
         }
@@ -97299,7 +97299,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "entity",
           "type": "Entity",
           "description": ""
         }
@@ -97865,17 +97865,17 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "tag",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "type",
           "type": "Any",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "out_data",
           "type": "Any",
           "description": ""
         }
@@ -97889,7 +97889,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "VISE signature `(int tag, Hash type, Any* out_data) -> BOOL (rage.tools estimate low)`; x64 ABI `i32,u64,u64->b`; evidence: param_width_64bit_mismatch: p1 (Hash type @ +0x8) is loaded as 64-bit qword (u64 pointer/64-bit hash/ID) in 1.0.2.1, not 32-bit Hash. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:24 (commit 1aba18c). x64 ABI `i32,u64,u64->b`; evidence: Embedded hash 0xE39FA1BCB7FD8F66 at 0x14446541B (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32), +0x8 u64(q64), +0x10 u64(q64) -> calls 0x14447B2D0, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:330 (commit 1aba18c).",
+      "notes": "VISE signature `(int tag, Hash type, Any* out_data) -> BOOL (rage.tools estimate low)`; x64 ABI `i32,u64,u64->b`; evidence: param_width_64bit_mismatch: p1 (Hash type @ +0x8) is loaded as 64-bit qword (u64 pointer/64-bit hash/ID) in 1.0.2.1, not 32-bit Hash. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:24 (commit 1aba18c). x64 ABI `i32,u64,u64->b`; evidence: Embedded hash 0xE39FA1BCB7FD8F66 at 0x14446541B (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32), +0x8 u64(q64), +0x10 u64(q64) -> calls 0x14447B2D0, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:330 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:145969 (commit 96ec79d). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:24 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "_unnamed",
@@ -98156,7 +98156,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "managedCallbackObj",
           "type": "Any",
           "description": ""
         }
@@ -98189,37 +98189,37 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "inOutTimestamp",
           "type": "Any",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "seconds",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "minutes",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p3",
+          "name": "hours",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p4",
+          "name": "days",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p5",
+          "name": "months",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p6",
+          "name": "years",
           "type": "int",
           "description": ""
         }
@@ -99755,7 +99755,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped whose body shader receives the dirt value."
         },
@@ -102311,7 +102311,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "managedObjectPtr",
           "type": "Any",
           "description": ""
         }
@@ -102447,7 +102447,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         }
@@ -102461,7 +102461,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: PED::_DONT_BLOCK_PED_AMBIENT_LOOK_AT Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:560 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b->`; evidence: PED::_DONT_BLOCK_PED_AMBIENT_LOOK_AT Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:560 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:117247 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "_unnamed",
@@ -102563,12 +102563,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "compound",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "flags",
           "type": "int",
           "description": ""
         }
@@ -102582,7 +102582,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "VISE signature `u32,i32-> (2->0)`; evidence: Shared .rdata vtable 0x06257900 (fan-in=6) with MISC::_CLEAR_TERRITORY_PROPERTY_FLAGS Source: VISE/docs/re-deep/discovered-unnamed-natives.md:329 (commit 1aba18c). x64 ABI `u32,i32->`; evidence: Shared .rdata vtable 0x06257900 (fan-in=6) with MISC::_CLEAR_TERRITORY_PROPERTY_FLAGS Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:346 (commit 1aba18c).",
+      "notes": "VISE signature `u32,i32-> (2->0)`; evidence: Shared .rdata vtable 0x06257900 (fan-in=6) with MISC::_CLEAR_TERRITORY_PROPERTY_FLAGS Source: VISE/docs/re-deep/discovered-unnamed-natives.md:329 (commit 1aba18c). x64 ABI `u32,i32->`; evidence: Shared .rdata vtable 0x06257900 (fan-in=6) with MISC::_CLEAR_TERRITORY_PROPERTY_FLAGS Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:346 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:80158 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "_unnamed",
@@ -103349,7 +103349,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped to test."
         },
@@ -103719,7 +103719,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped whose outfit wetness target is set."
         },
@@ -104105,12 +104105,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "pos",
           "type": "Vector3",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "param",
           "type": "int",
           "description": ""
         }
@@ -104484,7 +104484,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "scriptFlags",
           "type": "int",
           "description": ""
         }

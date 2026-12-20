@@ -820,7 +820,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Quirk in 1.0.2.1: the stub completely ignores argument slot +0x20 (BOOL p3) while still reading later slots; p3 has no effect in this build.",
       "return_description": "",
       "notes": "x64 ABI `v3,f32,i32,_,h,b->`; evidence: Internal arg slot(s) completely unread by 1.0.2.1 stub while later slots ARE read: +0x20 (BOOL p3). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:205 (commit 1aba18c).",
       "examples": [],
@@ -1124,9 +1124,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Despite the name, analysis shows it walks the object pool and deletes pickup objects belonging to the local player (matching ped and component flags); it takes no arguments, unlike REMOVE_ALL_PICKUPS_OF_TYPE.",
       "return_description": "",
-      "notes": "x64 ABI `->`; evidence: _REMOVE_ALL_PORTABLE_PICKUPS Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:724 (commit 1aba18c).",
+      "notes": "x64 ABI `->`; evidence: _REMOVE_ALL_PORTABLE_PICKUPS Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:724 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:87270-87289 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "network",
@@ -1328,9 +1328,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Clears the player-model fields at +0x27948 and looks up the given item hash in table 0x149a631e8, storing the model's bounds extent at +0x28120 (the size written by SET_SIZE_WIDTH).",
       "return_description": "",
-      "notes": "VISE signature `(Hash p0) -> void (rage.tools iter2-medium)`; x64 ABI `u64->`; evidence: param_width_64bit_mismatch: p0 (Hash p0 @ +0x0) is loaded as full 64-bit qword (u64 pointer/64-bit hash/ID), not 32-bit Hash. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:124 (commit 1aba18c).",
+      "notes": "VISE signature `(Hash p0) -> void (rage.tools iter2-medium)`; x64 ABI `u64->`; evidence: param_width_64bit_mismatch: p0 (Hash p0 @ +0x0) is loaded as full 64-bit qword (u64 pointer/64-bit hash/ID), not 32-bit Hash. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:124 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:82448-82470 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "network",
@@ -1771,9 +1771,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Reads a player's ped size from +0x928 into the spawn config at +0x28; player 0 resolves the local player ped, and the script passes its player byte when not 255.",
       "return_description": "",
-      "notes": "VISE signature `(int p0) -> void`; x64 ABI `u8->`; evidence: p0 (int p0 @ +0x0) is loaded as single low byte u8, not int. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:319 (commit 1aba18c).",
+      "notes": "VISE signature `(int p0) -> void`; x64 ABI `u8->`; evidence: p0 (int p0 @ +0x0) is loaded as single low byte u8, not int. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:319 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:83494-83516 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "network",
@@ -1843,9 +1843,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Compares a gamer handle with the local player's handle, returning 2 for the local gamer and 0 otherwise; scripts treat 2 as allowed, 1 as pending and 0 as denied.",
       "return_description": "",
-      "notes": "x64 ABI `u64,_->u32`; evidence: Trailing arg slot(s) completely unread/ignored by 1.0.2.1 stub: +0x8 (int p1). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:234 (commit 1aba18c).",
+      "notes": "x64 ABI `u64,_->u32`; evidence: Trailing arg slot(s) completely unread/ignored by 1.0.2.1 stub: +0x8 (int p1). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:234 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:83668-83695 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "network",
@@ -2075,9 +2075,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns field +4 of the last point in an object's path ring buffer (0x80-byte points), fed as the end parameter to _COMPUTE_OBJECT_PATH_POINT.",
       "return_description": "",
-      "notes": "VISE signature `h->f32 (2->1)`; evidence: Rare ECS component CObjectECS_C1A (fan-in=2) shared with OBJECT::_COMPUTE_OBJECT_PATH_POINT Source: VISE/docs/re-deep/discovered-unnamed-natives.md:494 (commit 1aba18c). x64 ABI `h->f32`; evidence: Rare ECS component CObjectECS_C1A (fan-in=2) shared with OBJECT::_COMPUTE_OBJECT_PATH_POINT Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:456 (commit 1aba18c).",
+      "notes": "VISE signature `h->f32 (2->1)`; evidence: Rare ECS component CObjectECS_C1A (fan-in=2) shared with OBJECT::_COMPUTE_OBJECT_PATH_POINT Source: VISE/docs/re-deep/discovered-unnamed-natives.md:494 (commit 1aba18c). x64 ABI `h->f32`; evidence: Rare ECS component CObjectECS_C1A (fan-in=2) shared with OBJECT::_COMPUTE_OBJECT_PATH_POINT Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:456 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:88751-88773 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "network",
@@ -2288,9 +2288,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Builds a weighted spawn-config limit entry (volume, bool, float weight, two ints) and adds it to the spawn config's weighted list at +0x5c0; scripts send weighted entries here.",
       "return_description": "",
-      "notes": "VISE signature `i32,b,f32,i32,i32-> (5->0)`; evidence: Exclusive shared callee 0x05AAD680 (fan-in=2, sz=57B) shared with NETWORK::_NETWORK_SPAWN_CONFIG_CLEAR_LIMIT_VOLUME Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.md:231 (commit 1aba18c). x64 ABI `i32,b,f32,i32,i32->`; evidence: Exclusive shared callee 0x05AAD680 (fan-in=2, sz=57B) shared with NETWORK::_NETWORK_SPAWN_CONFIG_CLEAR_LIMIT_VOLUME Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:444 (commit 1aba18c).",
+      "notes": "VISE signature `i32,b,f32,i32,i32-> (5->0)`; evidence: Exclusive shared callee 0x05AAD680 (fan-in=2, sz=57B) shared with NETWORK::_NETWORK_SPAWN_CONFIG_CLEAR_LIMIT_VOLUME Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.md:231 (commit 1aba18c). x64 ABI `i32,b,f32,i32,i32->`; evidence: Exclusive shared callee 0x05AAD680 (fan-in=2, sz=57B) shared with NETWORK::_NETWORK_SPAWN_CONFIG_CLEAR_LIMIT_VOLUME Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:444 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:84301-84343 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "network",
@@ -2336,9 +2336,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Builds an unweighted spawn-config limit entry (volume, bool, two ints) and adds it to the plain list at +0x438; scripts use it when an entry has no weight.",
       "return_description": "",
-      "notes": "VISE signature `i32,b,i32,i32-> (4->0)`; evidence: Exclusive shared callee 0x03243190 (fan-in=3, sz=95B) shared with NETWORK::_NETWORK_SPAWN_CONFIG_SET_LIMIT_VOLUME Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.md:232 (commit 1aba18c). x64 ABI `i32,b,i32,i32->`; evidence: Exclusive shared callee 0x03243190 (fan-in=3, sz=95B) shared with NETWORK::_NETWORK_SPAWN_CONFIG_SET_LIMIT_VOLUME Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:445 (commit 1aba18c).",
+      "notes": "VISE signature `i32,b,i32,i32-> (4->0)`; evidence: Exclusive shared callee 0x03243190 (fan-in=3, sz=95B) shared with NETWORK::_NETWORK_SPAWN_CONFIG_SET_LIMIT_VOLUME Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.md:232 (commit 1aba18c). x64 ABI `i32,b,i32,i32->`; evidence: Exclusive shared callee 0x03243190 (fan-in=3, sz=95B) shared with NETWORK::_NETWORK_SPAWN_CONFIG_SET_LIMIT_VOLUME Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:445 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:84514-84551 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "network",

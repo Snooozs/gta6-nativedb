@@ -539,9 +539,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "DB name mismatch: ragetools reads the handler as _DOES_VEHICLE_ALLOW_PED, resolving ped and vehicle and testing gated flags; robbergetvehicle.cs reacts when it returns false.",
       "return_description": "",
-      "notes": "x64 ABI `h,h,b,b->b`; evidence: _DOES_VEHICLE_ALLOW_PED Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:448 (commit 1aba18c).",
+      "notes": "x64 ABI `h,h,b,b->b`; evidence: _DOES_VEHICLE_ALLOW_PED Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:448 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:186024-186064 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -623,9 +623,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the active vehicle mission type; VISE's driving notes observed it return 1 (cruise) for moving AI cars.",
       "return_description": "",
-      "notes": "Call site: \"| HIGH | 0x43C713462465671F | 0x044C0C60 | 0x044F3C60 | TASK::_IS_VEHICLE_RUNNING_SCRIPT_TASK | h,i32->b (3->1) | EXCLUSIVE_CALLEE | Exclusive terminal callee 0x04A05200 (fan-in=2, sz=132B) shared with TASK::GET_ACTIVE_VEHICLE_MISSION_TYPE |\" Source: VISE/docs/re-deep/discovered-unnamed-natives.md:399 (commit 1aba18c). Call site: \"| T2-HIGH | P1 | 0x43C713462465671F | 0x044C0C60 | TASK::_IS_VEHICLE_RUNNING_SCRIPT_TASK | h,i32->b | - | EXCLUSIVE_CALLEE | Exclusive terminal callee 0x04A05200 (fan-in=2, sz=132B) shared with TASK::GET_ACTIVE_VEHICLE_MISSION_TYPE |\" Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:765 (commit 1aba18c).",
+      "notes": "Call site: \"| HIGH | 0x43C713462465671F | 0x044C0C60 | 0x044F3C60 | TASK::_IS_VEHICLE_RUNNING_SCRIPT_TASK | h,i32->b (3->1) | EXCLUSIVE_CALLEE | Exclusive terminal callee 0x04A05200 (fan-in=2, sz=132B) shared with TASK::GET_ACTIVE_VEHICLE_MISSION_TYPE |\" Source: VISE/docs/re-deep/discovered-unnamed-natives.md:399 (commit 1aba18c). Call site: \"| T2-HIGH | P1 | 0x43C713462465671F | 0x044C0C60 | TASK::_IS_VEHICLE_RUNNING_SCRIPT_TASK | h,i32->b | - | EXCLUSIVE_CALLEE | Exclusive terminal callee 0x04A05200 (fan-in=2, sz=132B) shared with TASK::GET_ACTIVE_VEHICLE_MISSION_TYPE |\" Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:765 (commit 1aba18c). Source: VISE/docs/re-deep/vehicles-driving-traffic-1.0.2.1.md:149 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "task",
@@ -901,9 +901,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the ped's desired movement blend ratio as a float; Kerosene's lab logs it alongside the walk/run/sprint states and on-foot flag.",
       "return_description": "",
-      "notes": "Call site: \"TASK::GET_PED_DESIRED_MOVE_BLEND_RATIO(e));\" Source: Kerosene/src/lab.cpp:1172 (commit 3b33474).",
+      "notes": "Call site: \"TASK::GET_PED_DESIRED_MOVE_BLEND_RATIO(e));\" Source: Kerosene/src/lab.cpp:1172 (commit 3b33474). Source: Kerosene/src/lab.cpp:1169-1172 (commit 3b33474).",
       "examples": [],
       "tags": [
         "task",
@@ -1028,7 +1028,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped whose script tasks are inspected."
         },
@@ -1038,7 +1038,7 @@
           "description": "Script task number to look up, such as 188 for TASK_TURN_PED_TO_FACE_ENTITY or 141 for TASK_PERFORM_SEQUENCE; 0 matches any task."
         },
         {
-          "name": "p2",
+          "name": "unused",
           "type": "bool",
           "description": "Ignored by the native; scripts pass false."
         }
@@ -1287,9 +1287,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Reports whether the ped is active in a scenario; Kerosene's lab logs it with FALSE alongside IS_PED_USING_ANY_SCENARIO and PED_HAS_USE_SCENARIO_TASK.",
       "return_description": "",
-      "notes": "x64 ABI `h,b->b`; evidence: Embedded hash 0x7D37D33C55ECA06B at 0x14445FB21; unpacks [rax+0x0]:16B(h,2xqword), [rax+0x10]:b -> impl 0x1420F32E0 (entity resolve 0x14526E340), ret b (movzx eax,al) -> [rsi+8]. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:256 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b->b`; evidence: Embedded hash 0x7D37D33C55ECA06B at 0x14445FB21; unpacks [rax+0x0]:16B(h,2xqword), [rax+0x10]:b -> impl 0x1420F32E0 (entity resolve 0x14526E340), ret b (movzx eax,al) -> [rsi+8]. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:256 (commit 1aba18c). Source: Kerosene/src/lab.cpp:416-418 (commit 3b33474).",
       "examples": [],
       "tags": [
         "task",
@@ -1423,9 +1423,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether the ped is getting up; Kerosene includes it in its movement gate with falling, ragdoll, swimming, climbing, vaulting and diving.",
       "return_description": "",
-      "notes": "Call site: \"PED::IS_PED_VAULTING(p) || PED::IS_PED_DIVING(p) || TASK::IS_PED_GETTING_UP(p) || noclip::active()) {\" Source: Kerosene/src/player.cpp:353 (commit 3b33474).",
+      "notes": "Call site: \"PED::IS_PED_VAULTING(p) || PED::IS_PED_DIVING(p) || TASK::IS_PED_GETTING_UP(p) || noclip::active()) {\" Source: Kerosene/src/player.cpp:353 (commit 3b33474). Source: Kerosene/src/player.cpp:350-353 (commit 3b33474).",
       "examples": [],
       "tags": [
         "task",
@@ -1443,7 +1443,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": ""
         }
@@ -1455,9 +1455,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether the ped is in writhe/down; Kerosene warns calling it on every nearby ped each tick hung the game and uses health and ragdoll instead.",
       "return_description": "",
-      "notes": "Call site: \"Never IS_PED_DEAD_OR_DYING / IS_PED_FATALLY_INJURED / IS_PED_IN_WRITHE here: called on every nearby ped\" Source: Kerosene/src/engine_vicehook.cpp:347 (commit 3b33474).",
+      "notes": "Call site: \"Never IS_PED_DEAD_OR_DYING / IS_PED_FATALLY_INJURED / IS_PED_IN_WRITHE here: called on every nearby ped\" Source: Kerosene/src/engine_vicehook.cpp:347 (commit 3b33474). Source: https://sixexplorer.com/natives/0xD91829BF21492ADE (accessed 2026-12-19). Source: Kerosene/src/engine_vicehook.cpp:347-348 (commit 3b33474).",
       "examples": [],
       "tags": [
         "task",
@@ -1824,9 +1824,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Reports whether the ped has a use-scenario task; ViceHook's usingScenario ORs it with PED::IS_PED_USING_ANY_SCENARIO, and Kerosene logs it with the scenario state.",
       "return_description": "",
-      "notes": "Code comment: \"M14: each scenario category plays a sample: the player's on the player, an animal one on an animal of the species its name gives (bird chicken: a chicken), made 4 m ahead. The game's own scenario state says it took.\" Source: vicehook/menu/menu.cpp:4024-4027 (commit 805f710).",
+      "notes": "Code comment: \"M14: each scenario category plays a sample: the player's on the player, an animal one on an animal of the species its name gives (bird chicken: a chicken), made 4 m ahead. The game's own scenario state says it took.\" Source: vicehook/menu/menu.cpp:4024-4027 (commit 805f710). Source: vicehook/menu/menu.cpp:4025-4027 (commit 805f710). Source: Kerosene/src/lab.cpp:416-418 (commit 3b33474).",
       "examples": [],
       "tags": [
         "task",
@@ -2430,17 +2430,17 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "heading",
           "type": "float",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "timeout",
           "type": "int",
           "description": ""
         }
@@ -2454,7 +2454,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Turns a ped to a heading; the heading argument is in radians, not degrees (called in game).",
       "return_description": "",
-      "notes": "evidence: Heading is in radians, not degrees. [called] Source: VISE/docs/re-deep/outfits-and-peds-tasks-1.0.2.1.md:49 (commit 1aba18c).",
+      "notes": "evidence: Heading is in radians, not degrees. [called] Source: VISE/docs/re-deep/outfits-and-peds-tasks-1.0.2.1.md:49 (commit 1aba18c). Source: https://sixexplorer.com/natives/0x6780E0C26C46C5C8 (accessed 2026-12-19).",
       "examples": [],
       "tags": [
         "task",
@@ -3235,9 +3235,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Makes the ped cower; Kerosene's NPC menu uses TASK_COWER(selected, 10000, player, 0) for its Cower action.",
       "return_description": "",
-      "notes": "x64 ABI `h,i32,h,i32->`; evidence: Embedded hash 0x716F71EAC14E0161 at 0x1444C4ADA; unpacks [rax+0x0]:16B(h), [rax+0x10]:i32, [rax+0x18]:16B(h), [rax+0x28]:i32 -> impl 0x1444EA840, void. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:265 (commit 1aba18c).",
+      "notes": "x64 ABI `h,i32,h,i32->`; evidence: Embedded hash 0x716F71EAC14E0161 at 0x1444C4ADA; unpacks [rax+0x0]:16B(h), [rax+0x10]:i32, [rax+0x18]:16B(h), [rax+0x28]:i32 -> impl 0x1444EA840, void. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:265 (commit 1aba18c). Source: Kerosene/src/npc.cpp:238-241 (commit 3b33474).",
       "examples": [],
       "tags": [
         "task",
@@ -3663,9 +3663,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Makes the ped flee from a target ped; Kerosene's NPC menu and self-test call it with (ped, player, 0, 0) and then poll IS_PED_FLEEING.",
       "return_description": "",
-      "notes": "VISE signature `(Ped p0, Ped p1, int p2, int p3) -> void (corroborated)`; x64 ABI `h,h,i32,u64->`; evidence: param_width_64bit_mismatch: p3 (int p3 @ +0x28) is loaded as full 64-bit qword (u64 pointer/64-bit hash/ID), not 32-bit int. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:129 (commit 1aba18c).",
+      "notes": "VISE signature `(Ped p0, Ped p1, int p2, int p3) -> void (corroborated)`; x64 ABI `h,h,i32,u64->`; evidence: param_width_64bit_mismatch: p3 (int p3 @ +0x28) is loaded as full 64-bit qword (u64 pointer/64-bit hash/ID), not 32-bit int. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:129 (commit 1aba18c). Source: Kerosene/src/npc.cpp:214-216 (commit 3b33474). Source: Kerosene/src/selftest.cpp:99-104 (commit 3b33474).",
       "examples": [],
       "tags": [
         "task",
@@ -3897,9 +3897,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Walks/follows the navmesh to a coordinate; VISE's script-struct support notes its target is read with an aligned 16-byte move at +0x08 after an 8-byte struct header.",
       "return_description": "",
-      "notes": "x64 ABI `h,u64->`; evidence: Embedded hash 0xB1BB46ECEA2C5862 at 0x1444C576D; unpacks [rax+0x0]:16B(h), [rax+0x10]:u64 -> impl 0x1456DCF50 (CPed* resolve (0x14526E340)), void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:718 (commit 1aba18c). Upstream note: \"TASK::TASK_FOLLOW_NAV_MESH_TO_COORD is one: it reads its target vector at +0x08 with an aligned 16-byte move.\" Source: VISE/docs/luau-cookbook.md:178 (commit 1aba18c).",
+      "notes": "x64 ABI `h,u64->`; evidence: Embedded hash 0xB1BB46ECEA2C5862 at 0x1444C576D; unpacks [rax+0x0]:16B(h), [rax+0x10]:u64 -> impl 0x1456DCF50 (CPed* resolve (0x14526E340)), void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:718 (commit 1aba18c). Upstream note: \"TASK::TASK_FOLLOW_NAV_MESH_TO_COORD is one: it reads its target vector at +0x08 with an aligned 16-byte move.\" Source: VISE/docs/luau-cookbook.md:178 (commit 1aba18c). Source: VISE/plugins/luau/src/plugin.cpp:3941-3943 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "task",
@@ -4018,9 +4018,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "DB name mismatch: ragetools reads it as _TASK_FOLLOW_PED_AND_CONVERSE, a (ped, target ped, 6-cell struct) task using follow-and-converse task 0x3c; scripts pass the player as target.",
       "return_description": "",
-      "notes": "VISE signature `h,h,u64,u64,u64,u64,u64,u64-> (10->0)`; evidence: Shared .rdata vtable 0x066D7400 (fan-in=4) with TASK::TASK_FOLLOW_AND_CONVERSE_WITH_PED, TASK::TASK_WANDER_AND_CONVERSE_WITH_PED \\ Source: VISE/docs/re-deep/discovered-unnamed-natives.md:404 (commit 1aba18c). x64 ABI `h,h,u64,u64,u64,u64,u64,u64->`; evidence: Shared .rdata vtable 0x066D7400 (fan-in=4) with TASK::TASK_FOLLOW_AND_CONVERSE_WITH_PED, TASK::TASK_WANDER_AND_CONVERSE_WITH_PED \\ Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:769 (commit 1aba18c).",
+      "notes": "VISE signature `h,h,u64,u64,u64,u64,u64,u64-> (10->0)`; evidence: Shared .rdata vtable 0x066D7400 (fan-in=4) with TASK::TASK_FOLLOW_AND_CONVERSE_WITH_PED, TASK::TASK_WANDER_AND_CONVERSE_WITH_PED \\ Source: VISE/docs/re-deep/discovered-unnamed-natives.md:404 (commit 1aba18c). x64 ABI `h,h,u64,u64,u64,u64,u64,u64->`; evidence: Shared .rdata vtable 0x066D7400 (fan-in=4) with TASK::TASK_FOLLOW_AND_CONVERSE_WITH_PED, TASK::TASK_WANDER_AND_CONVERSE_WITH_PED \\ Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:769 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:154530-154589 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -5437,9 +5437,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Makes the ped leave any vehicle; VISE notes its (ped, 0, 0) layout was only read from code and CLEAR_PED_TASKS_IMMEDIATELY is the tested way out, while Kerosene calls it as leaveVehicle(ped, 0, 0).",
       "return_description": "",
-      "notes": "evidence: +0x00 Ped(16B), +0x10 i32 delayMs, +0x18 i32 flags Source: VISE/docs/re-deep/law-peds-world-1.0.2.1.md:243 (commit 1aba18c). evidence: (ped, veh, 5000, seat, 1.0, 0) walks the ped into the vehicle. [seen] early sessions. TASK_LEAVE_ANY_VEHICLE (0xC090DDB8AFB2AB20) layout: code only. Source: VISE/docs/re-deep/outfits-and-peds-tasks-1.0.2.1.md:53 (commit 1aba18c). Upstream note: \"TASK_LEAVE_ANY_VEHICLE (0xC090DDB8AFB2AB20, RVA 0x044C7440): the layout (ped, 0, 0) was only read from code.\" Source: VISE/docs/re-deep/vehicles-driving-traffic-1.0.2.1.md:164 (commit 1aba18c).",
+      "notes": "evidence: +0x00 Ped(16B), +0x10 i32 delayMs, +0x18 i32 flags Source: VISE/docs/re-deep/law-peds-world-1.0.2.1.md:243 (commit 1aba18c). evidence: (ped, veh, 5000, seat, 1.0, 0) walks the ped into the vehicle. [seen] early sessions. TASK_LEAVE_ANY_VEHICLE (0xC090DDB8AFB2AB20) layout: code only. Source: VISE/docs/re-deep/outfits-and-peds-tasks-1.0.2.1.md:53 (commit 1aba18c). Upstream note: \"TASK_LEAVE_ANY_VEHICLE (0xC090DDB8AFB2AB20, RVA 0x044C7440): the layout (ped, 0, 0) was only read from code.\" Source: VISE/docs/re-deep/vehicles-driving-traffic-1.0.2.1.md:164 (commit 1aba18c). Source: VISE/docs/re-deep/vehicles-driving-traffic-1.0.2.1.md:164 (commit 1aba18c). Source: Kerosene/src/engine_vicehook.cpp:427 (commit 3b33474).",
       "examples": [],
       "tags": [
         "task",
@@ -5622,9 +5622,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Starts the ped parachuting; its two trailing bool parameters are unread/ignored by the 1.0.2.1 stub, and Kerosene's ejector-seat idea notes the parachute item must be found first.",
       "return_description": "",
-      "notes": "x64 ABI `h,_,_->`; evidence: Trailing arg slot(s) completely unread/ignored by 1.0.2.1 stub: +0x10 (BOOL p1), +0x18 (BOOL p2). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:240 (commit 1aba18c). Upstream note: \"Ejector Seat parachute: TASK_PARACHUTE is in the SDK; the parachute item has to be found first.\" Source: Kerosene/research/sandbox/NOTES.md:99 (commit 3b33474).",
+      "notes": "x64 ABI `h,_,_->`; evidence: Trailing arg slot(s) completely unread/ignored by 1.0.2.1 stub: +0x10 (BOOL p1), +0x18 (BOOL p2). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:240 (commit 1aba18c). Upstream note: \"Ejector Seat parachute: TASK_PARACHUTE is in the SDK; the parachute item has to be found first.\" Source: Kerosene/research/sandbox/NOTES.md:99 (commit 3b33474). Source: VISE/docs/ragetools-diff-report.md:719 (commit 1aba18c). Source: Kerosene/research/sandbox/NOTES.md:99 (commit 3b33474).",
       "examples": [],
       "tags": [
         "task",
@@ -5959,9 +5959,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "DB name mismatch: ragetools reads it as _TASK_PLAY_EVASIVE_ANIM_FROM_COORD, dispatching SCRIPT_TASK_EVASIVE_ANIM (0x32) with a threat Vector3 and flag mask; motelambulance.cs uses it for a dive from a coordinate.",
       "return_description": "",
-      "notes": "VISE signature `h,v3,i32-> (5->0)`; evidence: Exclusive terminal callee 0x0213E740 (fan-in=2, sz=404B) shared with TASK::TASK_EVASIVE_ANIM \\ Source: VISE/docs/re-deep/discovered-unnamed-natives.md:409 (commit 1aba18c). VISE signature `Exact ECS/bitmask match (R/R) on GLB_0a955021->+0x0 [BIT mask=0x4...`; x64 ABI `h,v3,i32->`; evidence: Exclusive terminal callee 0x0213E740 (fan-in=2, sz=404B) shared with TASK::TASK_EVASIVE_ANIM \\ Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:774 (commit 1aba18c).",
+      "notes": "VISE signature `h,v3,i32-> (5->0)`; evidence: Exclusive terminal callee 0x0213E740 (fan-in=2, sz=404B) shared with TASK::TASK_EVASIVE_ANIM \\ Source: VISE/docs/re-deep/discovered-unnamed-natives.md:409 (commit 1aba18c). VISE signature `Exact ECS/bitmask match (R/R) on GLB_0a955021->+0x0 [BIT mask=0x4...`; x64 ABI `h,v3,i32->`; evidence: Exclusive terminal callee 0x0213E740 (fan-in=2, sz=404B) shared with TASK::TASK_EVASIVE_ANIM \\ Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:774 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:161548-161582 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -6146,9 +6146,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Puts a ped directly into melee; VISE says the decompiled handler reads one argument cell and ignores it (not run in game), and the stub loads that argument as a 64-bit qword.",
       "return_description": "",
-      "notes": "VISE signature `(int p0) -> void (corroborated)`; x64 ABI `u64->`; evidence: param_width_64bit_mismatch: p0 (int p0 @ +0x0) is loaded as full 64-bit qword (u64 pointer/64-bit hash/ID), not 32-bit int. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:132 (commit 1aba18c). Upstream note: \"Melee: TASK_PUT_PED_DIRECTLY_INTO_MELEE reads one argument cell and ignores it per the decompile; no run.\" Source: VISE/docs/re-deep/outfits-and-peds-tasks-1.0.2.1.md:79 (commit 1aba18c).",
+      "notes": "VISE signature `(int p0) -> void (corroborated)`; x64 ABI `u64->`; evidence: param_width_64bit_mismatch: p0 (int p0 @ +0x0) is loaded as full 64-bit qword (u64 pointer/64-bit hash/ID), not 32-bit int. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:132 (commit 1aba18c). Upstream note: \"Melee: TASK_PUT_PED_DIRECTLY_INTO_MELEE reads one argument cell and ignores it per the decompile; no run.\" Source: VISE/docs/re-deep/outfits-and-peds-tasks-1.0.2.1.md:79 (commit 1aba18c). Source: VISE/docs/re-deep/outfits-and-peds-tasks-1.0.2.1.md:79 (commit 1aba18c). Source: VISE/docs/ragetools-diff-report.md:345 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "task",
@@ -6834,9 +6834,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Turns a ped to face a coordinate for a duration in ms; Kerosene calls it from its nativeOk/try-guarded helper.",
       "return_description": "",
-      "notes": "Call site: \"constexpr uint64_t kGoToCoord = 0x8705C177A43BB734ull, kFaceCoord = 0xF53C7A8EE2256CF5ull;\" Source: Kerosene/src/engine_vicehook.cpp:397 (commit 3b33474). Call site: \"TASK::TASK_TURN_PED_TO_FACE_COORD(E(p), toVector3(at), ms);\" Source: Kerosene/src/engine_vicehook.cpp:412 (commit 3b33474).",
+      "notes": "Call site: \"constexpr uint64_t kGoToCoord = 0x8705C177A43BB734ull, kFaceCoord = 0xF53C7A8EE2256CF5ull;\" Source: Kerosene/src/engine_vicehook.cpp:397 (commit 3b33474). Call site: \"TASK::TASK_TURN_PED_TO_FACE_COORD(E(p), toVector3(at), ms);\" Source: Kerosene/src/engine_vicehook.cpp:412 (commit 3b33474). Source: Kerosene/src/engine_vicehook.cpp:410-413 (commit 3b33474).",
       "examples": [],
       "tags": [
         "task",
@@ -6958,7 +6958,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": ""
         },
@@ -6968,7 +6968,7 @@
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "distance",
           "type": "float",
           "description": ""
         },
@@ -7002,7 +7002,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x044C89A0, 3 script call sites, 9 arg cells, 0 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted gta5 hash 0x9FDA1B3D7E7028B3 (TASK_USE_NEAREST_SCENARIO_CHAIN_TO_COORD). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:162292-162344 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x044C89A0, 3 script call sites, 9 arg cells, 0 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted gta5 hash 0x9FDA1B3D7E7028B3 (TASK_USE_NEAREST_SCENARIO_CHAIN_TO_COORD). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:162292-162344 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x818FD74C6025E4C2 (accessed 2026-12-19).",
       "examples": [],
       "tags": [
         "abi-metadata"
@@ -7548,7 +7548,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Drives a vehicle to a destination using a driving-style bitmask; vicehook's driving guide lists it among the drive tasks that take the driving style Hash.",
       "return_description": "",
       "notes": "x64 ABI `h,h,v3,f32,u32,i32,f32,f32,b,b->`; evidence: Embedded hash 0xEBCABA7C80DBE5F2 at 0x1444C92FE; unpacks [rax+0x0]:16B(h), [rax+0x10]:16B(h), [rax+0x20]:16B(v3), [rax+0x30]:f32, [rax+0x38]:u32, [rax+0x40]:i32, [rax+0x48]:f32, [rax+0x50]:f32, [rax+0x58]:b, [rax+0x60]:b -> impl 0x145C3A530, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:739 (commit 1aba18c). Upstream note: \"A driving style is the int (typed Hash in natives.h) that TASK_VEHICLE_DRIVE_WANDER, TASK_VEHICLE_DRIVE_TO_COORD, TASK_VEHICLE_DRIVE_TO_DESTINATION, SET_DRIVE_TASK_DRIVING_STYLE and the other drive tasks take.\" Source: vicehook/docs/DRIVING.md:12-14 (commit 805f710).",
       "examples": [],
@@ -8350,9 +8350,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Orders ambient wandering in an area (x/y/z, radius, min walk length and pause seconds); VISE's NpcDirector uses it for natural wandering and leaves the ped reactive unless keep_blocking is set.",
       "return_description": "",
-      "notes": "x64 ABI `h,v3,f32,f32,f32,b->`; evidence: Embedded hash 0x5C5F0CEA1FABCB93 at 0x1444CA683; unpacks [rax+0x0]:16B(h), [rax+0x10]:16B(v3), [rax+0x20]:f32, [rax+0x28]:f32, [rax+0x30]:f32, [rax+0x38]:b -> impl 0x1444D5570, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:753 (commit 1aba18c).",
+      "notes": "x64 ABI `h,v3,f32,f32,f32,b->`; evidence: Embedded hash 0x5C5F0CEA1FABCB93 at 0x1444CA683; unpacks [rax+0x0]:16B(h), [rax+0x10]:16B(v3), [rax+0x20]:f32, [rax+0x28]:f32, [rax+0x30]:f32, [rax+0x38]:b -> impl 0x1444D5570, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:753 (commit 1aba18c). Source: VISE/scripts/lib/npc_director.luau:360-390 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "task",
@@ -8638,9 +8638,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Ragetools finds the handler is MISC::_UPDATE_SCRIPT_INSTANCE_POSITION, not sweep-aim: it keys a 2-cell System.Guid record in the script-instance map and writes a Vector3 at +0x30; gamemodes calls it before _TRY_CHECK_GUID_INSTANCE_READY.",
       "return_description": "",
-      "notes": "VISE signature `(Any p0, Any p1, Vector3 p2) -> void (rage.tools iter1-medium)`; x64 ABI `h,v3->`; evidence: any_merged_16byte_handle: p0+p1 (Any p0, Any p1 @ +0x0..+0xF) are unpacked as ONE 16-byte xmmword (vmovups xmm*, [rax+0x0]), not two separate 8-byte scalars. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:52 (commit 1aba18c). x64 ABI `h,v3->`; evidence: Embedded hash 0x2018D503E01EC7B9 at 0x144A96CC2 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B xmm16), +0x10 v3(16B) -> calls 0x145B3B7C0, returns void. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:428 (commit 1aba18c).",
+      "notes": "VISE signature `(Any p0, Any p1, Vector3 p2) -> void (rage.tools iter1-medium)`; x64 ABI `h,v3->`; evidence: any_merged_16byte_handle: p0+p1 (Any p0, Any p1 @ +0x0..+0xF) are unpacked as ONE 16-byte xmmword (vmovups xmm*, [rax+0x0]), not two separate 8-byte scalars. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:52 (commit 1aba18c). x64 ABI `h,v3->`; evidence: Embedded hash 0x2018D503E01EC7B9 at 0x144A96CC2 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B xmm16), +0x10 v3(16B) -> calls 0x145B3B7C0, returns void. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:428 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:59748-59784 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -8925,7 +8925,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": ""
         }
@@ -8939,7 +8939,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `h->b`; evidence: Embedded hash 0x2BC0FE348FEC8A58 at 0x144A97327; unpacks [rax+0x0]:16B(h,inline) -> impl 0x144A98780 (CPed* resolve (0x14526E340)), ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:764 (commit 1aba18c).",
+      "notes": "x64 ABI `h->b`; evidence: Embedded hash 0x2BC0FE348FEC8A58 at 0x144A97327; unpacks [rax+0x0]:16B(h,inline) -> impl 0x144A98780 (CPed* resolve (0x14526E340)), ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:764 (commit 1aba18c). Source: https://sixexplorer.com/natives/0x2BC0FE348FEC8A58 (accessed 2026-12-19).",
       "examples": [],
       "tags": [
         "task",
@@ -9514,12 +9514,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "waypointRecording",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "point",
           "type": "int",
           "description": ""
         }
@@ -9533,7 +9533,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `i32,i32->f32`; evidence: Embedded hash 0x43CC5356FFA9DD51 at 0x144A97A7F; unpacks [rax+0x0]:i32, [rax+0x8]:i32 -> impl 0x144A98110, ret f32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:777 (commit 1aba18c).",
+      "notes": "x64 ABI `i32,i32->f32`; evidence: Embedded hash 0x43CC5356FFA9DD51 at 0x144A97A7F; unpacks [rax+0x0]:i32, [rax+0x8]:i32 -> impl 0x144A98110, ret f32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:777 (commit 1aba18c). Source: https://sixexplorer.com/natives/0x43CC5356FFA9DD51 (accessed 2026-12-19).",
       "examples": [],
       "tags": [
         "task",
@@ -9686,9 +9686,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _TASK_VEHICLE_PICK_UP_PED: builds a drive task with driver, vehicle, target ped, destination, speed and flags; clubvideo calls it after TASK_VEHICLE_DRIVE_TO_DESTINATION to collect a ped.",
       "return_description": "",
-      "notes": "x64 ABI `h,h,h,v3,f32,i32,i32,b,b,v3->`; evidence: Embedded hash 0x02E327438D4413F4 at 0x1444C9D69; unpacks [rax+0x0]:16B(h), [rax+0x10]:16B(h), [rax+0x20]:16B(h), [rax+0x30]:16B(v3), [rax+0x40]:f32, [rax+0x48]:i32, [rax+0x50]:i32, [rax+0x58]:b, [rax+0x60]:b, [rax+0x68]:16B(v3) -> impl 0x1444D84E0 (CVehicle* resolve (0... Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:815 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:153765 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
+      "notes": "x64 ABI `h,h,h,v3,f32,i32,i32,b,b,v3->`; evidence: Embedded hash 0x02E327438D4413F4 at 0x1444C9D69; unpacks [rax+0x0]:16B(h), [rax+0x10]:16B(h), [rax+0x20]:16B(h), [rax+0x30]:16B(v3), [rax+0x40]:f32, [rax+0x48]:i32, [rax+0x50]:i32, [rax+0x58]:b, [rax+0x60]:b, [rax+0x68]:16B(v3) -> impl 0x1444D84E0 (CVehicle* resolve (0... Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:815 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:153765 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:153765-153834 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -9740,9 +9740,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _TASK_PED_REMOVE_HELMET: checks the ped wears a helmets item (0x119F1244), removes headwear, restores base, and sets component flags; scripts call it on the player.",
       "return_description": "",
-      "notes": "x64 ABI `h,b,_,i32,b->b`; evidence: Internal arg slot(s) completely unread by 1.0.2.1 stub while later slots ARE read: +0x18 (BOOL p2). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:215 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b,_,i32,b->b`; evidence: Internal arg slot(s) completely unread by 1.0.2.1 stub while later slots ARE read: +0x18 (BOOL p2). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:215 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:153835-153877 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -10179,9 +10179,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _TASK_INVESTIGATION_ADVANCED: dispatches SCRIPT_TASK_INVESTIGATE (0x6c) via the shared investigate helper, taking an 80-byte struct of target entity/coords, instigator, flags and hashes.",
       "return_description": "",
-      "notes": "VISE signature `h,u64-> (3->0)`; evidence: Exclusive shared callee 0x044E3AA0 (fan-in=2, sz=235B) shared with TASK::TASK_INVESTIGATE Source: VISE/docs/re-deep/discovered-unnamed-natives.md:433 (commit 1aba18c). x64 ABI `h,u64->`; evidence: Exclusive shared callee 0x044E3AA0 (fan-in=2, sz=235B) shared with TASK::TASK_INVESTIGATE Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:804 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:154973 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools iter1-medium.",
+      "notes": "VISE signature `h,u64-> (3->0)`; evidence: Exclusive shared callee 0x044E3AA0 (fan-in=2, sz=235B) shared with TASK::TASK_INVESTIGATE Source: VISE/docs/re-deep/discovered-unnamed-natives.md:433 (commit 1aba18c). x64 ABI `h,u64->`; evidence: Exclusive shared callee 0x044E3AA0 (fan-in=2, sz=235B) shared with TASK::TASK_INVESTIGATE Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:804 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:154973 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools iter1-medium. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:154973-155002 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -10344,7 +10344,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _ENABLE_AMBIENT_SCENARIO_MODE/_ENABLE_AMBIENT_SCENARIO_OVERRIDE: if bit 0 of the mode byte is clear, sets it and resets the shared scenario state block; moneypartyhard calls it at cleanup.",
       "return_description": "",
       "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `TASK::_ENABLE_AMBIENT_SCENARIO_MODE`; confidence `rage.tools exe-ghidra-consensus-3`; handler RVA `0x0445D400`. ragetools research: If bit0 of the mode byte is clear, sets it and resets the same state block as 0x523F; called at moneypartyhard cleanup right before _SET_SCENARIO_GROUP_ENABLED_HASH. | third blind reading agrees: _ENABLE_AMBIENT_SCENARIO_OVERRIDE Source: VISE/profiles/natives.1.0.2.1.json:28216-28218 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:155171-155189 (commit 96ec79d). gta6master handler table lists image RVA `0x0445D400` (stub `62` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:2311 (commit c003f0b). openRAGE script scan at RVA `0x0445d400` records args 0, returns 0, calls 1 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/0445d400.json:2-8 (commit 1dbb94f).",
       "examples": [],
@@ -10413,9 +10413,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _TASK_FLEE_COORD_VIA_ADVANCED: flee-coordinate task with a via point and flags (flee task 0x37), twin of _TASK_FLEE_COORD_ADVANCED, taking 12 cells.",
       "return_description": "",
-      "notes": "Call site: \"| 0x1DA56D83E2C2BCFF | 0x044C4ED0 | TASK::_TASK_FLEE_COORD_VIA_ADVANCED | (Entity p0, Vector3 p1, int p2, Vector3 p3, Any p4, float p5, int p6, Entity p7) -> void | h,v3,i32,v3,u64,f32,i32,h-> | 0x1444E95E0 |\" Source: VISE/docs/ragetools-prs/phase3-medium-cleanup.md:886 (commit 1aba18c).",
+      "notes": "Call site: \"| 0x1DA56D83E2C2BCFF | 0x044C4ED0 | TASK::_TASK_FLEE_COORD_VIA_ADVANCED | (Entity p0, Vector3 p1, int p2, Vector3 p3, Any p4, float p5, int p6, Entity p7) -> void | h,v3,i32,v3,u64,f32,i32,h-> | 0x1444E95E0 |\" Source: VISE/docs/ragetools-prs/phase3-medium-cleanup.md:886 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:155283-155340 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -10471,7 +10471,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _TASK_DOG_CONFRONT: builds task 0x17A and dispatches SCRIPT_TASK_DOG_CONFRONT (0x20); scripts call it on dogs after Hash('ctaskdogconfront').",
       "return_description": "",
       "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:155596 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools iter1-high. Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `TASK::_TASK_DOG_CONFRONT`; confidence `rage.tools iter1-high`; handler RVA `0x044C4AF0`. ragetools research: 0x044C4AF0->0x044ea700: builds task 0x17A and dispatches ScriptTaskTypes[0x20]=0x9F8498A0=joaat(\"SCRIPT_TASK_DOG_CONFRONT\"); scripts call on dogs after Hash(\"ctaskdogconfront\"); fits TASK_COWER..TASK_DUCK. Source: VISE/profiles/natives.1.0.2.1.json:28856-28858 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:155596-155646 (commit 96ec79d). gta6master handler table lists image RVA `0x044C4AF0` (stub `210` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:3228 (commit c003f0b). openRAGE script scan at RVA `0x044c4af0` records args 8, returns 0, calls 11 across 4 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/044c4af0.json:2-8 (commit 1dbb94f).",
       "examples": [],
@@ -10511,9 +10511,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _VEHICLE_WAYPOINT_PLAYBACK_OVERRIDE_ACCELERATION: sets the vehicle waypoint task's acceleration value (clamped to <=0.25 when positive, reset otherwise); scripts pass 0.25, 0.5 or 1.25.",
       "return_description": "",
-      "notes": "x64 ABI `h,f32->`; evidence: Embedded hash 0x20A01C981840D3DE at 0x144A96F29; unpacks [rax+0x0]:16B(h), [rax+0x10]:f32 -> impl 0x144A98AD0, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:833 (commit 1aba18c).",
+      "notes": "x64 ABI `h,f32->`; evidence: Embedded hash 0x20A01C981840D3DE at 0x144A96F29; unpacks [rax+0x0]:16B(h), [rax+0x10]:f32 -> impl 0x144A98AD0, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:833 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:155647-155674 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -10544,7 +10544,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _GET_PED_ARREST_TARGET: stub handler resolves the ped, ignores it and zeroes the two-cell result, so it always returns no entity; criminalfail compares it with a tagged ped before TASK_ARREST_PED.",
       "return_description": "",
       "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `TASK::_GET_PED_ARREST_TARGET`; confidence `rage.tools exe-ghidra-consensus`; handler RVA `0x044BF280`. ragetools research: Stub: the handler resolves the ped and ignores it; FUN_141288090 zeroes the 2-cell result, so it always returns no entity. criminalfail compares it with a tagged ped before TASK_ARREST_PED(ped, thatPed). | blind second reading: _GET_PED_ARREST_TARGET Source: VISE/profiles/natives.1.0.2.1.json:28341-28343 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:155703-155727 (commit 96ec79d). gta6master handler table lists image RVA `0x044BF280` (stub `123` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:3021 (commit c003f0b). openRAGE script scan at RVA `0x044bf280` records args 2, returns 2, calls 1 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/044bf280.json:2-8 (commit 1dbb94f).",
       "examples": [],
@@ -10780,9 +10780,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _TASK_VEHICLE_TRANSFER_INVENTORY_ITEM: removes the guid item from the inventory id, transfers it, and builds the vehicle storage interaction task; scripts call _TASK_VEHICLE_STORAGE_INTERACTION in the else branch.",
       "return_description": "",
-      "notes": "x64 ABI `h,u64,i32,u64,u64->b`; evidence: Embedded hash 0x26DCE7A7FFB4EFE4 at 0x1444CA4F3; unpacks [rax+0x0]:16B(h), [rax+0x10]:u64, [rax+0x18]:i32, [rax+0x20]:u64, [rax+0x28]:u64 -> impl 0x1444D58C0 (CPhysical* resolve (0x1407BA630)), ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:827 (commit 1aba18c).",
+      "notes": "x64 ABI `h,u64,i32,u64,u64->b`; evidence: Embedded hash 0x26DCE7A7FFB4EFE4 at 0x1444CA4F3; unpacks [rax+0x0]:16B(h), [rax+0x10]:u64, [rax+0x18]:i32, [rax+0x20]:u64, [rax+0x28]:u64 -> impl 0x1444D58C0 (CPhysical* resolve (0x1407BA630)), ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:827 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:156076-156120 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -11006,9 +11006,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _TASK_VEHICLE_DOOR_INTERACT: sends an entity-interaction task (0x31) to a vehicle door or boot; scripts open/close with mode 2-open (lock check when opening), boot lock 0x6BDEFB0C.",
       "return_description": "",
-      "notes": "x64 ABI `h,u64,i32,b->b`; evidence: Embedded hash 0x36B0DA5231CFE40B at 0x1444C907E; unpacks [rax+0x0]:16B(h), [rax+0x10]:u64, [rax+0x18]:i32, [rax+0x20]:b -> impl 0x1444DAB90 (CPhysical* resolve (0x1407BA630)), ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:802 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:157112 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools iter1-medium.",
+      "notes": "x64 ABI `h,u64,i32,b->b`; evidence: Embedded hash 0x36B0DA5231CFE40B at 0x1444C907E; unpacks [rax+0x0]:16B(h), [rax+0x10]:u64, [rax+0x18]:i32, [rax+0x20]:b -> impl 0x1444DAB90 (CPhysical* resolve (0x1407BA630)), ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:802 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:157112 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools iter1-medium. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:157112-157149 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -11065,9 +11065,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _TASK_VEHICLE_TEMP_ACTION_ADVANCED: extends TASK_VEHICLE_TEMP_ACTION by exposing flag bits 0/1 on the task; airportheistarmouredtruck.cs passes (ped, veh, 6, 3000, 1, 1).",
       "return_description": "",
-      "notes": "x64 ABI `h,h,i32,i32,b,b->`; evidence: Embedded hash 0x393BD1B3CEC6C703 at 0x1444CA3A2; unpacks [rax+0x0]:16B(h), [rax+0x10]:16B(h), [rax+0x20]:i32, [rax+0x28]:i32, [rax+0x30]:b, [rax+0x38]:b -> impl 0x1444D6470, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:825 (commit 1aba18c).",
+      "notes": "x64 ABI `h,h,i32,i32,b,b->`; evidence: Embedded hash 0x393BD1B3CEC6C703 at 0x1444CA3A2; unpacks [rax+0x0]:16B(h), [rax+0x10]:16B(h), [rax+0x20]:i32, [rax+0x28]:i32, [rax+0x30]:b, [rax+0x38]:b -> impl 0x1444D6470, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:825 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:157302-157349 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -11086,7 +11086,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "paramsPtr",
           "type": "Any",
           "description": ""
         }
@@ -11136,7 +11136,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _TASK_DROP_ENTITY: builds a drop-carried task from a struct (flags, entity/list, target/coord) and dispatches SCRIPT_TASK_DROP_ENTITY (0x28); scripts pair it with _GET_FIRST_ENTITY_PED_IS_CARRYING.",
       "return_description": "",
       "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `TASK::_TASK_DROP_ENTITY`; confidence `rage.tools iter1-high`; handler RVA `0x044C4BD0`. ragetools research: 0x044C4BD0->0x044e9c40: builds drop-carried task from struct (flags, entity/list, target/coord) and dispatches ScriptTaskTypes[0x28]=0x7AA30F10=joaat(\"SCRIPT_TASK_DROP_ENTITY\"); 320 calls with _GET_FIRST_ENTITY_PED_IS_CARRYING; fits TASK_COWER..TASK_DUCK. Source: VISE/profiles/natives.1.0.2.1.json:28861-28863 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:157548-157577 (commit 96ec79d). gta6master handler table lists image RVA `0x044C4BD0` (stub `87` bytes; database confidence `not_in_native_db`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:3229 (commit c003f0b). VISE ECS component analysis links this handler to ECS component(s) `GlobalECS_G21` (handler RVA `0x044C4BD0`, impl RVA `0x044E9C40`, call_depth 0, source `catalog`). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:53434 (commit 1aba18c). openRAGE script scan at RVA `0x044c4bd0` records args 3, returns 0, calls 321 across 130 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/044c4bd0.json:2-8 (commit 1dbb94f).",
       "examples": [],
@@ -11213,7 +11213,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _TASK_SHARK_CIRCLE_PED: dispatches SCRIPT_TASK_SHARK_CIRCLE_PED (0xad) targeting a resolved targetPed with moveBlendRatio and radius; used in boatdisaster.cs and treasurehuntercharter.cs.",
       "return_description": "",
       "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `TASK::_TASK_SHARK_CIRCLE_PED`; confidence `rage.tools iter1-high`; handler RVA `0x044C8300`. ragetools research: 0x044C8300->0x044de580: ScriptTaskTypes[0xad] SCRIPT_TASK_SHARK_CIRCLE_PED; shares circle task ctors with TASK_SHARK_CIRCLE_COORD (0xac), targeting resolved targetPed with moveBlendRatio+radius (boatdisaster.cs, treasurehuntercharter.cs). Source: VISE/profiles/natives.1.0.2.1.json:29016-29018 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:157966-158003 (commit 96ec79d). gta6master handler table lists image RVA `0x044C8300` (stub `170` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:3317 (commit c003f0b). openRAGE script scan at RVA `0x044c8300` records args 6, returns 0, calls 2 across 2 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/044c8300.json:2-8 (commit 1dbb94f).",
       "examples": [],
@@ -11235,7 +11235,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "zoomLevel",
           "type": "int",
           "description": ""
         }
@@ -11268,17 +11268,17 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "x",
           "type": "float",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "y",
           "type": "float",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "z",
           "type": "float",
           "description": ""
         },
@@ -11416,9 +11416,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _TASK_VEHICLE_SEARCH_AREA: vehicle task bounded by two coordinates (the box form of the script-area sibling); scripts pass flags 0x100014 and boxes such as (200, 200, 100, 100).",
       "return_description": "",
-      "notes": "x64 ABI `h,h,f32,u32,v3,v3,f32,f32,f32,f32,b->`; evidence: Embedded hash 0x45F6FB2EF464C2C6 at 0x1444CA1BB; unpacks [rax+0x0]:16B(h), [rax+0x10]:16B(h), [rax+0x20]:f32, [rax+0x28]:u32, [rax+0x30]:16B(v3), [rax+0x40]:16B(v3), [rax+0x50]:f32, [rax+0x58]:f32, [rax+0x60]:f32, [rax+0x68]:f32, [rax+0x70]:b -> impl 0x1444D6C20 ... Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:822 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:158194 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus.",
+      "notes": "x64 ABI `h,h,f32,u32,v3,v3,f32,f32,f32,f32,b->`; evidence: Embedded hash 0x45F6FB2EF464C2C6 at 0x1444CA1BB; unpacks [rax+0x0]:16B(h), [rax+0x10]:16B(h), [rax+0x20]:f32, [rax+0x28]:u32, [rax+0x30]:16B(v3), [rax+0x40]:16B(v3), [rax+0x50]:f32, [rax+0x58]:f32, [rax+0x60]:f32, [rax+0x68]:f32, [rax+0x70]:b -> impl 0x1444D6C20 ... Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:822 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:158194 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:158194-158266 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -11455,9 +11455,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _TASK_VEHICLE_STORAGE_INTERACTION: resolves target and optional item entity and builds an entity-interaction task (0x31); scripts call it between trunk open and boot close.",
       "return_description": "",
-      "notes": "x64 ABI `h,u64->b`; evidence: Embedded hash 0x485347F7F7732E64 at 0x1444CA312; unpacks [rax+0x0]:16B(h), [rax+0x10]:u64 -> impl 0x1444D64C0 (CPhysical* resolve (0x1407BA630)), ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:824 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:158453 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools iter1-medium.",
+      "notes": "x64 ABI `h,u64->b`; evidence: Embedded hash 0x485347F7F7732E64 at 0x1444CA312; unpacks [rax+0x0]:16B(h), [rax+0x10]:u64 -> impl 0x1444D64C0 (CPhysical* resolve (0x1407BA630)), ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:824 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:158453 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools iter1-medium. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:158453-158483 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -11514,9 +11514,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _TASK_VEHICLE_AUTOPILOT_MISSION_COORS_TARGET: pushes a vehicle mission directly on the vehicle (no ped) toward a coord with speed, style, mission and float args; default style 0x104083.",
       "return_description": "",
-      "notes": "x64 ABI `h,v3,f32,i32,i32,f32->`; evidence: Embedded hash 0x49303FCBD8C84B2C at 0x1444C8E2F; unpacks [rax+0x0]:16B(h), [rax+0x10]:16B(v3), [rax+0x20]:f32, [rax+0x28]:i32, [rax+0x30]:i32, [rax+0x38]:f32 -> impl 0x1444DBD50, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:798 (commit 1aba18c).",
+      "notes": "x64 ABI `h,v3,f32,i32,i32,f32->`; evidence: Embedded hash 0x49303FCBD8C84B2C at 0x1444C8E2F; unpacks [rax+0x0]:16B(h), [rax+0x10]:16B(v3), [rax+0x20]:f32, [rax+0x28]:i32, [rax+0x30]:i32, [rax+0x38]:f32 -> impl 0x1444DBD50, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:798 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:158593-158640 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -11552,9 +11552,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _SET_DRIVE_TASK_TARGET_COORD: finds the vehicle's drive task 0x1dd and writes a new target coord, setting a task flag bit; scripts call it after a drive task with the player's new coords.",
       "return_description": "",
-      "notes": "x64 ABI `h,v3->`; evidence: Embedded hash 0x4CA70A8B038A94FB at 0x1444C2EE2; unpacks [rax+0x0]:16B(h), [rax+0x10]:16B(v3) -> impl 0x1444EEEB0 (CVehicle* resolve (0x140D35050)), void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:793 (commit 1aba18c).",
+      "notes": "x64 ABI `h,v3->`; evidence: Embedded hash 0x4CA70A8B038A94FB at 0x1444C2EE2; unpacks [rax+0x0]:16B(h), [rax+0x10]:16B(v3) -> impl 0x1444EEEB0 (CVehicle* resolve (0x140D35050)), void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:793 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:158867-158894 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -11666,7 +11666,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _DISABLE_AMBIENT_SCENARIO_MODE/_DISABLE_AMBIENT_SCENARIO_OVERRIDE: if bit 0 of the mode byte is set, clears it and resets the scenario state block (twin of 0x1AAE); moneypartyhard calls it mid-mission.",
       "return_description": "",
       "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `TASK::_DISABLE_AMBIENT_SCENARIO_MODE`; confidence `rage.tools exe-ghidra-consensus-3`; handler RVA `0x0445D2C0`. ragetools research: If bit0 of a mode byte is set, clears it and resets a large state block; twin of 0x1AAE which sets it. Shares callees with scenario natives. Called mid-mission in moneypartyhard. | third blind reading agrees: _DISABLE_AMBIENT_SCENARIO_OVERRIDE Source: VISE/profiles/natives.1.0.2.1.json:28191-28193 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:159265-159283 (commit 96ec79d). gta6master handler table lists image RVA `0x0445D2C0` (stub `62` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:2307 (commit c003f0b). openRAGE script scan at RVA `0x0445d2c0` records args 0, returns 0, calls 1 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/0445d2c0.json:2-8 (commit 1dbb94f).",
       "examples": [],
@@ -11773,9 +11773,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _TASK_VEHICLE_TEMP_ACTION_FOR_VEHICLE: vehicle-only overload of TASK_VEHICLE_TEMP_ACTION (0xdb) with a null ped; scripts pass actions 9 or 34.",
       "return_description": "",
-      "notes": "x64 ABI `h,i32,i32->`; evidence: Embedded hash 0x54FFAD20089058F9 at 0x1444CA40B; unpacks [rax+0x0]:16B(h), [rax+0x10]:i32, [rax+0x18]:i32 -> impl 0x1444D6430, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:826 (commit 1aba18c).",
+      "notes": "x64 ABI `h,i32,i32->`; evidence: Embedded hash 0x54FFAD20089058F9 at 0x1444CA40B; unpacks [rax+0x0]:16B(h), [rax+0x10]:i32, [rax+0x18]:i32 -> impl 0x1444D6430, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:826 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:159338-159370 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -11811,7 +11811,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _GET_ITEM_INTERACTION_TARGET_DATA/_GET_ITEM_INTERACTION_TARGET_ENTITY: copies the ped item-interaction target block into a script struct when valid; callers compare its first two cells with an entity.",
       "return_description": "",
       "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:159439 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3. Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `TASK::_GET_ITEM_INTERACTION_TARGET_DATA`; confidence `rage.tools exe-ghidra-consensus-3`; handler RVA `0x044BEF80`. ragetools research: FUN_1444f5af0: ped item interaction (FUN_144f3e9a0) copies its target block +0x7a0..+0x7d0 and, when valid, writes it to the script struct; the call site compares the first two cells with a stored entity. | third blind reading agrees: _GET_ITEM_INTERACTION_TARGET_ENTITY Source: VISE/profiles/natives.1.0.2.1.json:28331-28333 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:159439-159466 (commit 96ec79d). gta6master handler table lists image RVA `0x044BEF80` (stub `97` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:3014 (commit c003f0b). VISE ECS component analysis links this handler to ECS component(s) `CPedECS_C46` (handler RVA `0x044BEF80`, impl RVA `0x044F5AF0`, call_depth 1, source `catalog`). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:39019 (commit 1aba18c). openRAGE script scan at RVA `0x044bef80` records args 3, returns 1, calls 1 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/044bef80.json:2-8 (commit 1dbb94f).",
       "examples": [],
@@ -11905,7 +11905,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _TASK_SHARK_ATTACK_PED: dispatches SCRIPT_TASK_SHARK_ATTACK (0xae) sending a shark ped at a target ped with bool and float args; used in boatdisaster.cs and drugplaneaftermath.cs.",
       "return_description": "",
       "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `TASK::_TASK_SHARK_ATTACK_PED`; confidence `rage.tools iter1-high`; handler RVA `0x044C81F0`. ragetools research: 0x044C81F0->0x044de860: ScriptTaskTypes[0xae] (0x5FA1DD74=SCRIPT_TASK_SHARK_ATTACK); sends shark ped at resolved targetPed (boatdisaster.cs, drugplaneaftermath.cs) with bool+float; sits directly before TASK_SHARK_CIRCLE_COORD. Source: VISE/profiles/natives.1.0.2.1.json:29011-29013 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:159589-159626 (commit 96ec79d). gta6master handler table lists image RVA `0x044C81F0` (stub `160` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:3315 (commit c003f0b). openRAGE script scan at RVA `0x044c81f0` records args 6, returns 0, calls 4 across 3 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/044c81f0.json:2-8 (commit 1dbb94f).",
       "examples": [],
@@ -12039,9 +12039,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _TASK_LEAD_PED_WITH_SPEED: lead-and-converse task (0x74) twin of _TASK_LEAD_PED that adds a one-cell speed-settings pointer; farmhouseemergency.cs uses it.",
       "return_description": "",
-      "notes": "VISE signature `h,h,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,h,u64,u64-> (24->0)`; evidence: Exclusive shared callee 0x031C7FD0 (fan-in=4, sz=106B) shared with TASK::_TASK_WANDER_WITH_SPEED, TASK::TA... Source: VISE/docs/re-deep/discovered-unnamed-natives.md:407 (commit 1aba18c). x64 ABI `h,h,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,h,u64,u64->`; evidence: Exclusive shared callee 0x031C7FD0 (fan-in=4, sz=106B) shared with TASK::_TASK_WANDER_WITH_SPEED, T... Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:772 (commit 1aba18c).",
+      "notes": "VISE signature `h,h,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,h,u64,u64-> (24->0)`; evidence: Exclusive shared callee 0x031C7FD0 (fan-in=4, sz=106B) shared with TASK::_TASK_WANDER_WITH_SPEED, TASK::TA... Source: VISE/docs/re-deep/discovered-unnamed-natives.md:407 (commit 1aba18c). x64 ABI `h,h,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,h,u64,u64->`; evidence: Exclusive shared callee 0x031C7FD0 (fan-in=4, sz=106B) shared with TASK::_TASK_WANDER_WITH_SPEED, T... Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:772 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:159627-159756 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -12072,7 +12072,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _TASK_UNALERTED: dispatches SCRIPT_TASK_UNALERTED (0x04) and constructs an unalerted ambient task via the wander-in-area helper.",
       "return_description": "",
       "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `TASK::_TASK_UNALERTED`; confidence `rage.tools iter1-high`; handler RVA `0x044C8940`. ragetools research: 0x044C8940->0x044dd300: ScriptTaskTypes[0x04] (0x9C6B7A64=SCRIPT_TASK_UNALERTED, adjacent to 0x05=SCRIPT_TASK_ALERTED); constructs unalerted ambient task via SharedBy6_TaskWanderInArea; sits right after TASK_ANIMAL_UNALERTED (C++ TaskUnalertedAnimal). Source: VISE/profiles/natives.1.0.2.1.json:29021-29023 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:159757-159781 (commit 96ec79d). gta6master handler table lists image RVA `0x044C8940` (stub `83` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:3330 (commit c003f0b). openRAGE script scan at RVA `0x044c8940` records args 2, returns 0, calls 26 across 6 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/044c8940.json:2-8 (commit 1dbb94f).",
       "examples": [],
@@ -12121,9 +12121,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _TASK_VEHICLE_REMAIN_NEAR: builds an interaction-target vehicle task, sets a duration field and dispatches task 0xd5; compoundcriminalcartheftring.cs calls it (ped, veh, 1, -1.0) after exit.",
       "return_description": "",
-      "notes": "x64 ABI `h,h,b,f32->`; evidence: Embedded hash 0x5BECFEAEC355D2C9 at 0x1444C9E7F; unpacks [rax+0x0]:16B(h), [rax+0x10]:16B(h), [rax+0x20]:b, [rax+0x28]:f32 -> impl 0x1444D7F20 (CEntity* resolve (0x140350170)), void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:817 (commit 1aba18c).",
+      "notes": "x64 ABI `h,h,b,f32->`; evidence: Embedded hash 0x5BECFEAEC355D2C9 at 0x1444C9E7F; unpacks [rax+0x0]:16B(h), [rax+0x10]:16B(h), [rax+0x20]:b, [rax+0x28]:f32 -> impl 0x1444D7F20 (CEntity* resolve (0x140350170)), void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:817 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:159901-159940 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -12250,9 +12250,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _TASK_VEHICLE_GO_TO_ENTITY: GTA V TASK_VEHICLE_FOLLOW-shaped driver/vehicle/target/speed/style/distance task; scripts drive toward a player on foot with (15.0, 0x904117, 6.0).",
       "return_description": "",
-      "notes": "VISE signature `h,h,h,f32,u32,f32-> (9->0)`; evidence: Exclusive terminal callee 0x05749280 (fan-in=2, sz=258B) shared with TASK::TASK_VEHICLE_GOTO_NAVMESH Source: VISE/docs/re-deep/discovered-unnamed-natives.md:413 (commit 1aba18c). x64 ABI `h,h,h,f32,u32,f32->`; evidence: Exclusive terminal callee 0x05749280 (fan-in=2, sz=258B) shared with TASK::TASK_VEHICLE_GOTO_NAVMESH Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:778 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:160093 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
+      "notes": "VISE signature `h,h,h,f32,u32,f32-> (9->0)`; evidence: Exclusive terminal callee 0x05749280 (fan-in=2, sz=258B) shared with TASK::TASK_VEHICLE_GOTO_NAVMESH Source: VISE/docs/re-deep/discovered-unnamed-natives.md:413 (commit 1aba18c). x64 ABI `h,h,h,f32,u32,f32->`; evidence: Exclusive terminal callee 0x05749280 (fan-in=2, sz=258B) shared with TASK::TASK_VEHICLE_GOTO_NAVMESH Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:778 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:160093 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:160093-160142 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -12400,9 +12400,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _TASK_FLEE_PED_VIA_ADVANCED: flee-from-ped task with a via coord (flee task 0x37, flags | 0x400); twin of the coordinate form.",
       "return_description": "",
-      "notes": "Call site: \"| 0x6387B378476E7A0A | 0x044C5120 | TASK::_TASK_FLEE_PED_VIA_ADVANCED | (Entity p0, Entity p1, int p2, Vector3 p3, Any p4, float p5, int p6, Entity p7) -> void | h,h,i32,v3,u64,f32,i32,h-> | 0x1444E9070 |\" Source: VISE/docs/ragetools-prs/phase3-medium-cleanup.md:888 (commit 1aba18c).",
+      "notes": "Call site: \"| 0x6387B378476E7A0A | 0x044C5120 | TASK::_TASK_FLEE_PED_VIA_ADVANCED | (Entity p0, Entity p1, int p2, Vector3 p3, Any p4, float p5, int p6, Entity p7) -> void | h,h,i32,v3,u64,f32,i32,h-> | 0x1444E9070 |\" Source: VISE/docs/ragetools-prs/phase3-medium-cleanup.md:888 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:160290-160347 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -12576,9 +12576,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate CLEAR_VEHICLE_TASKS: clears the vehicle task tree at +0x90 with a null-handle guard; scripts call it right after 0x7283, which fits CLEAR_VEHICLE_TASKS_IMMEDIATELY.",
       "return_description": "",
-      "notes": "VISE signature `h-> (2->0)`; evidence: Deep 3-hop ECS/bitmask match (R/R) on CVehicleECS_C2C->+0x90->+0x10 [DWORD] with TASK::_IS_VEHICLE_RUNNING_SCRIPT_TASK Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:207 (commit 1aba18c). VISE signature `Deep 3-hop ECS/bitmask match (R/R) on CVehicleECS_C2C->+0x90->+0x10 [DWORD] with TASK::_IS_VEHICLE_RUNNING_SCRIPT_TASK`; x64 ABI `h->`; evidence: TASK::CLEAR_VEHICLE_TASKS Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:806 (commit 1aba18c).",
+      "notes": "VISE signature `h-> (2->0)`; evidence: Deep 3-hop ECS/bitmask match (R/R) on CVehicleECS_C2C->+0x90->+0x10 [DWORD] with TASK::_IS_VEHICLE_RUNNING_SCRIPT_TASK Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:207 (commit 1aba18c). VISE signature `Deep 3-hop ECS/bitmask match (R/R) on CVehicleECS_C2C->+0x90->+0x10 [DWORD] with TASK::_IS_VEHICLE_RUNNING_SCRIPT_TASK`; x64 ABI `h->`; evidence: TASK::CLEAR_VEHICLE_TASKS Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:806 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:160829-160851 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -12597,7 +12597,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "configHash",
           "type": "int",
           "description": ""
         }
@@ -12642,9 +12642,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _IS_PED_RIDING_ON_VEHICLE: checks bit 6 of a ped component byte; scripts use it as an alternative to IS_PED_ON_VEHICLE and then compare the vehicle with a tow truck.",
       "return_description": "",
-      "notes": "x64 ABI `h->b`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:725 (commit 1aba18c).",
+      "notes": "x64 ABI `h->b`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:725 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:105018-105040 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -12685,7 +12685,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _TASK_USE_SCHEDULE: dispatches SCRIPT_TASK_USE_SCHEDULE (0xc4), resolves a dynamic schedule hash (compounds/dynamic/* in 776 calls) and sets an optional bool field.",
       "return_description": "",
       "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `TASK::_TASK_USE_SCHEDULE`; confidence `rage.tools iter1-high`; handler RVA `0x044C8C90`. ragetools research: 0x044C8C90->0x044dc4b0: ScriptTaskTypes[0xc4] (0x63F1FE5E=SCRIPT_TASK_USE_SCHEDULE); resolves dynamic schedule hash (compounds/dynamic/* in 776 calls) and optional bool setting +0x430=1; sorts directly after _TASK_USE_SCHEDULE_SET. Source: VISE/profiles/natives.1.0.2.1.json:29026-29028 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:161122-161156 (commit 96ec79d). gta6master handler table lists image RVA `0x044C8C90` (stub `94` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:3336 (commit c003f0b). openRAGE script scan at RVA `0x044c8c90` records args 4, returns 0, calls 776 across 97 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/044c8c90.json:2-8 (commit 1dbb94f).",
       "examples": [],
@@ -12815,9 +12815,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _CLEAR_PED_TASKS_ADVANCED: core used by CLEAR_PED_TASKS with every option exposed (move-blend reset and task cleanup); CLEAR_PED_TASKS calls it as (ped, b, 1, 1, 1).",
       "return_description": "",
-      "notes": "VISE signature `h,b,b,b,b,b-> (7->0)`; evidence: Shared .rdata vtable 0x06216120 (fan-in=5) with TASK::CLEAR_PED_SECONDARY_TASK, TASK::_TASK_FACTION_PEDS_IN_AREA_WALK_AWAY \\ Source: VISE/docs/re-deep/discovered-unnamed-natives.md:396 (commit 1aba18c). x64 ABI `h,b,b,b,b,b->`; evidence: Shared .rdata vtable 0x06216120 (fan-in=5) with TASK::CLEAR_PED_SECONDARY_TASK, TASK::_TASK_FACTION_PEDS_IN_AREA_WALK_AWAY \\ Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:762 (commit 1aba18c).",
+      "notes": "VISE signature `h,b,b,b,b,b-> (7->0)`; evidence: Shared .rdata vtable 0x06216120 (fan-in=5) with TASK::CLEAR_PED_SECONDARY_TASK, TASK::_TASK_FACTION_PEDS_IN_AREA_WALK_AWAY \\ Source: VISE/docs/re-deep/discovered-unnamed-natives.md:396 (commit 1aba18c). x64 ABI `h,b,b,b,b,b->`; evidence: Shared .rdata vtable 0x06216120 (fan-in=5) with TASK::CLEAR_PED_SECONDARY_TASK, TASK::_TASK_FACTION_PEDS_IN_AREA_WALK_AWAY \\ Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:762 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:161182-161229 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -12853,9 +12853,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _TASK_HANDOVER: forces interaction type 2 and default hash 0xAAF21138 for a SCRIPT_TASK_ENTITY_INTERACTION (0x31); bank robbery scripts use it for cash/item handovers.",
       "return_description": "",
-      "notes": "x64 ABI `h,u64->b`; evidence: Embedded hash 0x7446FD70077FF260 at 0x1444C6A12 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B), +0x10 u64(q64) -> calls 0x1444E4A40, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:457 (commit 1aba18c).",
+      "notes": "x64 ABI `h,u64->b`; evidence: Embedded hash 0x7446FD70077FF260 at 0x1444C6A12 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B), +0x10 u64(q64) -> calls 0x1444E4A40, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:457 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:161281-161311 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -13002,9 +13002,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _TASK_HELI_GO_TO_COORD: builds a vehicle-AI goto task (50.0f field) via a helper shared with TASK_VEHICLE_DRIVE_WANDER/TASK_HELI_CHASE; scripts pass a coord and heading on a heli.",
       "return_description": "",
-      "notes": "VISE signature `h,v3,f32-> (5->0)`; evidence: Shared .rdata vtable 0x066AADB0 (fan-in=2) with TASK::TASK_VEHICLE_DRIVE_WANDER Source: VISE/docs/re-deep/discovered-unnamed-natives.md:406 (commit 1aba18c). x64 ABI `h,v3,f32->`; evidence: Shared .rdata vtable 0x066AADB0 (fan-in=2) with TASK::TASK_VEHICLE_DRIVE_WANDER Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:771 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:161835 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
+      "notes": "VISE signature `h,v3,f32-> (5->0)`; evidence: Shared .rdata vtable 0x066AADB0 (fan-in=2) with TASK::TASK_VEHICLE_DRIVE_WANDER Source: VISE/docs/re-deep/discovered-unnamed-natives.md:406 (commit 1aba18c). x64 ABI `h,v3,f32->`; evidence: Shared .rdata vtable 0x066AADB0 (fan-in=2) with TASK::TASK_VEHICLE_DRIVE_WANDER Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:771 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:161835 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:161835-161867 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -13036,9 +13036,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _GET_LOOK_AT_STATE: reads the ped look-at component and returns one of four state hashes (0x86989176 none, 0x30D6B2B2, 0x7365FCE7, 0xC105D843); scripts compare 0x7365FCE7 or 0x86989176.",
       "return_description": "",
-      "notes": "VISE signature `h->u32 (2->1)`; evidence: Rare ECS component CPedECS_C29 (fan-in=3) shared with TASK::TASK_CLEAR_LOOK_AT Source: VISE/docs/re-deep/discovered-unnamed-natives.md:431 (commit 1aba18c). x64 ABI `h->u32`; evidence: Rare ECS component CPedECS_C29 (fan-in=3) shared with TASK::TASK_CLEAR_LOOK_AT Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:802 (commit 1aba18c).",
+      "notes": "VISE signature `h->u32 (2->1)`; evidence: Rare ECS component CPedECS_C29 (fan-in=3) shared with TASK::TASK_CLEAR_LOOK_AT Source: VISE/docs/re-deep/discovered-unnamed-natives.md:431 (commit 1aba18c). x64 ABI `h->u32`; evidence: Rare ECS component CPedECS_C29 (fan-in=3) shared with TASK::TASK_CLEAR_LOOK_AT Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:802 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:161890-161912 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -13074,7 +13074,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _TASK_USE_SCHEDULE_SET: dispatches SCRIPT_TASK_USE_SCHEDULE_SET (0xc5) and resolves a schedule-set hash via a helper shared with _SET_PERSCHAR_SCRIPT_SCHEDULE_SET.",
       "return_description": "",
       "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `TASK::_TASK_USE_SCHEDULE_SET`; confidence `rage.tools iter1-high`; handler RVA `0x044C8C30`. ragetools research: 0x044C8C30->0x044dc6a0: ScriptTaskTypes[0xc5] (0x5BB77759=SCRIPT_TASK_USE_SCHEDULE_SET); looks up scheduleSetHash via FUN_1412c2690 (shared with _SET_PERSCHAR_SCRIPT_SCHEDULE_SET); sorts directly before _TASK_USE_SCHEDULE. Source: VISE/profiles/natives.1.0.2.1.json:29031-29033 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:161970-161999 (commit 96ec79d). gta6master handler table lists image RVA `0x044C8C30` (stub `86` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:3335 (commit c003f0b). openRAGE script scan at RVA `0x044c8c30` records args 3, returns 0, calls 45 across 5 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/044c8c30.json:2-8 (commit 1dbb94f).",
       "examples": [],
@@ -13421,9 +13421,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _TASK_VEHICLE_POSITION_AT_OFFSET: TASK_VEHICLE_MISSION builder with mission 0x1B fixed; scripts target the player's vehicle with style 0x104083 and offsets (2.0, 1.5) or (2.0, -8.0).",
       "return_description": "",
-      "notes": "x64 ABI `h,h,h,i32,i32,i32,f32,f32->`; evidence: Embedded hash 0x8D23E81F25D0258C at 0x1444C9E0D; unpacks [rax+0x0]:16B(h), [rax+0x10]:16B(h), [rax+0x20]:16B(h), [rax+0x30]:i32, [rax+0x38]:i32, [rax+0x40]:i32, [rax+0x48]:f32, [rax+0x50]:f32 -> impl 0x1444D80E0 (CVehicle* resolve (0x140D35050)), void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:816 (commit 1aba18c).",
+      "notes": "x64 ABI `h,h,h,i32,i32,i32,f32,f32->`; evidence: Embedded hash 0x8D23E81F25D0258C at 0x1444C9E0D; unpacks [rax+0x0]:16B(h), [rax+0x10]:16B(h), [rax+0x20]:16B(h), [rax+0x30]:i32, [rax+0x38]:i32, [rax+0x40]:i32, [rax+0x48]:f32, [rax+0x50]:f32 -> impl 0x1444D80E0 (CVehicle* resolve (0x140D35050)), void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:816 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:163234-163293 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -13454,9 +13454,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _CLEAR_SPECIFIC_PED_TASK: when a ped component flag is set, finds task type 0x156 in the ped task tree and aborts it; scripts call it beside CLEAR_PED_TASKS before retasking.",
       "return_description": "",
-      "notes": "VISE signature `h-> (2->0)`; evidence: Exact ECS/bitmask match (R/R) on CPedECS_C47->+0x11 [BIT mask=0x8] with TASK::IS_PED_SPRINTING Source: VISE/docs/re-deep/discovered-unnamed-natives.md:430 (commit 1aba18c). VISE signature `Exact ECS/bitmask match (R/R) on CPedECS_C47->+0x11 [BIT mask=0x8] with TASK::IS_PED_SPRINTING`; x64 ABI `h->`; evidence: TASK::_CLEAR_SPECIFIC_PED_TASK Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:801 (commit 1aba18c).",
+      "notes": "VISE signature `h-> (2->0)`; evidence: Exact ECS/bitmask match (R/R) on CPedECS_C47->+0x11 [BIT mask=0x8] with TASK::IS_PED_SPRINTING Source: VISE/docs/re-deep/discovered-unnamed-natives.md:430 (commit 1aba18c). VISE signature `Exact ECS/bitmask match (R/R) on CPedECS_C47->+0x11 [BIT mask=0x8] with TASK::IS_PED_SPRINTING`; x64 ABI `h->`; evidence: TASK::_CLEAR_SPECIFIC_PED_TASK Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:801 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:163317-163339 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -13492,7 +13492,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _GET_ITEM_INTERACTION_ITEM_COUNT: picks the queued or running item-interaction task, resolves its item entity and returns a count field; scripts compare it with GET_ITEM_INTERACTION_PROMPT_PROGRESS.",
       "return_description": "",
       "notes": "Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:163340 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3. Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `TASK::_GET_ITEM_INTERACTION_ITEM_COUNT`; confidence `rage.tools exe-ghidra-consensus-3`; handler RVA `0x044BED60`. ragetools research: FUN_1444f5e60: bool picks the queued item interaction (FUN_144f3e9a0) else task 0x162 in slots 0/1; resolves its item entity (+0x138) and returns a count field (+0x258 or +0x50); scripts compare it with GET_ITEM_INTERACTION_PROMPT_PROGRESS. | third blind reading agrees: _GET_ITEM_INTERACTION_ITEM_COUNT Source: VISE/profiles/natives.1.0.2.1.json:28321-28323 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:163340-163367 (commit 96ec79d). gta6master handler table lists image RVA `0x044BED60` (stub `99` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:3009 (commit c003f0b). VISE ECS component analysis links this handler to ECS component(s) `CPedECS_C46` (handler RVA `0x044BED60`, impl RVA `0x044F5E60`, call_depth 1, source `catalog`). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:39003 (commit 1aba18c). openRAGE script scan at RVA `0x044bed60` records args 3, returns 1, calls 2 across 2 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/044bed60.json:2-8 (commit 1dbb94f).",
       "examples": [],
@@ -13548,9 +13548,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _TASK_RAPPEL_DOWN_WALL: dispatches SCRIPT_TASK_RAPPEL_DOWN_WALL (0xa0), resolving a rope created by PHYSICS::_ROPE_CREATE into task 0x3c; coastguardstealhelis.cs uses it.",
       "return_description": "",
-      "notes": "x64 ABI `h,v3,v3,_,h->`; evidence: Internal arg slot(s) completely unread by 1.0.2.1 stub while later slots ARE read: +0x10 (Vector3 p1), +0x18, +0x20 (Vector3 p2), +0x28, +0x30 (float p3). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:217 (commit 1aba18c). x64 ABI `h,v3,v3,_,h->`; evidence: TASK::_TASK_RAPPEL_DOWN_WALL Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:369 (commit 1aba18c).",
+      "notes": "x64 ABI `h,v3,v3,_,h->`; evidence: Internal arg slot(s) completely unread by 1.0.2.1 stub while later slots ARE read: +0x10 (Vector3 p1), +0x18, +0x20 (Vector3 p2), +0x28, +0x30 (float p3). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:217 (commit 1aba18c). x64 ABI `h,v3,v3,_,h->`; evidence: TASK::_TASK_RAPPEL_DOWN_WALL Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:369 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:163396-163438 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -13596,7 +13596,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "bActive",
           "type": "bool",
           "description": ""
         }
@@ -13874,7 +13874,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "bShow",
           "type": "bool",
           "description": ""
         }
@@ -13907,7 +13907,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "The ped whose script task is aborted."
         },
@@ -13993,9 +13993,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _TASK_VEHICLE_AUTOPILOT_MISSION_PED_TARGET: vehicle mission pushed on the vehicle toward an entity target (the coordinate form is the else branch); scripts pass player, 80.0, style, mission 1/5, 10.0.",
       "return_description": "",
-      "notes": "x64 ABI `h,h,f32,i32,i32,f32->`; evidence: Embedded hash 0xA295A3E7493C5D63 at 0x1444C8EAF; unpacks [rax+0x0]:16B(h), [rax+0x10]:16B(h), [rax+0x20]:f32, [rax+0x28]:i32, [rax+0x30]:i32, [rax+0x38]:f32 -> impl 0x1444DB940 (CEntity* resolve (0x140350170)), void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:799 (commit 1aba18c).",
+      "notes": "x64 ABI `h,h,f32,i32,i32,f32->`; evidence: Embedded hash 0xA295A3E7493C5D63 at 0x1444C8EAF; unpacks [rax+0x0]:16B(h), [rax+0x10]:16B(h), [rax+0x20]:f32, [rax+0x28]:i32, [rax+0x30]:i32, [rax+0x38]:f32 -> impl 0x1444DB940 (CEntity* resolve (0x140350170)), void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:799 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:164343-164390 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -14383,9 +14383,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _TASK_VEHICLE_IS_DRIVING_TO_DESTINATION: looks for task 0x1ce in the vehicle intelligence, the task created by the DRIVE_TO_DESTINATION builder; scripts test it on a ped's vehicle.",
       "return_description": "",
-      "notes": "x64 ABI `h->b`; evidence: Embedded hash 0xB3BF6B4F52778969 at 0x1444C99AE; unpacks [rax+0x0]:16B(h) -> impl 0x1444D8EA0 (CVehicle* resolve (0x140D35050)), ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:814 (commit 1aba18c).",
+      "notes": "x64 ABI `h->b`; evidence: Embedded hash 0xB3BF6B4F52778969 at 0x1444C99AE; unpacks [rax+0x0]:16B(h) -> impl 0x1444D8EA0 (CVehicle* resolve (0x140D35050)), ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:814 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:165614-165638 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -14517,9 +14517,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _TASK_VEHICLE_AUTOPILOT_TO_COORD: CVehicle-only (no ped) vehicle-AI task 0x1e2; scripts call it instead of TASK_VEHICLE_MISSION_COORS_TARGET for a driver with (veh, 4, coord, 28.0, 0x109034).",
       "return_description": "",
-      "notes": "VISE signature `h,i32,v3,f32,u32-> (7->0)`; evidence: Exclusive terminal callee 0x05DAFC30 (fan-in=2, sz=88B) shared with TASK::TASK_HELI_CHASE Source: VISE/docs/re-deep/discovered-unnamed-natives.md:412 (commit 1aba18c). x64 ABI `h,i32,v3,f32,u32->`; evidence: Exclusive terminal callee 0x05DAFC30 (fan-in=2, sz=88B) shared with TASK::TASK_HELI_CHASE Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:777 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:165860 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
+      "notes": "VISE signature `h,i32,v3,f32,u32-> (7->0)`; evidence: Exclusive terminal callee 0x05DAFC30 (fan-in=2, sz=88B) shared with TASK::TASK_HELI_CHASE Source: VISE/docs/re-deep/discovered-unnamed-natives.md:412 (commit 1aba18c). x64 ABI `h,i32,v3,f32,u32->`; evidence: Exclusive terminal callee 0x05DAFC30 (fan-in=2, sz=88B) shared with TASK::TASK_HELI_CHASE Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:777 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:165860 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:165860-165902 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -14881,9 +14881,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _TASK_LEAD_PED: lead-and-converse task (0x74) taking ped, target ped, a 16-cell route/dest struct and 3-cell distance settings (default speed); base twin of _TASK_LEAD_PED_WITH_SPEED.",
       "return_description": "",
-      "notes": "VISE signature `h,h,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,h,u64-> (23->0)`; evidence: Shared .rdata vtable 0x061F6010 (fan-in=4) with TASK::TASK_LEAD_AND_CONVERSE Source: VISE/docs/re-deep/discovered-unnamed-natives.md:408 (commit 1aba18c). x64 ABI `h,h,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,h,u64->`; evidence: Shared .rdata vtable 0x061F6010 (fan-in=4) with TASK::TASK_LEAD_AND_CONVERSE Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:773 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:166560 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools iter1-medium.",
+      "notes": "VISE signature `h,h,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,h,u64-> (23->0)`; evidence: Shared .rdata vtable 0x061F6010 (fan-in=4) with TASK::TASK_LEAD_AND_CONVERSE Source: VISE/docs/re-deep/discovered-unnamed-natives.md:408 (commit 1aba18c). x64 ABI `h,h,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,h,u64->`; evidence: Shared .rdata vtable 0x061F6010 (fan-in=4) with TASK::TASK_LEAD_AND_CONVERSE Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:773 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:166560 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools iter1-medium. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:166560-166679 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -15145,7 +15145,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _GET_SEQUENCE_LENGTH: maps a sequence id to a slot in the sequence table and returns the popcount of its 16 task pointers, or -1 for a bad id; callers wait while GET_SEQUENCE_PROGRESS <= length-1.",
       "return_description": "",
       "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `TASK::_GET_SEQUENCE_LENGTH`; confidence `rage.tools exe-behaviour`; handler RVA `0x044BF530`. ragetools research: FUN_1444f4f90(sequence id): FUN_145b26f20 maps it to a slot < 0x80 of the 0xd8-byte sequence table DAT_149e1db68, returns the popcount of its 16 non-null task pointers, -1 for a bad id; the caller waits while GET_SEQUENCE_PROGRESS(ped) <= this - 1 after CLOSE_SEQUENCE_TASK/TASK_PERFORM_SEQUENCE; GET_SEQUENCE_TASK_COUNT would sort after GET_SEQUENCE_PROGRESS Source: VISE/profiles/natives.1.0.2.1.json:28421-28423 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:167059-167081 (commit 96ec79d). gta6master handler table lists image RVA `0x044BF530` (stub `81` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:3027 (commit c003f0b). openRAGE script scan at RVA `0x044bf530` records args 1, returns 1, calls 2 across 2 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/044bf530.json:2-8 (commit 1dbb94f).",
       "examples": [],
@@ -15712,9 +15712,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _TASK_PLAY_JUMP_VARIANT (demoted TASK_HOGTIEABLE): builds jump task 0x1B7 in mode 3 (TASK_JUMP uses 0, TASK_CLIMB 1) at priority 0x103; called on a deer after ragdoll.",
       "return_description": "",
-      "notes": "VISE signature `h-> (2->0)`; evidence: Exclusive terminal callee 0x01934B20 (fan-in=4, sz=178B) shared with TASK::TASK_JUMP, TASK::_TASK_JUMP_TO_COORD \\ Source: VISE/docs/re-deep/discovered-unnamed-natives.md:410 (commit 1aba18c). x64 ABI `h->`; evidence: Exclusive terminal callee 0x01934B20 (fan-in=4, sz=178B) shared with TASK::TASK_JUMP, TASK::_TASK_JUMP_TO_COORD \\ Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:775 (commit 1aba18c).",
+      "notes": "VISE signature `h-> (2->0)`; evidence: Exclusive terminal callee 0x01934B20 (fan-in=4, sz=178B) shared with TASK::TASK_JUMP, TASK::_TASK_JUMP_TO_COORD \\ Source: VISE/docs/re-deep/discovered-unnamed-natives.md:410 (commit 1aba18c). x64 ABI `h->`; evidence: Exclusive terminal callee 0x01934B20 (fan-in=4, sz=178B) shared with TASK::TASK_JUMP, TASK::_TASK_JUMP_TO_COORD \\ Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:775 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:168372-168396 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -16013,7 +16013,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _CLEAR_PED_DESIRED_MOVE_BLEND_RATIO: zeros the desired move-blend ratio word, exact inverse of SET_PED_DESIRED_MOVE_BLEND_RATIO; paired 46 times with _CLEAR_PED_MAX_MOVE_BLEND_RATIO.",
       "return_description": "",
       "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `TASK::_CLEAR_PED_DESIRED_MOVE_BLEND_RATIO`; confidence `rage.tools iter1-high`; handler RVA `0x044BD390`. ragetools research: 0x044BD390->0x044f76e0: zeros word +0x2741 via SharedBy2_SetPedDesiredMoveBlendRatio (exact inverse of SET_PED_DESIRED_MOVE_BLEND_RATIO at 0x044C3900); paired 46x with _CLEAR_PED_MAX_MOVE_BLEND_RATIO. True C++ order: ClearPausemapCoords < this < ClearPedSecondaryTask. Source: VISE/profiles/natives.1.0.2.1.json:28096-28098 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:168939-168961 (commit 96ec79d). gta6master handler table lists image RVA `0x044BD390` (stub `108` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:2942 (commit c003f0b). VISE ECS component analysis links this handler to ECS component(s) `CPedECS_C2E` (handler RVA `0x044BD390`, impl RVA `0x044F76E0`, call_depth 0, source `catalog`). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:26781 (commit 1aba18c). openRAGE script scan at RVA `0x044bd390` records args 2, returns 0, calls 74 across 28 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/044bd390.json:2-8 (commit 1dbb94f).",
       "examples": [],
@@ -16096,9 +16096,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _CLEAR_PED_REACTION_TASK: if the ped's response slot holds task type 0x192, aborts it at priority 3; scripts call it around decision-maker overrides and right before TASK_REACT.",
       "return_description": "",
-      "notes": "x64 ABI `h->`; evidence: Embedded hash 0xE4F44DDCE5829C34 at 0x1444BD4B4 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B) -> calls 0x1444F7620, returns void. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:481 (commit 1aba18c).",
+      "notes": "x64 ABI `h->`; evidence: Embedded hash 0xE4F44DDCE5829C34 at 0x1444BD4B4 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B) -> calls 0x1444F7620, returns void. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:481 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:169225-169247 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -16443,9 +16443,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _TASK_FLEE_PED_ADVANCED: builds SCRIPT_TASK_FLEE (0x37) from a target ped with safe distance, flee time and preferred vehicle args; ped twin of the coordinate advanced task.",
       "return_description": "",
-      "notes": "VISE signature `(Entity p0, Entity fleeTarget, int fleeStyle, Any flags, float p4, int p5, Entity p6) -> void`; x64 ABI `h,h,i32,u64,f32,i32,h->`; evidence: p3 (Any flags @ +0x28) confirmed as 64-bit u64 (u64(q64)). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:150 (commit 1aba18c). x64 ABI `h,h,i32,u64,f32,i32,h->`; evidence: Embedded hash 0xEEA36FAE7FABEB0A at 0x1444C5102 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B), +0x10 h(16B), +0x20 i32(d32), +0x28 u64(q64), +0x30 f32(vmovss), +0x38 i32(d32), +0x40 h(16B) -> calls 0x1444E9250, returns void. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:439 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:170164 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools iter1-medium.",
+      "notes": "VISE signature `(Entity p0, Entity fleeTarget, int fleeStyle, Any flags, float p4, int p5, Entity p6) -> void`; x64 ABI `h,h,i32,u64,f32,i32,h->`; evidence: p3 (Any flags @ +0x28) confirmed as 64-bit u64 (u64(q64)). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:150 (commit 1aba18c). x64 ABI `h,h,i32,u64,f32,i32,h->`; evidence: Embedded hash 0xEEA36FAE7FABEB0A at 0x1444C5102 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B), +0x10 h(16B), +0x20 i32(d32), +0x28 u64(q64), +0x30 f32(vmovss), +0x38 i32(d32), +0x40 h(16B) -> calls 0x1444E9250, returns void. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:439 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:170164 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools iter1-medium. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:170164-170219 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -16525,9 +16525,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _TASK_VEHICLE_ENTRY_INTERACT: vehicle interaction task (0x31) mapping compartment 1 to cargo (9) and 2 to 0xb, mode 2-open; scripts open(1, 1)/close(1, 0) around trunk tasks.",
       "return_description": "",
-      "notes": "x64 ABI `h,u64,i32,b->b`; evidence: Embedded hash 0xF0472BBAAAD07D6D at 0x1444C950E; unpacks [rax+0x0]:16B(h), [rax+0x10]:u64, [rax+0x18]:i32, [rax+0x20]:b -> impl 0x1444DA000 (CPhysical* resolve (0x1407BA630)), ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:806 (commit 1aba18c).",
+      "notes": "x64 ABI `h,u64,i32,b->b`; evidence: Embedded hash 0xF0472BBAAAD07D6D at 0x1444C950E; unpacks [rax+0x0]:16B(h), [rax+0x10]:u64, [rax+0x18]:i32, [rax+0x20]:b -> impl 0x1444DA000 (CPhysical* resolve (0x1407BA630)), ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:806 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:170334-170373 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -16682,7 +16682,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _SET_ITEM_INTERACTION_HASH: finds the ped's item-interaction task 0x162 and sets a hash on it; scripts pass the player and 0x86A10DAF.",
       "return_description": "",
       "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `TASK::_SET_ITEM_INTERACTION_HASH`; confidence `rage.tools exe-behaviour-medium`; handler RVA `0x044C35C0`. ragetools research: (ped, hash) -> FUN_1444ee090: FUN_140d6b730 finds task 0x162 on the ped (the item-interaction task _SET_ITEM_INTERACTION_STATE edits), FUN_14308a430(task, hash); scripts pass the player and 0x86A10DAF; which field it sets rests on one call site Source: VISE/profiles/natives.1.0.2.1.json:28721-28723 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:170718-170745 (commit 96ec79d). gta6master handler table lists image RVA `0x044C35C0` (stub `86` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:3178 (commit c003f0b). VISE ECS component analysis links this handler to ECS component(s) `CPedECS_C46` (handler RVA `0x044C35C0`, impl RVA `0x044EE090`, call_depth 1, source `catalog`). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:39203 (commit 1aba18c). openRAGE script scan at RVA `0x044c35c0` records args 3, returns 0, calls 1 across 1 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/044c35c0.json:2-8 (commit 1dbb94f).",
       "examples": [],
@@ -16722,7 +16722,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _TAKE_ITEM_INTERACTION_ENTITY: picks the queued or running item-interaction task, finds its prop, sets state 5 and returns it; scripts call (ped, 0) on success.",
       "return_description": "",
       "notes": "Candidate identity/disassembly evidence (not a DB rename): ragetools/VISE catalog name `TASK::_TAKE_ITEM_INTERACTION_ENTITY`; confidence `rage.tools exe-ghidra-consensus`; handler RVA `0x044C4260`. ragetools research: picks queued (FUN_14114eb90) or running (FUN_140d6b730) item-interaction task, shared with _TASK_CLEAR_ITEM_INTERACTION; FUN_14308b920 finds its prop, sets state 5 and returns it; scripts call (ped,0) on success | blind second reading: _TAKE_ITEM_INTERACTION_ENTITY Source: VISE/profiles/natives.1.0.2.1.json:28821-28823 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:170746-170773 (commit 96ec79d). gta6master handler table lists image RVA `0x044C4260` (stub `113` bytes; database confidence `unnamed`). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:3211 (commit c003f0b). VISE ECS component analysis links this handler to ECS component(s) `CPedECS_C46` (handler RVA `0x044C4260`, impl RVA `0x044EC490`, call_depth 1, source `catalog`). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:39235 (commit 1aba18c). openRAGE script scan at RVA `0x044c4260` records args 3, returns 2, calls 10 across 3 scripts. Source: openRAGE-gta6-natives/natives/xbox-scarlett-1.0.2.1/natives/044c4260.json:2-8 (commit 1dbb94f).",
       "examples": [],
@@ -16777,9 +16777,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Candidate _TASK_VEHICLE_GO_TO_LOCATION: DRIVE_TO_DESTINATION builder with mode 4, radii 20/4, then sets flag 8 on drive task 0x1ce; scripts pass ped, GET_VEHICLE_PED_IS_USING, fixed coord and 24-30.0.",
       "return_description": "",
-      "notes": "VISE signature `h,h,v3,f32,i32-> (8->0)`; evidence: Shared .rdata vtable 0x0665B220 (fan-in=6) with TASK::TASK_VEHICLE_DRIVE_TO_DESTINATION, TASK::_TASK_VEHICLE_DRIVE_TO_DESTINATION_2 Source: VISE/docs/re-deep/discovered-unnamed-natives.md:414 (commit 1aba18c). x64 ABI `h,h,v3,f32,i32->`; evidence: Shared .rdata vtable 0x0665B220 (fan-in=6) with TASK::TASK_VEHICLE_DRIVE_TO_DESTINATION, TASK::_TASK_VEHICLE_DRIVE_TO_DESTINATION_2 Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:779 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:171086 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
+      "notes": "VISE signature `h,h,v3,f32,i32-> (8->0)`; evidence: Shared .rdata vtable 0x0665B220 (fan-in=6) with TASK::TASK_VEHICLE_DRIVE_TO_DESTINATION, TASK::_TASK_VEHICLE_DRIVE_TO_DESTINATION_2 Source: VISE/docs/re-deep/discovered-unnamed-natives.md:414 (commit 1aba18c). x64 ABI `h,h,v3,f32,i32->`; evidence: Shared .rdata vtable 0x0665B220 (fan-in=6) with TASK::TASK_VEHICLE_DRIVE_TO_DESTINATION, TASK::_TASK_VEHICLE_DRIVE_TO_DESTINATION_2 Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:779 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:171086 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:171086-171130 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",

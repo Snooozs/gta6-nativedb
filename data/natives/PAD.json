@@ -151,9 +151,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Kerosene reads INPUT_VEH_HANDBRAKE via GET_CONTROL_NORMAL(0, hash) and treats values greater than 0.5 as held for its handbrake input.",
       "return_description": "",
-      "notes": "x64 ABI `i32,u32->f32`; evidence: Embedded hash 0xACD84A9C13C36472 at 0x144BCA9CF; unpacks [rax+0x0]:i32, [rax+0x8]:u32 -> impl 0x140A33560, ret f32 (f32) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:251 (commit 1aba18c).",
+      "notes": "x64 ABI `i32,u32->f32`; evidence: Embedded hash 0xACD84A9C13C36472 at 0x144BCA9CF; unpacks [rax+0x0]:i32, [rax+0x8]:u32 -> impl 0x140A33560, ret f32 (f32) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:251 (commit 1aba18c). Source: Kerosene/src/drivetrain.cpp:177 (commit 3b33474).",
       "examples": [],
       "tags": [
         "pad",
@@ -189,9 +189,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Kerosene falls back to GET_CONTROL_UNBOUND_NORMAL(0, INPUT_VEH_ACCELERATE / INPUT_VEH_BRAKE) for gas and brake when physical trigger values are near zero, clamping the results to 0..1.",
       "return_description": "",
-      "notes": "x64 ABI `i32,u32->f32`; evidence: Embedded hash 0x13ADF63AA47B2F63 at 0x144BCAA2F; unpacks [rax+0x0]:i32, [rax+0x8]:u32 -> impl 0x144BEB8A0, ret f32 (f32) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:252 (commit 1aba18c).",
+      "notes": "x64 ABI `i32,u32->f32`; evidence: Embedded hash 0x13ADF63AA47B2F63 at 0x144BCAA2F; unpacks [rax+0x0]:i32, [rax+0x8]:u32 -> impl 0x144BEB8A0, ret f32 (f32) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:252 (commit 1aba18c). Source: Kerosene/src/drivetrain.cpp:186-187 (commit 3b33474).",
       "examples": [],
       "tags": [
         "pad",
@@ -341,9 +341,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Kerosene polls INPUT_FRONTEND_PAUSE and INPUT_MAP through it to see whether the map/pause UI is open; VISE's list-menu example uses it with (0, action) for button rows.",
       "return_description": "",
-      "notes": "x64 ABI `i32,u32->b`; evidence: Embedded hash 0x6A8DA5B50C5DE432 at 0x144BCF646; unpacks [rax+0x0]:i32, [rax+0x8]:u32 -> impl 0x140B1AFB0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:259 (commit 1aba18c). Upstream note: \"Underneath: TASK::_TASK_CLEAR_LIST_MENU_ITEMS, then per row HUD::_CREATE_LOCALIZED_TEXT(0, label, 0) and HUD::_INSERT_LIST_MENU_ITEM(text, true, enabled, true, -1), then HUD::_SET_ENTITY_LIST_MENU_HIGHLIGHT(row - 1) and HUD::_OPEN_LIST_MENU_AT_COORDS(x, y, z, 0, 0); HUD::_UPDATE_LIST_MENU_ITEM_STATE(enabled, row - 1) greys a row of the open list or makes it white again;...\" Source: VISE/docs/luau-cookbook.md:921 (commit 1aba18c).",
+      "notes": "x64 ABI `i32,u32->b`; evidence: Embedded hash 0x6A8DA5B50C5DE432 at 0x144BCF646; unpacks [rax+0x0]:i32, [rax+0x8]:u32 -> impl 0x140B1AFB0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:259 (commit 1aba18c). Upstream note: \"Underneath: TASK::_TASK_CLEAR_LIST_MENU_ITEMS, then per row HUD::_CREATE_LOCALIZED_TEXT(0, label, 0) and HUD::_INSERT_LIST_MENU_ITEM(text, true, enabled, true, -1), then HUD::_SET_ENTITY_LIST_MENU_HIGHLIGHT(row - 1) and HUD::_OPEN_LIST_MENU_AT_COORDS(x, y, z, 0, 0); HUD::_UPDATE_LIST_MENU_ITEM_STATE(enabled, row - 1) greys a row of the open list or makes it white again;...\" Source: VISE/docs/luau-cookbook.md:921 (commit 1aba18c). Source: Kerosene/src/drivetrain.cpp:760-761 (commit 3b33474). Source: VISE/docs/luau-cookbook.md:921 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "pad",

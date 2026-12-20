@@ -70,9 +70,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Reads bit 0 of the goal record's +0x10 byte (CHAL_IS_GOAL_ACTIVE reads bit 5 of the same byte); scripts test it alongside CHAL_IS_GOAL_ACTIVE when tracking progress.",
       "return_description": "",
-      "notes": "x64 ABI `u32,u32->b`; evidence: rage.tools exe-behaviour-medium Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1294 (commit 1aba18c).",
+      "notes": "x64 ABI `u32,u32->b`; evidence: rage.tools exe-behaviour-medium Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1294 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:149297-149326 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "stats",
@@ -151,9 +151,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Resolves the stat id and reads date fields through service vfunc +0x58 into the output pointer, with a field count of 1 or 4 as in GTA V STAT_GET_DATE; returns bool and scripts default on false.",
       "return_description": "",
-      "notes": "x64 ABI `u64,u64,i32->b`; evidence: Embedded hash 0x870F945DF6893C47 at 0x144463D6C (cmp [rcx+10h],0 + js); unpacks +0x0 u64(q64), +0x8 u64(q64), +0x10 i32(d32) -> calls 0x14447C990, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:397 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:149082 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-official.",
+      "notes": "x64 ABI `u64,u64,i32->b`; evidence: Embedded hash 0x870F945DF6893C47 at 0x144463D6C (cmp [rcx+10h],0 + js); unpacks +0x0 u64(q64), +0x8 u64(q64), +0x10 i32(d32) -> calls 0x14447C990, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:397 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:149082 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-official. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:149082-149116 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "stats",
@@ -228,9 +228,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Kerosene checks STAT_ID_IS_VALID, calls STAT_ID_GET_INT with an aligned int64 out pointer, compares the value to the target level and then calls STAT_ID_SET_INT if different.",
       "return_description": "",
-      "notes": "x64 ABI `u64,u64->b`; evidence: Embedded hash 0x37FD10C1898043D5 at 0x144463E28; unpacks qword statIdPtr [rax] + qword outIntPtr [rax+8] -> calls impl 0x140CA3540, stores movzx bool at [rsi+8]. Source: VISE/docs/natives-verified-1.0.2.1.md:191 (commit 1aba18c).",
+      "notes": "x64 ABI `u64,u64->b`; evidence: Embedded hash 0x37FD10C1898043D5 at 0x144463E28; unpacks qword statIdPtr [rax] + qword outIntPtr [rax+8] -> calls impl 0x140CA3540, stores movzx bool at [rsi+8]. Source: VISE/docs/natives-verified-1.0.2.1.md:191 (commit 1aba18c). Source: Kerosene/src/training_data.cpp:146 (commit 3b33474).",
       "examples": [],
       "tags": [
         "stats",
@@ -438,9 +438,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Reads a 64-bit stat value through stats service vfunc +0x98 into out; scripts divide the result by 1000 when comparing against second counts.",
       "return_description": "",
-      "notes": "VISE signature `(Any p0, Any* p1) -> BOOL`; x64 ABI `u64,u64->b`; evidence: p0 (Any p0 @ +0x0) confirmed as 64-bit u64 pointer/value (mov r64, qword). Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:74 (commit 1aba18c). x64 ABI `u64,u64->b`; evidence: Embedded hash 0xA2198AE3A7ABEE4B at 0x144463E88 (cmp [rcx+10h],0 + js); unpacks +0x0 u64(q64), +0x8 u64(q64) -> calls 0x14447C900, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:405 (commit 1aba18c).",
+      "notes": "VISE signature `(Any p0, Any* p1) -> BOOL`; x64 ABI `u64,u64->b`; evidence: p0 (Any p0 @ +0x0) confirmed as 64-bit u64 pointer/value (mov r64, qword). Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:74 (commit 1aba18c). x64 ABI `u64,u64->b`; evidence: Embedded hash 0xA2198AE3A7ABEE4B at 0x144463E88 (cmp [rcx+10h],0 + js); unpacks +0x0 u64(q64), +0x8 u64(q64) -> calls 0x14447C900, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:405 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:149523-149550 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "stats",
@@ -476,9 +476,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Validates a stat id and sets an int stat through stats service vfunc +0x98 (returns void, unlike RDR3's BOOL); scripts read the value back with STAT_ID_GET_INT.",
       "return_description": "",
-      "notes": "VISE signature `u64,u32-> (2->0)`; evidence: Exclusive shared callee 0x00CA36D0 (fan-in=4, sz=108B) shared with STATS::_STAT_ID_INCREMENT_INT, STATS::_STAT_ID_INCREMENT_FLOAT Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.md:160 (commit 1aba18c). x64 ABI `u64,u32->`; evidence: Exclusive shared callee 0x00CA36D0 (fan-in=4, sz=108B) shared with STATS::_STAT_ID_INCREMENT_INT, STATS::_STAT_ID_INCREMENT_FLOAT Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:737 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:150565 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools iter1-medium.",
+      "notes": "VISE signature `u64,u32-> (2->0)`; evidence: Exclusive shared callee 0x00CA36D0 (fan-in=4, sz=108B) shared with STATS::_STAT_ID_INCREMENT_INT, STATS::_STAT_ID_INCREMENT_FLOAT Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.md:160 (commit 1aba18c). x64 ABI `u64,u32->`; evidence: Exclusive shared callee 0x00CA36D0 (fan-in=4, sz=108B) shared with STATS::_STAT_ID_INCREMENT_INT, STATS::_STAT_ID_INCREMENT_FLOAT Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:737 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:150565 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools iter1-medium. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:150565-150595 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "stats",

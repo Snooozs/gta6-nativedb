@@ -68,17 +68,17 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "x",
           "type": "float",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "y",
           "type": "float",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "radius",
           "type": "float",
           "description": ""
         }
@@ -171,12 +171,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "x",
           "type": "float",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "y",
           "type": "float",
           "description": ""
         }
@@ -209,12 +209,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "x",
           "type": "float",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "y",
           "type": "float",
           "description": ""
         }
@@ -548,7 +548,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "pos",
           "type": "Vector3",
           "description": ""
         },
@@ -558,7 +558,7 @@
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "outPos",
           "type": "Any",
           "description": ""
         }
@@ -654,22 +654,22 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "pos",
           "type": "Vector3",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "bOnGround",
           "type": "bool",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "outPos",
           "type": "Any",
           "description": ""
         },
         {
-          "name": "p3",
+          "name": "flags",
           "type": "int",
           "description": ""
         }
@@ -702,17 +702,17 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "pos",
           "type": "Vector3",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "outStreetHash",
           "type": "Any",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "outCrossingRoadHash",
           "type": "Any",
           "description": ""
         }
@@ -811,7 +811,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "nodeId",
           "type": "int",
           "description": ""
         },
@@ -849,17 +849,17 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "pos",
           "type": "Vector3",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "outDensity",
           "type": "Any",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "outFlags",
           "type": "Any",
           "description": ""
         }
@@ -892,7 +892,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "minPos",
           "type": "Vector3",
           "description": ""
         },
@@ -968,7 +968,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "nodeId",
           "type": "int",
           "description": ""
         }
@@ -1347,9 +1347,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Resolves a scenario point and returns its attached entity id at +0x7c when flag +0x73 bit 0x40 is set, otherwise 0; scripts then check whether that entity exists.",
       "return_description": "",
-      "notes": "VISE signature `(Entity p0) -> unsigned int`; x64 ABI `h->u32`; evidence: TASK::_GET_ATTACHED_ENTITY_ID_OF_SCENARIO_POINT Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:262 (commit 1aba18c).",
+      "notes": "VISE signature `(Entity p0) -> unsigned int`; x64 ABI `h->u32`; evidence: TASK::_GET_ATTACHED_ENTITY_ID_OF_SCENARIO_POINT Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:262 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:158570-158592 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "pathfind",
@@ -1380,9 +1380,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the list of character hashes associated with an estate hash from the estate record; scripts loop it against _GET_PLAYER_CHARACTER_HASH(GET_PLAYER_INDEX()).",
       "return_description": "",
-      "notes": "VISE signature `(Hash p0) -> Any`; x64 ABI `u32->u64`; evidence: Return (Any) confirmed as full 64-bit u64 (mov qword [rcx], rax). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:104 (commit 1aba18c). x64 ABI `u32->u64`; evidence: Embedded hash 0x53C4A60D683DA651 at 0x14445DFB0 (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32) -> calls 0x144484AF0, returns 64-bit qword u64 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:367 (commit 1aba18c).",
+      "notes": "VISE signature `(Hash p0) -> Any`; x64 ABI `u32->u64`; evidence: Return (Any) confirmed as full 64-bit u64 (mov qword [rcx], rax). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:104 (commit 1aba18c). x64 ABI `u32->u64`; evidence: Embedded hash 0x53C4A60D683DA651 at 0x14445DFB0 (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32) -> calls 0x144484AF0, returns 64-bit qword u64 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:367 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:65020-65042 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "pathfind",
@@ -1636,9 +1636,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Queues a pooled faction-compound metric command carrying a target id (int at +0x20) on metric queue 0x14a922f98; scripts send it after matching a target entry.",
       "return_description": "",
-      "notes": "x64 ABI `u32,u32,i32->`; evidence: _FACTION_COMPOUND_METRIC_TARGET Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1302 (commit 1aba18c).",
+      "notes": "x64 ABI `u32,u32,i32->`; evidence: _FACTION_COMPOUND_METRIC_TARGET Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1302 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:149021-149056 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "pathfind",
@@ -1787,9 +1787,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns a hash array of owned estates filtered by kind&0x1F for a character (or 0 for local), filled through the owned-estate helper; scripts pass kind 1 and feed results to _GET_PROPERTY_INFO.",
       "return_description": "",
-      "notes": "VISE signature `(int p0, Hash p1, BOOL p2) -> Any`; x64 ABI `i32,u32,b->u64`; evidence: Return (Any) confirmed as full 64-bit u64 (mov qword [rcx], rax). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:110 (commit 1aba18c). x64 ABI `i32,u32,b->u64`; evidence: Embedded hash 0xAEC2F0891F05374F at 0x14445E5BB (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32), +0x8 u32(d32), +0x10 b(setne) -> calls 0x144484410, returns 64-bit qword u64 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:370 (commit 1aba18c).",
+      "notes": "VISE signature `(int p0, Hash p1, BOOL p2) -> Any`; x64 ABI `i32,u32,b->u64`; evidence: Return (Any) confirmed as full 64-bit u64 (mov qword [rcx], rax). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:110 (commit 1aba18c). x64 ABI `i32,u32,b->u64`; evidence: Embedded hash 0xAEC2F0891F05374F at 0x14445E5BB (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32), +0x8 u32(d32), +0x10 b(setne) -> calls 0x144484410, returns 64-bit qword u64 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:370 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:73560-73594 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "pathfind",
@@ -1891,9 +1891,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Walks the whole estate definition table, keeps entries passing the kind&0x1F filter and returns their hashes as a script array; scripts call it with (0, false) and iterate.",
       "return_description": "",
-      "notes": "VISE signature `(int p0, BOOL p1) -> Any`; x64 ABI `i32,b->u64`; evidence: Return (Any) confirmed as full 64-bit u64 (mov qword [rcx], rax). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:135 (commit 1aba18c). x64 ABI `i32,b->u64`; evidence: Embedded hash 0xB735284B7A23BA3C at 0x14445DA97 (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32), +0x8 b(setne) -> calls 0x1444862C0, returns 64-bit qword u64 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:405 (commit 1aba18c).",
+      "notes": "VISE signature `(int p0, BOOL p1) -> Any`; x64 ABI `i32,b->u64`; evidence: Return (Any) confirmed as full 64-bit u64 (mov qword [rcx], rax). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:135 (commit 1aba18c). x64 ABI `i32,b->u64`; evidence: Embedded hash 0xB735284B7A23BA3C at 0x14445DA97 (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32), +0x8 b(setne) -> calls 0x1444862C0, returns 64-bit qword u64 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:405 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:74687-74714 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "pathfind",
@@ -2016,9 +2016,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Queues a pooled faction-compound metric command (completion event) on metric queue 0x14a922f98; scripts send it when a compound has no unresolved targets or after all activities are rewarded.",
       "return_description": "",
-      "notes": "x64 ABI `u32,u32->`; evidence: _FACTION_COMPOUND_METRIC_COMPLETED Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1298 (commit 1aba18c).",
+      "notes": "x64 ABI `u32,u32->`; evidence: _FACTION_COMPOUND_METRIC_COMPLETED Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1298 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:150223-150253 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "pathfind",

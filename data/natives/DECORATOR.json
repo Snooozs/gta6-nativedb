@@ -91,7 +91,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "entity",
           "type": "Entity",
           "description": "The entity to read the decorator from."
         },
@@ -238,7 +238,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "entity",
           "type": "Entity",
           "description": "The entity to remove the decorator from."
         },
@@ -325,7 +325,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "entity",
           "type": "Entity",
           "description": "The entity the value is attached to (tested with a ped and a vehicle)."
         },
@@ -439,9 +439,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Despite the name, analysis reads it as a string-decorator equality test: it reads the type-4 string decorator and returns whether its value equals the supplied hash; scripts test decorator 0xD1A4510E against hashes.",
       "return_description": "",
-      "notes": "VISE signature `h,i32,i32->b (4->1)`; evidence: Exclusive terminal callee 0x0267EA20 (fan-in=2, sz=51B) shared with DECORATOR::_DECOR_GET_STRING Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.md:320 (commit 1aba18c). x64 ABI `h,i32,i32->b`; evidence: Exclusive terminal callee 0x0267EA20 (fan-in=2, sz=51B) shared with DECORATOR::_DECOR_GET_STRING Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:186 (commit 1aba18c).",
+      "notes": "VISE signature `h,i32,i32->b (4->1)`; evidence: Exclusive terminal callee 0x0267EA20 (fan-in=2, sz=51B) shared with DECORATOR::_DECOR_GET_STRING Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.md:320 (commit 1aba18c). x64 ABI `h,i32,i32->b`; evidence: Exclusive terminal callee 0x0267EA20 (fan-in=2, sz=51B) shared with DECORATOR::_DECOR_GET_STRING Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:186 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:17181-17215 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "decorator",
@@ -477,9 +477,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Reads a type-4 string decorator and returns its stored hash/int value; scripts compare results with hashes.",
       "return_description": "",
-      "notes": "x64 ABI `h,i32->i32`; evidence: Embedded hash 0x3B4DC664B99D2889 at 0x143CDA540 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B), +0x10 i32(d32) -> calls 0x143CDA9C0, returns cdqe i32 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:538 (commit 1aba18c).",
+      "notes": "x64 ABI `h,i32->i32`; evidence: Embedded hash 0x3B4DC664B99D2889 at 0x143CDA540 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B), +0x10 i32(d32) -> calls 0x143CDA9C0, returns cdqe i32 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:538 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:16775-16802 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "decorator",
@@ -504,9 +504,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Initializes decorator state for the current script thread: creates singleton 0x1492e0478 on first use and registers callbacks for the thread's type registry (+0x270).",
       "return_description": "",
-      "notes": "x64 ABI `->`; evidence: Embedded hash 0x59921BFD86FE1993 at 0x143CDA57F (cmp [rcx+10h],0 + js); unpacks no args -> calls 0x1457681B0, returns void. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:541 (commit 1aba18c).",
+      "notes": "x64 ABI `->`; evidence: Embedded hash 0x59921BFD86FE1993 at 0x143CDA57F (cmp [rcx+10h],0 + js); unpacks no args -> calls 0x1457681B0, returns void. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:541 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:16831-16847 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "decorator",
@@ -542,9 +542,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Reads a 64-bit decorator value (type 7, as written by DECOR_SET_PLAYER_INDEX) and returns the qword at +0x18; twin path of DECOR_GET_INT.",
       "return_description": "",
-      "notes": "VISE signature `(Entity p0, int p1) -> Any`; x64 ABI `h,i32->u64`; evidence: Return (Any) confirmed as full 64-bit u64 (mov qword [rcx], rax). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:161 (commit 1aba18c). x64 ABI `h,i32->u64`; evidence: Embedded hash 0x6B9D823F6721FBB8 at 0x143CDA4DE (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B), +0x10 i32(d32) -> calls 0x143CDAA40, returns 64-bit qword u64 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:530 (commit 1aba18c).",
+      "notes": "VISE signature `(Entity p0, int p1) -> Any`; x64 ABI `h,i32->u64`; evidence: Return (Any) confirmed as full 64-bit u64 (mov qword [rcx], rax). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:161 (commit 1aba18c). x64 ABI `h,i32->u64`; evidence: Embedded hash 0x6B9D823F6721FBB8 at 0x143CDA4DE (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B), +0x10 i32(d32) -> calls 0x143CDAA40, returns 64-bit qword u64 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:530 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:16881-16910 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "decorator",
@@ -569,9 +569,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Clears the decorator registration lock byte 0x1492DF760 to 0; scripts call it before _DECOR_REGISTER_NETWORKED and later call DECOR_REGISTER_LOCK to set it to 1.",
       "return_description": "",
-      "notes": "x64 ABI `->`; evidence: Embedded hash 0xB6D82EB7FC834996 at 0x143CDA70F (cmp [rcx+10h],0 + js); unpacks no args -> calls 0x143CDA910, returns void. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:535 (commit 1aba18c).",
+      "notes": "x64 ABI `->`; evidence: Embedded hash 0xB6D82EB7FC834996 at 0x143CDA70F (cmp [rcx+10h],0 + js); unpacks no args -> calls 0x143CDA910, returns void. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:535 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:17104-17120 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "decorator",

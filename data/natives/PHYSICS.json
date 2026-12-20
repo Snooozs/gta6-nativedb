@@ -27,9 +27,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Activates physics for an entity. Kerosene calls it after unfreezing a vehicle and making it dynamic, then applies SET_ENTITY_VELOCITY for its boost.",
       "return_description": "",
-      "notes": "x64 ABI `h->`; evidence: Embedded hash 0x0F1DF8CF8EFCEE52 at 0x1444FBBB4; unpacks [rax+0x0]:16B(h) -> impl 0x145E54090 (CPhysical* resolve (0x1407BA630)), void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:360 (commit 1aba18c).",
+      "notes": "x64 ABI `h->`; evidence: Embedded hash 0x0F1DF8CF8EFCEE52 at 0x1444FBBB4; unpacks [rax+0x0]:16B(h) -> impl 0x145E54090 (CPhysical* resolve (0x1407BA630)), void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:360 (commit 1aba18c). Source: Kerosene/src/sandbox.cpp:269 (commit 3b33474).",
       "examples": [],
       "tags": [
         "physics",

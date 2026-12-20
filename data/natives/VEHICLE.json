@@ -103,9 +103,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "For planes only (+0xFA==1), returns true when no part in the plane-info +0x60 part list is broken; VISE notes it is separate from the control-panel walk and scripts call it after PROPELLERS.",
       "return_description": "",
-      "notes": "x64 ABI `h->b`; evidence: ARE_WINGS_OF_PLANE_INTACT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:268 (commit 1aba18c).",
+      "notes": "x64 ABI `h->b`; evidence: ARE_WINGS_OF_PLANE_INTACT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:268 (commit 1aba18c). x64 ABI `h->b`; evidence: ARE_WINGS_OF_PLANE_INTACT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:268 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): For planes only (+0xFA==1), returns true when no part in the plane-info +0x60 part list is broken; VISE notes it is separate from the control-panel walk and scripts call it after PROPELLERS. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:178618-178640 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:268 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "vehicle",
@@ -493,9 +493,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the entity attached to a cargobob's hook list (attachment fields +0xD8/+0x1C8), using the same depth-2 call graph as GET_VEHICLE_ATTACHED_TO_CARGOBOB but without the tow-truck guard.",
       "return_description": "",
-      "notes": "x64 ABI `h->h`; evidence: GET_ENTITY_ATTACHED_TO_CARGOBOB Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:284 (commit 1aba18c).",
+      "notes": "x64 ABI `h->h`; evidence: GET_ENTITY_ATTACHED_TO_CARGOBOB Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:284 (commit 1aba18c). x64 ABI `h->h`; evidence: GET_ENTITY_ATTACHED_TO_CARGOBOB Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:284 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Returns the entity attached to a cargobob's hook list (attachment fields +0xD8/+0x1C8), using the same depth-2 call graph as GET_VEHICLE_ATTACHED_TO_CARGOBOB but without the tow-truck guard. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:182121-182144 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:284 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "vehicle",
@@ -630,9 +630,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Misleading baseline name: VISE/ragetools identify this hash as GET_NUM_BREAKABLE_VEHICLE_LOCK_OBJECTS: when its attachment (veh+0x9C) has +0x121 bit 4 and +0xB0 set it returns the count at +0xB0->+0xD00; scripts loop GET_BREAKABLE_VEHICLE_LOCK_OBJECT(v,i) over it.",
       "return_description": "",
-      "notes": "x64 ABI `h->i32`; evidence: GET_NUM_BREAKABLE_VEHICLE_LOCK_OBJECTS Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:288 (commit 1aba18c). Upstream note: \"GET_NUMBER_OF_VEHICLE_COLOURS 0xED2A9000E44053EB.\" Source: Kerosene/research/paint/NOTES.md:9 (commit 3b33474).",
+      "notes": "x64 ABI `h->i32`; evidence: GET_NUM_BREAKABLE_VEHICLE_LOCK_OBJECTS Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:288 (commit 1aba18c). Upstream note: \"GET_NUMBER_OF_VEHICLE_COLOURS 0xED2A9000E44053EB.\" Source: Kerosene/research/paint/NOTES.md:9 (commit 3b33474). x64 ABI `h->i32`; evidence: GET_NUM_BREAKABLE_VEHICLE_LOCK_OBJECTS Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:288 (commit 1aba18c). Upstream note: \"GET_NUMBER_OF_VEHICLE_COLOURS 0xED2A9000E44053EB.\" Source: Kerosene/research/paint/NOTES.md:9 (commit 3b33474). DESCRIPTION NOTE (2026-12-20): Misleading baseline name: VISE/ragetools identify this hash as GET_NUM_BREAKABLE_VEHICLE_LOCK_OBJECTS: when its attachment (veh+0x9C) has +0x121 bit 4 and +0xB0 set it returns the count at +0xB0->+0xD00; scripts loop GET_BREAKABLE_VEHICLE_LOCK_OBJECT(v,i) over it. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:191141-191163 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:288 (commit 1aba18c). Source: Kerosene/research/paint/NOTES.md:9 (commit 3b33474).",
       "examples": [],
       "tags": [
         "vehicle",
@@ -663,9 +663,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the vehicle's door count by reading dword [CVehicleECS_C0F + 0x24].",
       "return_description": "",
-      "notes": "evidence: ACTIVE: Reads dword [CVehicleECS_C0F + 0x24]. Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:133 (commit 1aba18c). x64 ABI `h->i32`; evidence: Embedded hash 0x187C68171888220C at 0x144A84E6D; unpacks [rax+0x0]:16B(h) -> impl 0x144AAEB60 (CVehicle* resolve (0x140D35050)), ret i32 -> [rsi+8]. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:268 (commit 1aba18c).",
+      "notes": "evidence: ACTIVE: Reads dword [CVehicleECS_C0F + 0x24]. Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:133 (commit 1aba18c). x64 ABI `h->i32`; evidence: Embedded hash 0x187C68171888220C at 0x144A84E6D; unpacks [rax+0x0]:16B(h) -> impl 0x144AAEB60 (CVehicle* resolve (0x140D35050)), ret i32 -> [rsi+8]. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:268 (commit 1aba18c). evidence: ACTIVE: Reads dword [CVehicleECS_C0F + 0x24]. Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:133 (commit 1aba18c). x64 ABI `h->i32`; evidence: Embedded hash 0x187C68171888220C at 0x144A84E6D; unpacks [rax+0x0]:16B(h) -> impl 0x144AAEB60 (CVehicle* resolve (0x140D35050)), ret i32 -> [rsi+8]. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:268 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Returns the vehicle's door count by reading dword [CVehicleECS_C0F + 0x24]. Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:133 (commit 1aba18c). Source: VISE/docs/architecture/gta6-scarlett-ecs-reference.md:295 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "vehicle",
@@ -777,9 +777,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Misleading name: VISE/ragetools identify this hash as _GET_VEHICLE_AXIS_POSITION: for axis<3 it returns the first articulated part (type 3, digger-arm gadget) joint +0x34 float, else FLT_MAX; scripts cache axis values to detect change.",
       "return_description": "",
-      "notes": "x64 ABI `h,i32->f32`; evidence: _GET_VEHICLE_AXIS_POSITION Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:487 (commit 1aba18c).",
+      "notes": "x64 ABI `h,i32->f32`; evidence: _GET_VEHICLE_AXIS_POSITION Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:487 (commit 1aba18c). x64 ABI `h,i32->f32`; evidence: _GET_VEHICLE_AXIS_POSITION Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:487 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Misleading name: VISE/ragetools identify this hash as _GET_VEHICLE_AXIS_POSITION: for axis<3 it returns the first articulated part (type 3, digger-arm gadget) joint +0x34 float, else FLT_MAX; scripts cache axis values to detect change. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:189279-189308 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:487 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "vehicle",
@@ -924,9 +924,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "VISE/ragetools identify this as _GET_VEHICLE_DOORS_LOCKED_FOR_PED: it searches the vehicle's locked-for-peds list (count +0xF54 / array +0xF58) for the given CPed; the _SET twin edits the same list.",
       "return_description": "",
-      "notes": "x64 ABI `h,h->b`; evidence: Embedded hash 0xBE533EC3A71E2B6E at 0x144A8653C; unpacks [rax+0x0]:16B(h), [rax+0x10]:16B(h) -> impl 0x144AABF50 (CVehicle* resolve (0x140D35050), CPed* resolve (0x14526E340)), ret b -> [rsi+8]. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:284 (commit 1aba18c).",
+      "notes": "x64 ABI `h,h->b`; evidence: Embedded hash 0xBE533EC3A71E2B6E at 0x144A8653C; unpacks [rax+0x0]:16B(h), [rax+0x10]:16B(h) -> impl 0x144AABF50 (CVehicle* resolve (0x140D35050), CPed* resolve (0x14526E340)), ret b -> [rsi+8]. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:284 (commit 1aba18c). x64 ABI `h,h->b`; evidence: Embedded hash 0xBE533EC3A71E2B6E at 0x144A8653C; unpacks [rax+0x0]:16B(h), [rax+0x10]:16B(h) -> impl 0x144AABF50 (CVehicle* resolve (0x140D35050), CPed* resolve (0x14526E340)), ret b -> [rsi+8]. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:284 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): VISE/ragetools identify this as _GET_VEHICLE_DOORS_LOCKED_FOR_PED: it searches the vehicle's locked-for-peds list (count +0xF54 / array +0xF58) for the given CPed; the _SET twin edits the same list. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:187719-187746 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:284 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "vehicle",
@@ -1127,9 +1127,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "VISE/ragetools identify this as _VEHICLE_IS_VALID_MODEL_HASH: it binary-searches a sorted table by the full 64-bit model key, returns a flag byte, then validates the key in a hashed registry; ragetools notes the table's meaning is unknown.",
       "return_description": "",
-      "notes": "VISE signature `(Hash p0) -> BOOL`; x64 ABI `u64->b`; evidence: vi-natives declares 32-bit Hash/int for model/asset hash, but x64 stub loads full 64-bit qword (MurmurHash3_x64_128) via mov r64, qword ptr [rax+off]: arg@+0x0: disasm=u64 vs vn=Hash p0. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:136 (commit 1aba18c). x64 ABI `u64->b`; evidence: Embedded hash 0x34EC359184E16AE4 at 0x144A96E64; unpacks [rax+0x0]:u64 -> impl 0x144A98B80 (CModelInfo::GetBaseModelInfoFromHashKey (0x1400BF810)), ret b -> [rsi+8]. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:469 (commit 1aba18c).",
+      "notes": "VISE signature `(Hash p0) -> BOOL`; x64 ABI `u64->b`; evidence: vi-natives declares 32-bit Hash/int for model/asset hash, but x64 stub loads full 64-bit qword (MurmurHash3_x64_128) via mov r64, qword ptr [rax+off]: arg@+0x0: disasm=u64 vs vn=Hash p0. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:136 (commit 1aba18c). x64 ABI `u64->b`; evidence: Embedded hash 0x34EC359184E16AE4 at 0x144A96E64; unpacks [rax+0x0]:u64 -> impl 0x144A98B80 (CModelInfo::GetBaseModelInfoFromHashKey (0x1400BF810)), ret b -> [rsi+8]. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:469 (commit 1aba18c). VISE signature `(Hash p0) -> BOOL`; x64 ABI `u64->b`; evidence: vi-natives declares 32-bit Hash/int for model/asset hash, but x64 stub loads full 64-bit qword (MurmurHash3_x64_128) via mov r64, qword ptr [rax+off]: arg@+0x0: disasm=u64 vs vn=Hash p0. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:136 (commit 1aba18c). x64 ABI `u64->b`; evidence: Embedded hash 0x34EC359184E16AE4 at 0x144A96E64; unpacks [rax+0x0]:u64 -> impl 0x144A98B80 (CModelInfo::GetBaseModelInfoFromHashKey (0x1400BF810)), ret b -> [rsi+8]. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:469 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): VISE/ragetools identify this as _VEHICLE_IS_VALID_MODEL_HASH: it binary-searches a sorted table by the full 64-bit model key, returns a flag byte, then validates the key in a hashed registry; ragetools notes the table's meaning is unknown. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:177481-177504 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:469 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "vehicle",
@@ -1160,9 +1160,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the vehicle's layout info hash: VISE follows component 0x144EB3780 +8 to a record and returns its +8 hash; scripts compare the result with 0x5633CF1B.",
       "return_description": "",
-      "notes": "x64 ABI `h->u32`; evidence: rage.tools exe-behaviour+list-medium Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:296 (commit 1aba18c).",
+      "notes": "x64 ABI `h->u32`; evidence: rage.tools exe-behaviour+list-medium Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:296 (commit 1aba18c). x64 ABI `h->u32`; evidence: rage.tools exe-behaviour+list-medium Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:296 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Returns the vehicle's layout info hash: VISE follows component 0x144EB3780 +8 to a record and returns its +8 hash; scripts compare the result with 0x5633CF1B. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:187226-187246 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:296 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "vehicle",
@@ -1292,9 +1292,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Misleading name: VISE/ragetools identify this hash as _GET_VEHICLE_WHEEL_TRACTION: it computes a 0..1 wheel-traction score over the wheels component (load, slip, contact, burst state, smoothed); scripts treat <=0.01 as disabled and require >=0.6 beside deformation and engine health.",
       "return_description": "",
-      "notes": "VISE signature `h->f32 (2->1)`; evidence: 2-hop exclusive callee 0x04FE3520 via 0x02B89AD0 (2hop_fanin=2, sz=707B) shared with VEHICLE::SET_BIKE_ON_STAND Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:70 (commit 1aba18c). x64 ABI `h->f32`; evidence: 2-hop exclusive callee 0x04FE3520 via 0x02B89AD0 (2hop_fanin=2, sz=707B) shared with VEHICLE::SET_BIKE_ON_STAND Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:880 (commit 1aba18c).",
+      "notes": "VISE signature `h->f32 (2->1)`; evidence: 2-hop exclusive callee 0x04FE3520 via 0x02B89AD0 (2hop_fanin=2, sz=707B) shared with VEHICLE::SET_BIKE_ON_STAND Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:70 (commit 1aba18c). x64 ABI `h->f32`; evidence: 2-hop exclusive callee 0x04FE3520 via 0x02B89AD0 (2hop_fanin=2, sz=707B) shared with VEHICLE::SET_BIKE_ON_STAND Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:880 (commit 1aba18c). VISE signature `h->f32 (2->1)`; evidence: 2-hop exclusive callee 0x04FE3520 via 0x02B89AD0 (2hop_fanin=2, sz=707B) shared with VEHICLE::SET_BIKE_ON_STAND Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:70 (commit 1aba18c). x64 ABI `h->f32`; evidence: 2-hop exclusive callee 0x04FE3520 via 0x02B89AD0 (2hop_fanin=2, sz=707B) shared with VEHICLE::SET_BIKE_ON_STAND Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:880 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Misleading name: VISE/ragetools identify this hash as _GET_VEHICLE_WHEEL_TRACTION: it computes a 0..1 wheel-traction score over the wheels component (load, slip, contact, burst state, smoothed); scripts treat <=0.01 as disabled and require >=0.6 beside deformation and engine health. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:178591-178615 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:224 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "vehicle",
@@ -1325,9 +1325,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns detached vehicle-part count as the fragment's child count (+0x34 of the frag type) minus the intact count; scripts treat >0 or >1 as damaged beside HAS_ENTITY_BEEN_DAMAGED_BY_ENTITY.",
       "return_description": "",
-      "notes": "x64 ABI `h->i32`; evidence: Embedded hash 0x0C94A506AA60A6C2 at 0x144A97D1D; unpacks [rax+0x0]:16B(h) -> impl 0x144A97D30 (CVehicle* resolve (0x140D35050)), ret i32 -> [rsi+8]. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:352 (commit 1aba18c).",
+      "notes": "x64 ABI `h->i32`; evidence: Embedded hash 0x0C94A506AA60A6C2 at 0x144A97D1D; unpacks [rax+0x0]:16B(h) -> impl 0x144A97D30 (CVehicle* resolve (0x140D35050)), ret i32 -> [rsi+8]. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:352 (commit 1aba18c). x64 ABI `h->i32`; evidence: Embedded hash 0x0C94A506AA60A6C2 at 0x144A97D1D; unpacks [rax+0x0]:16B(h) -> impl 0x144A97D30 (CVehicle* resolve (0x140D35050)), ret i32 -> [rsi+8]. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:352 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Returns detached vehicle-part count as the fragment's child count (+0x34 of the frag type) minus the intact count; scripts treat >0 or >1 as damaged beside HAS_ENTITY_BEEN_DAMAGED_BY_ENTITY. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:173818-173840 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:352 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "vehicle",
@@ -1549,9 +1549,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Triggers immediate traffic repopulation; VISE's population notes list the same hash as kInstantlyFillVehPop.",
       "return_description": "",
-      "notes": "evidence: VEHICLE::INSTANTLY_FILL_VEHICLE_POPULATION Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:443 (commit 1aba18c). x64 ABI `->`; evidence: INSTANTLY_FILL_VEHICLE_POPULATION Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:299 (commit 1aba18c). Upstream note: \"constexpr uint64_t kSetVehDensityOnRoadsThisFrame = 0x48E24B3273B0167DULL; constexpr uint64_t kSetVehDensityCap = 0x5500241FDEFFE663ULL; constexpr uint64_t kClearAmbientVehPop = 0xDDC1721536129101ULL; constexpr uint64_t kInstantlyFillVehPop = 0xCFD94ED0E00FF24BULL; constexpr uint64_t kSetPedDensityThisFrame = 0x20E10293D13ADD21ULL; constexpr uint64_t...\" Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:467-475 (commit 1aba18c).",
+      "notes": "evidence: VEHICLE::INSTANTLY_FILL_VEHICLE_POPULATION Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:443 (commit 1aba18c). x64 ABI `->`; evidence: INSTANTLY_FILL_VEHICLE_POPULATION Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:299 (commit 1aba18c). Upstream note: \"constexpr uint64_t kSetVehDensityOnRoadsThisFrame = 0x48E24B3273B0167DULL; constexpr uint64_t kSetVehDensityCap = 0x5500241FDEFFE663ULL; constexpr uint64_t kClearAmbientVehPop = 0xDDC1721536129101ULL; constexpr uint64_t kInstantlyFillVehPop = 0xCFD94ED0E00FF24BULL; constexpr uint64_t kSetPedDensityThisFrame = 0x20E10293D13ADD21ULL; constexpr uint64_t...\" Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:467-475 (commit 1aba18c). evidence: VEHICLE::INSTANTLY_FILL_VEHICLE_POPULATION Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:443 (commit 1aba18c). x64 ABI `->`; evidence: INSTANTLY_FILL_VEHICLE_POPULATION Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:299 (commit 1aba18c). Upstream note: \"constexpr uint64_t kSetVehDensityOnRoadsThisFrame = 0x48E24B3273B0167DULL; constexpr uint64_t kSetVehDensityCap = 0x5500241FDEFFE663ULL; constexpr uint64_t kClearAmbientVehPop = 0xDDC1721536129101ULL; constexpr uint64_t kInstantlyFillVehPop = 0xCFD94ED0E00FF24BULL; constexpr uint64_t kSetPedDensityThisFrame = 0x20E10293D13ADD21ULL; constexpr uint64_t...\" Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:467-475 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Triggers immediate traffic repopulation; VISE's population notes list the same hash as kInstantlyFillVehPop. Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:443 (commit 1aba18c). Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:470 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "vehicle",
@@ -1587,9 +1587,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "VISE/ragetools identify this as _IS_ENTITY_ATTACHED_TO_VEHICLE: it checks the entity's attachment component flag +0x190 and parent +0x40 against the given vehicle.",
       "return_description": "",
-      "notes": "x64 ABI `h,h->b`; evidence: rage.tools exe-behaviour-medium Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:507 (commit 1aba18c).",
+      "notes": "x64 ABI `h,h->b`; evidence: rage.tools exe-behaviour-medium Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:507 (commit 1aba18c). x64 ABI `h,h->b`; evidence: rage.tools exe-behaviour-medium Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:507 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): VISE/ragetools identify this as _IS_ENTITY_ATTACHED_TO_VEHICLE: it checks the entity's attachment component flag +0x190 and parent +0x40 against the given vehicle. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:174519-174546 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:507 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "vehicle",
@@ -1825,9 +1825,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Checks convertible roof slots and CVehicleECS_C1E +0x4E9; VISE's ECS analysis ties it to the C1E roof/convertible dword +0x324 and notes its callee 0x04E68080 is shared with DOES_VEHICLE_HAVE_ROOF.",
       "return_description": "",
-      "notes": "evidence: Checks convertible roof slots & C1E + 0x4E9. Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:282 (commit 1aba18c). x64 ABI `h,b->b`; evidence: Embedded hash 0x4393C2F18484220C at 0x144A89C55; unpacks [rax+0x0]:16B(h), [rax+0x10]:b -> impl 0x14213BB30 (CVehicle* resolve (0x140D35050)), ret b -> [rsi+8]. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:269 (commit 1aba18c).",
+      "notes": "evidence: Checks convertible roof slots & C1E + 0x4E9. Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:282 (commit 1aba18c). x64 ABI `h,b->b`; evidence: Embedded hash 0x4393C2F18484220C at 0x144A89C55; unpacks [rax+0x0]:16B(h), [rax+0x10]:b -> impl 0x14213BB30 (CVehicle* resolve (0x140D35050)), ret b -> [rsi+8]. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:269 (commit 1aba18c). evidence: Checks convertible roof slots & C1E + 0x4E9. Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:282 (commit 1aba18c). x64 ABI `h,b->b`; evidence: Embedded hash 0x4393C2F18484220C at 0x144A89C55; unpacks [rax+0x0]:16B(h), [rax+0x10]:b -> impl 0x14213BB30 (CVehicle* resolve (0x140D35050)), ret b -> [rsi+8]. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:269 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Checks convertible roof slots and CVehicleECS_C1E +0x4E9; VISE's ECS analysis ties it to the C1E roof/convertible dword +0x324 and notes its callee 0x04E68080 is shared with DOES_VEHICLE_HAVE_ROOF. Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:282 (commit 1aba18c). Source: VISE/docs/re-deep/discovered-unnamed-natives.md:171 (commit 1aba18c). Source: VISE/docs/architecture/gta6-scarlett-ecs-reference.md:291 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "vehicle",
@@ -1884,7 +1884,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "vehicle",
           "type": "Entity",
           "description": "The vehicle to check. A null handle or a non-vehicle entity makes the call return false."
         },
@@ -2092,9 +2092,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Checks whether a vehicle seat is free: VISE shows seatIdx -1 maps to driver 0 and -2 loops passengers 1..totalSeats-1 (max 16 seats) against GlobalECS_G3F +0x40.",
       "return_description": "",
-      "notes": "VISE signature `Precedes IS_THIS_MODEL_A_BOAT alphabetically (real IS_VEHICLE_SEAT_FREE is 0x355B131B1FAD3E4E @ 0x04A8A720, h,i32->b)`; evidence: VEHICLE::IS_VEHICLE_SEAT_FREE Source: VISE/docs/natives-verified-1.0.2.1.md:23 (commit 1aba18c). x64 ABI `h,i32->b`; evidence: disasm confirms embedded hash 0x355B131B1FAD3E4E; unpacks 16B handle [rax] + i32 seat [rax+10h] -> calls impl 0x145E8BB50, writes bool via movzx eax,al to [rsi+8] (CORRECTION: existing profile mapped IS_VEHICLE_SEAT_FREE to 0xB24186B0315E971B at 0x04A896C0 which sits before IS_THIS_MODEL_A_BOAT;... Source: VISE/docs/natives-verified-1.0.2.1.md:234 (commit 1aba18c).",
+      "notes": "VISE signature `Precedes IS_THIS_MODEL_A_BOAT alphabetically (real IS_VEHICLE_SEAT_FREE is 0x355B131B1FAD3E4E @ 0x04A8A720, h,i32->b)`; evidence: VEHICLE::IS_VEHICLE_SEAT_FREE Source: VISE/docs/natives-verified-1.0.2.1.md:23 (commit 1aba18c). x64 ABI `h,i32->b`; evidence: disasm confirms embedded hash 0x355B131B1FAD3E4E; unpacks 16B handle [rax] + i32 seat [rax+10h] -> calls impl 0x145E8BB50, writes bool via movzx eax,al to [rsi+8] (CORRECTION: existing profile mapped IS_VEHICLE_SEAT_FREE to 0xB24186B0315E971B at 0x04A896C0 which sits before IS_THIS_MODEL_A_BOAT;... Source: VISE/docs/natives-verified-1.0.2.1.md:234 (commit 1aba18c). VISE signature `Precedes IS_THIS_MODEL_A_BOAT alphabetically (real IS_VEHICLE_SEAT_FREE is 0x355B131B1FAD3E4E @ 0x04A8A720, h,i32->b)`; evidence: VEHICLE::IS_VEHICLE_SEAT_FREE Source: VISE/docs/natives-verified-1.0.2.1.md:23 (commit 1aba18c). x64 ABI `h,i32->b`; evidence: disasm confirms embedded hash 0x355B131B1FAD3E4E; unpacks 16B handle [rax] + i32 seat [rax+10h] -> calls impl 0x145E8BB50, writes bool via movzx eax,al to [rsi+8] (CORRECTION: existing profile mapped IS_VEHICLE_SEAT_FREE to 0xB24186B0315E971B at 0x04A896C0 which sits before IS_THIS_MODEL_A_BOAT;... Source: VISE/docs/natives-verified-1.0.2.1.md:234 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Checks whether a vehicle seat is free: VISE shows seatIdx -1 maps to driver 0 and -2 loops passengers 1..totalSeats-1 (max 16 seats) against GlobalECS_G3F +0x40. Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:146 (commit 1aba18c). Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:200 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "vehicle",
@@ -2192,9 +2192,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Misleading name: VISE/ragetools identify this as _IS_VEHICLE_SLIDING: it gates on 0x140203F50 (+0x398 != 0, shared with _IS_VEHICLE_ROLLED_OVER) then checks physics-component relative velocity squared >= 1.0; scripts check crash/loss of control.",
       "return_description": "",
-      "notes": "VISE signature `h->b (2->1)`; evidence: 2-hop exclusive callee 0x00203F50 via 0x0389FAA0 (2hop_fanin=2, sz=1288B) shared with VEHICLE::_IS_VEHICLE_ROLLED_OVER Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:63 (commit 1aba18c). x64 ABI `h->b`; evidence: 2-hop exclusive callee 0x00203F50 via 0x0389FAA0 (2hop_fanin=2, sz=1288B) shared with VEHICLE::_IS_VEHICLE_ROLLED_OVER Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:873 (commit 1aba18c).",
+      "notes": "VISE signature `h->b (2->1)`; evidence: 2-hop exclusive callee 0x00203F50 via 0x0389FAA0 (2hop_fanin=2, sz=1288B) shared with VEHICLE::_IS_VEHICLE_ROLLED_OVER Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:63 (commit 1aba18c). x64 ABI `h->b`; evidence: 2-hop exclusive callee 0x00203F50 via 0x0389FAA0 (2hop_fanin=2, sz=1288B) shared with VEHICLE::_IS_VEHICLE_ROLLED_OVER Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:873 (commit 1aba18c). VISE signature `h->b (2->1)`; evidence: 2-hop exclusive callee 0x00203F50 via 0x0389FAA0 (2hop_fanin=2, sz=1288B) shared with VEHICLE::_IS_VEHICLE_ROLLED_OVER Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:63 (commit 1aba18c). x64 ABI `h->b`; evidence: 2-hop exclusive callee 0x00203F50 via 0x0389FAA0 (2hop_fanin=2, sz=1288B) shared with VEHICLE::_IS_VEHICLE_ROLLED_OVER Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:873 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Misleading name: VISE/ragetools identify this as _IS_VEHICLE_SLIDING: it gates on 0x140203F50 (+0x398 != 0, shared with _IS_VEHICLE_ROLLED_OVER) then checks physics-component relative velocity squared >= 1.0; scripts check crash/loss of control. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:182390-182413 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:63 (commit 1aba18c). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:523 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "vehicle",
@@ -2443,9 +2443,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Misleading name: VISE/ragetools identify this as _IS_VEHICLE_TIPPED_OVER: it reads CVehicleECS_C01 +0x224 bit 2 (mask 0x04) ungated, the same bit _IS_VEHICLE_ROLLED_OVER reads behind a gate; scripts check it beside IS_VEHICLE_DRIVEABLE.",
       "return_description": "",
-      "notes": "VISE signature `h->b (2->1)`; evidence: Exact ECS/bitmask match (R/R) on CVehicleECS_C01->+0x224 [BIT mask=0x4] with VEHICLE::_IS_VEHICLE_ROLLED_OVER Source: VISE/docs/re-deep/discovered-unnamed-natives.md:179 (commit 1aba18c). VISE signature `Exact ECS/bitmask match (R/R) on CVehicleECS_C01->+0x224 [BIT mask=0x4] with VEHICLE::_IS_VEHICLE_ROLLED_OVER`; x64 ABI `h->b`; evidence: VEHICLE::_IS_VEHICLE_TIPPED_OVER Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:850 (commit 1aba18c).",
+      "notes": "VISE signature `h->b (2->1)`; evidence: Exact ECS/bitmask match (R/R) on CVehicleECS_C01->+0x224 [BIT mask=0x4] with VEHICLE::_IS_VEHICLE_ROLLED_OVER Source: VISE/docs/re-deep/discovered-unnamed-natives.md:179 (commit 1aba18c). VISE signature `Exact ECS/bitmask match (R/R) on CVehicleECS_C01->+0x224 [BIT mask=0x4] with VEHICLE::_IS_VEHICLE_ROLLED_OVER`; x64 ABI `h->b`; evidence: VEHICLE::_IS_VEHICLE_TIPPED_OVER Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:850 (commit 1aba18c). VISE signature `h->b (2->1)`; evidence: Exact ECS/bitmask match (R/R) on CVehicleECS_C01->+0x224 [BIT mask=0x4] with VEHICLE::_IS_VEHICLE_ROLLED_OVER Source: VISE/docs/re-deep/discovered-unnamed-natives.md:179 (commit 1aba18c). VISE signature `Exact ECS/bitmask match (R/R) on CVehicleECS_C01->+0x224 [BIT mask=0x4] with VEHICLE::_IS_VEHICLE_ROLLED_OVER`; x64 ABI `h->b`; evidence: VEHICLE::_IS_VEHICLE_TIPPED_OVER Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:850 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Misleading name: VISE/ragetools identify this as _IS_VEHICLE_TIPPED_OVER: it reads CVehicleECS_C01 +0x224 bit 2 (mask 0x04) ungated, the same bit _IS_VEHICLE_ROLLED_OVER reads behind a gate; scripts check it beside IS_VEHICLE_DRIVEABLE. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:183413-183436 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-deep/discovered-unnamed-natives.md:179 (commit 1aba18c). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:524 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "vehicle",
@@ -2481,9 +2481,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether window winIdx (0..11) is intact; VISE shows it checks the C0F rolled state, GlobalECS_G29 glass fragment, and C01 +0x128 collider.",
       "return_description": "",
-      "notes": "evidence: ACTIVE: Checks C0F rolled state, GlobalECS_G29 glass frag, and C01 + 0x128 collider. Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:145 (commit 1aba18c). x64 ABI `h,i32->b`; evidence: IS_VEHICLE_WINDOW_INTACT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:321 (commit 1aba18c).",
+      "notes": "evidence: ACTIVE: Checks C0F rolled state, GlobalECS_G29 glass frag, and C01 + 0x128 collider. Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:145 (commit 1aba18c). x64 ABI `h,i32->b`; evidence: IS_VEHICLE_WINDOW_INTACT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:321 (commit 1aba18c). evidence: ACTIVE: Checks C0F rolled state, GlobalECS_G29 glass frag, and C01 + 0x128 collider. Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:145 (commit 1aba18c). x64 ABI `h,i32->b`; evidence: IS_VEHICLE_WINDOW_INTACT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:321 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Returns whether window winIdx (0..11) is intact; VISE shows it checks the C0F rolled state, GlobalECS_G29 glass fragment, and C01 +0x128 collider. Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:145 (commit 1aba18c). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:321 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "vehicle",
@@ -2547,9 +2547,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Lowers forklift forks: VISE/ragetools show it requires archetype +0x413 bit 0x20 and sets target -1.0 on each type-0 part in the articulated-parts component list, the same component driven by _SET_VEHICLE_ARTICULATED_JOINT_TARGET.",
       "return_description": "",
-      "notes": "VISE signature `h-> (2->0)`; evidence: Exact ECS/bitmask match (R/R) on CVehicle->+0x20->+0x413 [BIT mask=0x20] with VEHICLE::SET_FORKLIFT_FORK_HEIGHT Source: VISE/docs/re-deep/discovered-unnamed-natives.md:180 (commit 1aba18c). VISE signature `Exact ECS/bitmask match (R/R) on CVehicle->+0x20->+0x413 [BIT mask=0x20] with VEHICLE::SET_FORKLIFT_FORK_HEIGHT`; x64 ABI `h->`; evidence: VEHICLE::LOWER_FORKLIFT_FORKS Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:851 (commit 1aba18c).",
+      "notes": "VISE signature `h-> (2->0)`; evidence: Exact ECS/bitmask match (R/R) on CVehicle->+0x20->+0x413 [BIT mask=0x20] with VEHICLE::SET_FORKLIFT_FORK_HEIGHT Source: VISE/docs/re-deep/discovered-unnamed-natives.md:180 (commit 1aba18c). VISE signature `Exact ECS/bitmask match (R/R) on CVehicle->+0x20->+0x413 [BIT mask=0x20] with VEHICLE::SET_FORKLIFT_FORK_HEIGHT`; x64 ABI `h->`; evidence: VEHICLE::LOWER_FORKLIFT_FORKS Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:851 (commit 1aba18c). VISE signature `h-> (2->0)`; evidence: Exact ECS/bitmask match (R/R) on CVehicle->+0x20->+0x413 [BIT mask=0x20] with VEHICLE::SET_FORKLIFT_FORK_HEIGHT Source: VISE/docs/re-deep/discovered-unnamed-natives.md:180 (commit 1aba18c). VISE signature `Exact ECS/bitmask match (R/R) on CVehicle->+0x20->+0x413 [BIT mask=0x20] with VEHICLE::SET_FORKLIFT_FORK_HEIGHT`; x64 ABI `h->`; evidence: VEHICLE::LOWER_FORKLIFT_FORKS Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:851 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Lowers forklift forks: VISE/ragetools show it requires archetype +0x413 bit 0x20 and sets target -1.0 on each type-0 part in the articulated-parts component list, the same component driven by _SET_VEHICLE_ARTICULATED_JOINT_TARGET. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:180211-180231 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:323 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "vehicle",
@@ -2650,9 +2650,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Misleading name: VISE/ragetools identify this as _REMOVE_VEHICLE_CACHED_STATE: it unlinks and frees the record with +0x10 == id from list 0x14A4B9C2C/0x30 (the list _STORE_VEHICLE_STATE appends to) with no owner check; scripts remove a non-zero stored id.",
       "return_description": "",
-      "notes": "x64 ABI `i32->`; evidence: rage.tools exe-ghidra-adjudicated Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:540 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:187518 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-adjudicated.",
+      "notes": "x64 ABI `i32->`; evidence: rage.tools exe-ghidra-adjudicated Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:540 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:187518 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-adjudicated. x64 ABI `i32->`; evidence: rage.tools exe-ghidra-adjudicated Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:540 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:187518 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-adjudicated. DESCRIPTION NOTE (2026-12-20): Misleading name: VISE/ragetools identify this as _REMOVE_VEHICLE_CACHED_STATE: it unlinks and frees the record with +0x10 == id from list 0x14A4B9C2C/0x30 (the list _STORE_VEHICLE_STATE appends to) with no owner check; scripts remove a non-zero stored id. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:187518-187540 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:540 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "vehicle",
@@ -2836,9 +2836,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Resets wheel physics/state on CVehicleECS_C32; takes the vehicle handle and a BOOL.",
       "return_description": "",
-      "notes": "evidence: Resets wheel physics/state on CVehicleECS_C32. Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:267 (commit 1aba18c). x64 ABI `h,b->`; evidence: rage.tools context+layout+model Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:328 (commit 1aba18c).",
+      "notes": "evidence: Resets wheel physics/state on CVehicleECS_C32. Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:267 (commit 1aba18c). x64 ABI `h,b->`; evidence: rage.tools context+layout+model Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:328 (commit 1aba18c). evidence: Resets wheel physics/state on CVehicleECS_C32. Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:267 (commit 1aba18c). x64 ABI `h,b->`; evidence: rage.tools context+layout+model Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:328 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Resets wheel physics/state on CVehicleECS_C32; takes the vehicle handle and a BOOL. Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:267 (commit 1aba18c). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:328 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "vehicle",
@@ -2874,9 +2874,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Rolls down a vehicle window by winIdx (0..11): VISE shows it maps winIdx via .rdata:0x066CEA70 to 0x01549FC0 on CVehicleECS_C0F.",
       "return_description": "",
-      "notes": "evidence: ACTIVE: Maps winIdx via .rdata:0x066CEA70 -> 0x01549FC0 on CVehicleECS_C0F. Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:140 (commit 1aba18c). x64 ABI `h,i32->`; evidence: rage.tools model-verified Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:330 (commit 1aba18c).",
+      "notes": "evidence: ACTIVE: Maps winIdx via .rdata:0x066CEA70 -> 0x01549FC0 on CVehicleECS_C0F. Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:140 (commit 1aba18c). x64 ABI `h,i32->`; evidence: rage.tools model-verified Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:330 (commit 1aba18c). evidence: ACTIVE: Maps winIdx via .rdata:0x066CEA70 -> 0x01549FC0 on CVehicleECS_C0F. Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:140 (commit 1aba18c). x64 ABI `h,i32->`; evidence: rage.tools model-verified Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:330 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Rolls down a vehicle window by winIdx (0..11): VISE shows it maps winIdx via .rdata:0x066CEA70 to 0x01549FC0 on CVehicleECS_C0F. Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:140 (commit 1aba18c). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:330 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "vehicle",
@@ -3205,9 +3205,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets bit 7 of the boat component's +0x7E8 flags to the BOOL for boat models; ragetools notes it is always called with SET_BOAT_ANCHOR(veh, 1).",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: rage.tools exe-ghidra-official Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:340 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:180375 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-official.",
+      "notes": "x64 ABI `h,b->`; evidence: rage.tools exe-ghidra-official Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:340 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:180375 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-official. x64 ABI `h,b->`; evidence: rage.tools exe-ghidra-official Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:340 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:180375 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-official. DESCRIPTION NOTE (2026-12-20): Sets bit 7 of the boat component's +0x7E8 flags to the BOOL for boat models; ragetools notes it is always called with SET_BOAT_ANCHOR(veh, 1). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:180375-180400 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:340 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "vehicle",
@@ -3396,9 +3396,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "No-op stub in 1.0.2.1: VISE shows it never reads its BOOL argument, calls no implementation, and returns void immediately (scripts still pass one cell).",
       "return_description": "",
-      "notes": "evidence: VEHICLE::SET_DISABLE_RANDOM_TRAINS_THIS_FRAME Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:182 (commit 1aba18c). VISE signature `(BOOL p0) -> void`; x64 ABI `->`; evidence: Stub calls NO implementation in 1.0.2.1 (scripts pass 1 cells); returns void immediately. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:127 (commit 1aba18c).",
+      "notes": "evidence: VEHICLE::SET_DISABLE_RANDOM_TRAINS_THIS_FRAME Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:182 (commit 1aba18c). VISE signature `(BOOL p0) -> void`; x64 ABI `->`; evidence: Stub calls NO implementation in 1.0.2.1 (scripts pass 1 cells); returns void immediately. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:127 (commit 1aba18c). evidence: VEHICLE::SET_DISABLE_RANDOM_TRAINS_THIS_FRAME Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:182 (commit 1aba18c). VISE signature `(BOOL p0) -> void`; x64 ABI `->`; evidence: Stub calls NO implementation in 1.0.2.1 (scripts pass 1 cells); returns void immediately. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:127 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): No-op stub in 1.0.2.1: VISE shows it never reads its BOOL argument, calls no implementation, and returns void immediately (scripts still pass one cell). Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:443 (commit 1aba18c). Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:127 (commit 1aba18c). Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:182 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "vehicle",
@@ -3852,9 +3852,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets the per-frame parked-vehicle density multiplier (g_ParkedVehDensityMult at 0x0A4A7D20, reset to 1.0f each frame); VISE shows the setter uses val only when the current value is ~1.0, otherwise min(cur, val).",
       "return_description": "",
-      "notes": "evidence: VEHICLE::SET_PARKED_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:434 (commit 1aba18c).",
+      "notes": "evidence: VEHICLE::SET_PARKED_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:434 (commit 1aba18c). evidence: VEHICLE::SET_PARKED_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:434 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Sets the per-frame parked-vehicle density multiplier (g_ParkedVehDensityMult at 0x0A4A7D20, reset to 1.0f each frame); VISE shows the setter uses val only when the current value is ~1.0, otherwise min(cur, val). Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:434 (commit 1aba18c). Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:416 (commit 1aba18c). Source: vicehook/menu/menu.cpp:1319 (commit 805f710).",
       "examples": [],
       "tags": [
         "vehicle",
@@ -3885,9 +3885,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Enables or disables random boat traffic; Kerosene and ViceHook call it with FALSE to turn boats off and TRUE to restore them, and Kerosene's sim test expects exactly one FALSE call when traffic is disabled.",
       "return_description": "",
-      "notes": "x64 ABI `b->` Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:361 (commit 1aba18c).",
+      "notes": "x64 ABI `b->` Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:361 (commit 1aba18c). x64 ABI `b->` Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:361 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Enables or disables random boat traffic; Kerosene and ViceHook call it with FALSE to turn boats off and TRUE to restore them, and Kerosene's sim test expects exactly one FALSE call when traffic is disabled. Source: vicehook/menu/menu.cpp:1371 (commit 805f710). Source: vicehook/menu/pages/world.cpp:12 (commit 805f710). Source: Kerosene/src/world.cpp:453 (commit 3b33474). Source: Kerosene/tests/sim/sim.cpp:5572-5576 (commit 3b33474). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:361 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "vehicle",
@@ -3918,9 +3918,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Enables or disables random train traffic; Kerosene and ViceHook call it with FALSE to turn trains off and TRUE to restore them, and Kerosene's sim test expects one FALSE call when traffic is disabled and one TRUE call on restore.",
       "return_description": "",
-      "notes": "x64 ABI `b->` Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:362 (commit 1aba18c).",
+      "notes": "x64 ABI `b->` Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:362 (commit 1aba18c). x64 ABI `b->` Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:362 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Enables or disables random train traffic; Kerosene and ViceHook call it with FALSE to turn trains off and TRUE to restore them, and Kerosene's sim test expects one FALSE call when traffic is disabled and one TRUE call on restore. Source: vicehook/menu/menu.cpp:1370 (commit 805f710). Source: vicehook/menu/pages/world.cpp:11 (commit 805f710). Source: Kerosene/src/world.cpp:452 (commit 3b33474). Source: Kerosene/tests/sim/sim.cpp:5572-5576,5580-5581 (commit 3b33474). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:362 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "vehicle",
@@ -3951,9 +3951,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets the per-frame random-vehicle density multiplier (g_RandomVehDensityMult at 0x0A4A7D14, reset to 1.0f each frame); VISE shows the setter uses val only when the current value is ~1.0, otherwise min(cur, val).",
       "return_description": "",
-      "notes": "evidence: VEHICLE::SET_RANDOM_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:433 (commit 1aba18c).",
+      "notes": "evidence: VEHICLE::SET_RANDOM_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:433 (commit 1aba18c). evidence: VEHICLE::SET_RANDOM_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:433 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Sets the per-frame random-vehicle density multiplier (g_RandomVehDensityMult at 0x0A4A7D14, reset to 1.0f each frame); VISE shows the setter uses val only when the current value is ~1.0, otherwise min(cur, val). Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:433 (commit 1aba18c). Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:413 (commit 1aba18c). Source: vicehook/menu/menu.cpp:1318 (commit 805f710).",
       "examples": [],
       "tags": [
         "vehicle",
@@ -3989,9 +3989,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Misleading name: VISE/ragetools identify this as _ADD_ENTITY_CLEARANCE_RADIUS: it inserts or updates id->float in global table 0x14A4B9BF8 (the table _REMOVE_ENTITY_CLEARANCE_RADIUS deletes from); scripts pass 2.3..60 for the vehicle a ped uses.",
       "return_description": "",
-      "notes": "x64 ABI `h,f32->`; evidence: _ADD_ENTITY_CLEARANCE_RADIUS Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:416 (commit 1aba18c).",
+      "notes": "x64 ABI `h,f32->`; evidence: _ADD_ENTITY_CLEARANCE_RADIUS Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:416 (commit 1aba18c). x64 ABI `h,f32->`; evidence: _ADD_ENTITY_CLEARANCE_RADIUS Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:416 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Misleading name: VISE/ragetools identify this as _ADD_ENTITY_CLEARANCE_RADIUS: it inserts or updates id->float in global table 0x14A4B9BF8 (the table _REMOVE_ENTITY_CLEARANCE_RADIUS deletes from); scripts pass 2.3..60 for the vehicle a ped uses. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:173553-173580 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:416 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "vehicle",
@@ -4141,9 +4141,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Misleading name: VISE/ragetools identify this as _SET_TRAIN_WAIT_TIME: for vehicle types 13..14 (trains) it sets float +0x264 on engine task 0x205 to the value (or default when negative); callers pass 0 in train cleanup beside SET_TRAIN_CRUISE_SPEED(0).",
       "return_description": "",
-      "notes": "x64 ABI `h,f32->`; evidence: rage.tools exe-ghidra-consensus Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:575 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:184900 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus.",
+      "notes": "x64 ABI `h,f32->`; evidence: rage.tools exe-ghidra-consensus Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:575 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:184900 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus. x64 ABI `h,f32->`; evidence: rage.tools exe-ghidra-consensus Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:575 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:184900 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus. DESCRIPTION NOTE (2026-12-20): Misleading name: VISE/ragetools identify this as _SET_TRAIN_WAIT_TIME: for vehicle types 13..14 (trains) it sets float +0x264 on engine task 0x205 to the value (or default when negative); callers pass 0 in train cleanup beside SET_TRAIN_CRUISE_SPEED(0). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:184900-184927 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:575 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "vehicle",
@@ -4180,9 +4180,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "VISE/ragetools identify this as _SET_VEHICLE_AIR_CONTROL_ENABLED: it sets byte +0x14D of the vehicle control component to the bool; one script sets it to 1 when resetting the player's driving state.",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: _SET_VEHICLE_AIR_CONTROL_ENABLED Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:578 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b->`; evidence: _SET_VEHICLE_AIR_CONTROL_ENABLED Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:578 (commit 1aba18c). x64 ABI `h,b->`; evidence: _SET_VEHICLE_AIR_CONTROL_ENABLED Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:578 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): VISE/ragetools identify this as _SET_VEHICLE_AIR_CONTROL_ENABLED: it sets byte +0x14D of the vehicle control component to the bool; one script sets it to 1 when resetting the player's driving state. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:188929-188956 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:578 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "vehicle",
@@ -4218,9 +4218,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Misleading name: VISE/ragetools identify this hash as _SET_VEHICLE_ALARM_TIME: it writes the timer slot (int slot 0 at +0x30 of vehicle settings component 144EC34B0, mapping -1 to -2); carthieffail/vehicletip pass 0/-1/30000/1000, while SET_VEHICLE_ALARM toggles index 0.",
       "return_description": "",
-      "notes": "x64 ABI `h,i32->`; evidence: Embedded hash 0x10F7701F2CDFDC59 at 0x144A91B87; unpacks [rax+0x0]:16B(h), [rax+0x10]:i32 -> impl 0x144A9F630 (CVehicle* resolve (0x140D35050)), void. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:335 (commit 1aba18c).",
+      "notes": "x64 ABI `h,i32->`; evidence: Embedded hash 0x10F7701F2CDFDC59 at 0x144A91B87; unpacks [rax+0x0]:16B(h), [rax+0x10]:i32 -> impl 0x144A9F630 (CVehicle* resolve (0x140D35050)), void. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:335 (commit 1aba18c). x64 ABI `h,i32->`; evidence: Embedded hash 0x10F7701F2CDFDC59 at 0x144A91B87; unpacks [rax+0x0]:16B(h), [rax+0x10]:i32 -> impl 0x144A9F630 (CVehicle* resolve (0x140D35050)), void. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:335 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Misleading name: VISE/ragetools identify this hash as _SET_VEHICLE_ALARM_TIME: it writes the timer slot (int slot 0 at +0x30 of vehicle settings component 144EC34B0, mapping -1 to -2); carthieffail/vehicletip pass 0/-1/30000/1000, while SET_VEHICLE_ALARM toggles index 0. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:174299-174324 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:335 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "vehicle",
@@ -4295,9 +4295,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "VISE/ragetools identify this as _SET_VEHICLE_AI_FORCE_FRAG_SMASHING: it sets bit 0 of dword +0x228 at component 0x144DB7A10; antiquechase/motelambulance set it to 1 on the chase vehicle around SET_FORCE_OBJECT_THIS_FRAME.",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: Embedded hash 0x17DF6BE4854EEE0A at 0x144A91ACB; unpacks [rax+0x0]:16B(h), [rax+0x10]:b -> impl 0x144A9F6D0 (CVehicle* resolve (0x140D35050)), void. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:293 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b->`; evidence: Embedded hash 0x17DF6BE4854EEE0A at 0x144A91ACB; unpacks [rax+0x0]:16B(h), [rax+0x10]:b -> impl 0x144A9F6D0 (CVehicle* resolve (0x140D35050)), void. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:293 (commit 1aba18c). x64 ABI `h,b->`; evidence: Embedded hash 0x17DF6BE4854EEE0A at 0x144A91ACB; unpacks [rax+0x0]:16B(h), [rax+0x10]:b -> impl 0x144A9F6D0 (CVehicle* resolve (0x140D35050)), void. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:293 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): VISE/ragetools identify this as _SET_VEHICLE_AI_FORCE_FRAG_SMASHING: it sets bit 0 of dword +0x228 at component 0x144DB7A10; antiquechase/motelambulance set it to 1 on the chase vehicle around SET_FORCE_OBJECT_THIS_FRAME. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:175420-175448 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:293 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "vehicle",
@@ -4567,9 +4567,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Misleading name: VISE/ragetools identify this hash as _SET_VEHICLE_CAN_BE_COMMANDEERED (also _SET_VEHICLE_CAN_BE_STUCK_CHECKED): it sets bit 26 of the vehicle-use component's +0x10 flags; introairboat toggles it beside SET_VEHICLE_IS_CONSIDERED_BY_PLAYER.",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: _SET_VEHICLE_CAN_BE_COMMANDEERED Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:586 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b->`; evidence: _SET_VEHICLE_CAN_BE_COMMANDEERED Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:586 (commit 1aba18c). x64 ABI `h,b->`; evidence: _SET_VEHICLE_CAN_BE_COMMANDEERED Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:586 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Misleading name: VISE/ragetools identify this hash as _SET_VEHICLE_CAN_BE_COMMANDEERED (also _SET_VEHICLE_CAN_BE_STUCK_CHECKED): it sets bit 26 of the vehicle-use component's +0x10 flags; introairboat toggles it beside SET_VEHICLE_IS_CONSIDERED_BY_PLAYER. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:180123-180150 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:586 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "vehicle",
@@ -5165,7 +5165,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "vehicle",
           "type": "Entity",
           "description": "The vehicle."
         },
@@ -5214,7 +5214,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "vehicle",
           "type": "Entity",
           "description": "The vehicle."
         },
@@ -5840,9 +5840,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets bit 21 of GlobalECS_G15 +0x10, marking the vehicle's lights as unbreakable.",
       "return_description": "",
-      "notes": "evidence: +0x00 Vehicle (16B), +0x10 BOOL unbreakable Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:222 (commit 1aba18c). x64 ABI `h,b->`; evidence: SET_VEHICLE_HAS_UNBREAKABLE_LIGHTS Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:389 (commit 1aba18c).",
+      "notes": "evidence: +0x00 Vehicle (16B), +0x10 BOOL unbreakable Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:222 (commit 1aba18c). x64 ABI `h,b->`; evidence: SET_VEHICLE_HAS_UNBREAKABLE_LIGHTS Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:389 (commit 1aba18c). evidence: +0x00 Vehicle (16B), +0x10 BOOL unbreakable Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:222 (commit 1aba18c). x64 ABI `h,b->`; evidence: SET_VEHICLE_HAS_UNBREAKABLE_LIGHTS Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:389 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Sets bit 21 of GlobalECS_G15 +0x10, marking the vehicle's lights as unbreakable. Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:222 (commit 1aba18c). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:389 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "vehicle",
@@ -5861,7 +5861,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "vehicle",
           "type": "Entity",
           "description": "The vehicle."
         },
@@ -6008,9 +6008,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Toggles the vehicle's interior dome/cabin light by calling 0x0006BE10 on interior light group 0xBD3F844B.",
       "return_description": "",
-      "notes": "evidence: +0x00 Vehicle (16B handle), +0x10 BOOL toggle Source: VISE/docs/re-deep/scarlett-1.0.2.1-assets.md:644 (commit 1aba18c). evidence: Calls 0x0006BE10 on interior group 0xBD3F844B. Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:212 (commit 1aba18c).",
+      "notes": "evidence: +0x00 Vehicle (16B handle), +0x10 BOOL toggle Source: VISE/docs/re-deep/scarlett-1.0.2.1-assets.md:644 (commit 1aba18c). evidence: Calls 0x0006BE10 on interior group 0xBD3F844B. Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:212 (commit 1aba18c). evidence: +0x00 Vehicle (16B handle), +0x10 BOOL toggle Source: VISE/docs/re-deep/scarlett-1.0.2.1-assets.md:644 (commit 1aba18c). evidence: Calls 0x0006BE10 on interior group 0xBD3F844B. Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:212 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Toggles the vehicle's interior dome/cabin light by calling 0x0006BE10 on interior light group 0xBD3F844B. Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:212 (commit 1aba18c). Source: VISE/docs/re-deep/scarlett-1.0.2.1-assets.md:644 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "vehicle",
@@ -6236,9 +6236,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Misleading name: VISE/ragetools identify this as _SET_VEHICLE_LIGHTS_FORCED_OFF: it sets bit 1 of the vehicle lights component byte +0x63 (refreshing light state mode 4); scripts set it when parking a car after doors shut and engine off.",
       "return_description": "",
-      "notes": "evidence: +0x00 Vehicle (16B), +0x10 BOOL forcedOff Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:232 (commit 1aba18c). x64 ABI `h,b->`; evidence: Embedded hash 0xD5CB7CBD91099B78 at 0x144A93BFB; unpacks [rax+0x0]:16B(h), [rax+0x10]:b -> impl 0x144A9CEF0 (CVehicle* resolve (0x140D35050)), void. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:339 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:189478 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
+      "notes": "evidence: +0x00 Vehicle (16B), +0x10 BOOL forcedOff Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:232 (commit 1aba18c). x64 ABI `h,b->`; evidence: Embedded hash 0xD5CB7CBD91099B78 at 0x144A93BFB; unpacks [rax+0x0]:16B(h), [rax+0x10]:b -> impl 0x144A9CEF0 (CVehicle* resolve (0x140D35050)), void. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:339 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:189478 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3. evidence: +0x00 Vehicle (16B), +0x10 BOOL forcedOff Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:232 (commit 1aba18c). x64 ABI `h,b->`; evidence: Embedded hash 0xD5CB7CBD91099B78 at 0x144A93BFB; unpacks [rax+0x0]:16B(h), [rax+0x10]:b -> impl 0x144A9CEF0 (CVehicle* resolve (0x140D35050)), void. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:339 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:189478 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3. DESCRIPTION NOTE (2026-12-20): Misleading name: VISE/ragetools identify this as _SET_VEHICLE_LIGHTS_FORCED_OFF: it sets bit 1 of the vehicle lights component byte +0x63 (refreshing light state mode 4); scripts set it when parking a car after doors shut and engine off. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:189478-189505 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:232 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "vehicle",
@@ -7091,9 +7091,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets bit 2 of GlobalECS_G15 +0x10, controlling whether wheels can break off when the vehicle explodes.",
       "return_description": "",
-      "notes": "evidence: SET_VEHICLE_WHEELS_CAN_BREAK_OFF_WHEN_BLOW_UP Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:271 (commit 1aba18c). x64 ABI `h,b->`; evidence: SET_VEHICLE_WHEELS_CAN_BREAK_OFF_WHEN_BLOW_UP Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:409 (commit 1aba18c).",
+      "notes": "evidence: SET_VEHICLE_WHEELS_CAN_BREAK_OFF_WHEN_BLOW_UP Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:271 (commit 1aba18c). x64 ABI `h,b->`; evidence: SET_VEHICLE_WHEELS_CAN_BREAK_OFF_WHEN_BLOW_UP Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:409 (commit 1aba18c). evidence: SET_VEHICLE_WHEELS_CAN_BREAK_OFF_WHEN_BLOW_UP Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:271 (commit 1aba18c). x64 ABI `h,b->`; evidence: SET_VEHICLE_WHEELS_CAN_BREAK_OFF_WHEN_BLOW_UP Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:409 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Sets bit 2 of GlobalECS_G15 +0x10, controlling whether wheels can break off when the vehicle explodes. Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:271 (commit 1aba18c). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:409 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "vehicle",
@@ -7129,9 +7129,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "VISE/ragetools identify this as _SHIELD_VEHICLE_PARTS (also _SET_WHEELS_CAN_BREAK): it sets bit 4 of CVehicleECS_C01 +0x224; scripts set it with damage/strong-vehicle settings on escort vehicles and clear it at cleanup, pairing it with _SHIELD_VEHICLE_PROOFS.",
       "return_description": "",
-      "notes": "VISE signature `h,b-> (3->0)`; evidence: Deep 3-hop ECS/bitmask match (W/W) on CVehicleECS_C01->+0x224 [DWORD] with VEHICLE::_TRACK_VEHICLE_POSITION Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:97 (commit 1aba18c). VISE signature `Deep 3-hop ECS/bitmask match (W/W) on CVehicleECS_C01->+0x224 [DWORD] with VEHICLE::_TRACK_VEHICLE_POSITION`; x64 ABI `h,b->`; evidence: VEHICLE::_SHIELD_VEHICLE_PARTS Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:928 (commit 1aba18c).",
+      "notes": "VISE signature `h,b-> (3->0)`; evidence: Deep 3-hop ECS/bitmask match (W/W) on CVehicleECS_C01->+0x224 [DWORD] with VEHICLE::_TRACK_VEHICLE_POSITION Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:97 (commit 1aba18c). VISE signature `Deep 3-hop ECS/bitmask match (W/W) on CVehicleECS_C01->+0x224 [DWORD] with VEHICLE::_TRACK_VEHICLE_POSITION`; x64 ABI `h,b->`; evidence: VEHICLE::_SHIELD_VEHICLE_PARTS Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:928 (commit 1aba18c). VISE signature `h,b-> (3->0)`; evidence: Deep 3-hop ECS/bitmask match (W/W) on CVehicleECS_C01->+0x224 [DWORD] with VEHICLE::_TRACK_VEHICLE_POSITION Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:97 (commit 1aba18c). VISE signature `Deep 3-hop ECS/bitmask match (W/W) on CVehicleECS_C01->+0x224 [DWORD] with VEHICLE::_TRACK_VEHICLE_POSITION`; x64 ABI `h,b->`; evidence: VEHICLE::_SHIELD_VEHICLE_PARTS Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:928 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): VISE/ragetools identify this as _SHIELD_VEHICLE_PARTS (also _SET_WHEELS_CAN_BREAK): it sets bit 4 of CVehicleECS_C01 +0x224; scripts set it with damage/strong-vehicle settings on escort vehicles and clear it at cleanup, pairing it with _SHIELD_VEHICLE_PROOFS. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:184059-184087 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:97 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "vehicle",
@@ -7167,9 +7167,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Misleading name: VISE/ragetools identify this as _SHIFT_VEHICLE_INTERIOR_LIGHT_INTENSITY: it writes 0..1 intensity into CVehicleDrawHandler +0x678 (effective +0x64 = max(v,+0x67C)) and marks it dirty; scripts pass 0.7 or 0 beside SET_VEHICLE_INTERIORLIGHT.",
       "return_description": "",
-      "notes": "evidence: Modulates interior light shader intensity via CVehicleDrawHandler. Source: VISE/docs/re-deep/scarlett-1.0.2.1-assets.md:645 (commit 1aba18c). evidence: Adjusts cabin light intensity via 0x04F56F90. Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:213 (commit 1aba18c).",
+      "notes": "evidence: Modulates interior light shader intensity via CVehicleDrawHandler. Source: VISE/docs/re-deep/scarlett-1.0.2.1-assets.md:645 (commit 1aba18c). evidence: Adjusts cabin light intensity via 0x04F56F90. Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:213 (commit 1aba18c). evidence: Modulates interior light shader intensity via CVehicleDrawHandler. Source: VISE/docs/re-deep/scarlett-1.0.2.1-assets.md:645 (commit 1aba18c). evidence: Adjusts cabin light intensity via 0x04F56F90. Source: VISE/docs/re-deep/vehicle-paints-cosmetics-1.0.2.1.md:213 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Misleading name: VISE/ragetools identify this as _SHIFT_VEHICLE_INTERIOR_LIGHT_INTENSITY: it writes 0..1 intensity into CVehicleDrawHandler +0x678 (effective +0x64 = max(v,+0x67C)) and marks it dirty; scripts pass 0.7 or 0 beside SET_VEHICLE_INTERIORLIGHT. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:186093-186122 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-deep/scarlett-1.0.2.1-assets.md:645 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "vehicle",
@@ -7233,9 +7233,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Misleading name: VISE/ragetools identify this as _STOP_FOLLOW_VEHICLE_OFFSET: it finds the vehicle's autopilot task and writes 0x1FFFF (no target) into its follow-target field +0x600; airportheistfinale calls it before re-issuing 0xBD34 and before _CLEAR_VEHICLE_TASKS_IMMEDIATELY.",
       "return_description": "",
-      "notes": "x64 ABI `h->`; evidence: _STOP_FOLLOW_VEHICLE_OFFSET Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:615 (commit 1aba18c).",
+      "notes": "x64 ABI `h->`; evidence: _STOP_FOLLOW_VEHICLE_OFFSET Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:615 (commit 1aba18c). x64 ABI `h->`; evidence: _STOP_FOLLOW_VEHICLE_OFFSET Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:615 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Misleading name: VISE/ragetools identify this as _STOP_FOLLOW_VEHICLE_OFFSET: it finds the vehicle's autopilot task and writes 0x1FFFF (no target) into its follow-target field +0x600; airportheistfinale calls it before re-issuing 0xBD34 and before _CLEAR_VEHICLE_TASKS_IMMEDIATELY. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:179452-179474 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:615 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "vehicle",
@@ -7306,9 +7306,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Misleading name: VISE/ragetools identify this hash as _TRIGGER_ENGINE_FAILURE: it sets sticky bit 15 (0x8000) of +0x10 on the engine/keys component and fires notify 0xF; scripts follow it with SET_VEHICLE_ENGINE_ON(false) and SET_VEHICLE_CAN_ENGINE_MISSFIRE(true).",
       "return_description": "",
-      "notes": "x64 ABI `h->`; evidence: Embedded hash 0x868063AAEC38E430 at 0x144A96374; unpacks [rax+0x0]:16B(h) -> impl 0x144A997A0 (CVehicle* resolve (0x140D35050), CVehicleEngine/PowertrainComponent (0x1450572A0)), void. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:416 (commit 1aba18c).",
+      "notes": "x64 ABI `h->`; evidence: Embedded hash 0x868063AAEC38E430 at 0x144A96374; unpacks [rax+0x0]:16B(h) -> impl 0x144A997A0 (CVehicle* resolve (0x140D35050), CVehicleEngine/PowertrainComponent (0x1450572A0)), void. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:416 (commit 1aba18c). x64 ABI `h->`; evidence: Embedded hash 0x868063AAEC38E430 at 0x144A96374; unpacks [rax+0x0]:16B(h) -> impl 0x144A997A0 (CVehicle* resolve (0x140D35050), CVehicleEngine/PowertrainComponent (0x1450572A0)), void. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:416 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Misleading name: VISE/ragetools identify this hash as _TRIGGER_ENGINE_FAILURE: it sets sticky bit 15 (0x8000) of +0x10 on the engine/keys component and fires notify 0xF; scripts follow it with SET_VEHICLE_ENGINE_ON(false) and SET_VEHICLE_CAN_ENGINE_MISSFIRE(true). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:183616-183638 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:416 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "vehicle",
@@ -7900,7 +7900,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "heightOffset",
           "type": "float",
           "description": ""
         }
@@ -16347,9 +16347,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "VISE/ragetools label this _GET_TRAIN_BY_CARRIAGE: for vehicle types 12..14, it follows the train component (0x144E2A320) link +0x28 to the front car and returns its handle.",
       "return_description": "",
-      "notes": "x64 ABI `h->h`; evidence: rage.tools exe-ghidra-medium Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:485 (commit 1aba18c).",
+      "notes": "x64 ABI `h->h`; evidence: rage.tools exe-ghidra-medium Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:485 (commit 1aba18c). x64 ABI `h->h`; evidence: rage.tools exe-ghidra-medium Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:485 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): VISE/ragetools label this _GET_TRAIN_BY_CARRIAGE: for vehicle types 12..14, it follows the train component (0x144E2A320) link +0x28 to the front car and returns its handle. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:180486-180508 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:485 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "vehicle",
@@ -16380,9 +16380,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "VISE/ragetools label this _COUNT_TRAIN_CARRIAGES: for vehicle types 12..14 it walks the carriage chain via record +0x28 and returns the carriage count; called alongside GET_TRAIN_CARRIAGE and SET_TRAIN_SPEED.",
       "return_description": "",
-      "notes": "x64 ABI `h->i32`; evidence: rage.tools exe-behaviour-medium Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:441 (commit 1aba18c).",
+      "notes": "x64 ABI `h->i32`; evidence: rage.tools exe-behaviour-medium Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:441 (commit 1aba18c). x64 ABI `h->i32`; evidence: rage.tools exe-behaviour-medium Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:441 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): VISE/ragetools label this _COUNT_TRAIN_CARRIAGES: for vehicle types 12..14 it walks the carriage chain via record +0x28 and returns the carriage count; called alongside GET_TRAIN_CARRIAGE and SET_TRAIN_SPEED. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:177992-178014 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:441 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "vehicle",
@@ -16473,7 +16473,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "vehicle",
           "type": "Entity",
           "description": ""
         },
@@ -16497,7 +16497,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "x64 ABI `h,f32,f32->b`; evidence: Embedded hash 0x89DD2F14CF2794D4 at 0x144A88AB8; unpacks [rax+0x0]:16B(h), [rax+0x10]:f32, [rax+0x18]:f32 -> impl 0x144AA8A30 (CVehicle* resolve (0x140D35050)), ret b -> [rsi+8]. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:455 (commit 1aba18c).",
+      "notes": "x64 ABI `h,f32,f32->b`; evidence: Embedded hash 0x89DD2F14CF2794D4 at 0x144A88AB8; unpacks [rax+0x0]:16B(h), [rax+0x10]:f32, [rax+0x18]:f32 -> impl 0x144AA8A30 (CVehicle* resolve (0x140D35050)), ret b -> [rsi+8]. Source: VISE/docs/re-shards/vehicles-customization-1.0.2.1.md:455 (commit 1aba18c). Source: https://sixexplorer.com/natives/0x89DD2F14CF2794D4 (accessed 2026-12-19).",
       "examples": [],
       "tags": [
         "vehicle",
@@ -16528,9 +16528,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "VISE/ragetools identify this as IS_VEHICLE_BEING_BROUGHT_TO_HALT: it checks the vehicle's halt controller (+0x4A8 != 0) and byte +0x4F != 0, set by BRING_VEHICLE_TO_HALT's helper 0x143D55610.",
       "return_description": "",
-      "notes": "x64 ABI `h->b`; evidence: IS_VEHICLE_BEING_BROUGHT_TO_HALT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:309 (commit 1aba18c).",
+      "notes": "x64 ABI `h->b`; evidence: IS_VEHICLE_BEING_BROUGHT_TO_HALT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:309 (commit 1aba18c). x64 ABI `h->b`; evidence: IS_VEHICLE_BEING_BROUGHT_TO_HALT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:309 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): VISE/ragetools identify this as IS_VEHICLE_BEING_BROUGHT_TO_HALT: it checks the vehicle's halt controller (+0x4A8 != 0) and byte +0x4F != 0, set by BRING_VEHICLE_TO_HALT's helper 0x143D55610. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:192338-192361 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:309 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "vehicle",
@@ -16566,9 +16566,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Resolves the vehicle door by doorId and returns true when its broken/detached flags are set (+0x58 bit 18 or (+8)+0x18 bit 0).",
       "return_description": "",
-      "notes": "x64 ABI `h,i32->b`; evidence: _IS_VEHICLE_DOOR_BROKEN Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:515 (commit 1aba18c). Upstream note: \"IS_VEHICLE_EXTRA_TURNED_ON (0xDAE82BAE3137EEBD) Does NOT Check Vehicle Extras: Its implementation (0x04AA7860) sits directly beside IS_VEHICLE_DOOR_FULLY_OPEN / IS_VEHICLE_DOOR_DAMAGED / _IS_VEHICLE_DOOR_BROKEN, resolves CVehicleECS_C0F (CVehicleDoorsAndWindowsComponent), looks up a CVehicleDoor by doorId via 0x051F88F0, and returns bit 17 (0x20000, byte[door + 0x5A] & 2).\" Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:23 (commit 1aba18c).",
+      "notes": "x64 ABI `h,i32->b`; evidence: _IS_VEHICLE_DOOR_BROKEN Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:515 (commit 1aba18c). Upstream note: \"IS_VEHICLE_EXTRA_TURNED_ON (0xDAE82BAE3137EEBD) Does NOT Check Vehicle Extras: Its implementation (0x04AA7860) sits directly beside IS_VEHICLE_DOOR_FULLY_OPEN / IS_VEHICLE_DOOR_DAMAGED / _IS_VEHICLE_DOOR_BROKEN, resolves CVehicleECS_C0F (CVehicleDoorsAndWindowsComponent), looks up a CVehicleDoor by doorId via 0x051F88F0, and returns bit 17 (0x20000, byte[door + 0x5A] & 2).\" Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:23 (commit 1aba18c). x64 ABI `h,i32->b`; evidence: _IS_VEHICLE_DOOR_BROKEN Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:515 (commit 1aba18c). Upstream note: \"IS_VEHICLE_EXTRA_TURNED_ON (0xDAE82BAE3137EEBD) Does NOT Check Vehicle Extras: Its implementation (0x04AA7860) sits directly beside IS_VEHICLE_DOOR_FULLY_OPEN / IS_VEHICLE_DOOR_DAMAGED / _IS_VEHICLE_DOOR_BROKEN, resolves CVehicleECS_C0F (CVehicleDoorsAndWindowsComponent), looks up a CVehicleDoor by doorId via 0x051F88F0, and returns bit 17 (0x20000, byte[door + 0x5A] & 2).\" Source: VISE/docs/re-deep/vehicle-physics-controls-1.0.2.1.md:23 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Resolves the vehicle door by doorId and returns true when its broken/detached flags are set (+0x58 bit 18 or (+8)+0x18 bit 0). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:192477-192502 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:515 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "vehicle",
@@ -16609,9 +16609,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "VISE/ragetools identify this as _SET_ALL_VEHICLE_GENERATORS_ACTIVE_WITHIN_VOLUME: it builds a type-4 generator request with both bools and sends it through 0x143103790; scripts pass (volume, 0, 0) to stop generators.",
       "return_description": "",
-      "notes": "x64 ABI `i32,b,b->`; evidence: _SET_ALL_VEHICLE_GENERATORS_ACTIVE_WITHIN_VOLUME Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:543 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:174117 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
+      "notes": "x64 ABI `i32,b,b->`; evidence: _SET_ALL_VEHICLE_GENERATORS_ACTIVE_WITHIN_VOLUME Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:543 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:174117 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. x64 ABI `i32,b,b->`; evidence: _SET_ALL_VEHICLE_GENERATORS_ACTIVE_WITHIN_VOLUME Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:543 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:174117 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. DESCRIPTION NOTE (2026-12-20): VISE/ragetools identify this as _SET_ALL_VEHICLE_GENERATORS_ACTIVE_WITHIN_VOLUME: it builds a type-4 generator request with both bools and sends it through 0x143103790; scripts pass (volume, 0, 0) to stop generators. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:174117-174149 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:543 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "vehicle",
@@ -16729,9 +16729,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "VISE/ragetools identify this as _TRAIN_LEAVE_STATION: for trains (type 12..14) whose driver task is engine task 0x205, it sets bit 2 of task +0x545 when state bits (+0xD0 & 0x1FC0000) equal 0x140000; robberboatchase calls it right after _SET_TRAIN_STOPS_FOR_STATIONS.",
       "return_description": "",
-      "notes": "x64 ABI `h->`; evidence: rage.tools exe-behaviour-medium Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:623 (commit 1aba18c).",
+      "notes": "x64 ABI `h->`; evidence: rage.tools exe-behaviour-medium Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:623 (commit 1aba18c). x64 ABI `h->`; evidence: rage.tools exe-behaviour-medium Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:623 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): VISE/ragetools identify this as _TRAIN_LEAVE_STATION: for trains (type 12..14) whose driver task is engine task 0x205, it sets bit 2 of task +0x545 when state bits (+0xD0 & 0x1FC0000) equal 0x140000; robberboatchase calls it right after _SET_TRAIN_STOPS_FOR_STATIONS. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:183740-183762 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:623 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "vehicle",
@@ -16789,17 +16789,17 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "vehicle",
           "type": "Entity",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "linkStart",
           "type": "Vector3",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "linkEnd",
           "type": "Vector3",
           "description": ""
         }
@@ -16897,9 +16897,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Triggers a train whistle: VISE/ragetools show it works on trains (type 12..14), takes the train's lead car component and calls 0x145B11E20(comp, hash, b2, b3, 1), gated by the two bools; the one script call passes joaat('passing'), 1, 0 when entering a volume.",
       "return_description": "",
-      "notes": "x64 ABI `h,i32,b,b->`; evidence: rage.tools exe-behaviour+list Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:414 (commit 1aba18c).",
+      "notes": "x64 ABI `h,i32,b,b->`; evidence: rage.tools exe-behaviour+list Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:414 (commit 1aba18c). x64 ABI `h,i32,b,b->`; evidence: rage.tools exe-behaviour+list Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:414 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Triggers a train whistle: VISE/ragetools show it works on trains (type 12..14), takes the train's lead car component and calls 0x145B11E20(comp, hash, b2, b3, 1), gated by the two bools; the one script call passes joaat('passing'), 1, 0 when entering a volume. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:185188-185225 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:414 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "vehicle",

@@ -179,9 +179,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Resolves a ped and sets/clears bit 23 of its law component flags (+0x10); despite the RDR3 name this is a void setter, called alongside bits 22/24/25 around SUPPRESS_CRIME_THIS_FRAME.",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: _SUPPRESS_LAW_DETECTION_FOR_PED Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:996 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b->`; evidence: _SUPPRESS_LAW_DETECTION_FOR_PED Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:996 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:53752-53779 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "law",
@@ -212,9 +212,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns bit 1 of byte +0x13 in the ped's law/wanted component; one script call site uses it to gate _ENABLE_DISPATCH_LAW_2(player, 0).",
       "return_description": "",
-      "notes": "x64 ABI `h->b`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:888 (commit 1aba18c).",
+      "notes": "x64 ABI `h->b`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:888 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:52172-52194 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "law",
@@ -352,9 +352,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Resolves a ped and sets bit 25 of its law component flags (+0x10); scripts call it on the player/companions alongside related law suppression bits.",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: Embedded hash 0xB59B3DEC8EFBB72B at 0x143E928DB (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B), +0x10 b(setne) -> calls 0x143E94DC0, returns void. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:315 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b->`; evidence: Embedded hash 0xB59B3DEC8EFBB72B at 0x143E928DB (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B), +0x10 b(setne) -> calls 0x143E94DC0, returns void. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:315 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:52725-52752 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "law",
@@ -395,9 +395,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Resolves an entity, finds its active fire record, and creates a law incident for it, returning the incident id or -1.",
       "return_description": "",
-      "notes": "x64 ABI `h,i32,u32->i32`; evidence: _CREATE_INCIDENT_FOR_ENTITY_FIRE Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:894 (commit 1aba18c).",
+      "notes": "x64 ABI `h,i32,u32->i32`; evidence: _CREATE_INCIDENT_FOR_ENTITY_FIRE Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:894 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:50648-50681 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "law",
@@ -563,9 +563,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "With the flag set, checks bit +0x2c&8 of a relationship component; otherwise scans active law incident slots for the ped to see whether a guard is investigating.",
       "return_description": "",
-      "notes": "x64 ABI `h,b->b`; evidence: rage.tools exe-ghidra-adjudicated Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:954 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:52924 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-adjudicated.",
+      "notes": "x64 ABI `h,b->b`; evidence: rage.tools exe-ghidra-adjudicated Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:954 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:52924 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-adjudicated. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:52924-52951 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "law",
@@ -607,9 +607,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Resolves the ped's law record for a faction (0 = default) and stores a custom dispatch response hash, or creates/clears the dispatch response for a live incident.",
       "return_description": "",
-      "notes": "x64 ABI `h,u32,i32->`; evidence: Embedded hash 0x668D3D67FF63065D at 0x143E91BBA (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B->resolve(0x14526E340)), +0x10 u32(d32), +0x18 i32(d32) -> calls 0x143E95450, returns void. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:310 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:51104 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
+      "notes": "x64 ABI `h,u32,i32->`; evidence: Embedded hash 0x668D3D67FF63065D at 0x143E91BBA (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B->resolve(0x14526E340)), +0x10 u32(d32), +0x18 i32(d32) -> calls 0x143E95450, returns void. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:310 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:51104 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:51104-51136 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "law",

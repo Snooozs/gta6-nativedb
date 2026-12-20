@@ -81,7 +81,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether an animation dictionary exists; the dictionary is passed as a 32-bit JOAAT32 hash, not a string.",
       "return_description": "",
       "notes": "evidence: STREAMING::DOES_ANIM_DICT_EXIST Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:261 (commit 1aba18c). x64 ABI `i32->b`; evidence: Embedded hash 0xF280EAF2AC80BB34 at 0x144468BF3; unpacks [rax+0x0]:i32 -> impl 0x14446D550, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:233 (commit 1aba18c).",
       "examples": [],
@@ -108,9 +108,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the count of the active robbery-site list (DAT_14ab76970); scripts loop over that count with 0x28615A54F6695440.",
       "return_description": "",
-      "notes": "x64 ABI `->u32`; evidence: Embedded hash 0x5E5F5D677AF55278 at 0x14446907D; unpacks 0 args -> impl 0x145F17FF0, ret u32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:878 (commit 1aba18c).",
+      "notes": "x64 ABI `->u32`; evidence: Embedded hash 0x5E5F5D677AF55278 at 0x14446907D; unpacks 0 args -> impl 0x145F17FF0, ret u32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:878 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:141698-141714 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "streaming",
@@ -141,7 +141,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether an animation dictionary is loaded; the dictionary is passed as a 32-bit JOAAT32 hash, not a string.",
       "return_description": "",
       "notes": "evidence: STREAMING::HAS_ANIM_DICT_LOADED Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:259 (commit 1aba18c). x64 ABI `i32->b`; evidence: Embedded hash 0xFF64BF35D8009017 at 0x144469443; unpacks [rax+0x0]:i32 -> impl 0x14446CCC0, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:239 (commit 1aba18c). Code comment: \"HAS_ANIM_DICT_LOADED\" Source: vicehook/tests/luatest.cpp:2039 (commit 805f710).",
       "examples": [],
@@ -174,9 +174,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Checks whether an anim set identified by hash is loaded in the shared 0x14ab73ae8 resource map via a three-way load check.",
       "return_description": "",
-      "notes": "x64 ABI `u32->b`; evidence: Embedded hash 0xAA54B6477A470FBA at 0x144469563; unpacks [rax+0x0]:u32 -> impl 0x14446CAC0, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:303 (commit 1aba18c).",
+      "notes": "x64 ABI `u32->b`; evidence: Embedded hash 0xAA54B6477A470FBA at 0x144469563; unpacks [rax+0x0]:u32 -> impl 0x14446CAC0, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:303 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:152692-152716 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "streaming",
@@ -207,7 +207,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether an animation clip set is loaded; takes its 32-bit JOAAT32 hash rather than a string.",
       "return_description": "",
       "notes": "evidence: STREAMING::HAS_CLIP_SET_LOADED Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:263 (commit 1aba18c). x64 ABI `i32->b`; evidence: Embedded hash 0x25E33C4DE0DC2949 at 0x144469503; unpacks [rax+0x0]:i32 -> impl 0x14446CB90, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:240 (commit 1aba18c).",
       "examples": [],
@@ -609,22 +609,22 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "pos",
           "type": "Vector3",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "dir",
           "type": "Vector3",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "radius",
           "type": "float",
           "description": ""
         },
         {
-          "name": "p3",
+          "name": "flags",
           "type": "int",
           "description": ""
         }
@@ -636,7 +636,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Starts a frustum load scene from position, direction, radius and flags; the call is blocked while 0x051ED070()!=0 and binds the calling script thread as owner.",
       "return_description": "",
       "notes": "VISE signature `(+0x00..+0x0F Vector3_packed_16B pos, +0x10..+0x1F Vector3_packed_16B dir, +0x20 f32 radius, +0x28 i32 flags) -> BOOL`; evidence: 6 cells (0x30B). Frustum load scene (bIsFrustum=1). Blocked when 0x051ED070()!=0; binds owner scrThreadId via 0x04F61E80. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:296 (commit 1aba18c). x64 ABI `v3,v3,f32,i32->b`; evidence: Embedded hash 0x1C49648FC78528B6 at 0x144460825; unpacks [rax+0x0]:16B(v3), [rax+0x10]:16B(v3), [rax+0x20]:f32, [rax+0x28]:i32 -> impl 0x145BA9640, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:254 (commit 1aba18c).",
       "examples": [],
@@ -657,17 +657,17 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "pos",
           "type": "Vector3",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "radius",
           "type": "float",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "flags",
           "type": "int",
           "description": ""
         }
@@ -772,9 +772,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Looks up an anim set hash in the shared resource map and releases its script resource (0x28); scripts call it in cleanup.",
       "return_description": "",
-      "notes": "x64 ABI `u32->`; evidence: Embedded hash 0x8FBDCB9F60CB7219 at 0x144469D29; unpacks [rax+0x0]:u32 -> impl 0x14446BF70, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:320 (commit 1aba18c).",
+      "notes": "x64 ABI `u32->`; evidence: Embedded hash 0x8FBDCB9F60CB7219 at 0x144469D29; unpacks [rax+0x0]:u32 -> impl 0x14446BF70, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:320 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:152340-152364 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "streaming",
@@ -805,7 +805,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Releases an animation clip set identified by 32-bit JOAAT32 hash rather than a string.",
       "return_description": "",
       "notes": "evidence: STREAMING::REMOVE_CLIP_SET Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:264 (commit 1aba18c). x64 ABI `i32->`; evidence: Embedded hash 0x1183290F7E805E4E at 0x144469CD9; unpacks [rax+0x0]:i32 -> impl 0x14446C050, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:260 (commit 1aba18c).",
       "examples": [],
@@ -892,7 +892,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "pos",
           "type": "Vector3",
           "description": ""
         }
@@ -937,7 +937,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Requests an animation dictionary by 32-bit JOAAT32 hash (not a string); GTA VI remaps the hash through 0x00311360.",
       "return_description": "",
       "notes": "evidence: JOAAT32 hash, NOT const char*! Remapped via 0x00311360 Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:258 (commit 1aba18c). x64 ABI `i32->`; evidence: Embedded hash 0xCDE06B4B579D5D52 at 0x144469E19; unpacks [rax+0x0]:i32 -> impl 0x14446BE10, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:264 (commit 1aba18c).",
       "examples": [],
@@ -970,7 +970,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Requests an animation clip set by 32-bit JOAAT32 hash (Swiss-table asset type 0x27), not a string.",
       "return_description": "",
       "notes": "evidence: JOAAT32 hash (Swiss-table, asset type 0x27) Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:262 (commit 1aba18c). x64 ABI `i32->`; evidence: Embedded hash 0x857DFED91089EE4A at 0x144469E69; unpacks [rax+0x0]:i32 -> impl 0x14446BD10, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:265 (commit 1aba18c).",
       "examples": [],
@@ -991,7 +991,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "pos",
           "type": "Vector3",
           "description": ""
         }
@@ -1161,7 +1161,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "entity",
           "type": "Entity",
           "description": ""
         }
@@ -1194,12 +1194,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "pos",
           "type": "Vector3",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "vel",
           "type": "Vector3",
           "description": ""
         }
@@ -1232,12 +1232,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "pos",
           "type": "Vector3",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "radius",
           "type": "float",
           "description": ""
         }
@@ -1389,9 +1389,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "While a switch is in progress and multi-switch manager is active, clears bit 0x4 of the halt flags; scripts call it after _IS_SWITCH_LOADING_COMPLETE.",
       "return_description": "",
-      "notes": "x64 ABI `->`; evidence: Embedded hash 0x05E8F916B13E5B9F at 0x14445CB5F; unpacks 0 args -> impl 0x144487CD0, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:285 (commit 1aba18c).",
+      "notes": "x64 ABI `->`; evidence: Embedded hash 0x05E8F916B13E5B9F at 0x14445CB5F; unpacks 0 args -> impl 0x144487CD0, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:285 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:150720-150736 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "streaming",
@@ -1790,9 +1790,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "During a long player switch, clears halt flag 0x20 (mapped from script flag 4) on the switch manager, unblocking pan states.",
       "return_description": "",
-      "notes": "x64 ABI `->`; evidence: Embedded hash 0x444D4E68C11F28C9 at 0x14445CC9F; unpacks 0 args -> impl 0x144487C30, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:290 (commit 1aba18c).",
+      "notes": "x64 ABI `->`; evidence: Embedded hash 0x444D4E68C11F28C9 at 0x14445CC9F; unpacks 0 args -> impl 0x144487C30, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:290 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:151445-151461 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "streaming",
@@ -1817,9 +1817,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "While a switch is in progress with the multi-switch manager active, clears bit 0x2 of the multi-switch halt flags.",
       "return_description": "",
-      "notes": "x64 ABI `->`; evidence: Embedded hash 0x4820097651A478B6 at 0x14445CC1F; unpacks 0 args -> impl 0x144487C70, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:288 (commit 1aba18c).",
+      "notes": "x64 ABI `->`; evidence: Embedded hash 0x4820097651A478B6 at 0x14445CC1F; unpacks 0 args -> impl 0x144487C70, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:288 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:151464-151480 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "streaming",
@@ -1966,9 +1966,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether a ped belongs to a robbery site: checks the site's member lists or, with the bool set, whether the ped is inside the site's script area.",
       "return_description": "",
-      "notes": "x64 ABI `h,u32,b->b`; evidence: Embedded hash 0x7DE5578A4424564E at 0x1444699C9 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B->resolve(0x14526E340:CPed*)), +0x10 u32(d32), +0x18 b(setne) -> calls 0x14446C880, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:311 (commit 1aba18c).",
+      "notes": "x64 ABI `h,u32,b->b`; evidence: Embedded hash 0x7DE5578A4424564E at 0x1444699C9 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B->resolve(0x14526E340:CPed*)), +0x10 u32(d32), +0x18 b(setne) -> calls 0x14446C880, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:311 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:142527-142557 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "streaming",
@@ -1993,7 +1993,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether focus is set by reading global dword [0x0AB56F20] != 0.",
       "return_description": "",
       "notes": "VISE signature `(*(none)*) -> BOOL`; evidence: Returns dword [.data:0x0AB56F20] != 0. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:305 (commit 1aba18c). x64 ABI `->b`; evidence: Embedded hash 0x81BF65AC657CD72E at 0x1444698DE; unpacks 0 args -> impl 0x14446C910, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:305 (commit 1aba18c).",
       "examples": [],
@@ -2189,9 +2189,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Looks up a robbery site and ped entry, then tests the entry's +0x18 role flags against the supplied mask.",
       "return_description": "",
-      "notes": "x64 ABI `h,u32,i32->b`; evidence: Embedded hash 0xAE5032B6D67DF055 at 0x144469826 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B->resolve(0x14526E340:CPed*)), +0x10 u32(d32), +0x18 i32(d32) -> calls 0x1420F2EA0, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:310 (commit 1aba18c).",
+      "notes": "x64 ABI `h,u32,i32->b`; evidence: Embedded hash 0xAE5032B6D67DF055 at 0x144469826 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B->resolve(0x14526E340:CPed*)), +0x10 u32(d32), +0x18 i32(d32) -> calls 0x1420F2EA0, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:310 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:144099-144131 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "streaming",
@@ -2210,7 +2210,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "scriptNameHash",
           "type": "uint",
           "description": ""
         }
@@ -2222,7 +2222,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Binary-searches the loaded scrProgram table for a script-name hash and validates program readiness ([prog+0x168]!=0 and submodule state [mod+0xF8]==1).",
       "return_description": "",
       "notes": "VISE signature `(+0x00 u32 scriptNameHash (JOAAT32)) -> BOOL`; evidence: Binary-searches loaded scrProgram table .data:0x0AB76980 and validates program readiness via 0x01D6E4E0(prog, -1, 1) (checks [prog+0x168]!=0 and sub-module state [mod+0xF8]==1). Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:274 (commit 1aba18c). x64 ABI `u32->b`; evidence: Embedded hash 0xBB37C9E0E033A2A5 at 0x144469883; unpacks [rax+0x0]:u32 -> impl 0x14446C920, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:855 (commit 1aba18c).",
       "examples": [],
@@ -2335,9 +2335,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Under the same switch guard, clears bit 0x1 of the multi-switch halt flags; scripts call it once the first multi-switch part finishes.",
       "return_description": "",
-      "notes": "x64 ABI `->`; evidence: Embedded hash 0xCDF4D1D82322E8B4 at 0x14445CCDF; unpacks 0 args -> impl 0x144487C10, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:291 (commit 1aba18c).",
+      "notes": "x64 ABI `->`; evidence: Embedded hash 0xCDF4D1D82322E8B4 at 0x14445CCDF; unpacks 0 args -> impl 0x144487C10, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:291 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:153027-153043 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "streaming",
@@ -2362,9 +2362,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "During a long switch, clears the pause-before-descent control flag 0x40 that IS_SWITCH_READY_FOR_DESCENT tests.",
       "return_description": "",
-      "notes": "x64 ABI `->`; evidence: Embedded hash 0xD0C1413D14AC9171 at 0x14445CB9F; unpacks 0 args -> impl 0x144487CB0, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:286 (commit 1aba18c).",
+      "notes": "x64 ABI `->`; evidence: Embedded hash 0xD0C1413D14AC9171 at 0x14445CB9F; unpacks 0 args -> impl 0x144487CB0, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:286 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:153084-153101 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "streaming",
@@ -2511,9 +2511,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Resolves a script area, builds a volume-restriction reset request for a flag <= 24 and queues it, returning the request id.",
       "return_description": "",
-      "notes": "x64 ABI `i32,i32,_,b->u32`; evidence: Internal arg slot(s) completely unread by 1.0.2.1 stub while later slots ARE read: +0x10 (Any unused). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:218 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:193645 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
+      "notes": "x64 ABI `i32,i32,_,b->u32`; evidence: Internal arg slot(s) completely unread by 1.0.2.1 stub while later slots ARE read: +0x10 (Any unused). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:218 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:193645 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:193645-193682 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "streaming",
@@ -2550,9 +2550,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Resolves a script area shape and merges it into one of 40 zone groups selected by the bool, opening a new group if needed.",
       "return_description": "",
-      "notes": "x64 ABI `i32,b->`; evidence: Embedded hash 0xFD5D0406E0A81C8A at 0x14445C930; unpacks [rax+0x0]:i32, [rax+0x8]:b -> impl 0x144487DF0, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:575 (commit 1aba18c).",
+      "notes": "x64 ABI `i32,b->`; evidence: Embedded hash 0xFD5D0406E0A81C8A at 0x14445C930; unpacks [rax+0x0]:i32, [rax+0x8]:b -> impl 0x144487DF0, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:575 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:138061-138086 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
       "examples": [],
       "tags": [
         "streaming",
