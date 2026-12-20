@@ -207,17 +207,17 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "bClearSecondaryOrKeepAttachments",
           "type": "bool",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "bResetMotionState",
           "type": "bool",
           "description": ""
         }
@@ -231,7 +231,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Clears a ped's tasks immediately; Kerosene's hold-still fallback calls it 0.6 s after CLEAR_PED_TASKS.",
       "return_description": "",
-      "notes": "Animals research hold-still fallback: moving > 1 m/s on the ground, no WASD/stick for 0.6 s: CLEAR_PED_TASKS, then CLEAR_PED_TASKS_IMMEDIATELY 0.6 s later. Source: Kerosene/research/animals/NOTES.md:23-29 (commit 3b33474).",
+      "notes": "Animals research hold-still fallback: moving > 1 m/s on the ground, no WASD/stick for 0.6 s: CLEAR_PED_TASKS, then CLEAR_PED_TASKS_IMMEDIATELY 0.6 s later. Source: Kerosene/research/animals/NOTES.md:23-29 (commit 3b33474). Source: VISE/docs/re-deep/law-peds-world-1.0.2.1.json:914-927 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "task",
@@ -425,9 +425,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Quirk in 1.0.2.1: the p5 slot at +0x40 is completely unread by the stub while later slots are read; other args include two entities, hash, Vector3, floats and BOOL.",
       "return_description": "",
-      "notes": "x64 ABI `h,h,u32,v3,f32,_,f32,b->h`; evidence: Internal arg slot(s) completely unread by 1.0.2.1 stub while later slots ARE read: +0x40 (Any p5). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:208 (commit 1aba18c).",
+      "notes": "x64 ABI `h,h,u32,v3,f32,_,f32,b->h`; evidence: Internal arg slot(s) completely unread by 1.0.2.1 stub while later slots ARE read: +0x40 (Any p5). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:208 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:8264-8276 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "task",
@@ -1849,7 +1849,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "params",
           "type": "Any",
           "description": ""
         }
@@ -1863,7 +1863,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Plays a scripted animation on an entity; replaces removed TASK_PLAY_ANIM/TASK_PLAY_ANIM_ADVANCED and takes an Entity plus a ScriptedAnimParams struct pointer.",
       "return_description": "",
-      "notes": "evidence: Absent from natives.1.0.2.1.json & .text gap 0x044C7A40..0x044C7AD0 Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:50 (commit 1aba18c). evidence: Replaces TASK_PLAY_ANIM! Zero GC header check — safe for raw 0x90-byte C++ struct (layout in §5.2) Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:268 (commit 1aba18c). Upstream note: \"TASK::TASK_PLAY_ANIM & TASK_PLAY_ANIM_ADVANCED are REMOVED — replaced by TASK::PLAY_ENTITY_SCRIPTED_ANIM (0xB818030E885E113A), which takes (Entity[16B], const ScriptedAnimParams*) with zero GC type-header check (safe for native C++ structs!).\" Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:35 (commit 1aba18c). Upstream note: \"It plays through PLAY_ENTITY_SCRIPTED_ANIM, with the settings block the game's own scripts fill in for it.\" Source: vicehook/docs/VICEMENU.md:169-172 (commit 805f710). Upstream note: \"The menu requests the dict and plays it with TASK::PLAY_ENTITY_SCRIPTED_ANIM.\" Source: VISE/docs/custom-animations.md:167-174 (commit 1aba18c). Upstream note: \"Removals & ABI traps: PED::SET_PED_RESET_FLAG, PED::SET_PED_TO_RAGDOLL (use PED::_REQUEST_RAGDOLL_FOR_PED), and TASK::TASK_PLAY_ANIM (use TASK::PLAY_ENTITY_SCRIPTED_ANIM) are removed.\" Source: VISE/docs/modding-guide.md:526 (commit 1aba18c). Code comment: \"One clip of DICT on PED with PLAY_ENTITY_SCRIPTED_ANIM, as the game's scripts call it: the ped and a settings block\" Source: vicehook/menu/pages/animations.cpp:25 (commit 805f710). Code comment: \"PLAY_ENTITY_SCRIPTED_ANIM\" Source: vicehook/tests/luatest.cpp:2052 (commit 805f710).",
+      "notes": "evidence: Absent from natives.1.0.2.1.json & .text gap 0x044C7A40..0x044C7AD0 Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:50 (commit 1aba18c). evidence: Replaces TASK_PLAY_ANIM! Zero GC header check — safe for raw 0x90-byte C++ struct (layout in §5.2) Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:268 (commit 1aba18c). Upstream note: \"TASK::TASK_PLAY_ANIM & TASK_PLAY_ANIM_ADVANCED are REMOVED — replaced by TASK::PLAY_ENTITY_SCRIPTED_ANIM (0xB818030E885E113A), which takes (Entity[16B], const ScriptedAnimParams*) with zero GC type-header check (safe for native C++ structs!).\" Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:35 (commit 1aba18c). Upstream note: \"It plays through PLAY_ENTITY_SCRIPTED_ANIM, with the settings block the game's own scripts fill in for it.\" Source: vicehook/docs/VICEMENU.md:169-172 (commit 805f710). Upstream note: \"The menu requests the dict and plays it with TASK::PLAY_ENTITY_SCRIPTED_ANIM.\" Source: VISE/docs/custom-animations.md:167-174 (commit 1aba18c). Upstream note: \"Removals & ABI traps: PED::SET_PED_RESET_FLAG, PED::SET_PED_TO_RAGDOLL (use PED::_REQUEST_RAGDOLL_FOR_PED), and TASK::TASK_PLAY_ANIM (use TASK::PLAY_ENTITY_SCRIPTED_ANIM) are removed.\" Source: VISE/docs/modding-guide.md:526 (commit 1aba18c). Code comment: \"One clip of DICT on PED with PLAY_ENTITY_SCRIPTED_ANIM, as the game's scripts call it: the ped and a settings block\" Source: vicehook/menu/pages/animations.cpp:25 (commit 805f710). Code comment: \"PLAY_ENTITY_SCRIPTED_ANIM\" Source: vicehook/tests/luatest.cpp:2052 (commit 805f710). Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.json:3036-3050 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "task",
@@ -2349,7 +2349,7 @@
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "secondarySlot",
           "type": "bool",
           "description": ""
         }
@@ -2363,7 +2363,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Stops animation playback; in 1.0.2.1 the middle argument slot at +0x10 is unread/unused, leaving ped, unused, and secondary bool.",
       "return_description": "",
-      "notes": "evidence: +0x00 Ped(16B), +0x10 UNUSED, +0x18 BOOL secondary Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:270 (commit 1aba18c). x64 ABI `h,i32,b->`; evidence: Legacy argument slot(s) unread/ignored by 1.0.2.1 x64 stub: 0x10. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:63 (commit 1aba18c). Upstream note: \"Skipped/Unused Script Cells: TASK::STOP_ANIM_PLAYBACK skips +0x10; TASK::TASK_START_SCENARIO_IN_PLACE skips +0x18; TASK::TASK_VEHICLE_DRIVE_TO_COORD skips +0x40 (removed legacy modelHash).\" Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:38 (commit 1aba18c).",
+      "notes": "evidence: +0x00 Ped(16B), +0x10 UNUSED, +0x18 BOOL secondary Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:270 (commit 1aba18c). x64 ABI `h,i32,b->`; evidence: Legacy argument slot(s) unread/ignored by 1.0.2.1 x64 stub: 0x10. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:63 (commit 1aba18c). Upstream note: \"Skipped/Unused Script Cells: TASK::STOP_ANIM_PLAYBACK skips +0x10; TASK::TASK_START_SCENARIO_IN_PLACE skips +0x18; TASK::TASK_VEHICLE_DRIVE_TO_COORD skips +0x40 (removed legacy modelHash).\" Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:38 (commit 1aba18c). Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.json:3067-3081 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "task",
@@ -2387,17 +2387,17 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "animDictHash",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "animClipHash",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p3",
+          "name": "blendOutDelta",
           "type": "float",
           "description": ""
         }
@@ -2411,7 +2411,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Stops an animation task; both animDict and animClip are 32-bit JOAAT hashes in GTA VI, not strings (same as the other VI anim natives).",
       "return_description": "",
-      "notes": "evidence: +0x00 Ped(16B), +0x10 u32 dictHash, +0x18 u32 clipHash, +0x20 f32 blendOut Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:269 (commit 1aba18c). x64 ABI `h,i32,i32,f32->`; evidence: Embedded hash 0x2BF15FF56800C95E at 0x1444C41F0; unpacks [rax+0x0]:16B(h), [rax+0x10]:i32, [rax+0x18]:i32, [rax+0x20]:f32 -> impl 0x1444EC5A0, void. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:260 (commit 1aba18c). Upstream note: \"ENTITY::IS_ENTITY_PLAYING_ANIM, GET_ENTITY_ANIM_CURRENT_TIME, STOP_ENTITY_ANIM, and TASK::STOP_ANIM_TASK ALL take u32 JOAAT32 hashes for animDict and animClip (and IS_ENTITY_PLAYING_ANIM requires taskFlag & 1 or returns false immediately).\" Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:34 (commit 1aba18c).",
+      "notes": "evidence: +0x00 Ped(16B), +0x10 u32 dictHash, +0x18 u32 clipHash, +0x20 f32 blendOut Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:269 (commit 1aba18c). x64 ABI `h,i32,i32,f32->`; evidence: Embedded hash 0x2BF15FF56800C95E at 0x1444C41F0; unpacks [rax+0x0]:16B(h), [rax+0x10]:i32, [rax+0x18]:i32, [rax+0x20]:f32 -> impl 0x1444EC5A0, void. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:260 (commit 1aba18c). Upstream note: \"ENTITY::IS_ENTITY_PLAYING_ANIM, GET_ENTITY_ANIM_CURRENT_TIME, STOP_ENTITY_ANIM, and TASK::STOP_ANIM_TASK ALL take u32 JOAAT32 hashes for animDict and animClip (and IS_ENTITY_PLAYING_ANIM requires taskFlag & 1 or returns false immediately).\" Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:34 (commit 1aba18c). Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.json:3051-3066 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "task",
@@ -3111,22 +3111,22 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "target",
           "type": "Entity",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "combatFlags",
           "type": "uint",
           "description": "Passed 0 in Kerosene's calls"
         },
         {
-          "name": "p3",
+          "name": "threatResponseFlags",
           "type": "int",
           "description": "Passed 0 in Kerosene's calls"
         },
         {
-          "name": "p4",
+          "name": "durationMs",
           "type": "int",
           "description": "Passed 0 in Kerosene's calls"
         },
@@ -3145,7 +3145,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Orders a ped to fight a target ped. In a 2026-12-06 test against police, a SWAT guard's TASK_COMBAT_PED was dropped (target stayed empty, never fired, wandered with gun out), while Guardia took the order and fought cops.",
       "return_description": "",
-      "notes": "Kerosene police bodyguards research (2026-12-06, tested in game on VIctory with 3 SWAT and 3 Guardia guards): against gang attackers SWAT took the combat task and fought. Against police, a SWAT guard's TASK_COMBAT_PED was dropped: the game's target stayed empty, it never fired and wandered with its gun out; Guardia took the same order and fought cops. The game re-set the SWAT guards' current target to the wanted player when police arrived. Source: Kerosene/research/bodyguards/POLICE.md:1-25 (commit 3b33474). Source: Kerosene/src/engine_vicehook.cpp:389-393 (commit 3b33474).",
+      "notes": "Kerosene police bodyguards research (2026-12-06, tested in game on VIctory with 3 SWAT and 3 Guardia guards): against gang attackers SWAT took the combat task and fought. Against police, a SWAT guard's TASK_COMBAT_PED was dropped: the game's target stayed empty, it never fired and wandered with its gun out; Guardia took the same order and fought cops. The game re-set the SWAT guards' current target to the wanted player when police arrived. Source: Kerosene/research/bodyguards/POLICE.md:1-25 (commit 3b33474). Source: Kerosene/src/engine_vicehook.cpp:389-393 (commit 3b33474). Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.json:3270-3287 (commit 1aba18c).",
       "examples": [
         {
           "lang": "cpp",
@@ -3187,9 +3187,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Takes a Ped and returns BOOL; quirk: p1 is loaded as a full 64-bit qword (u64 pointer/hash/ID), not the 32-bit int declared by vi-natives.",
       "return_description": "",
-      "notes": "VISE signature `(Ped p0, int p1) -> BOOL (corroborated)`; x64 ABI `h,u64->b`; evidence: param_width_64bit_mismatch: p1 (int p1 @ +0x10) is loaded as full 64-bit qword (u64 pointer/64-bit hash/ID), not 32-bit int. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:127 (commit 1aba18c).",
+      "notes": "VISE signature `(Ped p0, int p1) -> BOOL (corroborated)`; x64 ABI `h,u64->b`; evidence: param_width_64bit_mismatch: p1 (int p1 @ +0x10) is loaded as full 64-bit qword (u64 pointer/64-bit hash/ID), not 32-bit int. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:127 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:3363-3375 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "task",
@@ -3377,9 +3377,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Takes a Ped and AnimScene; its Any return is confirmed full 64-bit u64 via mov qword [rcx], rax.",
       "return_description": "",
-      "notes": "VISE signature `(Ped p0, AnimScene p1) -> Any`; x64 ABI `h,u64->u64`; evidence: Return (Any) confirmed as full 64-bit u64 (mov qword [rcx], rax). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:149 (commit 1aba18c). x64 ABI `h,u64->u64`; evidence: Embedded hash 0xF9BD99BB3DCD64FD at 0x1444C4D44 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B), +0x10 u64(GC-ptr) -> calls 0x1444E98B0, returns 64-bit qword u64 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:436 (commit 1aba18c).",
+      "notes": "VISE signature `(Ped p0, AnimScene p1) -> Any`; x64 ABI `h,u64->u64`; evidence: Return (Any) confirmed as full 64-bit u64 (mov qword [rcx], rax). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:149 (commit 1aba18c). x64 ABI `h,u64->u64`; evidence: Embedded hash 0xF9BD99BB3DCD64FD at 0x1444C4D44 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B), +0x10 u64(GC-ptr) -> calls 0x1444E98B0, returns 64-bit qword u64 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:436 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:15028-15040 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "task",
@@ -3408,22 +3408,22 @@
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "timeoutMs",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p3",
+          "name": "seatIdx",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p4",
+          "name": "speed",
           "type": "float",
           "description": ""
         },
         {
-          "name": "p5",
+          "name": "enterFlags",
           "type": "int",
           "description": ""
         }
@@ -3437,7 +3437,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Makes a ped walk into a vehicle and enter the given seat; the tested call (ped, veh, 5000, seat, 1.0, 0) was seen to walk the ped into the vehicle.",
       "return_description": "",
-      "notes": "evidence: (ped, veh, 5000, seat, 1.0, 0) walks the ped into the vehicle. [seen] early sessions. TASK_LEAVE_ANY_VEHICLE (0xC090DDB8AFB2AB20) layout: code only. Source: VISE/docs/re-deep/outfits-and-peds-tasks-1.0.2.1.md:53 (commit 1aba18c). evidence: +0x00 Ped(16B), +0x10 Veh(16B), +0x20 i32 timeoutMs, +0x28 i32 seat, +0x30 f32 spd, +0x38 i32 flags Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:280 (commit 1aba18c).",
+      "notes": "evidence: (ped, veh, 5000, seat, 1.0, 0) walks the ped into the vehicle. [seen] early sessions. TASK_LEAVE_ANY_VEHICLE (0xC090DDB8AFB2AB20) layout: code only. Source: VISE/docs/re-deep/outfits-and-peds-tasks-1.0.2.1.md:53 (commit 1aba18c). evidence: +0x00 Ped(16B), +0x10 Veh(16B), +0x20 i32 timeoutMs, +0x28 i32 seat, +0x30 f32 spd, +0x38 i32 flags Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:280 (commit 1aba18c). Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.json:3251-3269 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "task",
@@ -3562,9 +3562,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Quirk: p3 at +0x28 is loaded as a full 64-bit qword (u64 pointer/hash/ID), not the 32-bit int declared; signature (Ped, Vector3, int, u64) -> void.",
       "return_description": "",
-      "notes": "VISE signature `(Ped p0, Vector3 p1, int p2, int p3) -> void (corroborated)`; x64 ABI `h,v3,i32,u64->`; evidence: param_width_64bit_mismatch: p3 (int p3 @ +0x28) is loaded as full 64-bit qword (u64 pointer/64-bit hash/ID), not 32-bit int. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:128 (commit 1aba18c).",
+      "notes": "VISE signature `(Ped p0, Vector3 p1, int p2, int p3) -> void (corroborated)`; x64 ABI `h,v3,i32,u64->`; evidence: param_width_64bit_mismatch: p3 (int p3 @ +0x28) is loaded as full 64-bit qword (u64 pointer/64-bit hash/ID), not 32-bit int. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:128 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:3378-3390 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "task",
@@ -3615,7 +3615,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "GTA VI signature is (Entity, Vector3, Vector3, int, u64)->void: p4 at +0x38 is resolved from Any to a concrete 64-bit u64; handler RVA 0x044C4F90, impl 0x1444E9510.",
       "return_description": "",
       "notes": "Call site: \"| 0x82DA150AC6F1F496 | 0x044C4F90 | TASK::TASK_FLEE_COORD_VIA | (Entity p0, Vector3 p1, Vector3 p2, int p3, Any p4) -> void | h,v3,v3,i32,u64-> | 0x1444E9510 |\" Source: VISE/docs/ragetools-prs/phase3-medium-cleanup.md:872 (commit 1aba18c).",
       "examples": [],
@@ -3716,7 +3716,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "GTA VI signature is (Entity, Entity, Vector3, int, u64)->void: p4 at +0x38 is resolved from Any to a concrete 64-bit u64; handler RVA 0x044C51E0, impl 0x1444E8EC0.",
       "return_description": "",
       "notes": "Call site: \"| 0xEF1B30E2A7FD1F06 | 0x044C51E0 | TASK::TASK_FLEE_PED_VIA | (Entity p0, Entity p1, Vector3 p2, int p3, Any p4) -> void | h,h,v3,i32,u64-> | 0x1444E8EC0 |\" Source: VISE/docs/ragetools-prs/phase3-medium-cleanup.md:873 (commit 1aba18c).",
       "examples": [],
@@ -3950,9 +3950,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Unpacks a 32-byte (4-cell) by-value struct from +0x10..+0x30 via AVX2 vmovups ymm loads in 1.0.2.1, plus the leading ped handle.",
       "return_description": "",
-      "notes": "VISE signature `(Ped p0, Any p1, Any p2, Any p3, Any* p4) -> void`; x64 ABI `h,s32B->`; evidence: avx2_struct_by_value: 1.0.2.1 stub unpacks by-value struct via AVX2 vmovups ymm: +0x10..+0x30 (32B / 4 cells). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:101 (commit 1aba18c).",
+      "notes": "VISE signature `(Ped p0, Any p1, Any p2, Any p3, Any* p4) -> void`; x64 ABI `h,s32B->`; evidence: avx2_struct_by_value: 1.0.2.1 stub unpacks by-value struct via AVX2 vmovups ymm: +0x10..+0x30 (32B / 4 cells). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:101 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:3408-3420 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "task",
@@ -4194,9 +4194,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Copies a fixed 96-byte (12-slot) parameter struct by value from +0x10..+0x70 using AVX2 vmovups ymm loads before calling impl 0x144A9A220; takes a ped plus 12 slots.",
       "return_description": "",
-      "notes": "VISE signature `(Ped p0, Any p1, Any p2, Any p3, Any p4, Any* p5, Any p6, Any p7, Any p8, Any* p9, Any p10, Any p11, Any p12) -> void`; x64 ABI `h,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64->`; evidence: Stub copies fixed-size parameter struct by value using AVX2 32-byte vmovups ymmword loads: [rax+0x10..+0x70]: 96-byte (12-sl... Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:140 (commit 1aba18c). x64 ABI `h,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64->`; evidence: Embedded hash 0x3E6435ADF303EC14 at 0x144A95BCF; unpacks [rax+0x0]:16B(h), [rax+0x10]:96B-AVX2-struct(12x u64) -> impl 0x144A9A220 (CPhysical* resolve (0x1407BA630)), void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:720 (commit 1aba18c). Upstream note: \"10 stubs copy parameter structs by value via AVX2 32-byte vmovups ymmword ptr [rax+off] (TASK::TASK_GO_STRAIGHT_TO_COORD copies an 80-byte/10-slot struct using overlapping ymm loads at +0x10/+0x30/+0x40; TASK::TASK_FOLLOW_WAYPOINT_RECORDING_ADVANCED and _TASK_VEHICLE_FOLLOW_WAYPOINT_RECORDING_ADVANCED copy 96-byte/12-slot structs; 7 SCRIPT::_TAG_*_WITH_FILTER stubs copy...\" Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:57 (commit 1aba18c).",
+      "notes": "VISE signature `(Ped p0, Any p1, Any p2, Any p3, Any p4, Any* p5, Any p6, Any p7, Any p8, Any* p9, Any p10, Any p11, Any p12) -> void`; x64 ABI `h,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64->`; evidence: Stub copies fixed-size parameter struct by value using AVX2 32-byte vmovups ymmword loads: [rax+0x10..+0x70]: 96-byte (12-sl... Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:140 (commit 1aba18c). x64 ABI `h,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64,u64->`; evidence: Embedded hash 0x3E6435ADF303EC14 at 0x144A95BCF; unpacks [rax+0x0]:16B(h), [rax+0x10]:96B-AVX2-struct(12x u64) -> impl 0x144A9A220 (CPhysical* resolve (0x1407BA630)), void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:720 (commit 1aba18c). Upstream note: \"10 stubs copy parameter structs by value via AVX2 32-byte vmovups ymmword ptr [rax+off] (TASK::TASK_GO_STRAIGHT_TO_COORD copies an 80-byte/10-slot struct using overlapping ymm loads at +0x10/+0x30/+0x40; TASK::TASK_FOLLOW_WAYPOINT_RECORDING_ADVANCED and _TASK_VEHICLE_FOLLOW_WAYPOINT_RECORDING_ADVANCED copy 96-byte/12-slot structs; 7 SCRIPT::_TAG_*_WITH_FILTER stubs copy...\" Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:57 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:3423-3435 (commit 1aba18c). Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:720 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "task",
@@ -5312,9 +5312,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Quirk in 1.0.2.1: p2 at +0x20 is completely unread by the stub while later p3 at +0x28 is read; takes ped, Vector3, skipped Any and int.",
       "return_description": "",
-      "notes": "x64 ABI `h,v3,_,i32->`; evidence: Internal arg slot(s) completely unread by 1.0.2.1 stub while later slots ARE read: +0x20 (Any p2). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:210 (commit 1aba18c).",
+      "notes": "x64 ABI `h,v3,_,i32->`; evidence: Internal arg slot(s) completely unread by 1.0.2.1 stub while later slots ARE read: +0x20 (Any p2). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:210 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:8487-8499 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "task",
@@ -5415,17 +5415,17 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "delayMs",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "exitFlags",
           "type": "int",
           "description": ""
         }
@@ -5439,7 +5439,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Makes the ped leave any vehicle; VISE notes its (ped, 0, 0) layout was only read from code and CLEAR_PED_TASKS_IMMEDIATELY is the tested way out, while Kerosene calls it as leaveVehicle(ped, 0, 0).",
       "return_description": "",
-      "notes": "evidence: +0x00 Ped(16B), +0x10 i32 delayMs, +0x18 i32 flags Source: VISE/docs/re-deep/law-peds-world-1.0.2.1.md:243 (commit 1aba18c). evidence: (ped, veh, 5000, seat, 1.0, 0) walks the ped into the vehicle. [seen] early sessions. TASK_LEAVE_ANY_VEHICLE (0xC090DDB8AFB2AB20) layout: code only. Source: VISE/docs/re-deep/outfits-and-peds-tasks-1.0.2.1.md:53 (commit 1aba18c). Upstream note: \"TASK_LEAVE_ANY_VEHICLE (0xC090DDB8AFB2AB20, RVA 0x044C7440): the layout (ped, 0, 0) was only read from code.\" Source: VISE/docs/re-deep/vehicles-driving-traffic-1.0.2.1.md:164 (commit 1aba18c). Source: Kerosene/src/engine_vicehook.cpp:427 (commit 3b33474).",
+      "notes": "evidence: +0x00 Ped(16B), +0x10 i32 delayMs, +0x18 i32 flags Source: VISE/docs/re-deep/law-peds-world-1.0.2.1.md:243 (commit 1aba18c). evidence: (ped, veh, 5000, seat, 1.0, 0) walks the ped into the vehicle. [seen] early sessions. TASK_LEAVE_ANY_VEHICLE (0xC090DDB8AFB2AB20) layout: code only. Source: VISE/docs/re-deep/outfits-and-peds-tasks-1.0.2.1.md:53 (commit 1aba18c). Upstream note: \"TASK_LEAVE_ANY_VEHICLE (0xC090DDB8AFB2AB20, RVA 0x044C7440): the layout (ped, 0, 0) was only read from code.\" Source: VISE/docs/re-deep/vehicles-driving-traffic-1.0.2.1.md:164 (commit 1aba18c). Source: Kerosene/src/engine_vicehook.cpp:427 (commit 3b33474). Source: VISE/docs/re-deep/law-peds-world-1.0.2.1.json:956-969 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "task",
@@ -5458,22 +5458,22 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "vehicle",
           "type": "Entity",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "exitFlags",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p3",
+          "name": "targetOrPos",
           "type": "Entity",
           "description": ""
         },
@@ -5483,7 +5483,7 @@
           "description": ""
         },
         {
-          "name": "p5",
+          "name": "delayMs",
           "type": "int",
           "description": ""
         }
@@ -5497,7 +5497,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Makes the ped leave a vehicle; expanded to 9 script cells (was 3 args in GTA V), taking ped, vehicle, flags, target, u64 and delayMs.",
       "return_description": "",
-      "notes": "evidence: +0x00 Ped(16B), +0x10 Veh(16B), +0x20 i32 flags, +0x28 Vec3/Ent(16B), +0x38 u64, +0x40 i32 delayMs Source: VISE/docs/re-deep/law-peds-world-1.0.2.1.md:244 (commit 1aba18c). VISE signature `Concrete x64 types resolved for upstream Any slot(s): p4@+0x38: Any -> u64.`; x64 ABI `h,h,i32,h,u64,i32->`; evidence: TASK::TASK_LEAVE_VEHICLE Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:62 (commit 1aba18c).",
+      "notes": "evidence: +0x00 Ped(16B), +0x10 Veh(16B), +0x20 i32 flags, +0x28 Vec3/Ent(16B), +0x38 u64, +0x40 i32 delayMs Source: VISE/docs/re-deep/law-peds-world-1.0.2.1.md:244 (commit 1aba18c). VISE signature `Concrete x64 types resolved for upstream Any slot(s): p4@+0x38: Any -> u64.`; x64 ABI `h,h,i32,h,u64,i32->`; evidence: TASK::TASK_LEAVE_VEHICLE Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:62 (commit 1aba18c). Source: VISE/docs/re-deep/law-peds-world-1.0.2.1.json:970-986 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "task",
@@ -6113,9 +6113,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Only one script cell: p0 at +0x0 is loaded as a full 64-bit qword (u64 pointer/hash/ID), not the 32-bit int declared by vi-natives.",
       "return_description": "",
-      "notes": "VISE signature `(int p0) -> void (corroborated)`; x64 ABI `u64->`; evidence: param_width_64bit_mismatch: p0 (int p0 @ +0x0) is loaded as full 64-bit qword (u64 pointer/64-bit hash/ID), not 32-bit int. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:131 (commit 1aba18c).",
+      "notes": "VISE signature `(int p0) -> void (corroborated)`; x64 ABI `u64->`; evidence: param_width_64bit_mismatch: p0 (int p0 @ +0x0) is loaded as full 64-bit qword (u64 pointer/64-bit hash/ID), not 32-bit int. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:131 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:3484-3496 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "task",
@@ -6635,37 +6635,37 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "scenarioTypeHash",
           "type": "uint",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "pos",
           "type": "Vector3",
           "description": ""
         },
         {
-          "name": "p3",
+          "name": "heading",
           "type": "float",
           "description": ""
         },
         {
-          "name": "p4",
+          "name": "durationMs",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p5",
+          "name": "sittingScenario",
           "type": "bool",
           "description": ""
         },
         {
-          "name": "p6",
+          "name": "teleport",
           "type": "bool",
           "description": ""
         },
         {
-          "name": "p7",
+          "name": "conditionalAnimHash",
           "type": "int",
           "description": ""
         },
@@ -6689,7 +6689,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Starts a scenario at a position; C++ trainers should use this or TASK_START_SCENARIO_IN_PLACE_HASH instead of the crash-prone older TASK_START_SCENARIO_IN_PLACE.",
       "return_description": "",
-      "notes": "evidence: +0x00 Ped(16B), +0x10 u32 scenHash, +0x18 Vec3(16B), +0x28 f32 hdgRad, +0x30 i32 ms, +0x38 BOOL sit, +0x40 BOOL tp, +0x48 u32 condHash, +0x50 f32 p7, +0x58 BOOL p8 Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:274 (commit 1aba18c). x64 ABI `h,u32,v3,f32,i32,b,b,i32,f32,b->`; evidence: Embedded hash 0xCB50C32EB2E09E03 at 0x1444C85DE; unpacks [rax+0x0]:16B(h), [rax+0x10]:u32, [rax+0x18]:16B(v3), [rax+0x28]:f32, [rax+0x30]:i32, [rax+0x38]:b, [rax+0x40]:b, [rax+0x48]:i32, [rax+0x50]:f32, [rax+0x58]:b -> impl 0x1444DDB80, void. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:274 (commit 1aba18c). Upstream note: \"Native C++ trainers MUST use TASK::TASK_START_SCENARIO_IN_PLACE_HASH (0xEDD6EAB0ADB4ABC9) or TASK::TASK_START_SCENARIO_AT_POSITION (0xCB50C32EB2E09E03) instead!\" Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:36 (commit 1aba18c). Source: VISE/docs/modding-guide.md:526 (commit 1aba18c).",
+      "notes": "evidence: +0x00 Ped(16B), +0x10 u32 scenHash, +0x18 Vec3(16B), +0x28 f32 hdgRad, +0x30 i32 ms, +0x38 BOOL sit, +0x40 BOOL tp, +0x48 u32 condHash, +0x50 f32 p7, +0x58 BOOL p8 Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:274 (commit 1aba18c). x64 ABI `h,u32,v3,f32,i32,b,b,i32,f32,b->`; evidence: Embedded hash 0xCB50C32EB2E09E03 at 0x1444C85DE; unpacks [rax+0x0]:16B(h), [rax+0x10]:u32, [rax+0x18]:16B(v3), [rax+0x28]:f32, [rax+0x30]:i32, [rax+0x38]:b, [rax+0x40]:b, [rax+0x48]:i32, [rax+0x50]:f32, [rax+0x58]:b -> impl 0x1444DDB80, void. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:274 (commit 1aba18c). Upstream note: \"Native C++ trainers MUST use TASK::TASK_START_SCENARIO_IN_PLACE_HASH (0xEDD6EAB0ADB4ABC9) or TASK::TASK_START_SCENARIO_AT_POSITION (0xCB50C32EB2E09E03) instead!\" Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:36 (commit 1aba18c). Source: VISE/docs/modding-guide.md:526 (commit 1aba18c). Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.json:3136-3157 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "task",
@@ -6713,27 +6713,27 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "scenarioTypeHash",
           "type": "uint",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "durationMs",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p3",
+          "name": "playEnterAnim",
           "type": "bool",
           "description": ""
         },
         {
-          "name": "p4",
+          "name": "conditionalAnimHash",
           "type": "uint",
           "description": ""
         },
         {
-          "name": "p5",
+          "name": "heading",
           "type": "float",
           "description": ""
         },
@@ -6752,7 +6752,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Starts a scenario in place from a hash; preferred over TASK_START_SCENARIO_IN_PLACE, whose raw-string form has a managed scrString crash trap.",
       "return_description": "",
-      "notes": "evidence: +0x00 Ped(16B), +0x10 u32 scenHash, +0x18 i32 ms, +0x20 BOOL enter, +0x28 u32 condHash, +0x30 f32 hdg, +0x38 BOOL p6 Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:273 (commit 1aba18c). x64 ABI `h,u32,i32,b,u32,f32,b->`; evidence: Embedded hash 0xEDD6EAB0ADB4ABC9 at 0x1444C8663; unpacks [rax+0x0]:16B(h), [rax+0x10]:u32, [rax+0x18]:i32, [rax+0x20]:b, [rax+0x28]:u32, [rax+0x30]:f32, [rax+0x38]:b -> impl 0x145E528C0, void. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:276 (commit 1aba18c). Upstream note: \"Scenario playback (TASK_START_SCENARIO_IN_PLACE_HASH) and task forwarding: not run in game.\" Source: VISE/docs/re-deep/outfits-and-peds-tasks-1.0.2.1.md:80 (commit 1aba18c). Upstream note: \"Native C++ trainers MUST use TASK::TASK_START_SCENARIO_IN_PLACE_HASH (0xEDD6EAB0ADB4ABC9) or TASK::TASK_START_SCENARIO_AT_POSITION (0xCB50C32EB2E09E03) instead!\" Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:36 (commit 1aba18c). Upstream note: \"NpcDirector.set_ambient_wander(ped, { x = tx, y = ty, z = tz, radius = 8.0 }) NpcDirector.set_scenario(ped, \"WORLD_HUMAN_STAND_MOBILE\") -- uses TASK_START_SCENARIO_IN_PLACE_HASH NpcDirector.set_combat_target(ped, target_ped) NpcDirector.set_flee_from_player(ped) NpcDirector.give_loadout(ped, NpcDirector.LOADOUTS.POLICE_OFFICER) NpcDirector.clear_tasks(ped, false)\" Source: VISE/docs/gameplay-libs.md:227-232 (commit 1aba18c). Upstream note: \"Never pass raw C strings to TASK::TASK_START_SCENARIO_IN_PLACE (managed scrString crash trap — use TASK_START_SCENARIO_IN_PLACE_HASH), and note TASK::TASK_GO_STRAIGHT_TO_COORD packs a native 4-byte-aligned C++ struct across cells +0x10..+0x5F (see ped-flags-anims-tasks-1.0.2.1.md).\" Source: VISE/docs/modding-guide.md:526 (commit 1aba18c).",
+      "notes": "evidence: +0x00 Ped(16B), +0x10 u32 scenHash, +0x18 i32 ms, +0x20 BOOL enter, +0x28 u32 condHash, +0x30 f32 hdg, +0x38 BOOL p6 Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:273 (commit 1aba18c). x64 ABI `h,u32,i32,b,u32,f32,b->`; evidence: Embedded hash 0xEDD6EAB0ADB4ABC9 at 0x1444C8663; unpacks [rax+0x0]:16B(h), [rax+0x10]:u32, [rax+0x18]:i32, [rax+0x20]:b, [rax+0x28]:u32, [rax+0x30]:f32, [rax+0x38]:b -> impl 0x145E528C0, void. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:276 (commit 1aba18c). Upstream note: \"Scenario playback (TASK_START_SCENARIO_IN_PLACE_HASH) and task forwarding: not run in game.\" Source: VISE/docs/re-deep/outfits-and-peds-tasks-1.0.2.1.md:80 (commit 1aba18c). Upstream note: \"Native C++ trainers MUST use TASK::TASK_START_SCENARIO_IN_PLACE_HASH (0xEDD6EAB0ADB4ABC9) or TASK::TASK_START_SCENARIO_AT_POSITION (0xCB50C32EB2E09E03) instead!\" Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:36 (commit 1aba18c). Upstream note: \"NpcDirector.set_ambient_wander(ped, { x = tx, y = ty, z = tz, radius = 8.0 }) NpcDirector.set_scenario(ped, \"WORLD_HUMAN_STAND_MOBILE\") -- uses TASK_START_SCENARIO_IN_PLACE_HASH NpcDirector.set_combat_target(ped, target_ped) NpcDirector.set_flee_from_player(ped) NpcDirector.give_loadout(ped, NpcDirector.LOADOUTS.POLICE_OFFICER) NpcDirector.clear_tasks(ped, false)\" Source: VISE/docs/gameplay-libs.md:227-232 (commit 1aba18c). Upstream note: \"Never pass raw C strings to TASK::TASK_START_SCENARIO_IN_PLACE (managed scrString crash trap — use TASK_START_SCENARIO_IN_PLACE_HASH), and note TASK::TASK_GO_STRAIGHT_TO_COORD packs a native 4-byte-aligned C++ struct across cells +0x10..+0x5F (see ped-flags-anims-tasks-1.0.2.1.md).\" Source: VISE/docs/modding-guide.md:526 (commit 1aba18c). Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.json:3117-3135 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "task",
@@ -7024,17 +7024,17 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "pos",
           "type": "Vector3",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "radius",
           "type": "float",
           "description": ""
         },
         {
-          "name": "p3",
+          "name": "durationMs",
           "type": "int",
           "description": ""
         },
@@ -7066,9 +7066,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Breaking ABI change: 10 cells hold a packed 16-byte Vec3 at +0x10 plus four trailing BOOLs (+0x30..+0x48) after the ped, radius and duration arguments.",
       "return_description": "",
-      "notes": "evidence: +0x00 Ped(16B), +0x10 Vec3(16B), +0x20 f32 rad, +0x28 i32 ms, +0x30..+0x48 4x BOOL Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:275 (commit 1aba18c).",
+      "notes": "evidence: +0x00 Ped(16B), +0x10 Vec3(16B), +0x20 f32 rad, +0x28 i32 ms, +0x30..+0x48 4x BOOL Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:275 (commit 1aba18c). Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.json:3158-3177 (commit 1aba18c). Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.json:3160-3176 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "task",
@@ -7428,17 +7428,17 @@
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "coord",
           "type": "Vector3",
           "description": ""
         },
         {
-          "name": "p3",
+          "name": "speed",
           "type": "float",
           "description": ""
         },
         {
-          "name": "p4",
+          "name": "mode",
           "type": "int",
           "description": ""
         },
@@ -7448,17 +7448,17 @@
           "description": ""
         },
         {
-          "name": "p6",
+          "name": "drivingFlags",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p7",
+          "name": "stopRange",
           "type": "float",
           "description": ""
         },
         {
-          "name": "p8",
+          "name": "straightLineDist",
           "type": "float",
           "description": ""
         }
@@ -7472,7 +7472,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Drives a vehicle to a coordinate; the legacy modelHash slot at +0x40 is skipped, and driving-style bit 10 (0x400, DriveInReverse) is auto-added when mode == 2.",
       "return_description": "",
-      "notes": "evidence: +0x00 Ped(16B), +0x10 Veh(16B), +0x20 Vec3(16B), +0x30 f32 spd, +0x38 i32 mode, +0x40 UNUSED, +0x48 i32 flags, +0x50 f32 stopRng, +0x58 f32 strDist Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:277 (commit 1aba18c). VISE signature `(Ped p0, Vehicle p1, Vector3 p2, float p3, int p4, Hash p5, int p6, float p7, float p8) -> void`; x64 ABI `h,h,v3,f32,i32,u64,i32,f32,f32->`; evidence: Stub never reads internal arg slot(s) +0x40..+0x48 (dead legacy parameter(s)); callers must still push padding cell(s) so subsequent offsets align (total 12 cells). Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:145 (commit 1aba18c). Upstream note: \"Skipped/Unused Script Cells: TASK::STOP_ANIM_PLAYBACK skips +0x10; TASK::TASK_START_SCENARIO_IN_PLACE skips +0x18; TASK::TASK_VEHICLE_DRIVE_TO_COORD skips +0x40 (removed legacy modelHash).\" Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:38 (commit 1aba18c). Upstream note: \"Bit 10 (0x00000400): DF_DriveInReverse *(auto-OR'd by TASK_VEHICLE_DRIVE_TO_COORD when mode == 2 @ 0x044DA942)*\" Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:205 (commit 1aba18c). Upstream note: \"13 stubs skip internal legacy slots (e.g., TASK::TASK_VEHICLE_DRIVE_TO_COORD skips [rax+0x40] legacy modelHash; PHYSICS::BREAK_ENTITY_GLASS skips [rax+0x38]; ENTITY::APPLY_FORCE_TO_ENTITY_CENTER_OF_MASS skips [rax+0x28]; PATH::ADD_NAVMESH_BLOCKING_OBJECT skips [rax+0x28]; TASK::TASK_FOLLOW_TO_OFFSET_OF_ENTITY skips [rax+0x48], [rax+0x50], and [rax+0x60]).\" Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:55 (commit 1aba18c). Upstream note: \"The handler for hash 0x9A6288581D5D55D0 is at VA 0x1444C9120.\" Source: gta6master/analysis/native-analysis-scarlett-1.0.2.1.md:231 (commit c003f0b).",
+      "notes": "evidence: +0x00 Ped(16B), +0x10 Veh(16B), +0x20 Vec3(16B), +0x30 f32 spd, +0x38 i32 mode, +0x40 UNUSED, +0x48 i32 flags, +0x50 f32 stopRng, +0x58 f32 strDist Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:277 (commit 1aba18c). VISE signature `(Ped p0, Vehicle p1, Vector3 p2, float p3, int p4, Hash p5, int p6, float p7, float p8) -> void`; x64 ABI `h,h,v3,f32,i32,u64,i32,f32,f32->`; evidence: Stub never reads internal arg slot(s) +0x40..+0x48 (dead legacy parameter(s)); callers must still push padding cell(s) so subsequent offsets align (total 12 cells). Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:145 (commit 1aba18c). Upstream note: \"Skipped/Unused Script Cells: TASK::STOP_ANIM_PLAYBACK skips +0x10; TASK::TASK_START_SCENARIO_IN_PLACE skips +0x18; TASK::TASK_VEHICLE_DRIVE_TO_COORD skips +0x40 (removed legacy modelHash).\" Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:38 (commit 1aba18c). Upstream note: \"Bit 10 (0x00000400): DF_DriveInReverse *(auto-OR'd by TASK_VEHICLE_DRIVE_TO_COORD when mode == 2 @ 0x044DA942)*\" Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:205 (commit 1aba18c). Upstream note: \"13 stubs skip internal legacy slots (e.g., TASK::TASK_VEHICLE_DRIVE_TO_COORD skips [rax+0x40] legacy modelHash; PHYSICS::BREAK_ENTITY_GLASS skips [rax+0x38]; ENTITY::APPLY_FORCE_TO_ENTITY_CENTER_OF_MASS skips [rax+0x28]; PATH::ADD_NAVMESH_BLOCKING_OBJECT skips [rax+0x28]; TASK::TASK_FOLLOW_TO_OFFSET_OF_ENTITY skips [rax+0x48], [rax+0x50], and [rax+0x60]).\" Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:55 (commit 1aba18c). Upstream note: \"The handler for hash 0x9A6288581D5D55D0 is at VA 0x1444C9120.\" Source: gta6master/analysis/native-analysis-scarlett-1.0.2.1.md:231 (commit c003f0b). Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.json:3192-3213 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "task",
@@ -8509,17 +8509,17 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "vehicle",
           "type": "Entity",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "seatIndex",
           "type": "int",
           "description": ""
         }
@@ -8533,7 +8533,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Warps a ped into a vehicle seat; seat -1 is the driver, 0 and above are passengers, and -2 selects any free seat.",
       "return_description": "",
-      "notes": "x64 ABI `h,h,i32->`; evidence: disasm confirms embedded hash 0xEE3A097B6582F6EB; unpacks 16B ped handle [rax] + 16B vehicle handle [rax+10h] + i32 seat [rax+20h] -> calls impl 0x142145EF0, void return (handlers.tsv names TASK::TASK_WARP_PED_INTO_VEHICLE; existing profile names VEHICLE::SET_PED_INTO_VEHICLE) Source: VISE/docs/natives-verified-1.0.2.1.md:236 (commit 1aba18c). evidence: 0x02145F80 (inc edi): -1 = driver, 0+ = passenger, -2 = any free seat. Source: VISE/docs/re-deep/law-peds-world-1.0.2.1.md:242 (commit 1aba18c). Upstream note: \"目标版实现沿用已验证的 Scarlett 车辆池布局，检查 slot generation 在扫描过程中是否变化，将 pool entry 转成 GUID，读取位置和驾驶位 occupant；找到最近候选后再次核对 slot 与 pool identity，再请求座位 -1。GET_PED_IN_VEHICLE_SEAT handler 0x144A83EA0 解出 {vehicle Entity, int seat}，向 16-byte 输出写入 occupant Entity；SET_PED_INTO_VEHICLE 0xEE3A097B6582F6EB 的 ABI 为 {Ped, Vehicle, int seat}。\" Source: gta6master/analysis/pc-modifier-review.md:318 (commit c003f0b).",
+      "notes": "x64 ABI `h,h,i32->`; evidence: disasm confirms embedded hash 0xEE3A097B6582F6EB; unpacks 16B ped handle [rax] + 16B vehicle handle [rax+10h] + i32 seat [rax+20h] -> calls impl 0x142145EF0, void return (handlers.tsv names TASK::TASK_WARP_PED_INTO_VEHICLE; existing profile names VEHICLE::SET_PED_INTO_VEHICLE) Source: VISE/docs/natives-verified-1.0.2.1.md:236 (commit 1aba18c). evidence: 0x02145F80 (inc edi): -1 = driver, 0+ = passenger, -2 = any free seat. Source: VISE/docs/re-deep/law-peds-world-1.0.2.1.md:242 (commit 1aba18c). Upstream note: \"目标版实现沿用已验证的 Scarlett 车辆池布局，检查 slot generation 在扫描过程中是否变化，将 pool entry 转成 GUID，读取位置和驾驶位 occupant；找到最近候选后再次核对 slot 与 pool identity，再请求座位 -1。GET_PED_IN_VEHICLE_SEAT handler 0x144A83EA0 解出 {vehicle Entity, int seat}，向 16-byte 输出写入 occupant Entity；SET_PED_INTO_VEHICLE 0xEE3A097B6582F6EB 的 ABI 为 {Ped, Vehicle, int seat}。\" Source: gta6master/analysis/pc-modifier-review.md:318 (commit c003f0b). Source: VISE/docs/re-deep/law-peds-world-1.0.2.1.json:941-955 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "task",
@@ -9569,9 +9569,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Stores a helicopter/blimp waypoint speed multiplier in heli task field +0x5f4, clamped to 1..10; scripts pass values such as 1.0 and 3.0 beside 0x1003 and the steer/roll bias setters.",
       "return_description": "",
-      "notes": "x64 ABI `h,f32->`; evidence: _SET_HELI_WAYPOINT_SPEED_MULTIPLIER Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:560 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:172656 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus.",
+      "notes": "x64 ABI `h,f32->`; evidence: _SET_HELI_WAYPOINT_SPEED_MULTIPLIER Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:560 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:172656 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:172656-172683 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -9794,7 +9794,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "paramsPtr",
           "type": "Any",
           "description": ""
         }
@@ -9808,7 +9808,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "",
       "return_description": "",
-      "notes": "VISE signature `u64->i32 (1->1)`; evidence: Exclusive shared callee 0x01A2E970 (fan-in=2, sz=1035B) shared with PATH::GET_NTH_CLOSEST_VEHICLE_NODE_FAVOUR_DIRECTION Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.md:205 (commit 1aba18c). x64 ABI `u64->i32`; evidence: Exclusive shared callee 0x01A2E970 (fan-in=2, sz=1035B) shared with PATH::GET_NTH_CLOSEST_VEHICLE_NODE_FAVOUR_DIRECTION Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:465 (commit 1aba18c).",
+      "notes": "VISE signature `u64->i32 (1->1)`; evidence: Exclusive shared callee 0x01A2E970 (fan-in=2, sz=1035B) shared with PATH::GET_NTH_CLOSEST_VEHICLE_NODE_FAVOUR_DIRECTION Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.md:205 (commit 1aba18c). x64 ABI `u64->i32`; evidence: Exclusive shared callee 0x01A2E970 (fan-in=2, sz=1035B) shared with PATH::GET_NTH_CLOSEST_VEHICLE_NODE_FAVOUR_DIRECTION Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:465 (commit 1aba18c). Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.json:532-547 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "task",
@@ -9897,9 +9897,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Finds a blip by id (type 0x10), stores the bool in modifier byte +0x33, sets byte +0x37 to 1 (dirty) and returns whether it was found; scripts call it right after BLIP_ADD_FOR_ENTITY.",
       "return_description": "",
-      "notes": "x64 ABI `i32,b->b`; evidence: Embedded hash 0x08D576189DCC9F68 at 0x1444C37DA; unpacks [rax+0x0]:i32, [rax+0x8]:b -> impl 0x1444EDD50, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:577 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:54616 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
+      "notes": "x64 ABI `i32,b->b`; evidence: Embedded hash 0x08D576189DCC9F68 at 0x1444C37DA; unpacks [rax+0x0]:i32, [rax+0x8]:b -> impl 0x1444EDD50, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:577 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:54616 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:54616-54641 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -10041,9 +10041,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns user settings byte +0x37c, the master switch that other progress-notification toggles AND with; scripts skip building progress UI messages when it is false.",
       "return_description": "",
-      "notes": "x64 ABI `->b`; evidence: Embedded hash 0x142630B569C4048E at 0x1444BEBCE; 0 args -> impl 0x1444F5F70, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:308 (commit 1aba18c).",
+      "notes": "x64 ABI `->b`; evidence: Embedded hash 0x142630B569C4048E at 0x1444BEBCE; 0 args -> impl 0x1444F5F70, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:308 (commit 1aba18c). Description based on ragetools research evidence: \"FUN_1444f5f70: user settings byte +0x37c, the master the other progress toggles AND with; droneracinghub and shared.story000 return early when false before building a Hash(\"progress\") UI message.\" Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:38324 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -10957,9 +10957,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Reads per-type counters at +0x250/+0x288 of the manager shared with SET_BLIP_PRIORITY/_REGISTER_UI_MESSAGE_CALLBACK and returns 6 (not yet issued), 4 (done), or 0 (pending).",
       "return_description": "",
-      "notes": "VISE signature `(int type, int requestId) -> int`; x64 ABI `i32,i32->u32`; evidence: vi-natives declares signed int return, but x64 stub zero-extends 32-bit return via mov eax, eax; mov qword [rcx], rax (impl 0x1413905E0). Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:91 (commit 1aba18c). x64 ABI `i32,i32->u32`; evidence: Embedded hash 0x333B03B7D4BE2E66 at 0x1444BF095; unpacks [rax+0x0]:i32, [rax+0x8]:i32 -> impl 0x1413905E0, ret u32 (zext32_u32) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:311 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:38713 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
+      "notes": "VISE signature `(int type, int requestId) -> int`; x64 ABI `i32,i32->u32`; evidence: vi-natives declares signed int return, but x64 stub zero-extends 32-bit return via mov eax, eax; mov qword [rcx], rax (impl 0x1413905E0). Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:91 (commit 1aba18c). x64 ABI `i32,i32->u32`; evidence: Embedded hash 0x333B03B7D4BE2E66 at 0x1444BF095; unpacks [rax+0x0]:i32, [rax+0x8]:i32 -> impl 0x1413905E0, ret u32 (zext32_u32) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:311 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:38713 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:38738 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -11098,9 +11098,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Takes a search-struct pointer (coords, radius, flag sets), searches road nodes via 0x011D4D00, takes the link from path region 0x14A9E88C0+0xC30, and writes node id +0x20, clamped closest point +0x30, and link data at +0x40/+0x50.",
       "return_description": "",
-      "notes": "VISE signature `(+0x00 FindRoadPointParams* paramsPtr (packed struct: +0x00 Vec3 pos, +0x10 f32 radius, +0x14/+0x18 flag masks, +0x1C f32 extra)) -> BOOL`; evidence: Unpacks road point search struct and invokes 0x011D4D00 against g_pathFind (.data:0x0A9E88C0). Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:133 (commit 1aba18c). VISE signature `(Any p0) -> BOOL`; x64 ABI `u64->b`; evidence: Upgrades vi-natives Any slot(s) to concrete x64 types: p0@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:182 (commit 1aba18c).",
+      "notes": "VISE signature `(+0x00 FindRoadPointParams* paramsPtr (packed struct: +0x00 Vec3 pos, +0x10 f32 radius, +0x14/+0x18 flag masks, +0x1C f32 extra)) -> BOOL`; evidence: Unpacks road point search struct and invokes 0x011D4D00 against g_pathFind (.data:0x0A9E88C0). Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:133 (commit 1aba18c). VISE signature `(Any p0) -> BOOL`; x64 ABI `u64->b`; evidence: Upgrades vi-natives Any slot(s) to concrete x64 types: p0@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:182 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:92165 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -11165,9 +11165,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Disables stat tracking by clearing global byte 1485687c0; if it was set, flushes the stats service. This is the twin of the enable native.",
       "return_description": "",
-      "notes": "x64 ABI `->`; evidence: rage.tools iter2-medium Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1296 (commit 1aba18c).",
+      "notes": "x64 ABI `->`; evidence: rage.tools iter2-medium Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1296 (commit 1aba18c). Description based on ragetools research evidence: \"Clears byte 1485687c0 that _IS_STAT_TRACKING_ENABLED returns and the message queue gates on; if it was set, raises stats service 14a922f98 +0x2032 (flush); twin of 90A6; clubvideo/introprologue call it at setup, 90A6 at cleanup\" Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:148330 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -12433,9 +12433,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Resets HUD effect state 149e24e00, looks up the item (+0xc80), and maps each effect-id type to HUD flags and float fields (+0x54.., +0x104.., +0x16c..); shared uses it for a single-item list.",
       "return_description": "",
-      "notes": "x64 ABI `u32->`; evidence: Embedded hash 0x63FDF019F2DF4564 at 0x1444C3549; unpacks [rax+0x0]:u32 -> impl 0x1444EE230, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:342 (commit 1aba18c).",
+      "notes": "x64 ABI `u32->`; evidence: Embedded hash 0x63FDF019F2DF4564 at 0x1444C3549; unpacks [rax+0x0]:u32 -> impl 0x1444EE230, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:342 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:39652-39677 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -12542,9 +12542,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Checks a vehicle-node index (<25) and, if the node resolves, tests whether the requested bit is set in the node's flags; scripts pass a closest-node result and flag 8.",
       "return_description": "",
-      "notes": "VISE signature `i32,i32->b (2->1)`; evidence: Exclusive terminal callee 0x01490FE0 (fan-in=4, sz=79B) shared with PATH::GET_VEHICLE_NODE_POSITION Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.md:204 (commit 1aba18c). x64 ABI `i32,i32->b`; evidence: Exclusive terminal callee 0x01490FE0 (fan-in=4, sz=79B) shared with PATH::GET_VEHICLE_NODE_POSITION Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:464 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:92771 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
+      "notes": "VISE signature `i32,i32->b (2->1)`; evidence: Exclusive terminal callee 0x01490FE0 (fan-in=4, sz=79B) shared with PATH::GET_VEHICLE_NODE_POSITION Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.md:204 (commit 1aba18c). x64 ABI `i32,i32->b`; evidence: Exclusive terminal callee 0x01490FE0 (fan-in=4, sz=79B) shared with PATH::GET_VEHICLE_NODE_POSITION Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:464 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:92771 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:92771-92798 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -12757,9 +12757,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "For CObject entities only, gets or creates the interaction/carriable component and toggles bit 20 of the flag word at +0x180, firing the component callback with 0x14.",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: ENTITY::_SET_ENTITY_OBJECT_INTERACTION_FLAG Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1267 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b->`; evidence: ENTITY::_SET_ENTITY_OBJECT_INTERACTION_FLAG Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1267 (commit 1aba18c). Description based on ragetools research evidence: \"0x044C3000->0x044eeb20: CObject only (+0x30==4), gets/creates interaction/carriable comp 0x22 (FUN_140a0aa60) and toggles bit 20 (0x100000) of +0x180 firing callback (+0x1a0,0x14); called beside _SET_ENTITY_INTERACTION_FLAGS; NOT entity lights.\" Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:22629 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -13575,9 +13575,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets byte 0x1485687C0 = 1, the flag _IS_STAT_TRACKING_ENABLED returns and the stats message queue gates on; twin of _DISABLE_STAT_TRACKING.",
       "return_description": "",
-      "notes": "x64 ABI `->`; evidence: rage.tools iter2-medium Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1297 (commit 1aba18c).",
+      "notes": "x64 ABI `->`; evidence: rage.tools iter2-medium Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1297 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:149161 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -14690,9 +14690,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Checks task 0x10A (+0x128) and a ped component (gated by p1 or a +0x3164 flag) rather than the combat-ped target; scripts call it on PLAYER_PED_ID with _IS_PED_RIDING_ON_VEHICLE and compare the result to a vehicle.",
       "return_description": "",
-      "notes": "x64 ABI `h,b->h`; evidence: PED::_GET_PED_RIDING_VEHICLE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:653 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:112493 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools iter1-medium.",
+      "notes": "x64 ABI `h,b->h`; evidence: PED::_GET_PED_RIDING_VEHICLE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:653 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:112493 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools iter1-medium. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:112493-112521 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -15894,9 +15894,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Looks up a dynamic entity in the world-item registry and returns the record's 64-bit id at +0x20, or 0 when none; shared.cs uses it as a map key.",
       "return_description": "",
-      "notes": "VISE signature `(Entity p0) -> Any`; x64 ABI `h->u64`; evidence: return: Any -> u64 (raw q64 -> [rsi+8]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:214 (commit 1aba18c). x64 ABI `h->u64`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:694 (commit 1aba18c).",
+      "notes": "VISE signature `(Entity p0) -> Any`; x64 ABI `h->u64`; evidence: return: Any -> u64 (raw q64 -> [rsi+8]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:214 (commit 1aba18c). x64 ABI `h->u64`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:694 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:89892-89914 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -16235,9 +16235,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "For helicopters only (+0xfa == 5), sets heli task 0x1ff bit 0 at +0x368 and stores the angle wrapped to [0, 2pi) at +0x614; scripts pass -0.5236 rad during waypoint playback.",
       "return_description": "",
-      "notes": "x64 ABI `h,f32->`; evidence: rage.tools exe-ghidra-medium Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:558 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:190816 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium.",
+      "notes": "x64 ABI `h,f32->`; evidence: rage.tools exe-ghidra-medium Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:558 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:190816 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-medium. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:190816-190843 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -16644,9 +16644,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Takes a slot from the stats message pool, constructs a stats service event, and queues it on the stats service if tracking is enabled or the message allows; otherwise destroys it.",
       "return_description": "",
-      "notes": "x64 ABI `->`; evidence: _DELIVER_STATS_SERVICE_EVENT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1295 (commit 1aba18c).",
+      "notes": "x64 ABI `->`; evidence: _DELIVER_STATS_SERVICE_EVENT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1295 (commit 1aba18c). Description based on ragetools research evidence: \"LOW: takes one slot of stats message pool 148568a78, constructs it (14332e550) and queues it on stats service 14a922f98 (+0x1400, count +0x2008<0x100) when tracking byte 1485687c0 or the message allows, else destroys it; one story000 call\" Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:150446 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "task",
@@ -17489,9 +17489,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Takes a 16-byte ScenarioPoint handle in p0; the stub loads only the low 8-byte qword into the scenario table lookup (high 8 bytes unused) and returns BOOL.",
       "return_description": "",
-      "notes": "VISE signature `(Entity p0) -> BOOL (rage.tools listing-guess)`; x64 ABI `h->b`; evidence: scenario_point_16b_handle_abi: p0 (Entity p0 @ +0x0) occupies 16B (2 cells) on stack as a ScenarioPoint handle; 1.0.2.1 stub loads only low 8B qword [rax+0x0] (high 8B unused). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:60 (commit 1aba18c). x64 ABI `h->b`; evidence: Embedded hash 0xA9FF9AF6F33C92BE at 0x1444602D4 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B ScenarioPoint, low q64 read) -> calls 0x1420F31F0, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:471 (commit 1aba18c). Upstream note: \"ScenarioPoint 16-Byte Handle ABI (Low-Qword Table Lookup): Across 8 TASK:: scenario-point natives (_SET_SCENARIO_POINT_ACTIVE, _IS_SCENARIO_POINT_ACTIVE, _SET_SCENARIO_POINT_ALLOW_ATTRACTION, _GET_SCENARIO_OVERRIDE_HASH, _GET_PED_USING_SCENARIO_POINT, _IS_SCENARIO_POINT_FLAG_SET, _CLEAR_HANDOFF_OBJECT_FOR_POINT, _GET_SCENARIO_TYPE_OF_POINT), ScenarioPoint handles occupy 16...\" Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:169 (commit 1aba18c).",
+      "notes": "VISE signature `(Entity p0) -> BOOL (rage.tools listing-guess)`; x64 ABI `h->b`; evidence: scenario_point_16b_handle_abi: p0 (Entity p0 @ +0x0) occupies 16B (2 cells) on stack as a ScenarioPoint handle; 1.0.2.1 stub loads only low 8B qword [rax+0x0] (high 8B unused). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:60 (commit 1aba18c). x64 ABI `h->b`; evidence: Embedded hash 0xA9FF9AF6F33C92BE at 0x1444602D4 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B ScenarioPoint, low q64 read) -> calls 0x1420F31F0, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:471 (commit 1aba18c). Upstream note: \"ScenarioPoint 16-Byte Handle ABI (Low-Qword Table Lookup): Across 8 TASK:: scenario-point natives (_SET_SCENARIO_POINT_ACTIVE, _IS_SCENARIO_POINT_ACTIVE, _SET_SCENARIO_POINT_ALLOW_ATTRACTION, _GET_SCENARIO_OVERRIDE_HASH, _GET_PED_USING_SCENARIO_POINT, _IS_SCENARIO_POINT_FLAG_SET, _CLEAR_HANDOFF_OBJECT_FOR_POINT, _GET_SCENARIO_TYPE_OF_POINT), ScenarioPoint handles occupy 16...\" Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:169 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:8925-8937 (commit 1aba18c). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:471 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "task",
@@ -17532,9 +17532,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "p0+p1 form one 16-byte ScenarioPoint handle at +0x0..+0xF (low qword used, padding ignored); p2 at +0x10 is an int flag; returns BOOL.",
       "return_description": "",
-      "notes": "VISE signature `(Any p0, int p1, int p2) -> BOOL (rage.tools listing-guess)`; x64 ABI `h,i32->b`; evidence: scenario_point_16b_handle_abi: p0+p1 (Any p0, int p1 @ +0x0..+0xF) form a single 16-byte ScenarioPoint script handle (stub loads low qword [rax+0x0] into scenario table lookup; +0x8 is unused handle padding). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:59 (commit 1aba18c). x64 ABI `h,i32->b`; evidence: Embedded hash 0xD047F9AF7A963C72 at 0x144460337 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B ScenarioPoint, low q64 read), +0x10 i32(d32) -> calls 0x1444826A0, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:468 (commit 1aba18c). Upstream note: \"ScenarioPoint 16-Byte Handle ABI (Low-Qword Table Lookup): Across 8 TASK:: scenario-point natives (_SET_SCENARIO_POINT_ACTIVE, _IS_SCENARIO_POINT_ACTIVE, _SET_SCENARIO_POINT_ALLOW_ATTRACTION, _GET_SCENARIO_OVERRIDE_HASH, _GET_PED_USING_SCENARIO_POINT, _IS_SCENARIO_POINT_FLAG_SET, _CLEAR_HANDOFF_OBJECT_FOR_POINT, _GET_SCENARIO_TYPE_OF_POINT), ScenarioPoint handles occupy 16...\" Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:169 (commit 1aba18c).",
+      "notes": "VISE signature `(Any p0, int p1, int p2) -> BOOL (rage.tools listing-guess)`; x64 ABI `h,i32->b`; evidence: scenario_point_16b_handle_abi: p0+p1 (Any p0, int p1 @ +0x0..+0xF) form a single 16-byte ScenarioPoint script handle (stub loads low qword [rax+0x0] into scenario table lookup; +0x8 is unused handle padding). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:59 (commit 1aba18c). x64 ABI `h,i32->b`; evidence: Embedded hash 0xD047F9AF7A963C72 at 0x144460337 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B ScenarioPoint, low q64 read), +0x10 i32(d32) -> calls 0x1444826A0, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:468 (commit 1aba18c). Upstream note: \"ScenarioPoint 16-Byte Handle ABI (Low-Qword Table Lookup): Across 8 TASK:: scenario-point natives (_SET_SCENARIO_POINT_ACTIVE, _IS_SCENARIO_POINT_ACTIVE, _SET_SCENARIO_POINT_ALLOW_ATTRACTION, _GET_SCENARIO_OVERRIDE_HASH, _GET_PED_USING_SCENARIO_POINT, _IS_SCENARIO_POINT_FLAG_SET, _CLEAR_HANDOFF_OBJECT_FOR_POINT, _GET_SCENARIO_TYPE_OF_POINT), ScenarioPoint handles occupy 16...\" Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:169 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:1287-1299 (commit 1aba18c). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:468 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "task",
@@ -17645,9 +17645,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns BOOL; quirk: p2 at +0x18 is loaded as a 64-bit qword (u64 pointer/hash/ID) in 1.0.2.1, not the declared BOOL.",
       "return_description": "",
-      "notes": "VISE signature `(Ped p0, int p1, BOOL p2) -> BOOL (rage.tools listing-guess)`; x64 ABI `h,i32,u64->b`; evidence: param_width_64bit_mismatch: p2 (BOOL p2 @ +0x18) is loaded as 64-bit qword (u64 pointer/64-bit hash/ID) in 1.0.2.1, not 32-bit BOOL. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:63 (commit 1aba18c). x64 ABI `h,i32,u64->b`; evidence: Embedded hash 0x9C1989D664F3805F at 0x144A8F4C5 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B), +0x10 i32(d32), +0x18 u64(q64) -> calls 0x144AA25C0, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:488 (commit 1aba18c).",
+      "notes": "VISE signature `(Ped p0, int p1, BOOL p2) -> BOOL (rage.tools listing-guess)`; x64 ABI `h,i32,u64->b`; evidence: param_width_64bit_mismatch: p2 (BOOL p2 @ +0x18) is loaded as 64-bit qword (u64 pointer/64-bit hash/ID) in 1.0.2.1, not 32-bit BOOL. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:63 (commit 1aba18c). x64 ABI `h,i32,u64->b`; evidence: Embedded hash 0x9C1989D664F3805F at 0x144A8F4C5 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B), +0x10 i32(d32), +0x18 u64(q64) -> calls 0x144AA25C0, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:488 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:3545-3557 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "task",
@@ -17764,9 +17764,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Takes a 16-byte ScenarioPoint handle in p0 (stub reads only the low qword; high qword padding unused) plus BOOL toggle at +0x10; returns void.",
       "return_description": "",
-      "notes": "VISE signature `(Entity p0, BOOL p1) -> void (rage.tools listing-guess)`; x64 ABI `h,b->`; evidence: scenario_point_16b_handle_abi: p0 (Entity p0 @ +0x0) occupies 16B (2 cells) on stack as a ScenarioPoint handle; 1.0.2.1 stub loads only low 8B qword [rax+0x0] (high 8B unused). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:58 (commit 1aba18c). x64 ABI `h,b->`; evidence: Embedded hash 0xFB06C111111B7D6C at 0x144462881 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B ScenarioPoint, low q64 read), +0x10 b(setne) -> calls 0x145E51C50, returns void. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:451 (commit 1aba18c). Upstream note: \"ScenarioPoint 16-Byte Handle ABI (Low-Qword Table Lookup): Across 8 TASK:: scenario-point natives (_SET_SCENARIO_POINT_ACTIVE, _IS_SCENARIO_POINT_ACTIVE, _SET_SCENARIO_POINT_ALLOW_ATTRACTION, _GET_SCENARIO_OVERRIDE_HASH, _GET_PED_USING_SCENARIO_POINT, _IS_SCENARIO_POINT_FLAG_SET, _CLEAR_HANDOFF_OBJECT_FOR_POINT, _GET_SCENARIO_TYPE_OF_POINT), ScenarioPoint handles occupy 16...\" Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:169 (commit 1aba18c).",
+      "notes": "VISE signature `(Entity p0, BOOL p1) -> void (rage.tools listing-guess)`; x64 ABI `h,b->`; evidence: scenario_point_16b_handle_abi: p0 (Entity p0 @ +0x0) occupies 16B (2 cells) on stack as a ScenarioPoint handle; 1.0.2.1 stub loads only low 8B qword [rax+0x0] (high 8B unused). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:58 (commit 1aba18c). x64 ABI `h,b->`; evidence: Embedded hash 0xFB06C111111B7D6C at 0x144462881 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B ScenarioPoint, low q64 read), +0x10 b(setne) -> calls 0x145E51C50, returns void. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:451 (commit 1aba18c). Upstream note: \"ScenarioPoint 16-Byte Handle ABI (Low-Qword Table Lookup): Across 8 TASK:: scenario-point natives (_SET_SCENARIO_POINT_ACTIVE, _IS_SCENARIO_POINT_ACTIVE, _SET_SCENARIO_POINT_ALLOW_ATTRACTION, _GET_SCENARIO_OVERRIDE_HASH, _GET_PED_USING_SCENARIO_POINT, _IS_SCENARIO_POINT_FLAG_SET, _CLEAR_HANDOFF_OBJECT_FOR_POINT, _GET_SCENARIO_TYPE_OF_POINT), ScenarioPoint handles occupy 16...\" Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:169 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:8986-8998 (commit 1aba18c). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:451 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "task",
@@ -18486,32 +18486,32 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "coord",
           "type": "Vector3",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "speed",
           "type": "float",
           "description": ""
         },
         {
-          "name": "p3",
+          "name": "mode",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p4",
+          "name": "drivingFlags",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p5",
+          "name": "stopRange",
           "type": "float",
           "description": ""
         },
         {
-          "name": "p6",
+          "name": "straightLineDist",
           "type": "float",
           "description": ""
         }
@@ -18525,7 +18525,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "No-ped vehicle drive-to-coord overload: resolves the vehicle and forwards it with a coord and five extra args to the shared drive-to-coord task builder.",
       "return_description": "",
-      "notes": "evidence: +0x00 Veh(16B), +0x10 Vec3(16B), +0x20 f32 spd, +0x28 i32 mode, +0x30 i32 flags, +0x38 f32 stopRng, +0x40 f32 strDist Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:278 (commit 1aba18c). x64 ABI `h,v3,f32,i32,i32,f32,f32->`; evidence: Embedded hash 0x04EFA25D0FEF70FE at 0x1444C910A; unpacks [rax+0x0]:16B(h), [rax+0x10]:16B(v3), [rax+0x20]:f32, [rax+0x28]:i32, [rax+0x30]:i32, [rax+0x38]:f32, [rax+0x40]:f32 -> impl 0x1444DAB10, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:803 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:153924-153976 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
+      "notes": "evidence: +0x00 Veh(16B), +0x10 Vec3(16B), +0x20 f32 spd, +0x28 i32 mode, +0x30 i32 flags, +0x38 f32 stopRng, +0x40 f32 strDist Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:278 (commit 1aba18c). x64 ABI `h,v3,f32,i32,i32,f32,f32->`; evidence: Embedded hash 0x04EFA25D0FEF70FE at 0x1444C910A; unpacks [rax+0x0]:16B(h), [rax+0x10]:16B(v3), [rax+0x20]:f32, [rax+0x28]:i32, [rax+0x30]:i32, [rax+0x38]:f32, [rax+0x40]:f32 -> impl 0x1444DAB10, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:803 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:153924-153976 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.json:3214-3233 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "task",

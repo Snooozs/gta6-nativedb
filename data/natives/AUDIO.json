@@ -334,9 +334,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Name is a possible RDR3 match: sixexplorer places the handler between ambient-speech handlers and says args/result fit; p0 is a Ped entity handle, p1 hash constants, returns BOOL; 10 script calls.",
       "return_description": "",
-      "notes": "ragetools ABI/catalog metadata: confidence rage.tools layout+scripthook-vi, handler RVA 0x04BF3580, 10 script call sites, 4 arg cells, 1 return cells. sixexplorer signature notes: Possibly RDR3's AUDIO::DOES_CONTEXT_EXIST_FOR_THIS_PED (BOOL DOES_CONTEXT_EXIST_FOR_THIS_PED(Ped ped, char* speechName, BOOL unk)): the handler sits between those of _CREATE_NEW_SCRIPTED_PED_AMBIENT_SPEECH and _GET_LAST_PLAYED_SPEECH_FOR_PED, where RDR3 lists it, and fits its arguments and result exactly. Of names suggested this way for natives whose name is known, 93% were right. p0: the game uses it as an entity handle, and the scripts pass Ped values. p1: hash constants. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:4565-4596 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x686575CC36EAAA0C (accessed 2026-12-19). Source: RAGEngineer-GTAVI-Native-Database/natives.json:662-669 (commit 1dd0778).",
+      "notes": "ragetools ABI/catalog metadata: confidence rage.tools layout+scripthook-vi, handler RVA 0x04BF3580, 10 script call sites, 4 arg cells, 1 return cells. sixexplorer signature notes: Possibly RDR3's AUDIO::DOES_CONTEXT_EXIST_FOR_THIS_PED (BOOL DOES_CONTEXT_EXIST_FOR_THIS_PED(Ped ped, char* speechName, BOOL unk)): the handler sits between those of _CREATE_NEW_SCRIPTED_PED_AMBIENT_SPEECH and _GET_LAST_PLAYED_SPEECH_FOR_PED, where RDR3 lists it, and fits its arguments and result exactly. Of names suggested this way for natives whose name is known, 93% were right. p0: the game uses it as an entity handle, and the scripts pass Ped values. p1: hash constants. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:4565-4596 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x686575CC36EAAA0C (accessed 2026-12-19). Source: RAGEngineer-GTAVI-Native-Database/natives.json:662-669 (commit 1dd0778). Source: https://sixexplorer.com/natives/0x686575CC36EAAA0C (accessed 2026-12-19). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:4565-4596 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "abi-metadata"
@@ -701,9 +701,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns whether any speech is playing for a ped/entity handle; Kerosene's restricted-area code checks muted peds before logging a cut line and queries the speech context.",
       "return_description": "",
-      "notes": "x64 ABI `h->b`; evidence: Embedded hash 0xA05C61368D6F8DCA at 0x144BF55E7; unpacks [rax+0x0]:16B(h) via CPed*(0x14526E340) -> impl 0x1421467B0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1018 (commit 1aba18c).",
+      "notes": "x64 ABI `h->b`; evidence: Embedded hash 0xA05C61368D6F8DCA at 0x144BF55E7; unpacks [rax+0x0]:16B(h) via CPed*(0x14526E340) -> impl 0x1421467B0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1018 (commit 1aba18c). Source: Kerosene/src/restricted.cpp:1183-1186 (commit 3b33474). Source: Kerosene/src/restricted.cpp:1194-1195 (commit 3b33474). Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1018 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "audio",
@@ -734,9 +734,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns true when the conversation record is active: state +0x19C == 7, or state < 6 with flag +0x218 bit 5; scripts pause a playing conversation only when false and resume when true.",
       "return_description": "",
-      "notes": "x64 ABI `i32->b`; evidence: Embedded hash 0x5BFCB7262F8CF3E0 at 0x144BF68F3; unpacks [rax+0x0]:i32 -> impl 0x144C063D0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1030 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:4314 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-adjudicated.",
+      "notes": "x64 ABI `i32->b`; evidence: Embedded hash 0x5BFCB7262F8CF3E0 at 0x144BF68F3; unpacks [rax+0x0]:i32 -> impl 0x144C063D0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1030 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:4314 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-adjudicated. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:4314-4338 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "audio",
@@ -1300,9 +1300,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "GTA VI signature differs from GTA V: p1 is a new 32-bit integer/hash-constant argument absent from GTA V, p0 stays first and p2 is the entity; 114 script calls, handler 0x04BF8990.",
       "return_description": "",
-      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x04BF8990, 114 script call sites, 4 arg cells, 0 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted gta5 hash 0x892B6AB8F33606F5 (SET_ENTITY_FOR_NULL_CONV_PED). sixexplorer signature metadata supplies parameter names: p2=entity. sixexplorer signature notes: Names from GTA V; types from the game code, which differs from GTA V's signature: p1 is not in GTA V's signature; the game reads it as a 32-bit integer, and hash constants. This lines up with GTA V's signature in more than one way; it takes the one that keeps GTA V's arguments first and puts the new ones after them. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:1909-1941 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x0CC9F90A76D49547 (accessed 2026-12-19).",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x04BF8990, 114 script call sites, 4 arg cells, 0 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted gta5 hash 0x892B6AB8F33606F5 (SET_ENTITY_FOR_NULL_CONV_PED). sixexplorer signature metadata supplies parameter names: p2=entity. sixexplorer signature notes: Names from GTA V; types from the game code, which differs from GTA V's signature: p1 is not in GTA V's signature; the game reads it as a 32-bit integer, and hash constants. This lines up with GTA V's signature in more than one way; it takes the one that keeps GTA V's arguments first and puts the new ones after them. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:1909-1941 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x0CC9F90A76D49547 (accessed 2026-12-19). Source: https://sixexplorer.com/natives/0x0CC9F90A76D49547 (accessed 2026-12-19). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:1909-1941 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "abi-metadata"
@@ -1415,9 +1415,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "GTA VI changes GTA V's signature: p0 is hash constants, p1 is a new 32-bit integer/hash arg, and GTA V's p1/p2/p3 coordinates are merged into one Vector3 p2; 104 calls.",
       "return_description": "",
-      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x04BF9220, 104 script call sites, 4 arg cells, 0 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted gta5 hash 0x33E3C6C6F2F0B506 (SET_POSITION_FOR_NULL_CONV_PED). sixexplorer signature notes: Names from GTA V; types from the game code, which differs from GTA V's signature: p0: GTA V doesn't give a type; hash constants. p1 is not in GTA V's signature; the game reads it as a 32-bit integer, and hash constants. p1, p2 and p3 in GTA V are one Vector3 in GTA VI. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:1942-1974 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x0D0F4AF9CC1C3939 (accessed 2026-12-19).",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x04BF9220, 104 script call sites, 4 arg cells, 0 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted gta5 hash 0x33E3C6C6F2F0B506 (SET_POSITION_FOR_NULL_CONV_PED). sixexplorer signature notes: Names from GTA V; types from the game code, which differs from GTA V's signature: p0: GTA V doesn't give a type; hash constants. p1 is not in GTA V's signature; the game reads it as a 32-bit integer, and hash constants. p1, p2 and p3 in GTA V are one Vector3 in GTA VI. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:1942-1974 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x0D0F4AF9CC1C3939 (accessed 2026-12-19). Source: https://sixexplorer.com/natives/0x0D0F4AF9CC1C3939 (accessed 2026-12-19). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:1942-1974 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "abi-metadata"
@@ -1861,9 +1861,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Low-confidence ragetools analysis: under render lock finds the entity render slot; if +0x6D & 0x40 sets +0x6F bit 7 = (value != -1), stores +0x70 = value, then refreshes; scripts call (e,0,0).",
       "return_description": "",
-      "notes": "x64 ABI `h,i32,i32->`; evidence: ENTITY::_UPDATE_RENDER_FLAGS_ON_ENTITY Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1306 (commit 1aba18c). Source: RAGEngineer-GTAVI-Native-Database/natives.json:717-724 (commit 1dd0778).",
+      "notes": "x64 ABI `h,i32,i32->`; evidence: ENTITY::_UPDATE_RENDER_FLAGS_ON_ENTITY Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1306 (commit 1aba18c). Source: RAGEngineer-GTAVI-Native-Database/natives.json:717-724 (commit 1dd0778). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:24994-25028 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "audio",
@@ -2694,12 +2694,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "veh",
           "type": "Entity",
           "description": ""
         }
@@ -2713,7 +2713,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Builds a law report from a vehicle description plus ped and queues it on the law-report queue; scripts pass the vehicle the ped is using.",
       "return_description": "",
-      "notes": "VISE signature `h,u64,u64->b (4->1)`; evidence: Binary strings: d1@0x0037E810:\"SVCL_%08X\" Source: VISE/docs/re-deep/discovered-unnamed-natives.md:472 (commit 1aba18c). x64 ABI `h,u64,u64->b`; evidence: Binary strings: d1@0x0037E810:\"SVCL_%08X\" Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:110 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:2819-2846 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
+      "notes": "VISE signature `h,u64,u64->b (4->1)`; evidence: Binary strings: d1@0x0037E810:\"SVCL_%08X\" Source: VISE/docs/re-deep/discovered-unnamed-natives.md:472 (commit 1aba18c). x64 ABI `h,u64,u64->b`; evidence: Binary strings: d1@0x0037E810:\"SVCL_%08X\" Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:110 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:2819-2846 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6400 (commit c003f0b).",
       "examples": [],
       "tags": [
         "audio",
@@ -5906,9 +5906,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "On the 0x9E92 AI group, for section < 4 (0x290-byte records at +0x1E0), resets hash to 0x82CD457E, clears complete/executing bytes, and reapplies; 1903 calls pass 0.",
       "return_description": "",
-      "notes": "VISE signature `h,i32-> (3->0)`; evidence: 2-hop exclusive callee 0x01A97BF0 via 0x01A978C0 (2hop_fanin=2, sz=1015B) shared with PED::_EMPTY_AI_GROUP \\ Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:120 (commit 1aba18c). x64 ABI `h,i32->`; evidence: 2-hop exclusive callee 0x01A97BF0 via 0x01A978C0 (2hop_fanin=2, sz=1015B) shared with PED::_EMPTY_AI_GROUP \\ Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:528 (commit 1aba18c).",
+      "notes": "VISE signature `h,i32-> (3->0)`; evidence: 2-hop exclusive callee 0x01A97BF0 via 0x01A978C0 (2hop_fanin=2, sz=1015B) shared with PED::_EMPTY_AI_GROUP \\ Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:120 (commit 1aba18c). x64 ABI `h,i32->`; evidence: 2-hop exclusive callee 0x01A97BF0 via 0x01A978C0 (2hop_fanin=2, sz=1015B) shared with PED::_EMPTY_AI_GROUP \\ Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:528 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:112372 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "audio",
@@ -6173,42 +6173,42 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "vehicle",
           "type": "Entity",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "pedArchetypeHash32",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "seatIndex",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p3",
+          "name": "bRegisterAsNetworkObject",
           "type": "bool",
           "description": ""
         },
         {
-          "name": "p4",
+          "name": "bScriptHostPed",
           "type": "bool",
           "description": ""
         },
         {
-          "name": "p5",
+          "name": "bExtraFlag",
           "type": "bool",
           "description": ""
         },
         {
-          "name": "p6",
+          "name": "callbackHandle",
           "type": "Any",
           "description": ""
         },
         {
-          "name": "p7",
+          "name": "scriptResourceId",
           "type": "int",
           "description": ""
         }
@@ -6222,7 +6222,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Creates and seats a ped inside a vehicle asynchronously: checks the model is loaded and the seat is valid, then returns a task-like handle.",
       "return_description": "",
-      "notes": "evidence: +0x00 Veh(16B), +0x10 u32 archHash32, +0x18 i32 seat(-1=drv), +0x20/+0x28/+0x30 BOOLs, +0x38 u64 cb, +0x40 i32 resId(0) Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:116 (commit 1aba18c). VISE signature `(Vehicle p0, int p1, int p2, BOOL p3, BOOL p4, BOOL p5, Any p6, int p7) -> Any`; x64 ABI `h,i32,i32,b,b,b,u64,i32->u64`; evidence: [any_concrete_type_upgrade] p6@+0x38: Any -> u64; return: Any -> u64 (u64 (raw 64-bit mov [ret], rax)) Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:95 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:113089-113144 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
+      "notes": "evidence: +0x00 Veh(16B), +0x10 u32 archHash32, +0x18 i32 seat(-1=drv), +0x20/+0x28/+0x30 BOOLs, +0x38 u64 cb, +0x40 i32 resId(0) Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.md:116 (commit 1aba18c). VISE signature `(Vehicle p0, int p1, int p2, BOOL p3, BOOL p4, BOOL p5, Any p6, int p7) -> Any`; x64 ABI `h,i32,i32,b,b,b,u64,i32->u64`; evidence: [any_concrete_type_upgrade] p6@+0x38: Any -> u64; return: Any -> u64 (u64 (raw 64-bit mov [ret], rax)) Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:95 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:113089-113144 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: VISE/docs/re-deep/ped-spawning-population-1.0.2.1.json:226-248 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "audio",

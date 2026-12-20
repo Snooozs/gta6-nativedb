@@ -164,17 +164,17 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "pos",
           "type": "Vector3",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "radius",
           "type": "float",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "model",
           "type": "uint",
           "description": ""
         },
@@ -193,7 +193,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Checks whether an object of a given model hash exists within a radius of a position; it is only an existence query, not an owned handle, and cannot replace creation or ownership tracking.",
       "return_description": "",
-      "notes": "x64 ABI `v3,f32,u64,b->b`; evidence: Embedded hash 0x0BE8DEC0405B71D0 at 0x144C12F0F; unpacks v3 coords [rax] + f32 radius [rax+10h] + u64 modelHash [rax+18h] + bool [rax+20h] -> calls impl 0x144C203C0, stores movzx bool at [rsi+8]. Source: VISE/docs/natives-verified-1.0.2.1.md:177 (commit 1aba18c). Upstream note: \"Scarlett Native 表没有确认的 CREATE_PICKUP / REMOVE_PICKUP 路由。唯一物件创建候选 0x5E25DF8A99A4AFA9 仍是 guess、void 返回；其异步 registry slot 由完成 callback 清理，没有证明返回 pickup/object handle 或登记至可遍历池。DOES_OBJECT_OF_TYPE_EXIST_AT_COORDS 只提供位置/半径/模型的存在查询，不能代替创建或归属追踪。\" Source: gta6master/analysis/pc-modifier-review.md:131 (commit c003f0b). Upstream note: \"2026-12-04 再从 PC IDA 汇编核对 pickup 初始化和运行时 gate：sub_180040D50 注册 item/weapon/equipment Drop 与清理行，sub_180045F80 对创建/移除调用点和预期代码签名作交叉验证，失败时禁用放置功能。目标 Scarlett Native 表没有 pickup create/remove 的 confirmed/likely route；只有 DOES_OBJECT_OF_TYPE_EXIST_AT_COORDS 存在查询，不能替代创建及归属句柄。Ped 创建方面，目标 IS_ENTITY_A_PED handler RVA 0x03C0D880 反汇编结果被接入为返回 GUID 的类型读回；非 Ped 返回对象会对该 GUID 请求删除并读回。当前隔离构建...\" Source: gta6master/analysis/pc-modifier-review.md:236 (commit c003f0b).",
+      "notes": "x64 ABI `v3,f32,u64,b->b`; evidence: Embedded hash 0x0BE8DEC0405B71D0 at 0x144C12F0F; unpacks v3 coords [rax] + f32 radius [rax+10h] + u64 modelHash [rax+18h] + bool [rax+20h] -> calls impl 0x144C203C0, stores movzx bool at [rsi+8]. Source: VISE/docs/natives-verified-1.0.2.1.md:177 (commit 1aba18c). Upstream note: \"Scarlett Native 表没有确认的 CREATE_PICKUP / REMOVE_PICKUP 路由。唯一物件创建候选 0x5E25DF8A99A4AFA9 仍是 guess、void 返回；其异步 registry slot 由完成 callback 清理，没有证明返回 pickup/object handle 或登记至可遍历池。DOES_OBJECT_OF_TYPE_EXIST_AT_COORDS 只提供位置/半径/模型的存在查询，不能代替创建或归属追踪。\" Source: gta6master/analysis/pc-modifier-review.md:131 (commit c003f0b). Upstream note: \"2026-12-04 再从 PC IDA 汇编核对 pickup 初始化和运行时 gate：sub_180040D50 注册 item/weapon/equipment Drop 与清理行，sub_180045F80 对创建/移除调用点和预期代码签名作交叉验证，失败时禁用放置功能。目标 Scarlett Native 表没有 pickup create/remove 的 confirmed/likely route；只有 DOES_OBJECT_OF_TYPE_EXIST_AT_COORDS 存在查询，不能替代创建及归属句柄。Ped 创建方面，目标 IS_ENTITY_A_PED handler RVA 0x03C0D880 反汇编结果被接入为返回 GUID 的类型读回；非 Ped 返回对象会对该 GUID 请求删除并读回。当前隔离构建...\" Source: gta6master/analysis/pc-modifier-review.md:236 (commit c003f0b). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:6556 (commit c003f0b).",
       "examples": [],
       "tags": [
         "object",
@@ -290,9 +290,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Upgrades Any p0 at +0x0 to a concrete 64-bit u64 (mov rcx, qword ptr [rax]); returns BOOL (impl 0x143CE3B40).",
       "return_description": "",
-      "notes": "VISE signature `(Any p0) -> BOOL`; x64 ABI `u64->b`; evidence: p0 (p0)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:204 (commit 1aba18c). x64 ABI `u64->b`; evidence: DOOR_SYSTEM_GET_IS_PHYSICS_LOADED Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:636 (commit 1aba18c).",
+      "notes": "VISE signature `(Any p0) -> BOOL`; x64 ABI `u64->b`; evidence: p0 (p0)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:204 (commit 1aba18c). x64 ABI `u64->b`; evidence: DOOR_SYSTEM_GET_IS_PHYSICS_LOADED Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:636 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:12433-12445 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "object",
@@ -1394,22 +1394,22 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "modelHash64",
           "type": "Any",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "pos",
           "type": "Vector3",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "bRegisterAsNetworkObject",
           "type": "bool",
           "description": ""
         },
         {
-          "name": "p3",
+          "name": "bScriptHostObject",
           "type": "bool",
           "description": ""
         },
@@ -1419,27 +1419,27 @@
           "description": ""
         },
         {
-          "name": "p5",
+          "name": "bDynamic",
           "type": "bool",
           "description": ""
         },
         {
-          "name": "p6",
+          "name": "bForceToBeObject",
           "type": "bool",
           "description": ""
         },
         {
-          "name": "p7",
+          "name": "flagsOrP7",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p8",
+          "name": "ownerOrCallbackHandle",
           "type": "Any",
           "description": ""
         },
         {
-          "name": "p9",
+          "name": "scriptResourceId",
           "type": "int",
           "description": ""
         }
@@ -1453,7 +1453,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Asynchronous object creation used by game scripts and Kerosene's Money Gun for cash props (VISE maps this hash to CREATE_OBJECT_NO_OFFSET); its +0x28 cell is unread padding - pass 0.",
       "return_description": "",
-      "notes": "x64 ABI `u64,v3,b,b,i32,b,b,i32,u64,i32->u64`; evidence: Embedded hash 0xB5D931480F975EE7 at 0x144C12A5A; unpacks u64 modelHash [rax] + v3 pos [rax+8] + bool isNetwork [rax+18h] + bool bScriptHostObj [rax+20h] + unused [rax+28h] + bool dynamic [rax+30h] + bool [rax+38h] + i32 [rax+40h] + u64 [rax+48h] + i32 [rax+50h] -> calls 0x144C22070 -> same core... Source: VISE/docs/natives-verified-1.0.2.1.md:173 (commit 1aba18c). evidence: (+0x00 u64 modelHash64, +0x08..+0x17 Vector3_packed_16B pos, +0x18 BOOL bRegisterAsNetworkObject, +0x20 BOOL bScriptHostObject, +0x28 UNUSED_PADDING_CELL unusedSlot5, +0x30 BOOL bDynamic, +0x38 BOOL bForceToBeObject, +0x40 u32 flagsOrP7, +0x48 u64 ownerOrCallbackHandle, +0x50 ... Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:302 (commit 1aba18c). Upstream note: \"Its flames are hard to see, so the torch effect (ent_amb_fire_torch) is put on the ped too, for a few seconds. - Money Gun: cash props (Cash Roll, Cash Clip, Cash Envelope, Marked Bills) made with VI_CREATE_OBJECT_ASYNC, the same call as ViceHook's spawnObject (vspawn::object, identical to the Spooner's in #106), with ViceHook's spawnObject as the fallback.\" Source: Kerosene/research/sandbox/NOTES.md:49-53 (commit 3b33474). Upstream note: \"OBJECT::CREATE_OBJECT_NO_OFFSET (0xB5D931480F975EE7): cell 5 (+0x28) UNREAD — pass 0.\" Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:24 (commit 1aba18c). Upstream note: \"The game build looks the same as yours: our handler addresses for VI_CREATE_PED_ASYNC (0x4BC8CF0) and VI_CREATE_OBJECT_ASYNC (0x4C129C0) match SPAWNING.md.\" Source: vicehook/docs/MONEY-LOOKS-MOVEMENT.md:14-18 (commit 805f710). Upstream note: \"VI_CREATE_OBJECT_ASYNC <key> here false false 0 false false 0 0 <token>.\" Source:...",
+      "notes": "x64 ABI `u64,v3,b,b,i32,b,b,i32,u64,i32->u64`; evidence: Embedded hash 0xB5D931480F975EE7 at 0x144C12A5A; unpacks u64 modelHash [rax] + v3 pos [rax+8] + bool isNetwork [rax+18h] + bool bScriptHostObj [rax+20h] + unused [rax+28h] + bool dynamic [rax+30h] + bool [rax+38h] + i32 [rax+40h] + u64 [rax+48h] + i32 [rax+50h] -> calls 0x144C22070 -> same core... Source: VISE/docs/natives-verified-1.0.2.1.md:173 (commit 1aba18c). evidence: (+0x00 u64 modelHash64, +0x08..+0x17 Vector3_packed_16B pos, +0x18 BOOL bRegisterAsNetworkObject, +0x20 BOOL bScriptHostObject, +0x28 UNUSED_PADDING_CELL unusedSlot5, +0x30 BOOL bDynamic, +0x38 BOOL bForceToBeObject, +0x40 u32 flagsOrP7, +0x48 u64 ownerOrCallbackHandle, +0x50 ... Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:302 (commit 1aba18c). Upstream note: \"Its flames are hard to see, so the torch effect (ent_amb_fire_torch) is put on the ped too, for a few seconds. - Money Gun: cash props (Cash Roll, Cash Clip, Cash Envelope, Marked Bills) made with VI_CREATE_OBJECT_ASYNC, the same call as ViceHook's spawnObject (vspawn::object, identical to the Spooner's in #106), with ViceHook's spawnObject as the fallback.\" Source: Kerosene/research/sandbox/NOTES.md:49-53 (commit 3b33474). Upstream note: \"OBJECT::CREATE_OBJECT_NO_OFFSET (0xB5D931480F975EE7): cell 5 (+0x28) UNREAD — pass 0.\" Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:24 (commit 1aba18c). Upstream note: \"The game build looks the same as yours: our handler addresses for VI_CREATE_PED_ASYNC (0x4BC8CF0) and VI_CREATE_OBJECT_ASYNC (0x4C129C0) match SPAWNING.md.\" Source: vicehook/docs/MONEY-LOOKS-MOVEMENT.md:14-18 (commit 805f710). Upstream note: \"VI_CREATE_OBJECT_ASYNC <key> here false false 0 false false 0 0 <token>.\" Source:... Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.json:2890-2958 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "object",

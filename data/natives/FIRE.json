@@ -136,37 +136,37 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "owner",
           "type": "Entity",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "pos",
           "type": "Vector3",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "explosionTag",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p3",
+          "name": "damageScale",
           "type": "float",
           "description": ""
         },
         {
-          "name": "p4",
+          "name": "isAudible",
           "type": "bool",
           "description": ""
         },
         {
-          "name": "p5",
+          "name": "isInvisible",
           "type": "bool",
           "description": ""
         },
         {
-          "name": "p6",
+          "name": "cameraShake",
           "type": "float",
           "description": ""
         }
@@ -180,7 +180,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Spawns an explosion attributed to an owner entity: 9 cells (owner handle, Vector3 pos, explosion tag -1..67, damage scale, audible, invisible, camera shake).",
       "return_description": "",
-      "notes": "Upstream flag: third-party name contradicts binary layout ordering. x64 ABI `h,v3,i32,f32,b,b,f32->`; evidence: Unpacks 9 cells (31 calls): 16-byte owner handle h ([rax..rax+0Fh]), 16-byte v3 pos ([rax+10h..1Fh]), i32 type ([rax+20h]), f32 damage ([rax+28h]), bool audible ([rax+30h]), bool invisible ([rax+38h]), f32 shake ([rax+40h]); calls 0x143C38540; embedded hash at 0x143C04C2E (listed as... Source: VISE/docs/natives-verified-1.0.2.1.md:344 (commit 1aba18c). evidence: 9 cells (0x48B): +0x00 Entity/Ped owner (16B handle), +0x10 Vector3 pos (packed 16B), +0x20 i32 explosionTag (-1..67), +0x28 f32 damageScale, +0x30 BOOL isAudible, +0x38 BOOL isInvisible, +0x40 f32 cameraShake Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:50 (commit 1aba18c). Upstream note: \"玩家页新增射线命中秒杀和射线传送开关，按 Lab 的射击检测、150 米 shape-test、八帧结果等待及命中实体/位置处理顺序实现，Native 调用使用 SDK 中 corroborated 的 wrappers。爆炸弹未迁入，因为其 ADD_OWNED_EXPLOSION wrapper 标注为 guide-order-conflict。\" Source: gta6master/analysis/menu-feature-comparison.md:53 (commit c003f0b). Upstream note: \"ADD_OWNED_EXPLOSION handler 0x143C04BB0 copies a 16-byte Entity, a 16-byte Vector3, a 32-bit type, a float, two normalized booleans, and a final float before calling worker 0x143C38540.\" Source: gta6master/analysis/native-analysis-scarlett-1.0.2.1.md:298 (commit c003f0b). Upstream note: \"PC 0x180124850 先对 explosion/probe Native 与游戏爆炸标签表做路由检查；只有探测到唯一有效的 Native builder、标签表同时包含 grenade 与 molotov tag，才置 route proven。单发处理 0x180123650 把 owner、位置、标签、伤害和其他参数装入 Native 并调用 ADD_OWNED_EXPLOSION。其上游 0x180126180 根据当前射击记录中的 impact/end 坐标生成 explosive 或 fire 事件；另一路 0x180126400 会依据射弹速度和射击方向延伸检测点，并请求游戏自己的 raycast/probe Native。主更新 0x180127790 对该组路由做签名检查和状态汇总。\" Source: gta6master/analysis/pc-modifier-review.md:567 (commit c003f0b). Upstream note: \"Scarlett handler 0x143C04BB0 ??? hash 0x9B2B2FE927B56E85 ? ABI ? Entity?Vector3?int?float?bool?bool?float?IS_EXPLOSION_IN_SPHERE ?? handler 0x143C0E9D0 ???????? byte bool?Native ? confidence ? likely???????????????????????????????????????? PC grenade/molotov tag ??????\" Source: gta6master/analysis/pc-modifier-review.md:568 (commit c003f0b).",
+      "notes": "Upstream flag: third-party name contradicts binary layout ordering. x64 ABI `h,v3,i32,f32,b,b,f32->`; evidence: Unpacks 9 cells (31 calls): 16-byte owner handle h ([rax..rax+0Fh]), 16-byte v3 pos ([rax+10h..1Fh]), i32 type ([rax+20h]), f32 damage ([rax+28h]), bool audible ([rax+30h]), bool invisible ([rax+38h]), f32 shake ([rax+40h]); calls 0x143C38540; embedded hash at 0x143C04C2E (listed as... Source: VISE/docs/natives-verified-1.0.2.1.md:344 (commit 1aba18c). evidence: 9 cells (0x48B): +0x00 Entity/Ped owner (16B handle), +0x10 Vector3 pos (packed 16B), +0x20 i32 explosionTag (-1..67), +0x28 f32 damageScale, +0x30 BOOL isAudible, +0x38 BOOL isInvisible, +0x40 f32 cameraShake Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:50 (commit 1aba18c). Upstream note: \"玩家页新增射线命中秒杀和射线传送开关，按 Lab 的射击检测、150 米 shape-test、八帧结果等待及命中实体/位置处理顺序实现，Native 调用使用 SDK 中 corroborated 的 wrappers。爆炸弹未迁入，因为其 ADD_OWNED_EXPLOSION wrapper 标注为 guide-order-conflict。\" Source: gta6master/analysis/menu-feature-comparison.md:53 (commit c003f0b). Upstream note: \"ADD_OWNED_EXPLOSION handler 0x143C04BB0 copies a 16-byte Entity, a 16-byte Vector3, a 32-bit type, a float, two normalized booleans, and a final float before calling worker 0x143C38540.\" Source: gta6master/analysis/native-analysis-scarlett-1.0.2.1.md:298 (commit c003f0b). Upstream note: \"PC 0x180124850 先对 explosion/probe Native 与游戏爆炸标签表做路由检查；只有探测到唯一有效的 Native builder、标签表同时包含 grenade 与 molotov tag，才置 route proven。单发处理 0x180123650 把 owner、位置、标签、伤害和其他参数装入 Native 并调用 ADD_OWNED_EXPLOSION。其上游 0x180126180 根据当前射击记录中的 impact/end 坐标生成 explosive 或 fire 事件；另一路 0x180126400 会依据射弹速度和射击方向延伸检测点，并请求游戏自己的 raycast/probe Native。主更新 0x180127790 对该组路由做签名检查和状态汇总。\" Source: gta6master/analysis/pc-modifier-review.md:567 (commit c003f0b). Upstream note: \"Scarlett handler 0x143C04BB0 ??? hash 0x9B2B2FE927B56E85 ? ABI ? Entity?Vector3?int?float?bool?bool?float?IS_EXPLOSION_IN_SPHERE ?? handler 0x143C0E9D0 ???????? byte bool?Native ? confidence ? likely???????????????????????????????????????? PC grenade/molotov tag ??????\" Source: gta6master/analysis/pc-modifier-review.md:568 (commit c003f0b). Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.json:671-679 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "fire",
@@ -543,12 +543,12 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "keepPhysics",
           "type": "bool",
           "description": ""
         }
@@ -562,7 +562,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Puts out an entity's fire; gta6master's vehicle feature calls STOP_ENTITY_FIRE(vehicle, false, true) to extinguish a burning vehicle.",
       "return_description": "",
-      "notes": "x64 ABI `h,b,b->`; evidence: Embedded hash 0x3BF3E1677C6F8AE2 at 0x143C174C3 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B), +0x10 b(setne), +0x18 b(setne) -> calls 0x143C226A0, returns void. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:271 (commit 1aba18c). x64 ABI `h,b,b->`; evidence: Embedded hash 0x3BF3E1677C6F8AE2 at 0x143C174C3; unpacks [rax+0x0]:16B(h), [rax+0x10]:b, [rax+0x18]:b -> impl 0x143C226A0, void. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:472 (commit 1aba18c). Upstream note: \"载具页新增扑灭当前载具火焰操作，按参考回调执行 STOP_ENTITY_FIRE(vehicle, false, true)。\" Source: gta6master/analysis/menu-feature-comparison.md:62 (commit c003f0b).",
+      "notes": "x64 ABI `h,b,b->`; evidence: Embedded hash 0x3BF3E1677C6F8AE2 at 0x143C174C3 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B), +0x10 b(setne), +0x18 b(setne) -> calls 0x143C226A0, returns void. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:271 (commit 1aba18c). x64 ABI `h,b,b->`; evidence: Embedded hash 0x3BF3E1677C6F8AE2 at 0x143C174C3; unpacks [rax+0x0]:16B(h), [rax+0x10]:b, [rax+0x18]:b -> impl 0x143C226A0, void. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:472 (commit 1aba18c). Upstream note: \"载具页新增扑灭当前载具火焰操作，按参考回调执行 STOP_ENTITY_FIRE(vehicle, false, true)。\" Source: gta6master/analysis/menu-feature-comparison.md:62 (commit c003f0b). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:853 (commit c003f0b).",
       "examples": [],
       "tags": [
         "fire",

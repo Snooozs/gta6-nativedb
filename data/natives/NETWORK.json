@@ -407,9 +407,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "p1 at +0x8 is loaded as a full 64-bit qword (u64 pointer/hash/ID), not the declared 32-bit int; p0 is a string/handle pointer; calls impl 0x144C1DEF0.",
       "return_description": "",
-      "notes": "VISE signature `(const char* p0, int p1) -> void (corroborated)`; x64 ABI `u64,u64->`; evidence: param_width_64bit_mismatch: p1 (int p1 @ +0x8) is loaded as full 64-bit qword (u64 pointer/64-bit hash/ID), not 32-bit int. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:122 (commit 1aba18c).",
+      "notes": "VISE signature `(const char* p0, int p1) -> void (corroborated)`; x64 ABI `u64,u64->`; evidence: param_width_64bit_mismatch: p1 (int p1 @ +0x8) is loaded as full 64-bit qword (u64 pointer/64-bit hash/ID), not 32-bit int. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:122 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:2119-2131 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "network",
@@ -483,9 +483,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "p1 at +0x8 is loaded as a full 64-bit qword (u64 pointer/hash/ID), not the declared 32-bit int; calls impl 0x144C1DE30.",
       "return_description": "",
-      "notes": "VISE signature `(const char* p0, int p1) -> void (corroborated)`; x64 ABI `u64,u64->`; evidence: param_width_64bit_mismatch: p1 (int p1 @ +0x8) is loaded as full 64-bit qword (u64 pointer/64-bit hash/ID), not 32-bit int. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:123 (commit 1aba18c).",
+      "notes": "VISE signature `(const char* p0, int p1) -> void (corroborated)`; x64 ABI `u64,u64->`; evidence: param_width_64bit_mismatch: p1 (int p1 @ +0x8) is loaded as full 64-bit qword (u64 pointer/64-bit hash/ID), not 32-bit int. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:123 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:2134-2146 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "network",
@@ -663,9 +663,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Quirk: loads only the low byte (u8) of p0 rather than the declared 32-bit int; returns BOOL (impl 0x1406382F0).",
       "return_description": "",
-      "notes": "VISE signature `(int p0) -> BOOL`; x64 ABI `u8->b`; evidence: p0 (int p0 @ +0x0) is loaded as single low byte u8, not int. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:316 (commit 1aba18c).",
+      "notes": "VISE signature `(int p0) -> BOOL`; x64 ABI `u8->b`; evidence: p0 (int p0 @ +0x0) is loaded as single low byte u8, not int. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:316 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:6674-6686 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "network",
@@ -696,9 +696,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Quirk: loads only the low byte (u8) of p0 rather than the declared 32-bit int; returns BOOL (impl 0x144C1DD80).",
       "return_description": "",
-      "notes": "VISE signature `(int p0) -> BOOL`; x64 ABI `u8->b`; evidence: p0 (int p0 @ +0x0) is loaded as single low byte u8, not int. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:317 (commit 1aba18c).",
+      "notes": "VISE signature `(int p0) -> BOOL`; x64 ABI `u8->b`; evidence: p0 (int p0 @ +0x0) is loaded as single low byte u8, not int. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:317 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:6689-6701 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "network",
@@ -729,9 +729,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Quirk: loads only the low byte (u8) of p0 rather than the declared 32-bit int; returns BOOL (impl 0x144C1DD70).",
       "return_description": "",
-      "notes": "VISE signature `(int p0) -> BOOL`; x64 ABI `u8->b`; evidence: p0 (int p0 @ +0x0) is loaded as single low byte u8, not int. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:318 (commit 1aba18c).",
+      "notes": "VISE signature `(int p0) -> BOOL`; x64 ABI `u8->b`; evidence: p0 (int p0 @ +0x0) is loaded as single low byte u8, not int. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:318 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:6704-6716 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "network",

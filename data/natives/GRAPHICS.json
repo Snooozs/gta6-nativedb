@@ -118,9 +118,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Checks whether the given stack hash is currently preloading in the global g_animPostFXMgr; returns BOOL.",
       "return_description": "",
-      "notes": "Upstream flag: third-party name contradicts binary layout ordering. VISE signature `(+0x00 u32 stackHash) -> BOOL`; evidence: GRAPHICS::ANIMPOSTFX_IS_PRELOADING_BY_STACKHASH Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:66 (commit 1aba18c). x64 ABI `u32->b`; evidence: Embedded hash 0x64792738A6157FF8 at 0x143C0EE13; unpacks [rax+0x0]:u32 -> impl 0x143C2BB30, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:666 (commit 1aba18c).",
+      "notes": "Upstream flag: third-party name contradicts binary layout ordering. VISE signature `(+0x00 u32 stackHash) -> BOOL`; evidence: GRAPHICS::ANIMPOSTFX_IS_PRELOADING_BY_STACKHASH Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:66 (commit 1aba18c). x64 ABI `u32->b`; evidence: Embedded hash 0x64792738A6157FF8 at 0x143C0EE13; unpacks [rax+0x0]:u32 -> impl 0x143C2BB30, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:666 (commit 1aba18c). Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.json:387-399 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "graphics",
@@ -145,9 +145,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Stops all AnimPostFX layers: calls AnimPostFX::StopAll(layer=0x14) at 0x01E28BC0.",
       "return_description": "",
-      "notes": "VISE signature `(*(none)*) -> void`; evidence: GRAPHICS::ANIMPOSTFX_STOP_ALL Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:60 (commit 1aba18c). x64 ABI `->`; evidence: Embedded hash 0xB39B02DE99A9F5F2 at 0x143C1735F; 0 args -> impl 0x145C3B150, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:723 (commit 1aba18c).",
+      "notes": "VISE signature `(*(none)*) -> void`; evidence: GRAPHICS::ANIMPOSTFX_STOP_ALL Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:60 (commit 1aba18c). x64 ABI `->`; evidence: Embedded hash 0xB39B02DE99A9F5F2 at 0x143C1735F; 0 args -> impl 0x145C3B150, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:723 (commit 1aba18c). Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.json:290-296 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "graphics",
@@ -457,9 +457,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "VISE groups it with UV-textured 2D sprites and Bink overlays: 10 args (render-target slot i32, five floats, four trailing ints), impl 0x143C34CC0, void.",
       "return_description": "",
-      "notes": "x64 ABI `i32,f32,f32,f32,f32,f32,i32,i32,i32,i32->`; evidence: Embedded hash 0xC55C0C33D58CEC75 at 0x143C07A80; unpacks [rax+0x0]:i32, [rax+0x8]:f32, [rax+0x10]:f32, [rax+0x18]:f32, [rax+0x20]:f32, [rax+0x28]:f32, [rax+0x30]:i32, [rax+0x38]:i32, [rax+0x40]:i32, [rax+0x48]:i32 -> impl 0x143C34CC0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:639 (commit 1aba18c). Upstream note: \"UV-Textured 2D Sprites & Bink Overlays (GRAPHICS::, TU 0x03C0xxxx): GRAPHICS::DRAW_SPRITE_ARX_WITH_UV (0x7EA9CE4910A25596 @ 0x03C07C20, u64,u64,f32x5,i32x5,f32x4->, impl 0x143C34910), GRAPHICS::_DRAW_SPRITE_WITH_UV (0x8D4DB9B0A2CE7065 @ 0x03C07D40, u64,u64,f32x5,i32x4,f32x4->, impl 0x143C345D0), GRAPHICS::_DRAW_SCRIPT_SPRITE_WITH_UV (0x9F47B86CD5A28148 @ 0x03C07B10,...\" Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:18 (commit 1aba18c). Source: RAGEngineer-GTAVI-Native-Database/natives.json:36156-36170 (commit 1dd0778).",
+      "notes": "x64 ABI `i32,f32,f32,f32,f32,f32,i32,i32,i32,i32->`; evidence: Embedded hash 0xC55C0C33D58CEC75 at 0x143C07A80; unpacks [rax+0x0]:i32, [rax+0x8]:f32, [rax+0x10]:f32, [rax+0x18]:f32, [rax+0x20]:f32, [rax+0x28]:f32, [rax+0x30]:i32, [rax+0x38]:i32, [rax+0x40]:i32, [rax+0x48]:i32 -> impl 0x143C34CC0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:639 (commit 1aba18c). Upstream note: \"UV-Textured 2D Sprites & Bink Overlays (GRAPHICS::, TU 0x03C0xxxx): GRAPHICS::DRAW_SPRITE_ARX_WITH_UV (0x7EA9CE4910A25596 @ 0x03C07C20, u64,u64,f32x5,i32x5,f32x4->, impl 0x143C34910), GRAPHICS::_DRAW_SPRITE_WITH_UV (0x8D4DB9B0A2CE7065 @ 0x03C07D40, u64,u64,f32x5,i32x4,f32x4->, impl 0x143C345D0), GRAPHICS::_DRAW_SCRIPT_SPRITE_WITH_UV (0x9F47B86CD5A28148 @ 0x03C07B10,...\" Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:18 (commit 1aba18c). Source: RAGEngineer-GTAVI-Native-Database/natives.json:36156-36170 (commit 1dd0778). Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:18 (commit 1aba18c). Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:639 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "graphics",
@@ -575,9 +575,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Low-confidence ragetools analysis: leaf setter of render global byte 0x14AB43358; a script turns it off while IS_FIRST_PERSON_CAMERA_ACTIVE and back on during cleanup.",
       "return_description": "",
-      "notes": "x64 ABI `b->`; evidence: Embedded hash 0xCBF612621AD6D7E4 at 0x143C07F2D; unpacks [rax+0x0]:b -> impl 0x143C34540, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:644 (commit 1aba18c). Source: RAGEngineer-GTAVI-Native-Database/natives.json:7611-7616 (commit 1dd0778).",
+      "notes": "x64 ABI `b->`; evidence: Embedded hash 0xCBF612621AD6D7E4 at 0x143C07F2D; unpacks [rax+0x0]:b -> impl 0x143C34540, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:644 (commit 1aba18c). Source: RAGEngineer-GTAVI-Native-Database/natives.json:7611-7616 (commit 1dd0778). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:36263-36287 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "graphics",
@@ -1156,9 +1156,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Kerosene's experimental clear-entities path calls it with the deletion center Vector3 and radius right after CLEAR_AREA and STOP_FIRE_IN_RANGE to remove decals in the same radius.",
       "return_description": "",
-      "notes": "x64 ABI `v3,f32->`; evidence: Embedded hash 0xFD6FD4BF7921A605 at 0x143C10D59 (cmp [rcx+10h],0 + js); unpacks +0x0 v3(16B), +0x10 f32(vmovss) -> calls 0x141785AE0, returns void. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:205 (commit 1aba18c).",
+      "notes": "x64 ABI `v3,f32->`; evidence: Embedded hash 0xFD6FD4BF7921A605 at 0x143C10D59 (cmp [rcx+10h],0 + js); unpacks +0x0 v3(16B), +0x10 f32(vmovss) -> calls 0x141785AE0, returns void. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:205 (commit 1aba18c). Source: Kerosene/src/world.cpp:140-143 (commit 3b33474).",
       "examples": [],
       "tags": [
         "graphics",
@@ -1271,9 +1271,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Quirk in 1.0.2.1: p0 at +0x0 is loaded as a 64-bit qword (u64 pointer/64-bit hash/ID), not the declared 32-bit int; p1 is BOOL; calls impl 0x143C29660.",
       "return_description": "",
-      "notes": "VISE signature `(int p0, BOOL p1) -> void (corroborated)`; x64 ABI `u64,b->`; evidence: param_width_64bit_mismatch: p0 (int p0 @ +0x0) is loaded as 64-bit qword (u64 pointer/64-bit hash/ID) in 1.0.2.1, not 32-bit int. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:18 (commit 1aba18c). x64 ABI `u64,b->`; evidence: Embedded hash 0xFC04985D630E7C93 at 0x143C116D1 (cmp [rcx+10h],0 + js); unpacks +0x0 u64(q64), +0x8 b(setne) -> calls 0x143C29660, returns void. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:188 (commit 1aba18c).",
+      "notes": "VISE signature `(int p0, BOOL p1) -> void (corroborated)`; x64 ABI `u64,b->`; evidence: param_width_64bit_mismatch: p0 (int p0 @ +0x0) is loaded as 64-bit qword (u64 pointer/64-bit hash/ID) in 1.0.2.1, not 32-bit int. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:18 (commit 1aba18c). x64 ABI `u64,b->`; evidence: Embedded hash 0xFC04985D630E7C93 at 0x143C116D1 (cmp [rcx+10h],0 + js); unpacks +0x0 u64(q64), +0x8 b(setne) -> calls 0x143C29660, returns void. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:188 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:1575-1587 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "graphics",
@@ -1347,9 +1347,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "ragetools analysis under this name (iter2-medium) describes entity arrays: sets +0x53|0x40 task flag on each attach parent or calls 141BD34A0(comp, BOOL); scripts pass one-entity arrays with 0 after _SET_ENTITY_CARRYING_FLAG(e,8,1).",
       "return_description": "",
-      "notes": "x64 ABI `u64,b->`; evidence: _REQUEST_PROPS_VISIBILITY Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:727 (commit 1aba18c). Source: RAGEngineer-GTAVI-Native-Database/natives.json:7668-7674 (commit 1dd0778).",
+      "notes": "x64 ABI `u64,b->`; evidence: _REQUEST_PROPS_VISIBILITY Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:727 (commit 1aba18c). Source: RAGEngineer-GTAVI-Native-Database/natives.json:7668-7674 (commit 1dd0778). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:87956-87986 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "graphics",
@@ -1960,9 +1960,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Calls 0x059872C0 to start leaving the current timecycle: sets m_transitioningOut=1, saves current strength as start strength, and sets transition rate = strength / time (seconds).",
       "return_description": "",
-      "notes": "VISE signature `(+0x00 f32 transitionTimeSeconds) -> void`; evidence: GRAPHICS::SET_TRANSITION_OUT_OF_TIMECYCLE_MODIFIER Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:49 (commit 1aba18c). x64 ABI `f32->`; evidence: Embedded hash 0xDF26AA2B44938F80 at 0x143C1680B; unpacks [rax+0x0]:f32 -> impl 0x1459872B0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:712 (commit 1aba18c).",
+      "notes": "VISE signature `(+0x00 f32 transitionTimeSeconds) -> void`; evidence: GRAPHICS::SET_TRANSITION_OUT_OF_TIMECYCLE_MODIFIER Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:49 (commit 1aba18c). x64 ABI `f32->`; evidence: Embedded hash 0xDF26AA2B44938F80 at 0x143C1680B; unpacks [rax+0x0]:f32 -> impl 0x1459872B0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:712 (commit 1aba18c). Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.json:175-187 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "graphics",
@@ -2101,9 +2101,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Low-confidence ragetools analysis: 0x143C21CA0 clears list 0x1499A3008 (filled by 0xA23F) and, if feature 0x3E1BAFE6 is on, flushes a pending lights pool; scripts call in else branch and cleanup.",
       "return_description": "",
-      "notes": "x64 ABI `->`; evidence: Embedded hash 0x7FD1CCEAE434BF6D at 0x143C17D6F; 0 args -> impl 0x143C21CA0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:730 (commit 1aba18c).",
+      "notes": "x64 ABI `->`; evidence: Embedded hash 0x7FD1CCEAE434BF6D at 0x143C17D6F; 0 args -> impl 0x143C21CA0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:730 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:33688-33707 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "graphics",
@@ -3349,9 +3349,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Adds the entity's pool ID to targeting-ignore list 0x14a49c298; airportheistdrone pairs it with its removal counterpart.",
       "return_description": "",
-      "notes": "x64 ABI `h->`; evidence: PLAYER::_ADD_NON_TARGETABLE_ENTITY Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1358 (commit 1aba18c).",
+      "notes": "x64 ABI `h->`; evidence: PLAYER::_ADD_NON_TARGETABLE_ENTITY Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1358 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:128059-128083 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "graphics",
@@ -3471,9 +3471,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Finds the hash in the compound's state list and refuses if the current state +0x58 has higher priority; otherwise stores it and posts an event.",
       "return_description": "",
-      "notes": "VISE signature `(+0x00 u32 compoundHash (JOAAT32), +0x08 u32 phaseHash (JOAAT32)) -> void`; evidence: MISC::_SET_TOWN_PHASE_OF_COMPOUND Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:74 (commit 1aba18c). x64 ABI `u32,u32->`; evidence: Embedded hash 0x77949F0967B23000 at 0x143C1665C (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32), +0x8 u32(d32) -> calls 0x143C23650, returns void. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:352 (commit 1aba18c).",
+      "notes": "VISE signature `(+0x00 u32 compoundHash (JOAAT32), +0x08 u32 phaseHash (JOAAT32)) -> void`; evidence: MISC::_SET_TOWN_PHASE_OF_COMPOUND Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:74 (commit 1aba18c). x64 ABI `u32,u32->`; evidence: Embedded hash 0x77949F0967B23000 at 0x143C1665C (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32), +0x8 u32(d32) -> calls 0x143C23650, returns void. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:352 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:68100-68129 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "graphics",
@@ -4150,9 +4150,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the global day fraction DAT_148617fc0, read by several engine functions; scripts treat 0.2..0.8 as daytime and set the clock accordingly.",
       "return_description": "",
-      "notes": "VISE signature `(*(none)*) -> f32`; evidence: CLOCK::_GET_SKY_TIME_OF_DAY Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:222 (commit 1aba18c).",
+      "notes": "VISE signature `(*(none)*) -> f32`; evidence: CLOCK::_GET_SKY_TIME_OF_DAY Source: VISE/docs/re-deep/weather-time-water-1.0.2.1.md:222 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:13467-13483 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "graphics",
@@ -5682,9 +5682,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Resolves an AnimPostFX effect-name JOAAT32 hash to its stack JOAAT32 hash via AnimPostFX::GetStackHash (0x01C13070), using the table at 0x14AB76140.",
       "return_description": "",
-      "notes": "VISE signature `(+0x00 u32 effectNameHash) -> u32`; evidence: GRAPHICS::_ANIMPOSTFX_GET_STACKHASH Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:64 (commit 1aba18c). x64 ABI `i32->u32`; evidence: Embedded hash 0x6E0032647BD3336B at 0x143C056F2; unpacks [rax+0x0]:i32 -> impl 0x143C37350, ret u32 (zext32_u32) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:626 (commit 1aba18c).",
+      "notes": "VISE signature `(+0x00 u32 effectNameHash) -> u32`; evidence: GRAPHICS::_ANIMPOSTFX_GET_STACKHASH Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:64 (commit 1aba18c). x64 ABI `i32->u32`; evidence: Embedded hash 0x6E0032647BD3336B at 0x143C056F2; unpacks [rax+0x0]:i32 -> impl 0x143C37350, ret u32 (zext32_u32) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:626 (commit 1aba18c). Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.json:353-365 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "graphics",

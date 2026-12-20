@@ -75,9 +75,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "vicehook teleport cleanup calls it on a ped/player entity after clearing tasks, detaching, stopping load scene and focus, before SET_ENTITY_COORDS_NO_OFFSET; handler resolves CPhysical*.",
       "return_description": "",
-      "notes": "VISE signature `(+0x00..+0x0F Entity_16B entity) -> void`; evidence: INTERIOR::CLEAR_ROOM_FOR_ENTITY Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:215 (commit 1aba18c). x64 ABI `h->`; evidence: Embedded hash 0x4035EC575E89D2A4 at 0x143E832B4; unpacks [rax+0x0]:16B(h) -> impl 0x143EB85E0 (CPhysical* resolve (0x1407BA630)), void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:435 (commit 1aba18c).",
+      "notes": "VISE signature `(+0x00..+0x0F Entity_16B entity) -> void`; evidence: INTERIOR::CLEAR_ROOM_FOR_ENTITY Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:215 (commit 1aba18c). x64 ABI `h->`; evidence: Embedded hash 0x4035EC575E89D2A4 at 0x143E832B4; unpacks [rax+0x0]:16B(h) -> impl 0x143EB85E0 (CPhysical* resolve (0x1407BA630)), void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:435 (commit 1aba18c). Source: vicehook/menu/menu.cpp:219-224 (commit 805f710). Source: vicehook/tests/vhtest.cpp:1553 (commit 805f710).",
       "examples": [],
       "tags": [
         "interior",
@@ -517,9 +517,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Checks the active interior entity-set array at [proxy+0xFC/+0x100] using the u32 entitySetHash and interiorId; returns BOOL.",
       "return_description": "",
-      "notes": "VISE signature `(+0x00 i32 interiorId, +0x08 u32 entitySetHash) -> BOOL`; evidence: INTERIOR::IS_INTERIOR_ENTITY_SET_ACTIVE Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:205 (commit 1aba18c). x64 ABI `i32,i32->b`; evidence: Embedded hash 0xEDA0A7BDCD7EF35D at 0x143E93556; unpacks [rax+0x0]:i32, [rax+0x8]:i32 -> impl 0x143E93AB0, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:449 (commit 1aba18c).",
+      "notes": "VISE signature `(+0x00 i32 interiorId, +0x08 u32 entitySetHash) -> BOOL`; evidence: INTERIOR::IS_INTERIOR_ENTITY_SET_ACTIVE Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:205 (commit 1aba18c). x64 ABI `i32,i32->b`; evidence: Embedded hash 0xEDA0A7BDCD7EF35D at 0x143E93556; unpacks [rax+0x0]:i32, [rax+0x8]:i32 -> impl 0x143E93AB0, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:449 (commit 1aba18c). Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.json:2363-2380 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "interior",
@@ -934,9 +934,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Checks whether the given u32 entitySetHash exists in the MLO archetype's entity set definitions for the interior; returns BOOL.",
       "return_description": "",
-      "notes": "VISE signature `(+0x00 i32 interiorId, +0x08 u32 entitySetHash) -> BOOL`; evidence: INTERIOR::_IS_INTERIOR_ENTITY_SET_VALID Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:207 (commit 1aba18c). x64 ABI `i32,i32->b`; evidence: Embedded hash 0x8EF037D92A900E8F at 0x143E93616; unpacks [rax+0x0]:i32, [rax+0x8]:i32 -> impl 0x143E93940, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:460 (commit 1aba18c).",
+      "notes": "VISE signature `(+0x00 i32 interiorId, +0x08 u32 entitySetHash) -> BOOL`; evidence: INTERIOR::_IS_INTERIOR_ENTITY_SET_VALID Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:207 (commit 1aba18c). x64 ABI `i32,i32->b`; evidence: Embedded hash 0x8EF037D92A900E8F at 0x143E93616; unpacks [rax+0x0]:i32, [rax+0x8]:i32 -> impl 0x143E93940, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:460 (commit 1aba18c). Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.json:2407-2424 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "interior",

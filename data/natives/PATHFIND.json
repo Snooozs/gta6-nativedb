@@ -247,7 +247,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "pos",
           "type": "Vector3",
           "description": ""
         },
@@ -262,17 +262,17 @@
           "description": ""
         },
         {
-          "name": "p3",
+          "name": "outRoadStart",
           "type": "Any",
           "description": ""
         },
         {
-          "name": "p4",
+          "name": "outRoadEnd",
           "type": "Any",
           "description": ""
         },
         {
-          "name": "p5",
+          "name": "outLanesA",
           "type": "Any",
           "description": ""
         },
@@ -296,7 +296,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Finds the closest road: takes a packed Vector3 position, skips two legacy cells (+0x10, +0x18), and writes aligned 16-byte outRoadStart/outRoadEnd plus lane counts and width; out pointers must be alignas(16).",
       "return_description": "",
-      "notes": "evidence: (+0x00..+0x0F Vector3_packed_16B pos, +0x10 UNUSED (SKIPPED cell! pass 0), +0x18 UNUSED (SKIPPED cell! pass 0), +0x20 Vector3_packed_16B* outRoadStart (MUST be alignas(16)!), +0x28 Vector3_packed_16B* outRoadEnd (MUST be alignas(16)!), +0x30 i32* outLanesA, +0x38 i32* outLanesB, +0x40 f32*... Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:132 (commit 1aba18c). VISE signature `(Vector3 p0, float p1, BOOL p2, Vector3* p3, Any* p4, Any* p5, Entity p6, BOOL p7) -> BOOL`; x64 ABI `v3,u64,u64,u64,u64,u64,h->b`; evidence: Stub never reads internal arg slot(s) +0x10..+0x20 (dead legacy parameter(s)); callers must still push padding cell(s) so subsequent offsets align (total 9 cells). Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:111 (commit 1aba18c). Upstream note: \"Packed 16B Vector3 (2 cells): GET_STREET_NAME_AT_COORD, GET_CLOSEST_VEHICLE_NODE_WITH_HEADING, GET_NTH_CLOSEST_VEHICLE_NODE_FAVOUR_DIRECTION, GET_NTH_CLOSEST_VEHICLE_NODE_ID_WITH_HEADING, GET_SAFE_COORD_FOR_PED, GET_RANDOM_VEHICLE_NODE, _GET_RANDOM_WATER_NODE, GET_CLOSEST_ROAD, GET_POSITION_BY_SIDE_OF_ROAD, _GET_POSITION_BY_SIDE_OF_ROAD_USING_HEADING,...\" Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:88 (commit 1aba18c). Upstream note: \"PATH::GET_CLOSEST_ROAD (0x0445DB60): 9 cells (0x48B) — cells +0x10 and +0x18 are UNREAD by the stub!\" Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:93 (commit 1aba18c). Upstream note: \"GET_VEHICLE_NODE_POSITION (0x020F3356), GET_CLOSEST_VEHICLE_NODE_WITH_HEADING & GET_NTH_CLOSEST_VEHICLE_NODE_FAVOUR_DIRECTION (0x018102D7), GET_CLOSEST_ROAD (0x04485FEF/0x04485FF8), GET_SPAWN_COORDS_FOR_VEHICLE_NODE (0x035EC4D3/0x035EC6D5), and _GET_POSITION_BY_SIDE_OF_ROAD_USING_HEADING (0x01C87C56) all emit aligned vmovaps xmmword...",
+      "notes": "evidence: (+0x00..+0x0F Vector3_packed_16B pos, +0x10 UNUSED (SKIPPED cell! pass 0), +0x18 UNUSED (SKIPPED cell! pass 0), +0x20 Vector3_packed_16B* outRoadStart (MUST be alignas(16)!), +0x28 Vector3_packed_16B* outRoadEnd (MUST be alignas(16)!), +0x30 i32* outLanesA, +0x38 i32* outLanesB, +0x40 f32*... Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:132 (commit 1aba18c). VISE signature `(Vector3 p0, float p1, BOOL p2, Vector3* p3, Any* p4, Any* p5, Entity p6, BOOL p7) -> BOOL`; x64 ABI `v3,u64,u64,u64,u64,u64,h->b`; evidence: Stub never reads internal arg slot(s) +0x10..+0x20 (dead legacy parameter(s)); callers must still push padding cell(s) so subsequent offsets align (total 9 cells). Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:111 (commit 1aba18c). Upstream note: \"Packed 16B Vector3 (2 cells): GET_STREET_NAME_AT_COORD, GET_CLOSEST_VEHICLE_NODE_WITH_HEADING, GET_NTH_CLOSEST_VEHICLE_NODE_FAVOUR_DIRECTION, GET_NTH_CLOSEST_VEHICLE_NODE_ID_WITH_HEADING, GET_SAFE_COORD_FOR_PED, GET_RANDOM_VEHICLE_NODE, _GET_RANDOM_WATER_NODE, GET_CLOSEST_ROAD, GET_POSITION_BY_SIDE_OF_ROAD, _GET_POSITION_BY_SIDE_OF_ROAD_USING_HEADING,...\" Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:88 (commit 1aba18c). Upstream note: \"PATH::GET_CLOSEST_ROAD (0x0445DB60): 9 cells (0x48B) — cells +0x10 and +0x18 are UNREAD by the stub!\" Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:93 (commit 1aba18c). Upstream note: \"GET_VEHICLE_NODE_POSITION (0x020F3356), GET_CLOSEST_VEHICLE_NODE_WITH_HEADING & GET_NTH_CLOSEST_VEHICLE_NODE_FAVOUR_DIRECTION (0x018102D7), GET_CLOSEST_ROAD (0x04485FEF/0x04485FF8), GET_SPAWN_COORDS_FOR_VEHICLE_NODE (0x035EC4D3/0x035EC6D5), and _GET_POSITION_BY_SIDE_OF_ROAD_USING_HEADING (0x01C87C56) all emit aligned vmovaps xmmword... Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.json:676-699 (commit 1aba18c). TRUNCATED NOTE REPAIR (2026-12-20): The final upstream quote above is cut off at '...'; the complete VISE line states that GET_VEHICLE_NODE_POSITION, GET_CLOSEST_VEHICLE_NODE_WITH_HEADING and GET_NTH_CLOSEST_VEHICLE_NODE_FAVOUR_DIRECTION, GET_CLOSEST_ROAD, GET_SPAWN_COORDS_FOR_VEHICLE_NODE and _GET_POSITION_BY_SIDE_OF_ROAD_USING_HEADING all emit aligned vmovaps xmmword ptr [outPos]. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:95 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "pathfind",
@@ -354,7 +354,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Finds the closest vehicle node and writes its position (outPos must be alignas(16)) and heading in RADIANS; takes a packed Vector3 plus nodeFlags and ignores two trailing script cells.",
       "return_description": "",
-      "notes": "VISE signature `(+0x00..+0x0F Vector3_packed_16B pos, +0x10 Vector3_packed_16B* outPos (MUST be alignas(16)!), +0x18 f32* outHeadingRad (RADIANS!), +0x20 i32 nodeFlags) -> BOOL`; evidence: 0x100. Writes outPos via ALIGNED vmovaps ([rbx], xmm0)! Heading computed by ComputeNodeHeading (0x0104... Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:126 (commit 1aba18c). VISE signature `(Vector3 p0, Vector3* p1, float* p2, int p3, float p4, BOOL p5) -> BOOL`; x64 ABI `v3,u64,u64,i32->b`; evidence: Stub only unpacks 5 cell(s), ignoring 2 trailing cell(s) passed by scripts (handlers.tsv=7 cells, vi-natives=7 cells). Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:113 (commit 1aba18c). Upstream note: \"Packed 16B Vector3 (2 cells): GET_STREET_NAME_AT_COORD, GET_CLOSEST_VEHICLE_NODE_WITH_HEADING, GET_NTH_CLOSEST_VEHICLE_NODE_FAVOUR_DIRECTION, GET_NTH_CLOSEST_VEHICLE_NODE_ID_WITH_HEADING, GET_SAFE_COORD_FOR_PED, GET_RANDOM_VEHICLE_NODE, _GET_RANDOM_WATER_NODE, GET_CLOSEST_ROAD, GET_POSITION_BY_SIDE_OF_ROAD, _GET_POSITION_BY_SIDE_OF_ROAD_USING_HEADING,...\" Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:88 (commit 1aba18c). Upstream note: \"GET_VEHICLE_NODE_POSITION (0x020F3356), GET_CLOSEST_VEHICLE_NODE_WITH_HEADING & GET_NTH_CLOSEST_VEHICLE_NODE_FAVOUR_DIRECTION (0x018102D7), GET_CLOSEST_ROAD (0x04485FEF/0x04485FF8), GET_SPAWN_COORDS_FOR_VEHICLE_NODE (0x035EC4D3/0x035EC6D5), and _GET_POSITION_BY_SIDE_OF_ROAD_USING_HEADING (0x01C87C56) all emit aligned vmovaps xmmword ptr [outPos].\" Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:95 (commit 1aba18c). Upstream note: \"ComputeNodeHeading (0x0104F8D0) (GET_CLOSEST_VEHICLE_NODE_WITH_HEADING, GET_NTH_CLOSEST_VEHICLE_NODE_FAVOUR_DIRECTION, GET_NTH_CLOSEST_VEHICLE_NODE_ID_WITH_HEADING):...",
+      "notes": "VISE signature `(+0x00..+0x0F Vector3_packed_16B pos, +0x10 Vector3_packed_16B* outPos (MUST be alignas(16)!), +0x18 f32* outHeadingRad (RADIANS!), +0x20 i32 nodeFlags) -> BOOL`; evidence: 0x100. Writes outPos via ALIGNED vmovaps ([rbx], xmm0)! Heading computed by ComputeNodeHeading (0x0104... Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:126 (commit 1aba18c). VISE signature `(Vector3 p0, Vector3* p1, float* p2, int p3, float p4, BOOL p5) -> BOOL`; x64 ABI `v3,u64,u64,i32->b`; evidence: Stub only unpacks 5 cell(s), ignoring 2 trailing cell(s) passed by scripts (handlers.tsv=7 cells, vi-natives=7 cells). Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:113 (commit 1aba18c). Upstream note: \"Packed 16B Vector3 (2 cells): GET_STREET_NAME_AT_COORD, GET_CLOSEST_VEHICLE_NODE_WITH_HEADING, GET_NTH_CLOSEST_VEHICLE_NODE_FAVOUR_DIRECTION, GET_NTH_CLOSEST_VEHICLE_NODE_ID_WITH_HEADING, GET_SAFE_COORD_FOR_PED, GET_RANDOM_VEHICLE_NODE, _GET_RANDOM_WATER_NODE, GET_CLOSEST_ROAD, GET_POSITION_BY_SIDE_OF_ROAD, _GET_POSITION_BY_SIDE_OF_ROAD_USING_HEADING,...\" Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:88 (commit 1aba18c). Upstream note: \"GET_VEHICLE_NODE_POSITION (0x020F3356), GET_CLOSEST_VEHICLE_NODE_WITH_HEADING & GET_NTH_CLOSEST_VEHICLE_NODE_FAVOUR_DIRECTION (0x018102D7), GET_CLOSEST_ROAD (0x04485FEF/0x04485FF8), GET_SPAWN_COORDS_FOR_VEHICLE_NODE (0x035EC4D3/0x035EC6D5), and _GET_POSITION_BY_SIDE_OF_ROAD_USING_HEADING (0x01C87C56) all emit aligned vmovaps xmmword ptr [outPos].\" Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:95 (commit 1aba18c). Upstream note: \"ComputeNodeHeading (0x0104F8D0) (GET_CLOSEST_VEHICLE_NODE_WITH_HEADING, GET_NTH_CLOSEST_VEHICLE_NODE_FAVOUR_DIRECTION, GET_NTH_CLOSEST_VEHICLE_NODE_ID_WITH_HEADING):... TRUNCATED NOTE REPAIR (2026-12-20): The final upstream quote above is cut off after 'ComputeNodeHeading ...:'; the complete VISE line states that ComputeNodeHeading (0x0104F8D0) for GET_CLOSEST_VEHICLE_NODE_WITH_HEADING, GET_NTH_CLOSEST_VEHICLE_NODE_FAVOUR_DIRECTION and GET_NTH_CLOSEST_VEHICLE_NODE_ID_WITH_HEADING returns raw atan2f(-dx, dy) in radians [-pi, +pi]. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:97 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "pathfind",
@@ -466,7 +466,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Finds the nth-closest (1-based) vehicle node favouring desiredPos; writes outPos (must be alignas(16)) and heading in RADIANS, with an optional FindVehicleNodeParams pointer. +0x28 is a 64-bit pointer, not int.",
       "return_description": "",
-      "notes": "evidence: (+0x00..+0x0F Vector3_packed_16B pos, +0x10..+0x1F Vector3_packed_16B desiredPos, +0x20 i32 nthClosest (1-based), +0x28 Vector3_packed_16B* outPos (MUST be alignas(16)!), +0x30 f32* outHeadingRad (RADIANS!), +0x38 FindVehicleNodeParams* optionalFilterPtr (or 0), +0x40 i32 nodeFlags... Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:127 (commit 1aba18c). VISE signature `(Vector3 p0, Vector3 p1, int p2, int p3, Entity p4, int p5) -> BOOL`; x64 ABI `v3,v3,i32,u64,h,i32->b`; evidence: arg@+0x28: disasm=u64 (mov r9, qword ptr [rax + 0x28]) vs vn=int p3 (64-bit pointer/handle, NOT 32-bit int). Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:114 (commit 1aba18c). Upstream note: \"Packed 16B Vector3 (2 cells): GET_STREET_NAME_AT_COORD, GET_CLOSEST_VEHICLE_NODE_WITH_HEADING, GET_NTH_CLOSEST_VEHICLE_NODE_FAVOUR_DIRECTION, GET_NTH_CLOSEST_VEHICLE_NODE_ID_WITH_HEADING, GET_SAFE_COORD_FOR_PED, GET_RANDOM_VEHICLE_NODE, _GET_RANDOM_WATER_NODE, GET_CLOSEST_ROAD, GET_POSITION_BY_SIDE_OF_ROAD, _GET_POSITION_BY_SIDE_OF_ROAD_USING_HEADING,...\" Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:88 (commit 1aba18c). Upstream note: \"GET_VEHICLE_NODE_POSITION (0x020F3356), GET_CLOSEST_VEHICLE_NODE_WITH_HEADING & GET_NTH_CLOSEST_VEHICLE_NODE_FAVOUR_DIRECTION (0x018102D7), GET_CLOSEST_ROAD (0x04485FEF/0x04485FF8), GET_SPAWN_COORDS_FOR_VEHICLE_NODE (0x035EC4D3/0x035EC6D5), and _GET_POSITION_BY_SIDE_OF_ROAD_USING_HEADING (0x01C87C56) all emit aligned vmovaps xmmword ptr [outPos].\" Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:95 (commit 1aba18c). Upstream note: \"ComputeNodeHeading (0x0104F8D0) (GET_CLOSEST_VEHICLE_NODE_WITH_HEADING, GET_NTH_CLOSEST_VEHICLE_NODE_FAVOUR_DIRECTION, GET_NTH_CLOSEST_VEHICLE_NODE_ID_WITH_HEADING): returns raw...",
+      "notes": "evidence: (+0x00..+0x0F Vector3_packed_16B pos, +0x10..+0x1F Vector3_packed_16B desiredPos, +0x20 i32 nthClosest (1-based), +0x28 Vector3_packed_16B* outPos (MUST be alignas(16)!), +0x30 f32* outHeadingRad (RADIANS!), +0x38 FindVehicleNodeParams* optionalFilterPtr (or 0), +0x40 i32 nodeFlags... Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:127 (commit 1aba18c). VISE signature `(Vector3 p0, Vector3 p1, int p2, int p3, Entity p4, int p5) -> BOOL`; x64 ABI `v3,v3,i32,u64,h,i32->b`; evidence: arg@+0x28: disasm=u64 (mov r9, qword ptr [rax + 0x28]) vs vn=int p3 (64-bit pointer/handle, NOT 32-bit int). Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:114 (commit 1aba18c). Upstream note: \"Packed 16B Vector3 (2 cells): GET_STREET_NAME_AT_COORD, GET_CLOSEST_VEHICLE_NODE_WITH_HEADING, GET_NTH_CLOSEST_VEHICLE_NODE_FAVOUR_DIRECTION, GET_NTH_CLOSEST_VEHICLE_NODE_ID_WITH_HEADING, GET_SAFE_COORD_FOR_PED, GET_RANDOM_VEHICLE_NODE, _GET_RANDOM_WATER_NODE, GET_CLOSEST_ROAD, GET_POSITION_BY_SIDE_OF_ROAD, _GET_POSITION_BY_SIDE_OF_ROAD_USING_HEADING,...\" Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:88 (commit 1aba18c). Upstream note: \"GET_VEHICLE_NODE_POSITION (0x020F3356), GET_CLOSEST_VEHICLE_NODE_WITH_HEADING & GET_NTH_CLOSEST_VEHICLE_NODE_FAVOUR_DIRECTION (0x018102D7), GET_CLOSEST_ROAD (0x04485FEF/0x04485FF8), GET_SPAWN_COORDS_FOR_VEHICLE_NODE (0x035EC4D3/0x035EC6D5), and _GET_POSITION_BY_SIDE_OF_ROAD_USING_HEADING (0x01C87C56) all emit aligned vmovaps xmmword ptr [outPos].\" Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:95 (commit 1aba18c). Upstream note: \"ComputeNodeHeading (0x0104F8D0) (GET_CLOSEST_VEHICLE_NODE_WITH_HEADING, GET_NTH_CLOSEST_VEHICLE_NODE_FAVOUR_DIRECTION, GET_NTH_CLOSEST_VEHICLE_NODE_ID_WITH_HEADING): returns raw... TRUNCATED NOTE REPAIR (2026-12-20): The final upstream quote above is cut off at 'returns raw...'; the complete VISE line states that ComputeNodeHeading (0x0104F8D0) is shared by GET_CLOSEST_VEHICLE_NODE_WITH_HEADING, GET_NTH_CLOSEST_VEHICLE_NODE_FAVOUR_DIRECTION and GET_NTH_CLOSEST_VEHICLE_NODE_ID_WITH_HEADING and returns raw atan2f(-dx, dy) in radians [-pi, +pi]. Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:97 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "pathfind",
@@ -591,12 +591,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "centerPos",
           "type": "Vector3",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "radius",
           "type": "float",
           "description": ""
         },
@@ -606,7 +606,7 @@
           "description": ""
         },
         {
-          "name": "p3",
+          "name": "bAvoidDeadEnds",
           "type": "bool",
           "description": ""
         },
@@ -616,12 +616,12 @@
           "description": ""
         },
         {
-          "name": "p5",
+          "name": "outPos",
           "type": "Any",
           "description": ""
         },
         {
-          "name": "p6",
+          "name": "outNodeId",
           "type": "Any",
           "description": ""
         }
@@ -635,7 +635,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Returns a random vehicle node within a radius of a packed Vector3 center; legacy cells +0x18 and +0x28 are unread and must be padded with 0. Writes outPos and nodeId (0 on failure).",
       "return_description": "",
-      "notes": "evidence: (+0x00..+0x0F Vector3_packed_16B centerPos, +0x10 f32 radius, +0x18 UNUSED (SKIPPED cell! pass 0), +0x20 BOOL bAvoidDeadEnds, +0x28 UNUSED (SKIPPED cell! pass 0), +0x30 Vector3_packed_16B* outPos, +0x38 i32* outNodeId (4B; 0 on fail)) -> BOOL Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:130 (commit 1aba18c). VISE signature `(Vector3 p0, float p1, BOOL p2, BOOL p3, BOOL p4, Vector3* p5, int* p6) -> BOOL`; x64 ABI `v3,f32,u64,b,u64,u64,u64->b`; evidence: Stub never reads internal arg slot(s) +0x18..+0x20, +0x28..+0x30 (dead legacy parameter(s)); callers must still push padding cell(s) so subsequent offsets align (total 8 cells). Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:116 (commit 1aba18c). Upstream note: \"Packed 16B Vector3 (2 cells): GET_STREET_NAME_AT_COORD, GET_CLOSEST_VEHICLE_NODE_WITH_HEADING, GET_NTH_CLOSEST_VEHICLE_NODE_FAVOUR_DIRECTION, GET_NTH_CLOSEST_VEHICLE_NODE_ID_WITH_HEADING, GET_SAFE_COORD_FOR_PED, GET_RANDOM_VEHICLE_NODE, _GET_RANDOM_WATER_NODE, GET_CLOSEST_ROAD, GET_POSITION_BY_SIDE_OF_ROAD, _GET_POSITION_BY_SIDE_OF_ROAD_USING_HEADING,...\" Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:88 (commit 1aba18c). Upstream note: \"PATH::GET_RANDOM_VEHICLE_NODE (0x0445E9E0) & PATH::_GET_RANDOM_WATER_NODE (0x0445EA60): 8 cells (0x40B) — cells +0x18 and +0x28 are UNREAD by the stub!\" Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:92 (commit 1aba18c).",
+      "notes": "evidence: (+0x00..+0x0F Vector3_packed_16B centerPos, +0x10 f32 radius, +0x18 UNUSED (SKIPPED cell! pass 0), +0x20 BOOL bAvoidDeadEnds, +0x28 UNUSED (SKIPPED cell! pass 0), +0x30 Vector3_packed_16B* outPos, +0x38 i32* outNodeId (4B; 0 on fail)) -> BOOL Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:130 (commit 1aba18c). VISE signature `(Vector3 p0, float p1, BOOL p2, BOOL p3, BOOL p4, Vector3* p5, int* p6) -> BOOL`; x64 ABI `v3,f32,u64,b,u64,u64,u64->b`; evidence: Stub never reads internal arg slot(s) +0x18..+0x20, +0x28..+0x30 (dead legacy parameter(s)); callers must still push padding cell(s) so subsequent offsets align (total 8 cells). Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:116 (commit 1aba18c). Upstream note: \"Packed 16B Vector3 (2 cells): GET_STREET_NAME_AT_COORD, GET_CLOSEST_VEHICLE_NODE_WITH_HEADING, GET_NTH_CLOSEST_VEHICLE_NODE_FAVOUR_DIRECTION, GET_NTH_CLOSEST_VEHICLE_NODE_ID_WITH_HEADING, GET_SAFE_COORD_FOR_PED, GET_RANDOM_VEHICLE_NODE, _GET_RANDOM_WATER_NODE, GET_CLOSEST_ROAD, GET_POSITION_BY_SIDE_OF_ROAD, _GET_POSITION_BY_SIDE_OF_ROAD_USING_HEADING,...\" Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:88 (commit 1aba18c). Upstream note: \"PATH::GET_RANDOM_VEHICLE_NODE (0x0445E9E0) & PATH::_GET_RANDOM_WATER_NODE (0x0445EA60): 8 cells (0x40B) — cells +0x18 and +0x28 are UNREAD by the stub!\" Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.md:92 (commit 1aba18c). Source: VISE/docs/re-deep/zones-pathfind-scripts-1.0.2.1.json:630-652 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "pathfind",
@@ -1094,9 +1094,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Takes one int and returns a float; shares its exclusive terminal callee 0x0447E450 (fan-in=3, 428 B) with PATH::SIMULATED_ROUTE_IS_LOADED, linking it to the simulated-route subsystem.",
       "return_description": "",
-      "notes": "VISE signature `i32->f32 (1->1)`; evidence: Exclusive terminal callee 0x0447E450 (fan-in=3, sz=428B) shared with PATH::SIMULATED_ROUTE_IS_LOADED Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.md:210 (commit 1aba18c). x64 ABI `i32->f32`; evidence: Exclusive terminal callee 0x0447E450 (fan-in=3, sz=428B) shared with PATH::SIMULATED_ROUTE_IS_LOADED Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:470 (commit 1aba18c).",
+      "notes": "VISE signature `i32->f32 (1->1)`; evidence: Exclusive terminal callee 0x0447E450 (fan-in=3, sz=428B) shared with PATH::SIMULATED_ROUTE_IS_LOADED Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.md:210 (commit 1aba18c). x64 ABI `i32->f32`; evidence: Exclusive terminal callee 0x0447E450 (fan-in=3, sz=428B) shared with PATH::SIMULATED_ROUTE_IS_LOADED Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:470 (commit 1aba18c). Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.json:2627-2654 (commit 1aba18c). Source: VISE/docs/re-deep/discovered-unnamed-natives-pass2.md:210 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "pathfind",

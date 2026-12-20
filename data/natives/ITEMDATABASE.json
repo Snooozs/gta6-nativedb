@@ -742,17 +742,17 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "offerSet",
           "type": "uint",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "index",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "out",
           "type": "Any",
           "description": ""
         },
@@ -781,7 +781,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Builds shop cost info using the same acquire-cost core as _GET_ACQUIRE_COST_BY_INDEX; when quantity is non-zero it applies price modifiers and scales amounts. Shops read cost_shop_default.",
       "return_description": "",
-      "notes": "x64 ABI `u32,u32,u64,u32,u32,u32->b`; evidence: ITEMDATABASE::_ITEMDATABASE_GET_ITEM_SHOP_COST Source: VISE/docs/re-deep/gunshop-catalog-1.0.2.1.md:117 (commit 1aba18c). x64 ABI `u32,i32,u64,i32,i32,u32->b`; evidence: _ITEMDATABASE_GET_ITEM_SHOP_COST Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1181 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:49021-49070 (commit 96ec79d).",
+      "notes": "x64 ABI `u32,u32,u64,u32,u32,u32->b`; evidence: ITEMDATABASE::_ITEMDATABASE_GET_ITEM_SHOP_COST Source: VISE/docs/re-deep/gunshop-catalog-1.0.2.1.md:117 (commit 1aba18c). x64 ABI `u32,i32,u64,i32,i32,u32->b`; evidence: _ITEMDATABASE_GET_ITEM_SHOP_COST Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1181 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:49021-49070 (commit 96ec79d). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:2017 (commit c003f0b).",
       "examples": [],
       "tags": [
         "itemdatabase",
@@ -1425,17 +1425,17 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "offerSet",
           "type": "uint",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "index",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "out",
           "type": "Any",
           "description": ""
         },
@@ -1459,7 +1459,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Fills the index-th acquire cost for an item; scripts loop i < _ITEMDATABASE_GET_ACQUIRE_COSTS_COUNT(item) and compare the result to cost_shop_default. The name was chosen to sort before the count.",
       "return_description": "",
-      "notes": "x64 ABI `u32,i32,u64,i32,i32->b`; evidence: _ITEMDATABASE_GET_ACQUIRE_COST_BY_INDEX Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1154 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:48304-48348 (commit 96ec79d).",
+      "notes": "x64 ABI `u32,i32,u64,i32,i32->b`; evidence: _ITEMDATABASE_GET_ACQUIRE_COST_BY_INDEX Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:1154 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:48304-48348 (commit 96ec79d). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:1989 (commit c003f0b).",
       "examples": [],
       "tags": [
         "itemdatabase",

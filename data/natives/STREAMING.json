@@ -245,9 +245,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Low-confidence ragetools analysis contradicts the name: resolves a ped and asks each filter in the hash's list in map 0x14AB76CF8 (vfunc +0x18) whether it matches; scripts test PLAYER_PED_ID beside _GET_FIXTURE_ROBBERY_INFO.",
       "return_description": "",
-      "notes": "x64 ABI `u32,h->b`; evidence: Embedded hash 0xAF22F749C8DEC91C at 0x1444695D1; unpacks [rax+0x0]:u32, [rax+0x8]:16B(h) -> impl 0x14446CA70 (CPed* resolve (0x14526E340)), ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:886 (commit 1aba18c). Source: RAGEngineer-GTAVI-Native-Database/natives.json:26259-26265 (commit 1dd0778).",
+      "notes": "x64 ABI `u32,h->b`; evidence: Embedded hash 0xAF22F749C8DEC91C at 0x1444695D1; unpacks [rax+0x0]:u32, [rax+0x8]:16B(h) -> impl 0x14446CA70 (CPed* resolve (0x14526E340)), ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:886 (commit 1aba18c). Source: RAGEngineer-GTAVI-Native-Database/natives.json:26259-26265 (commit 1dd0778). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:144134-144165 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "streaming",
@@ -357,7 +357,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "iplHash64",
           "type": "Any",
           "description": ""
         }
@@ -371,7 +371,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Returns whether a 64-bit IPL hash is active; probes the IPL Swiss table and returns state != 3.",
       "return_description": "",
-      "notes": "Upstream flag: third-party name contradicts binary layout ordering. evidence: (+0x00 u64 iplHash64) -> BOOL — Replaces GTA V string IS_IPL_ACTIVE. Calls 0x023D7400 on Swiss table @ 0x149DF7928; returns stateByte != 3. Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:186 (commit 1aba18c). VISE signature `(Any* p0) -> BOOL`; x64 ABI `u64->b`; evidence: vi-natives declares 32-bit Hash/int/const char*/Any* for a 64-bit asset/model/IPL/navmesh hash, but x64 stub loads full 64-bit qword via mov r64, qword ptr [rax+off]: arg@+0x0: disasm=u64 64-bit hash (mov rcx, qword ptr [rax]) vs vn=Any* p0. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:92 (commit 1aba18c). Upstream note: \"STREAMING::IS_IPL_ACTIVE_HASH (0xEF42C48328864646, impl 0x14243CB70 -> 0x1423D7400) probes a SIMD SwissTable (vpbroadcastb/vpcmpeqb + cmp qword ptr [r11+rdi], rcx) and returns state != 3.\" Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:32 (commit 1aba18c).",
+      "notes": "Upstream flag: third-party name contradicts binary layout ordering. evidence: (+0x00 u64 iplHash64) -> BOOL — Replaces GTA V string IS_IPL_ACTIVE. Calls 0x023D7400 on Swiss table @ 0x149DF7928; returns stateByte != 3. Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:186 (commit 1aba18c). VISE signature `(Any* p0) -> BOOL`; x64 ABI `u64->b`; evidence: vi-natives declares 32-bit Hash/int/const char*/Any* for a 64-bit asset/model/IPL/navmesh hash, but x64 stub loads full 64-bit qword via mov r64, qword ptr [rax+off]: arg@+0x0: disasm=u64 64-bit hash (mov rcx, qword ptr [rax]) vs vn=Any* p0. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:92 (commit 1aba18c). Upstream note: \"STREAMING::IS_IPL_ACTIVE_HASH (0xEF42C48328864646, impl 0x14243CB70 -> 0x1423D7400) probes a SIMD SwissTable (vpbroadcastb/vpcmpeqb + cmp qword ptr [r11+rdi], rcx) and returns state != 3.\" Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:32 (commit 1aba18c). Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.json:2101-2117 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "streaming",
@@ -444,7 +444,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "model",
           "type": "uint",
           "description": ""
         }
@@ -458,7 +458,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Returns true when the model's type is ped ((byte[modelInfo+0x99] & 7) == 6); takes a 64-bit model hash.",
       "return_description": "",
-      "notes": "x64 ABI `u64->b`; evidence: Reads 64-bit model key mov rcx, qword ptr [rax]; inner 0x1420F31C0 calls 0x1400BF810 and checks (byte [rax+0x99] & 7) == 6 (ped model type), returns bool; embedded hash at 0x144460524. Source: VISE/docs/natives-verified-1.0.2.1.md:380 (commit 1aba18c). VISE signature `(+0x00 u64 modelHash64 (MM3-64)) -> BOOL`; evidence: Returns (byte[modelInfo+0x99] & 7) == 6. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:292 (commit 1aba18c). Upstream note: \"A numbered family with a gap (bald eagle _00 and _03) gets the missing numbers too; the plugin checks every name in game (IS_MODEL_A_PED) and hides the ones the game rejects, so the count in game can be lower.\" Source: Kerosene/research/animals/NOTES.md:10-13 (commit 3b33474). Upstream note: \"STREAMING::IS_MODEL_A_PED (0x292E82253C0F6216 @ 0x044604E0 -> 0x020F31C0) calls CModelInfo::GetBaseModelInfoFromHashKey(u64 modelHash, nullptr, 0) (0x000BF810) and returns:\" Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:512 (commit 1aba18c). Upstream note: \"Iterates every entry in the CItemCatalogIndex at *(uintptr_t*)(gameBase + 0x0A922F30) (count at +0x14, u32* offsets at +0x18, entry = g_ItemDatabaseBase + off, entry+0x19 == 1, u64 modelHash = *(u64*)(entry + 0x20)), and filters each modelHash through CModelInfo::GetBaseModelInfoFromHashKey (0x000BF810) + MI_TYPE_PED == 6 (or STREAMING::IS_MODEL_A_PED 0x292E82253C0F6216).\" Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:535 (commit 1aba18c). Upstream note: \"// MI_TYPE_PED == 6 (verified in STREAMING::IS_MODEL_A_PED @ 0x020F31C0) if ((info[0x99] & 0x07u) != 6u) continue;\" Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:570-572 (commit 1aba18c).",
+      "notes": "x64 ABI `u64->b`; evidence: Reads 64-bit model key mov rcx, qword ptr [rax]; inner 0x1420F31C0 calls 0x1400BF810 and checks (byte [rax+0x99] & 7) == 6 (ped model type), returns bool; embedded hash at 0x144460524. Source: VISE/docs/natives-verified-1.0.2.1.md:380 (commit 1aba18c). VISE signature `(+0x00 u64 modelHash64 (MM3-64)) -> BOOL`; evidence: Returns (byte[modelInfo+0x99] & 7) == 6. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:292 (commit 1aba18c). Upstream note: \"A numbered family with a gap (bald eagle _00 and _03) gets the missing numbers too; the plugin checks every name in game (IS_MODEL_A_PED) and hides the ones the game rejects, so the count in game can be lower.\" Source: Kerosene/research/animals/NOTES.md:10-13 (commit 3b33474). Upstream note: \"STREAMING::IS_MODEL_A_PED (0x292E82253C0F6216 @ 0x044604E0 -> 0x020F31C0) calls CModelInfo::GetBaseModelInfoFromHashKey(u64 modelHash, nullptr, 0) (0x000BF810) and returns:\" Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:512 (commit 1aba18c). Upstream note: \"Iterates every entry in the CItemCatalogIndex at *(uintptr_t*)(gameBase + 0x0A922F30) (count at +0x14, u32* offsets at +0x18, entry = g_ItemDatabaseBase + off, entry+0x19 == 1, u64 modelHash = *(u64*)(entry + 0x20)), and filters each modelHash through CModelInfo::GetBaseModelInfoFromHashKey (0x000BF810) + MI_TYPE_PED == 6 (or STREAMING::IS_MODEL_A_PED 0x292E82253C0F6216).\" Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:535 (commit 1aba18c). Upstream note: \"// MI_TYPE_PED == 6 (verified in STREAMING::IS_MODEL_A_PED @ 0x020F31C0) if ((info[0x99] & 0x07u) != 6u) continue;\" Source: VISE/docs/re-deep/player-swap-and-mods-1.0.2.1.md:570-572 (commit 1aba18c). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:2440 (commit c003f0b).",
       "examples": [],
       "tags": [
         "streaming",
@@ -477,7 +477,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "model",
           "type": "uint",
           "description": ""
         }
@@ -491,7 +491,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Returns true when the model's type is vehicle ((byte[modelInfo+0x99] & 7) == 5); takes a 64-bit model hash.",
       "return_description": "",
-      "notes": "x64 ABI `u64->b`; evidence: Reads 64-bit model key mov rcx, qword ptr [rax]; inner 0x145E523C0 calls 0x1400BF810 and checks (byte [rax+0x99] & 7) == 5 (vehicle model type), returns bool; embedded hash at 0x144460584. Source: VISE/docs/natives-verified-1.0.2.1.md:381 (commit 1aba18c). VISE signature `(+0x00 u64 modelHash64 (MM3-64)) -> BOOL`; evidence: Returns (byte[modelInfo+0x99] & 7) == 5. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:291 (commit 1aba18c). Upstream note: \"for _, addon in ipairs(vise.vehicle_addons.list()) do local model = \"0x\" .. addon.hash local valid = vise.native.call(\"STREAMING::IS_MODEL_VALID\", \"u64->b\", model) local is_vehicle = vise.native.call(\"STREAMING::IS_MODEL_A_VEHICLE\", \"u64->b\", model) if valid and is_vehicle then vise.log(addon.id ..\" Source: VISE/docs/vehicle-addons.md:104-112 (commit 1aba18c).",
+      "notes": "x64 ABI `u64->b`; evidence: Reads 64-bit model key mov rcx, qword ptr [rax]; inner 0x145E523C0 calls 0x1400BF810 and checks (byte [rax+0x99] & 7) == 5 (vehicle model type), returns bool; embedded hash at 0x144460584. Source: VISE/docs/natives-verified-1.0.2.1.md:381 (commit 1aba18c). VISE signature `(+0x00 u64 modelHash64 (MM3-64)) -> BOOL`; evidence: Returns (byte[modelInfo+0x99] & 7) == 5. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:291 (commit 1aba18c). Upstream note: \"for _, addon in ipairs(vise.vehicle_addons.list()) do local model = \"0x\" .. addon.hash local valid = vise.native.call(\"STREAMING::IS_MODEL_VALID\", \"u64->b\", model) local is_vehicle = vise.native.call(\"STREAMING::IS_MODEL_A_VEHICLE\", \"u64->b\", model) if valid and is_vehicle then vise.log(addon.id ..\" Source: VISE/docs/vehicle-addons.md:104-112 (commit 1aba18c). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:2441 (commit c003f0b).",
       "examples": [],
       "tags": [
         "streaming",
@@ -510,7 +510,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "model",
           "type": "uint",
           "description": ""
         }
@@ -524,7 +524,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Takes a 64-bit MM3-64 model hash and tail-jumps to the same implementation as IS_MODEL_VALID, so it is functionally identical.",
       "return_description": "",
-      "notes": "x64 ABI `u64->b`; evidence: Reads 64-bit model key mov rcx, qword ptr [rax]; inner 0x14446C870 tail-jumps directly to IS_MODEL_VALID inner 0x14166AE10, returns bool; embedded hash at 0x144469A24. Source: VISE/docs/natives-verified-1.0.2.1.md:382 (commit 1aba18c). VISE signature `(+0x00 u64 modelHash64 (MM3-64)) -> BOOL`; evidence: Tail-jumps directly to 0x0166AE10 — byte-for-byte identical behavior to IS_MODEL_VALID. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:290 (commit 1aba18c). Upstream note: \"STREAMING::IS_MODEL_VALID (0x0445F9B0) and STREAMING::IS_MODEL_IN_CDIMAGE (0x044699E0) jump to the EXACT SAME implementation (0x0166AE10).\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:251 (commit 1aba18c). Upstream note: \"64-bit Model Hash Width (MM3-64): STREAMING::REQUEST_MODEL, HAS_MODEL_LOADED, IS_MODEL_VALID, IS_MODEL_IN_CDIMAGE, _IS_THIS_MODEL_AN_OBJECT, SET_MODEL_AS_NO_LONGER_NEEDED, OBJECT::CREATE_OBJECT, and OBJECT::CREATE_OBJECT_NO_OFFSET all take 64-bit MM3-64 hashes (CBaseModelInfo+0x60).\" Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:262 (commit 1aba18c).",
+      "notes": "x64 ABI `u64->b`; evidence: Reads 64-bit model key mov rcx, qword ptr [rax]; inner 0x14446C870 tail-jumps directly to IS_MODEL_VALID inner 0x14166AE10, returns bool; embedded hash at 0x144469A24. Source: VISE/docs/natives-verified-1.0.2.1.md:382 (commit 1aba18c). VISE signature `(+0x00 u64 modelHash64 (MM3-64)) -> BOOL`; evidence: Tail-jumps directly to 0x0166AE10 — byte-for-byte identical behavior to IS_MODEL_VALID. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:290 (commit 1aba18c). Upstream note: \"STREAMING::IS_MODEL_VALID (0x0445F9B0) and STREAMING::IS_MODEL_IN_CDIMAGE (0x044699E0) jump to the EXACT SAME implementation (0x0166AE10).\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:251 (commit 1aba18c). Upstream note: \"64-bit Model Hash Width (MM3-64): STREAMING::REQUEST_MODEL, HAS_MODEL_LOADED, IS_MODEL_VALID, IS_MODEL_IN_CDIMAGE, _IS_THIS_MODEL_AN_OBJECT, SET_MODEL_AS_NO_LONGER_NEEDED, OBJECT::CREATE_OBJECT, and OBJECT::CREATE_OBJECT_NO_OFFSET all take 64-bit MM3-64 hashes (CBaseModelInfo+0x60).\" Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:262 (commit 1aba18c). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:2841 (commit c003f0b).",
       "examples": [],
       "tags": [
         "streaming",
@@ -543,7 +543,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "model",
           "type": "uint",
           "description": ""
         }
@@ -557,7 +557,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Returns whether a 64-bit model hash resolves to valid model info, with a CD-image fallback; it shares its implementation with IS_MODEL_IN_CDIMAGE.",
       "return_description": "",
-      "notes": "x64 ABI `u64->b`; evidence: Embedded hash 0xF848F103C6D37271 at 0x14445F9F4; loads 64-bit modelHash qword [rax] -> calls impl 0x14166AE10 (CModelInfo::GetModelInfo 0x1400BF810 full 64-bit hash bucket lookup), stores movzx bool at [rsi+8]. Source: VISE/docs/natives-verified-1.0.2.1.md:198 (commit 1aba18c). VISE signature `(+0x00 u64 modelHash64 (MM3-64)) -> BOOL`; evidence: Checks CModelInfo::GetBaseModelInfoFromHashKey (0x000BF810) != 0x3FFFFF, falling back to CD image index 0x00E2A370 != 0x3FFFFF. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:289 (commit 1aba18c). Upstream note: \"STREAMING::IS_MODEL_VALID (0x0445F9B0) and STREAMING::IS_MODEL_IN_CDIMAGE (0x044699E0) jump to the EXACT SAME implementation (0x0166AE10).\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:251 (commit 1aba18c). Upstream note: \"64-bit Model Hash Width (MM3-64): STREAMING::REQUEST_MODEL, HAS_MODEL_LOADED, IS_MODEL_VALID, IS_MODEL_IN_CDIMAGE, _IS_THIS_MODEL_AN_OBJECT, SET_MODEL_AS_NO_LONGER_NEEDED, OBJECT::CREATE_OBJECT, and OBJECT::CREATE_OBJECT_NO_OFFSET all take 64-bit MM3-64 hashes (CBaseModelInfo+0x60).\" Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:262 (commit 1aba18c). Upstream note: \"Loading happens asynchronously. - STREAMING::IS_MODEL_VALID (u64->b) with vise.mm3_64(\"my_cam\") is true once the game knows the model.\" Source: VISE/docs/custom-props.md:192-194 (commit 1aba18c). Upstream note: \"reported = true for _, addon in ipairs(vise.vehicle_addons.list()) do local model = \"0x\" .. addon.hash local valid = vise.native.call(\"STREAMING::IS_MODEL_VALID\", \"u64->b\", model) local is_vehicle = vise.native.call(\"STREAMING::IS_MODEL_A_VEHICLE\", \"u64->b\", model) if valid and is_vehicle then vise.log(addon.id ..\" Source: VISE/docs/vehicle-addons.md:103-111... CITATION NOTE (2026-12-20): The final upstream-note quote above is cut off mid-line at 'Source: VISE/docs/vehicle-addons.md:103-111...'; the full source lines for that addon list check are VISE/docs/vehicle-addons.md:103-111, citing STREAMING::IS_MODEL_VALID as u64->b. Source: VISE/docs/vehicle-addons.md:103-111 (commit 0c4beea).",
+      "notes": "x64 ABI `u64->b`; evidence: Embedded hash 0xF848F103C6D37271 at 0x14445F9F4; loads 64-bit modelHash qword [rax] -> calls impl 0x14166AE10 (CModelInfo::GetModelInfo 0x1400BF810 full 64-bit hash bucket lookup), stores movzx bool at [rsi+8]. Source: VISE/docs/natives-verified-1.0.2.1.md:198 (commit 1aba18c). VISE signature `(+0x00 u64 modelHash64 (MM3-64)) -> BOOL`; evidence: Checks CModelInfo::GetBaseModelInfoFromHashKey (0x000BF810) != 0x3FFFFF, falling back to CD image index 0x00E2A370 != 0x3FFFFF. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:289 (commit 1aba18c). Upstream note: \"STREAMING::IS_MODEL_VALID (0x0445F9B0) and STREAMING::IS_MODEL_IN_CDIMAGE (0x044699E0) jump to the EXACT SAME implementation (0x0166AE10).\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:251 (commit 1aba18c). Upstream note: \"64-bit Model Hash Width (MM3-64): STREAMING::REQUEST_MODEL, HAS_MODEL_LOADED, IS_MODEL_VALID, IS_MODEL_IN_CDIMAGE, _IS_THIS_MODEL_AN_OBJECT, SET_MODEL_AS_NO_LONGER_NEEDED, OBJECT::CREATE_OBJECT, and OBJECT::CREATE_OBJECT_NO_OFFSET all take 64-bit MM3-64 hashes (CBaseModelInfo+0x60).\" Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:262 (commit 1aba18c). Upstream note: \"Loading happens asynchronously. - STREAMING::IS_MODEL_VALID (u64->b) with vise.mm3_64(\"my_cam\") is true once the game knows the model.\" Source: VISE/docs/custom-props.md:192-194 (commit 1aba18c). Upstream note: \"reported = true for _, addon in ipairs(vise.vehicle_addons.list()) do local model = \"0x\" .. addon.hash local valid = vise.native.call(\"STREAMING::IS_MODEL_VALID\", \"u64->b\", model) local is_vehicle = vise.native.call(\"STREAMING::IS_MODEL_A_VEHICLE\", \"u64->b\", model) if valid and is_vehicle then vise.log(addon.id ..\" Source: VISE/docs/vehicle-addons.md:103-111... CITATION NOTE (2026-12-20): The final upstream-note quote above is cut off mid-line at 'Source: VISE/docs/vehicle-addons.md:103-111...'; the full source lines for that addon list check are VISE/docs/vehicle-addons.md:103-111, citing STREAMING::IS_MODEL_VALID as u64->b. Source: VISE/docs/vehicle-addons.md:103-111 (commit 0c4beea). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:2411 (commit c003f0b).",
       "examples": [],
       "tags": [
         "streaming",
@@ -708,7 +708,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Despite the DB name, this hash is actually STREAMING::LOAD_SCENE_STOP: it stops the current load scene, unpins interiors and entities, and clears the load-scene state. The misnamed NEW_LOAD_SCENE_STOP that fails to stop it is 0x0027EED4D15D9B32.",
       "return_description": "",
-      "notes": "x64 ABI `->`; evidence: 0 args, void return; calls 0x1444821E0; embedded hash at 0x1444608DF. Source: VISE/docs/natives-verified-1.0.2.1.md:384 (commit 1aba18c). VISE signature `(*(none)*) -> void`; evidence: ACTUAL load-scene stop! Calls 0x02761170(0), unpinning interior/entities and clearing .data:0x09DD7D4D = 0. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:298 (commit 1aba18c). Upstream note: \"CRITICAL UPSTREAM MISNAMING: STREAMING::NEW_LOAD_SCENE_STOP (0x0027EED4D15D9B32 @ 0x044608F0 -> 0x02761320) DOES NOT STOP THE LOAD SCENE!\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:250 (commit 1aba18c). Upstream note: \"Because classic blocking STREAMING::LOAD_SCENE and HUD::GET_FIRST_BLIP_INFO_ID(8) are removed in 1.0.2.1 — and because NEW_LOAD_SCENE_STOP does not actually stop the load scene — a safe teleport fiber must follow this exact sequence:\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:313 (commit 1aba18c). Upstream note: \"Always clean up: call STREAMING::LOAD_SCENE_STOP() (NEVER NEW_LOAD_SCENE_STOP!), STREAMING::CLEAR_FOCUS(), and ENTITY::FREEZE_ENTITY_POSITION(ent, false).\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:322 (commit 1aba18c). Upstream note: \"if STREAMING.IS_LOAD_SCENE_ACTIVE() then STREAMING.LOAD_SCENE_STOP() -- NEVER NEW_LOAD_SCENE_STOP! end STREAMING.LOAD_SCENE_START_SPHERE(wp, 60.0, 0)\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:336-339 (commit 1aba18c). AUDIT CORRECTION (2026-12-19): This hash, 0x63C1863CA574FEE6, is STREAMING::LOAD_SCENE_STOP (the real stop: calls 0x02761170(0), unpins interior/entities and clears .data:0x09DD7D4D); the misnamed native that does NOT stop the load scene is 0x0027EED4D15D9B32 (NEW_LOAD_SCENE_STOP, which only zeroes timer .data:0x09DD7DE0 when flag 0x08 matches the owning scrThreadId). The existing description sentence has the two hashes reversed. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:298-299 (commit 1aba18c). Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:250 (commit 1aba18c). Source: VISE/docs/natives-verified-1.0.2.1.md:384 (commit 1aba18c).",
+      "notes": "x64 ABI `->`; evidence: 0 args, void return; calls 0x1444821E0; embedded hash at 0x1444608DF. Source: VISE/docs/natives-verified-1.0.2.1.md:384 (commit 1aba18c). VISE signature `(*(none)*) -> void`; evidence: ACTUAL load-scene stop! Calls 0x02761170(0), unpinning interior/entities and clearing .data:0x09DD7D4D = 0. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:298 (commit 1aba18c). Upstream note: \"CRITICAL UPSTREAM MISNAMING: STREAMING::NEW_LOAD_SCENE_STOP (0x0027EED4D15D9B32 @ 0x044608F0 -> 0x02761320) DOES NOT STOP THE LOAD SCENE!\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:250 (commit 1aba18c). Upstream note: \"Because classic blocking STREAMING::LOAD_SCENE and HUD::GET_FIRST_BLIP_INFO_ID(8) are removed in 1.0.2.1 — and because NEW_LOAD_SCENE_STOP does not actually stop the load scene — a safe teleport fiber must follow this exact sequence:\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:313 (commit 1aba18c). Upstream note: \"Always clean up: call STREAMING::LOAD_SCENE_STOP() (NEVER NEW_LOAD_SCENE_STOP!), STREAMING::CLEAR_FOCUS(), and ENTITY::FREEZE_ENTITY_POSITION(ent, false).\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:322 (commit 1aba18c). Upstream note: \"if STREAMING.IS_LOAD_SCENE_ACTIVE() then STREAMING.LOAD_SCENE_STOP() -- NEVER NEW_LOAD_SCENE_STOP! end STREAMING.LOAD_SCENE_START_SPHERE(wp, 60.0, 0)\" Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:336-339 (commit 1aba18c). AUDIT CORRECTION (2026-12-19): This hash, 0x63C1863CA574FEE6, is STREAMING::LOAD_SCENE_STOP (the real stop: calls 0x02761170(0), unpins interior/entities and clears .data:0x09DD7D4D); the misnamed native that does NOT stop the load scene is 0x0027EED4D15D9B32 (NEW_LOAD_SCENE_STOP, which only zeroes timer .data:0x09DD7DE0 when flag 0x08 matches the owning scrThreadId). The existing description sentence has the two hashes reversed. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:298-299 (commit 1aba18c). Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:250 (commit 1aba18c). Source: VISE/docs/natives-verified-1.0.2.1.md:384 (commit 1aba18c). AUDIT NOTE (2026-12-20): The final sentence of the AUDIT CORRECTION above ('The existing description sentence has the two hashes reversed.') is stale: the current description already names 0x63C1863CA574FEE6 as the real STREAMING::LOAD_SCENE_STOP and 0x0027EED4D15D9B32 as the misnamed NEW_LOAD_SCENE_STOP that does not stop the load scene. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:298-299 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "streaming",
@@ -826,7 +826,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "iplHash64",
           "type": "Any",
           "description": ""
         }
@@ -840,7 +840,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Removes/unloads a 64-bit IPL hash by setting its Swiss-table state to 3 (replaces GTA V string REMOVE_IPL).",
       "return_description": "",
-      "notes": "evidence: (+0x00 u64 iplHash64) -> void — Replaces GTA V string REMOVE_IPL. Calls 0x0446BF60 -> 0x023D75C0(u64, dl=3) on Swiss table @ 0x149DF7928. Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:183 (commit 1aba18c). VISE signature `(const char* p0) -> void`; x64 ABI `u64->`; evidence: vi-natives declares 32-bit Hash/int/const char*/Any* for a 64-bit asset/model/IPL/navmesh hash, but x64 stub loads full 64-bit qword via mov r64, qword ptr [rax+off]: arg@+0x0: disasm=u64 64-bit hash (mov rcx, qword ptr [rax]) vs vn=const char* p0. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:97 (commit 1aba18c). Upstream note: \"Classic string REQUEST_IPL / REMOVE_IPL / IS_IPL_ACTIVE do not exist.\" Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:166 (commit 1aba18c). Upstream note: \"state = 3 (0x1423D75C0, mov dl, 3): called by STREAMING::REMOVE_IPL_HASH (0x4BFEB469A5C1A308, wrongly typed const char* in vi-natives) and STREAMING::_UNLOAD_IPL_HASH (0x7719EC1FF42C12B8).\" Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:36 (commit 1aba18c).",
+      "notes": "evidence: (+0x00 u64 iplHash64) -> void — Replaces GTA V string REMOVE_IPL. Calls 0x0446BF60 -> 0x023D75C0(u64, dl=3) on Swiss table @ 0x149DF7928. Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:183 (commit 1aba18c). VISE signature `(const char* p0) -> void`; x64 ABI `u64->`; evidence: vi-natives declares 32-bit Hash/int/const char*/Any* for a 64-bit asset/model/IPL/navmesh hash, but x64 stub loads full 64-bit qword via mov r64, qword ptr [rax+off]: arg@+0x0: disasm=u64 64-bit hash (mov rcx, qword ptr [rax]) vs vn=const char* p0. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:97 (commit 1aba18c). Upstream note: \"Classic string REQUEST_IPL / REMOVE_IPL / IS_IPL_ACTIVE do not exist.\" Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:166 (commit 1aba18c). Upstream note: \"state = 3 (0x1423D75C0, mov dl, 3): called by STREAMING::REMOVE_IPL_HASH (0x4BFEB469A5C1A308, wrongly typed const char* in vi-natives) and STREAMING::_UNLOAD_IPL_HASH (0x7719EC1FF42C12B8).\" Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:36 (commit 1aba18c). Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.json:2050-2066 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "streaming",
@@ -1036,9 +1036,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "0x04469EE0->0x0446BC00 looks up hash in 0x14AB73AE8 (+0x80 priority map, shared with _GIVE_PED_GETUP_OVERRIDE) and requests script resource 0x28 via vf+0x98/0x14A02DF80; twin of 0xAA54/0x8FBDCB.",
       "return_description": "",
-      "notes": "x64 ABI `u32->`; evidence: Embedded hash 0x8C866061FC2240D2 at 0x144469F19; unpacks [rax+0x0]:u32 -> impl 0x14446BC00, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:325 (commit 1aba18c). Source: RAGEngineer-GTAVI-Native-Database/natives.json:26282-26287 (commit 1dd0778).",
+      "notes": "x64 ABI `u32->`; evidence: Embedded hash 0x8C866061FC2240D2 at 0x144469F19; unpacks [rax+0x0]:u32 -> impl 0x14446BC00, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:325 (commit 1aba18c). Source: RAGEngineer-GTAVI-Native-Database/natives.json:26282-26287 (commit 1dd0778). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:152257-152283 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "streaming",
@@ -1513,9 +1513,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Queues a volume-restriction removal (volume, type < 25 as a bit, bool) to DAT_14ab5ce68 with remove flag byte +0x43 = 1; cleanup uses it to undo 0x8028CA454FC6BBFA(volume, 6, 0, 1).",
       "return_description": "",
-      "notes": "x64 ABI `i32,i32,_,b->u32`; evidence: Internal arg slot(s) completely unread by 1.0.2.1 stub while later slots ARE read: +0x10 (BOOL p2). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:219 (commit 1aba18c).",
+      "notes": "x64 ABI `i32,i32,_,b->u32`; evidence: Internal arg slot(s) completely unread by 1.0.2.1 stub while later slots ARE read: +0x10 (BOOL p2). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:219 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:192851-192888 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "streaming",
@@ -1633,9 +1633,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Clears the script area's 10-bit generated-scenario blocking mask at extension +0x98 and refreshes the area; scripts pass 71 beside vehicle-generator disabling.",
       "return_description": "",
-      "notes": "x64 ABI `i32,i32->`; evidence: PED::_CLEAR_GENERATED_SCENARIOS_IN_SCRIPT_AREA Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:510 (commit 1aba18c).",
+      "notes": "x64 ABI `i32,i32->`; evidence: PED::_CLEAR_GENERATED_SCENARIOS_IN_SCRIPT_AREA Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:510 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:98927-98957 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "streaming",
@@ -2146,9 +2146,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Resolves area 1, gets its extension 0x37, and appends area 2 to the extension's id list if absent; shared links an entity-bounds box area into a preset sphere area.",
       "return_description": "",
-      "notes": "x64 ABI `i32,i32->`; evidence: Embedded hash 0x96C6E47F52783B96 at 0x14445C9CC; unpacks [rax+0x0]:i32, [rax+0x8]:i32 -> impl 0x144487D10, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:577 (commit 1aba18c).",
+      "notes": "x64 ABI `i32,i32->`; evidence: Embedded hash 0x96C6E47F52783B96 at 0x14445C9CC; unpacks [rax+0x0]:i32, [rax+0x8]:i32 -> impl 0x144487D10, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:577 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:137092-137121 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "streaming",
@@ -2609,7 +2609,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "model",
           "type": "uint",
           "description": ""
         }
@@ -2623,7 +2623,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Returns whether a 64-bit model hash is an object model; true when the model-info lookup is not 0x3FFFFF or a model-info flag bit is set.",
       "return_description": "",
-      "notes": "x64 ABI `u64->b`; evidence: Reads 64-bit model key mov rcx, qword ptr [rax]; inner 0x144482590 calls 0x140E2A370/0x1400BF810 and checks (byte [rax+0x52] >> 1) & 1, returns bool; embedded hash at 0x1444605E4. Source: VISE/docs/natives-verified-1.0.2.1.md:388 (commit 1aba18c). VISE signature `(+0x00 u64 modelHash64 (MM3-64)) -> BOOL`; evidence: Returns true if 0x00E2A370 != 0x3FFFFF OR (byte[modelInfo+0x52] & 2) != 0. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:293 (commit 1aba18c).",
+      "notes": "x64 ABI `u64->b`; evidence: Reads 64-bit model key mov rcx, qword ptr [rax]; inner 0x144482590 calls 0x140E2A370/0x1400BF810 and checks (byte [rax+0x52] >> 1) & 1, returns bool; embedded hash at 0x1444605E4. Source: VISE/docs/natives-verified-1.0.2.1.md:388 (commit 1aba18c). VISE signature `(+0x00 u64 modelHash64 (MM3-64)) -> BOOL`; evidence: Returns true if 0x00E2A370 != 0x3FFFFF OR (byte[modelInfo+0x52] & 2) != 0. Source: VISE/docs/re-deep/cam-hud-streaming-1.0.2.1.md:293 (commit 1aba18c). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:2442 (commit c003f0b).",
       "examples": [],
       "tags": [
         "streaming",

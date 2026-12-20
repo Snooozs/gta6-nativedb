@@ -439,7 +439,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": ""
         },
@@ -449,7 +449,7 @@
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "attachPoint",
           "type": "int",
           "description": ""
         },
@@ -468,7 +468,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Retrieves the weapon inventory GUID mounted at an eWeaponAttachPoint slot (0..17), writing it to the Guid* out parameter and returning BOOL.",
       "return_description": "",
-      "notes": "evidence: 5 cells (0x28B): +0x00 Ped ped (16B handle), +0x10 Guid* outGuid, +0x18 i32 attachPoint (eWeaponAttachPoint), +0x20 i32 p3 Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:438 (commit 1aba18c). VISE signature `(Ped p0, int p1, int p2, BOOL p3) -> BOOL (corroborated)`; x64 ABI `h,u64,i32,b->b`; evidence: param_width_64bit_mismatch: p1 (int p1 @ +0x10) is loaded as 64-bit qword (u64 pointer/hash/i64) in 1.0.2.1, not 32-bit int. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:18 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Retrieves the weapon inventory GUID mounted at an eWeaponAttachPoint slot (0..17), writing it to the Guid* out parameter and returning BOOL. Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:438 (commit 1aba18c).",
+      "notes": "evidence: 5 cells (0x28B): +0x00 Ped ped (16B handle), +0x10 Guid* outGuid, +0x18 i32 attachPoint (eWeaponAttachPoint), +0x20 i32 p3 Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:438 (commit 1aba18c). VISE signature `(Ped p0, int p1, int p2, BOOL p3) -> BOOL (corroborated)`; x64 ABI `h,u64,i32,b->b`; evidence: param_width_64bit_mismatch: p1 (int p1 @ +0x10) is loaded as 64-bit qword (u64 pointer/hash/i64) in 1.0.2.1, not 32-bit int. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:18 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Retrieves the weapon inventory GUID mounted at an eWeaponAttachPoint slot (0..17), writing it to the Guid* out parameter and returning BOOL. Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:438 (commit 1aba18c). Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.json:2852-2860 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "weapon",
@@ -1235,7 +1235,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": ""
         },
@@ -1259,7 +1259,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Attempts to set the ammo in the weapon's clip. On build 1.0.2.1 this faults (0xC0000005) and crashes/freezes the game: never call it.",
       "return_description": "",
-      "notes": "Kerosene ammo research (1.0.2.1, Vodka, 2026-12-12): calling SET_AMMO_IN_CLIP faults with 0xC0000005 and then the game freezes/crashes. Never call it on this build. Source: Kerosene/research/ammo/NOTES.md:1-7 (commit 3b33474). Source: Kerosene/src/ammo.cpp:6-8 (commit 3b33474).",
+      "notes": "Kerosene ammo research (1.0.2.1, Vodka, 2026-12-12): calling SET_AMMO_IN_CLIP faults with 0xC0000005 and then the game freezes/crashes. Never call it on this build. Source: Kerosene/research/ammo/NOTES.md:1-7 (commit 3b33474). Source: Kerosene/src/ammo.cpp:6-8 (commit 3b33474). Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.json:2663-2671 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "weapon",
@@ -1396,17 +1396,17 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "weaponGuid",
           "type": "Any",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "forceInHand",
           "type": "bool",
           "description": ""
         },
         {
-          "name": "p3",
+          "name": "attachPoint",
           "type": "int",
           "description": ""
         },
@@ -1435,7 +1435,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Equips a weapon by its inventory GUID. Like SET_CURRENT_PED_WEAPON, it leaves the ped unarmed for weapons the game refuses to place in hand (e.g. Metal Detector).",
       "return_description": "",
-      "notes": "Kerosene call site comment: SET_CURRENT_PED_WEAPON_BY_GUID(ped, GUID*, force in hand, attach point, two flags, an int); the GUID is read as the inventory natives read it and the native returns at once if it doesn't know the GUID. Used as fallback when SET_CURRENT_PED_WEAPON is ignored; both leave the Metal Detector unarmed (checked in game 15 Dec). Source: Kerosene/src/weapons.cpp:211-223,1009-1011 (commit 3b33474). Source: Kerosene/docs/KNOWN-LIMITS.md:148-150 (commit 3b33474).",
+      "notes": "Kerosene call site comment: SET_CURRENT_PED_WEAPON_BY_GUID(ped, GUID*, force in hand, attach point, two flags, an int); the GUID is read as the inventory natives read it and the native returns at once if it doesn't know the GUID. Used as fallback when SET_CURRENT_PED_WEAPON is ignored; both leave the Metal Detector unarmed (checked in game 15 Dec). Source: Kerosene/src/weapons.cpp:211-223,1009-1011 (commit 3b33474). Source: Kerosene/docs/KNOWN-LIMITS.md:148-150 (commit 3b33474). Source: VISE/docs/re-deep/inventory-weapons-combat-1.0.2.1.json:1032-1040 (commit 1aba18c).",
       "examples": [
         {
           "lang": "cpp",
@@ -2645,7 +2645,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": ""
         },
@@ -2664,7 +2664,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Outputs the inventory GUID of a ped's currently equipped weapon (the primary weapon GUID); VISE notes this GUID is what SET_AMMO_IN_CLIP and component-GUID natives expect.",
       "return_description": "",
-      "notes": "evidence: Retrieves inventory GUID of ped's currently equipped weapon (needed for SET_AMMO_IN_CLIP and component GUID APIs). Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:434 (commit 1aba18c). evidence: Outputs 16B primary weapon GUID (CPedWeaponComponent+0x88) Source: VISE/docs/re-deep/inventory-weapons-combat-1.0.2.1.md:274 (commit 1aba18c).",
+      "notes": "evidence: Retrieves inventory GUID of ped's currently equipped weapon (needed for SET_AMMO_IN_CLIP and component GUID APIs). Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:434 (commit 1aba18c). evidence: Outputs 16B primary weapon GUID (CPedWeaponComponent+0x88) Source: VISE/docs/re-deep/inventory-weapons-combat-1.0.2.1.md:274 (commit 1aba18c). Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.json:2816-2824 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "weapon",
@@ -2954,17 +2954,17 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "outClipAmmo",
           "type": "Any",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "weaponGuid",
           "type": "Any",
           "description": ""
         }
@@ -2978,7 +2978,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Reads a weapon's clip ammo by inventory GUID into an out int and returns a bool; arguments are the ped handle, out clip-ammo pointer, and weapon GUID pointer.",
       "return_description": "",
-      "notes": "evidence: 4 cells (0x20B): +0x00 Ped ped (16B handle), +0x10 i32* outClipAmmo, +0x18 Guid* weaponGuid Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:416 (commit 1aba18c). x64 ABI `h,u64,u64->b`; evidence: Embedded hash 0x767F0AE99870FF7A at 0x144A81D39 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B->resolve(0x14526E340)), +0x10 u64(q64), +0x18 u64(q64) -> calls 0x144AB5220, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:201 (commit 1aba18c).",
+      "notes": "evidence: 4 cells (0x20B): +0x00 Ped ped (16B handle), +0x10 i32* outClipAmmo, +0x18 Guid* weaponGuid Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:416 (commit 1aba18c). x64 ABI `h,u64,u64->b`; evidence: Embedded hash 0x767F0AE99870FF7A at 0x144A81D39 (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B->resolve(0x14526E340)), +0x10 u64(q64), +0x18 u64(q64) -> calls 0x144AB5220, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:201 (commit 1aba18c). Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.json:2654-2662 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "weapon",
@@ -2997,12 +2997,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "weaponGuid",
           "type": "Any",
           "description": ""
         }
@@ -3016,7 +3016,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Returns the reserve ammo count for a specific ped weapon inventory GUID.",
       "return_description": "",
-      "notes": "evidence: Returns reserve ammo count for a specific ped weapon inventory GUID. Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:415 (commit 1aba18c). x64 ABI `h,u64->i32`; evidence: Embedded hash 0xDE0AE69BB7DC0EC5 at 0x144A81CAF (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B->resolve(0x14526E340)), +0x10 u64(q64) -> calls 0x1412E8440, returns cdqe 32-bit i32 to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:214 (commit 1aba18c).",
+      "notes": "evidence: Returns reserve ammo count for a specific ped weapon inventory GUID. Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:415 (commit 1aba18c). x64 ABI `h,u64->i32`; evidence: Embedded hash 0xDE0AE69BB7DC0EC5 at 0x144A81CAF (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B->resolve(0x14526E340)), +0x10 u64(q64) -> calls 0x1412E8440, returns cdqe 32-bit i32 to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:214 (commit 1aba18c). Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.json:2645-2653 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "weapon",
@@ -3307,12 +3307,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": "Ped handle"
         },
         {
-          "name": "p1",
+          "name": "item",
           "type": "uint",
           "description": "Weapon collection/loadout hash"
         },
@@ -3331,7 +3331,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Gives a weapon collection/loadout to a ped. There is no plain give-weapon native; the collection must be a loadout name from common.rpf/data/ai/loadouts.meta.",
       "return_description": "",
-      "notes": "MONEY-LOOKS-MOVEMENT: _GIVE_WEAPON_COLLECTION_TO_PED(ped, collection, joaat(\"loadout\")) is synchronous, but the collection is a loadout name from loadouts.meta (760 loadouts; 54 weapons have their own, e.g. LO_MISSION_DEFAULT_PISTOL). The LOADOUT_CHEAT_* names ViceMenu used were found in no game file and may give nothing. Kerosene changelog adds: it gives an NPC nothing on 1.0.2.1. Source: vicehook/docs/MONEY-LOOKS-MOVEMENT.md:66-71 (commit 805f710). Source: Kerosene/CHANGELOG.md:124-126 (commit 3b33474).",
+      "notes": "MONEY-LOOKS-MOVEMENT: _GIVE_WEAPON_COLLECTION_TO_PED(ped, collection, joaat(\"loadout\")) is synchronous, but the collection is a loadout name from loadouts.meta (760 loadouts; 54 weapons have their own, e.g. LO_MISSION_DEFAULT_PISTOL). The LOADOUT_CHEAT_* names ViceMenu used were found in no game file and may give nothing. Kerosene changelog adds: it gives an NPC nothing on 1.0.2.1. Source: vicehook/docs/MONEY-LOOKS-MOVEMENT.md:66-71 (commit 805f710). Source: Kerosene/CHANGELOG.md:124-126 (commit 3b33474). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:4658 (commit c003f0b).",
       "examples": [],
       "tags": [
         "weapon",
@@ -3796,12 +3796,12 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "weaponGuid",
           "type": "Any",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "removeReason",
           "type": "uint",
           "description": ""
         }
@@ -3815,7 +3815,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Submits a weapon-removal transaction for a ped's weapon GUID and removal reason, returning an integer status; Kerosene notes the game's own weapon removal uses the same transaction.",
       "return_description": "",
-      "notes": "x64 ABI `h,u64,u32->i32`; evidence: Embedded hash 0x6E7EEB7AAE3C48EA at 0x144A8D425; unpacks 16-byte ped handle [rax] + qword guidPtr [rax+10h] + u32 removeReason [rax+18h] -> calls impl 0x144AA4F90, sign-extends eax via cdqe to [rsi+8]. Source: VISE/docs/natives-verified-1.0.2.1.md:210 (commit 1aba18c). evidence: Submits remove tx via 0x0114A4C0 -> 0x0114A590 Source: VISE/docs/re-deep/inventory-weapons-combat-1.0.2.1.md:281 (commit 1aba18c). Upstream note: \"weapon items and, for the FIRST one whose carry class matches and that has a body object (item +0x38, so only weapons on the body), calls RVA 0x2EC0D10 with reason 0x8F86DE4F -> 0x1794D60 -> the remove transaction (0x114A4C0, the same one _REMOVE_WEAPON_FROM_PED_BY_GUID submits).\" Source: Kerosene/research/weapons/NOTES.md:57-61 (commit 3b33474).",
+      "notes": "x64 ABI `h,u64,u32->i32`; evidence: Embedded hash 0x6E7EEB7AAE3C48EA at 0x144A8D425; unpacks 16-byte ped handle [rax] + qword guidPtr [rax+10h] + u32 removeReason [rax+18h] -> calls impl 0x144AA4F90, sign-extends eax via cdqe to [rsi+8]. Source: VISE/docs/natives-verified-1.0.2.1.md:210 (commit 1aba18c). evidence: Submits remove tx via 0x0114A4C0 -> 0x0114A590 Source: VISE/docs/re-deep/inventory-weapons-combat-1.0.2.1.md:281 (commit 1aba18c). Upstream note: \"weapon items and, for the FIRST one whose carry class matches and that has a body object (item +0x38, so only weapons on the body), calls RVA 0x2EC0D10 with reason 0x8F86DE4F -> 0x1794D60 -> the remove transaction (0x114A4C0, the same one _REMOVE_WEAPON_FROM_PED_BY_GUID submits).\" Source: Kerosene/research/weapons/NOTES.md:57-61 (commit 3b33474). Source: VISE/docs/re-deep/inventory-weapons-combat-1.0.2.1.json:1059-1067 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "weapon",

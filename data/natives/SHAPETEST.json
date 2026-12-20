@@ -52,9 +52,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Queries a shape-test handle and returns status u32 (2 = result ready); writes four 16-byte out cells (hit flag, end point, normal, entity), requiring alignas(16) buffers because impl emits aligned vmovaps stores; never pass a failed-start handle.",
       "return_description": "",
-      "notes": "x64 ABI `i32,u64,u64,u64,u64,b->u32`; evidence: Embedded hash 0xAEF704E212175383 at 0x14445F3F0 (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32), +0x8 u64(q64), +0x10 u64(q64), +0x18 u64(q64), +0x20 u64(q64), +0x28 b(setne) -> calls 0x141ABA1A0, returns zero-extended u32 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:569 (commit 1aba18c). Upstream note: \"SHAPETEST::GET_SHAPE_TEST_RESULT_INCLUDING_MATERIAL Out-Pointer Pair-Copy: Stub 0x0445F320 executes vmovups xmm0, xmmword ptr [rax+0x20]; vmovups xmmword ptr [rsp+0x20], xmm0 — a compiler-vectorized stack copy of TWO 64-bit out-pointers (Hash* materialHash @ +0x20 and Entity* entityHit @ +0x28), refuting vi-natives's bogus by-value Entity p4.\" Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:172 (commit 1aba18c). Upstream note: \"vise::game::AlignedVec3: alignas(16) 4-float buffer for native out-pointers that emit aligned vmovaps stores (GET_GROUND_Z_AND_NORMAL_FOR_3D_COORD, GET_SHAPE_TEST_RESULT).\" Source: VISE/docs/modding-guide.md:270 (commit 1aba18c). Upstream note: \"Aligned SIMD Out-Pointers: Natives like GET_GROUND_Z_AND_NORMAL_FOR_3D_COORD and GET_SHAPE_TEST_RESULT emit aligned vmovaps stores to out-pointers — always back them with alignas(16) (vise::game::AlignedVec3).\" Source: VISE/docs/modding-guide.md:476 (commit 1aba18c).",
+      "notes": "x64 ABI `i32,u64,u64,u64,u64,b->u32`; evidence: Embedded hash 0xAEF704E212175383 at 0x14445F3F0 (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32), +0x8 u64(q64), +0x10 u64(q64), +0x18 u64(q64), +0x20 u64(q64), +0x28 b(setne) -> calls 0x141ABA1A0, returns zero-extended u32 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:569 (commit 1aba18c). Upstream note: \"SHAPETEST::GET_SHAPE_TEST_RESULT_INCLUDING_MATERIAL Out-Pointer Pair-Copy: Stub 0x0445F320 executes vmovups xmm0, xmmword ptr [rax+0x20]; vmovups xmmword ptr [rsp+0x20], xmm0 — a compiler-vectorized stack copy of TWO 64-bit out-pointers (Hash* materialHash @ +0x20 and Entity* entityHit @ +0x28), refuting vi-natives's bogus by-value Entity p4.\" Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:172 (commit 1aba18c). Upstream note: \"vise::game::AlignedVec3: alignas(16) 4-float buffer for native out-pointers that emit aligned vmovaps stores (GET_GROUND_Z_AND_NORMAL_FOR_3D_COORD, GET_SHAPE_TEST_RESULT).\" Source: VISE/docs/modding-guide.md:270 (commit 1aba18c). Upstream note: \"Aligned SIMD Out-Pointers: Natives like GET_GROUND_Z_AND_NORMAL_FOR_3D_COORD and GET_SHAPE_TEST_RESULT emit aligned vmovaps stores to out-pointers — always back them with alignas(16) (vise::game::AlignedVec3).\" Source: VISE/docs/modding-guide.md:476 (commit 1aba18c). Source: Kerosene/src/engine_vicehook.cpp:177-184 (commit 3b33474). Source: Kerosene/src/engine_vicehook.cpp:219-224 (commit 3b33474). Source: VISE/docs/modding-guide.md:476 (commit 1aba18c). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:569 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "shapetest",
@@ -105,9 +105,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Starts a synchronous LOS probe between two Vector3 points; Kerosene's checked-in-game pair passes flags -1 (everything) or 7 (map+props), the ignored entity, and options 7, then requires handle >0 before GET_SHAPE_TEST_RESULT.",
       "return_description": "",
-      "notes": "x64 ABI `v3,v3,i32,h,i32->i32`; evidence: Embedded hash 0x5CE1AA79C886F927 at 0x144462E77 (cmp [rcx+10h],0 + js); unpacks +0x0 v3(16B), +0x10 v3(16B), +0x20 i32(d32), +0x28 h(16B), +0x38 i32(d32) -> calls 0x14447E110, returns cdqe i32 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:575 (commit 1aba18c). Call site: \"The pair weapons.cpp's gun modes use (tested in game): everything (-1), the ignored entity, options 7.\" Source: Kerosene/src/engine_vicehook.cpp:215-216 (commit 3b33474). Call site: \"(START_EXPENSIVE_SYNCHRONOUS_SHAPE_TEST_LOS_PROBE + GET_SHAPE_TEST_RESULT, checked in game: status 2,\" Source: Kerosene/src/weapons.cpp:31 (commit 3b33474).",
+      "notes": "x64 ABI `v3,v3,i32,h,i32->i32`; evidence: Embedded hash 0x5CE1AA79C886F927 at 0x144462E77 (cmp [rcx+10h],0 + js); unpacks +0x0 v3(16B), +0x10 v3(16B), +0x20 i32(d32), +0x28 h(16B), +0x38 i32(d32) -> calls 0x14447E110, returns cdqe i32 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:575 (commit 1aba18c). Call site: \"The pair weapons.cpp's gun modes use (tested in game): everything (-1), the ignored entity, options 7.\" Source: Kerosene/src/engine_vicehook.cpp:215-216 (commit 3b33474). Call site: \"(START_EXPENSIVE_SYNCHRONOUS_SHAPE_TEST_LOS_PROBE + GET_SHAPE_TEST_RESULT, checked in game: status 2,\" Source: Kerosene/src/weapons.cpp:31 (commit 3b33474). Source: Kerosene/src/engine_vicehook.cpp:171-178 (commit 3b33474). Source: Kerosene/src/engine_vicehook.cpp:215-218 (commit 3b33474). Source: Kerosene/src/sandbox.cpp:723-729 (commit 3b33474). Source: Kerosene/src/weapons.cpp:31-32 (commit 3b33474).",
       "examples": [],
       "tags": [
         "shapetest",
@@ -280,9 +280,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "GTA VI signature is (Vector3, Vector3, int, Entity, int)->int, but gta6master warns this PC crosshair-probe hash appears in the Scarlett TSV only as unnamed/Any without a signature, so PC behavior is not confirmed equivalent.",
       "return_description": "",
-      "notes": "x64 ABI `v3,v3,i32,h,i32->i32`; evidence: Embedded hash 0xC22B06F181160A27 at 0x144463257 (cmp [rcx+10h],0 + js); unpacks +0x0 v3(16B), +0x10 v3(16B), +0x20 i32(d32), +0x28 h(16B), +0x38 i32(d32) -> calls 0x1456C3330, returns cdqe i32 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:572 (commit 1aba18c). Upstream note: \"PC 准星探测 hash 0xC22B06F181160A27 也出现在 Scarlett TSV，但登记为 unnamed/Any 且无参数签名。PC 地图揭示使用的另一 hash 0xA99134918CCB7BFD 也在目标表中以同样未命名状态出现，与准星传送无关。hash 存在只能证明映像中有对应 Native handler slot，不能证明其返回结果、输出结构或 PC 用法在 Scarlett 中等价。Scarlett 的目标任务标记 registry、当前 objective/mission-start 选择，以及 shape-probe/ground-hit 的异步结果链尚未确认。\" Source: gta6master/analysis/pc-modifier-review.md:312 (commit c003f0b).",
+      "notes": "x64 ABI `v3,v3,i32,h,i32->i32`; evidence: Embedded hash 0xC22B06F181160A27 at 0x144463257 (cmp [rcx+10h],0 + js); unpacks +0x0 v3(16B), +0x10 v3(16B), +0x20 i32(d32), +0x28 h(16B), +0x38 i32(d32) -> calls 0x1456C3330, returns cdqe i32 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:572 (commit 1aba18c). Upstream note: \"PC 准星探测 hash 0xC22B06F181160A27 也出现在 Scarlett TSV，但登记为 unnamed/Any 且无参数签名。PC 地图揭示使用的另一 hash 0xA99134918CCB7BFD 也在目标表中以同样未命名状态出现，与准星传送无关。hash 存在只能证明映像中有对应 Native handler slot，不能证明其返回结果、输出结构或 PC 用法在 Scarlett 中等价。Scarlett 的目标任务标记 registry、当前 objective/mission-start 选择，以及 shape-probe/ground-hit 的异步结果链尚未确认。\" Source: gta6master/analysis/pc-modifier-review.md:312 (commit c003f0b). Source: gta6master/analysis/pc-modifier-review.md:312 (commit c003f0b). Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:572 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "shapetest",
@@ -371,9 +371,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Starts a multi-part player switch from a one-cell struct (from/to positions, models, heading, inside flag, flags); rejects when a switch or handoff is active and sets switch type 4, polled by IS_SWITCH_TO_MULTI_FIRSTPART_FINISHED.",
       "return_description": "",
-      "notes": "x64 ABI `u64->`; evidence: Embedded hash 0x0D8AD85198086247 at 0x144462F1A; unpacks [rax+0x0]:u64 -> impl 0x14447E010, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:337 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:150824 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools iter1-medium.",
+      "notes": "x64 ABI `u64->`; evidence: Embedded hash 0x0D8AD85198086247 at 0x144462F1A; unpacks [rax+0x0]:u64 -> impl 0x14447E010, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:337 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:150824 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools iter1-medium. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:150824-150846 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "shapetest",
@@ -405,9 +405,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Starts a player handoff switch from a one-cell struct {fromPed, toPed, flags, type}; requires and clears prefetched state 0x1476D4D68==1 and sets switch type 5, unlike the 4-argument GTA V switch.",
       "return_description": "",
-      "notes": "x64 ABI `u64->`; evidence: Embedded hash 0x418326E5C44A0CB2 at 0x144462ECA; unpacks [rax+0x0]:u64 -> impl 0x14447E070 (CPed* resolve (0x14526E340)), void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:336 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:151374 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools iter1-medium.",
+      "notes": "x64 ABI `u64->`; evidence: Embedded hash 0x418326E5C44A0CB2 at 0x144462ECA; unpacks [rax+0x0]:u64 -> impl 0x14447E070 (CPed* resolve (0x14526E340)), void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:336 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:151374 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools iter1-medium. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:151374-151397 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "shapetest",

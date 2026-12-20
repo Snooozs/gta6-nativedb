@@ -32,9 +32,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Attaches a 32-bit JOAAT32 PropSet hash to a vehicle entity through 0x03D58700.",
       "return_description": "",
-      "notes": "VISE signature `(+0x00..+0x0F Entity_16B vehicle, +0x10 u32 propsetHash) -> void`; evidence: PROPSET::_ADD_PROP_SET_FOR_VEHICLE Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:308 (commit 1aba18c).",
+      "notes": "VISE signature `(+0x00..+0x0F Entity_16B vehicle, +0x10 u32 propsetHash) -> void`; evidence: PROPSET::_ADD_PROP_SET_FOR_VEHICLE Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:308 (commit 1aba18c). Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.json:3060-3077 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "propset",
@@ -128,9 +128,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Populates an ItemSet (helper 0x008BC530, max 256 entries) with entities from a PropSet; quirk: p2 filterMask at +0x18 is read as full 64-bit qword, not 32-bit Hash.",
       "return_description": "",
-      "notes": "VISE signature `(+0x00..+0x0F PropSet_16B propset, +0x10 i32 itemSetId, +0x18 u64 filterMask, +0x20 BOOL p3, +0x28 BOOL p4) -> i32`; evidence: PROPSET::_GET_ENTITIES_FROM_PROP_SET Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:313 (commit 1aba18c). VISE signature `(Entity p0, ItemSet p1, Hash p2, BOOL p3, BOOL p4) -> int (rage.tools listing-guess)`; x64 ABI `h,i32,u64,b,b->i32`; evidence: param_width_64bit_mismatch: p2 (Hash p2 @ +0x18) is loaded as full 64-bit qword (u64 pointer/64-bit hash/ID), not 32-bit Hash. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:125 (commit 1aba18c).",
+      "notes": "VISE signature `(+0x00..+0x0F PropSet_16B propset, +0x10 i32 itemSetId, +0x18 u64 filterMask, +0x20 BOOL p3, +0x28 BOOL p4) -> i32`; evidence: PROPSET::_GET_ENTITIES_FROM_PROP_SET Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:313 (commit 1aba18c). VISE signature `(Entity p0, ItemSet p1, Hash p2, BOOL p3, BOOL p4) -> int (rage.tools listing-guess)`; x64 ABI `h,i32,u64,b,b->i32`; evidence: param_width_64bit_mismatch: p2 (Hash p2 @ +0x18) is loaded as full 64-bit qword (u64 pointer/64-bit hash/ID), not 32-bit Hash. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:125 (commit 1aba18c). Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.json:3160-3192 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:2864-2876 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "propset",
@@ -166,9 +166,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the 16-byte PropSet handle stored in a vehicle's slot index 0..7; the slot parameter is constrained to 0-7.",
       "return_description": "",
-      "notes": "VISE signature `(+0x00..+0x0F Entity_16B vehicle, +0x10 i32 slotIndex_0_to_7) -> PropSet_16B`; evidence: PROPSET::_GET_VEHICLE_PROP_SET Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:311 (commit 1aba18c).",
+      "notes": "VISE signature `(+0x00..+0x0F Entity_16B vehicle, +0x10 i32 slotIndex_0_to_7) -> PropSet_16B`; evidence: PROPSET::_GET_VEHICLE_PROP_SET Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:311 (commit 1aba18c). Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.json:3116-3133 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "propset",
@@ -199,9 +199,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Looks up the 32-bit PropSet hash in tables at 0x14ABCC538/0x14ABCC548/0x14ABCC550 and returns whether the matching streaming resource is resident.",
       "return_description": "",
-      "notes": "VISE signature `(+0x00 u32 propsetHash) -> BOOL`; evidence: PROPSET::_HAS_PROP_SET_LOADED_2 Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:306 (commit 1aba18c).",
+      "notes": "VISE signature `(+0x00 u32 propsetHash) -> BOOL`; evidence: PROPSET::_HAS_PROP_SET_LOADED_2 Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:306 (commit 1aba18c). Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.json:3026-3038 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "propset",
@@ -232,9 +232,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Requests a PropSet by 32-bit hash from streaming store 0x14AB7EE48 (script resource/module type 0x28) through 0x00117F00; returns BOOL.",
       "return_description": "",
-      "notes": "VISE signature `(+0x00 u32 propsetHash) -> BOOL`; evidence: PROPSET::_REQUEST_PROP_SET_2 Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:305 (commit 1aba18c).",
+      "notes": "VISE signature `(+0x00 u32 propsetHash) -> BOOL`; evidence: PROPSET::_REQUEST_PROP_SET_2 Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:305 (commit 1aba18c). Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.json:3008-3021 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "propset",

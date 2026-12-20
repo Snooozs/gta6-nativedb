@@ -945,7 +945,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "iplHash64",
           "type": "Any",
           "description": ""
         }
@@ -959,7 +959,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Misnamed upstream as _EVICT_IPL_HASH: calls the same state-0 request function as REQUEST_IPL_HASH, so calling it requests the IPL instead of evicting it.",
       "return_description": "",
-      "notes": "evidence: (+0x00 u64 iplHash64) -> void — CONTRADICTS UPSTREAM NAME! Calls the EXACT same function 0x0446BBF0 -> 0x023D7590(u64, dl=0) as REQUEST_IPL_HASH. Does NOT evict; it REQUESTS the IPL! Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:182 (commit 1aba18c). VISE signature `(Hash p0) -> void`; x64 ABI `u64->`; evidence: vi-natives names this STREAMING::_EVICT_IPL_HASH (estimate low), but stub 0x04469FB0 jumps to 0x14446BBF0 -> 0x1423D7590 (xor edx, edx; jmp 0x1423D72A0, state=0 REQUEST), identical to STREAMING::REQUEST_IPL_HASH (0x85651925A68983A5)! Calling it REQUESTS the IPL instead of evicting it. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:103 (commit 1aba18c). Upstream note: \"STREAMING::_EVICT_IPL_HASH (0x34C4F8991623E404 @ 0x04468CD0) is MISNAMED upstream: it calls 0x0446BBF0 -> 0x023D7590(u64, dl=0), which is identical to STREAMING::REQUEST_IPL_HASH.\" Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:167 (commit 1aba18c). Upstream note: \"state = 0 (0x1423D7590, xor edx, edx): called by STREAMING::REQUEST_IPL_HASH (0x85651925A68983A5) and STREAMING::_EVICT_IPL_HASH (0x34C4F8991623E404). _EVICT_IPL_HASH (estimate low in vi-natives) is misnamed — calling it requests the IPL rather than evicting it.\" Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:34 (commit 1aba18c).",
+      "notes": "evidence: (+0x00 u64 iplHash64) -> void — CONTRADICTS UPSTREAM NAME! Calls the EXACT same function 0x0446BBF0 -> 0x023D7590(u64, dl=0) as REQUEST_IPL_HASH. Does NOT evict; it REQUESTS the IPL! Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:182 (commit 1aba18c). VISE signature `(Hash p0) -> void`; x64 ABI `u64->`; evidence: vi-natives names this STREAMING::_EVICT_IPL_HASH (estimate low), but stub 0x04469FB0 jumps to 0x14446BBF0 -> 0x1423D7590 (xor edx, edx; jmp 0x1423D72A0, state=0 REQUEST), identical to STREAMING::REQUEST_IPL_HASH (0x85651925A68983A5)! Calling it REQUESTS the IPL instead of evicting it. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:103 (commit 1aba18c). Upstream note: \"STREAMING::_EVICT_IPL_HASH (0x34C4F8991623E404 @ 0x04468CD0) is MISNAMED upstream: it calls 0x0446BBF0 -> 0x023D7590(u64, dl=0), which is identical to STREAMING::REQUEST_IPL_HASH.\" Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:167 (commit 1aba18c). Upstream note: \"state = 0 (0x1423D7590, xor edx, edx): called by STREAMING::REQUEST_IPL_HASH (0x85651925A68983A5) and STREAMING::_EVICT_IPL_HASH (0x34C4F8991623E404). _EVICT_IPL_HASH (estimate low in vi-natives) is misnamed — calling it requests the IPL rather than evicting it.\" Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:34 (commit 1aba18c). Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.json:2033-2049 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "script",
@@ -1224,9 +1224,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "For a junction id and entrance index, fills a 0x40-byte out struct with position, computed heading (atan2(-x,y)), ushort +0x44, flags bits, and light state; returns bool.",
       "return_description": "",
-      "notes": "VISE signature `(int p0, int p1, Any p2) -> BOOL`; x64 ABI `i32,i32,u64->b`; evidence: Upgrades vi-natives Any slot(s) to concrete x64 types: p2@+0x10: Any -> u64 (mov r8, qword ptr [rax + 0x10]). Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:186 (commit 1aba18c). x64 ABI `i32,i32,u64->b`; evidence: Embedded hash 0xC20997AF2658F6AD at 0x144469ADA; unpacks [rax+0x0]:i32, [rax+0x8]:i32, [rax+0x10]:u64 -> impl 0x14446C730, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:528 (commit 1aba18c).",
+      "notes": "VISE signature `(int p0, int p1, Any p2) -> BOOL`; x64 ABI `i32,i32,u64->b`; evidence: Upgrades vi-natives Any slot(s) to concrete x64 types: p2@+0x10: Any -> u64 (mov r8, qword ptr [rax + 0x10]). Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:186 (commit 1aba18c). x64 ABI `i32,i32,u64->b`; evidence: Embedded hash 0xC20997AF2658F6AD at 0x144469ADA; unpacks [rax+0x0]:i32, [rax+0x8]:i32, [rax+0x10]:u64 -> impl 0x14446C730, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:528 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:93706 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "script",

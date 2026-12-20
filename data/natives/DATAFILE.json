@@ -98,9 +98,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Exact RDR2 match: calls vfunc +0x18 on parseddata manager 0x14AAD45A0 and returns a handle from +0x10 or -1; called after _PARSEDDATA_DOES_FILE_EXIST.",
       "return_description": "",
-      "notes": "x64 ABI `u32->i32`; evidence: Embedded hash 0xA0EA9D0D2682726F at 0x143CD4FF2 (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32) -> calls 0x143CE0E20, returns cdqe i32 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:550 (commit 1aba18c).",
+      "notes": "x64 ABI `u32->i32`; evidence: Embedded hash 0xA0EA9D0D2682726F at 0x143CD4FF2 (cmp [rcx+10h],0 + js); unpacks +0x0 u32(d32) -> calls 0x143CE0E20, returns cdqe i32 to [rsi+8]. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:550 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:16366-16388 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "datafile",
@@ -131,9 +131,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Same native as RDR2 community _PARSEDDATA_UNLOAD_FILE: finds the parsed file by id and calls its release vfunc +0x20; scripts call it when done reading.",
       "return_description": "",
-      "notes": "x64 ABI `i32->`; evidence: Embedded hash 0x3FA07E46ED6A980F at 0x143CD50A9 (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32) -> calls 0x1418343A0, returns void. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:547 (commit 1aba18c).",
+      "notes": "x64 ABI `i32->`; evidence: Embedded hash 0x3FA07E46ED6A980F at 0x143CD50A9 (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32) -> calls 0x1418343A0, returns void. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:547 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:16162-16186 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "datafile",
