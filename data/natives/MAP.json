@@ -901,7 +901,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "map",
           "type": "uint",
           "description": ""
         }
@@ -915,7 +915,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Requests a minimap fog-of-war update for a fog-map hash; Kerosene calls it with TRUE and fog-map hash 0x36548962 after revealing map points.",
       "return_description": "",
-      "notes": "x64 ABI `b,u32->`; evidence: Embedded hash 0x0815AC2C9CD55EF4 at 0x1444C3720; unpacks [rax+0x0]:b, [rax+0x8]:u32 -> impl 0x1444EDEB0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:576 (commit 1aba18c). Upstream note: \"_SET_MINIMAP_FOW_SHOULD_UPDATE(BOOL, Hash) 0x0815AC2C9CD55EF4, guide name only.\" Source: Kerosene/research/map/NOTES.md:9 (commit 3b33474). Upstream note: \"Reveals on it clear the pause map's fog (checked in game: points 20-25 m apart, then the whole map), followed by _SET_MINIMAP_FOW_SHOULD_UPDATE(TRUE, 0x36548962).\" Source: Kerosene/research/map/NOTES.md:34-40 (commit 3b33474).",
+      "notes": "x64 ABI `b,u32->`; evidence: Embedded hash 0x0815AC2C9CD55EF4 at 0x1444C3720; unpacks [rax+0x0]:b, [rax+0x8]:u32 -> impl 0x1444EDEB0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:576 (commit 1aba18c). Upstream note: \"_SET_MINIMAP_FOW_SHOULD_UPDATE(BOOL, Hash) 0x0815AC2C9CD55EF4, guide name only.\" Source: Kerosene/research/map/NOTES.md:9 (commit 3b33474). Upstream note: \"Reveals on it clear the pause map's fog (checked in game: points 20-25 m apart, then the whole map), followed by _SET_MINIMAP_FOW_SHOULD_UPDATE(TRUE, 0x36548962).\" Source: Kerosene/research/map/NOTES.md:34-40 (commit 3b33474). Source: discovery_next2/VI-MP/client/mapreveal.h:20 (commit e00993b).",
       "examples": [],
       "tags": [
         "map",

@@ -767,7 +767,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "cam",
           "type": "int",
           "description": ""
         }
@@ -779,7 +779,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "1.0.2.1 stub reads i32 cam argument and calls 0x143CE1530(), returning BOOL via movzx eax,al; embedded hash at 0x143CD3B23.",
       "return_description": "",
       "notes": "x64 ABI `i32->b`; evidence: Reads i32 cam ([rax]->ecx); calls 0x143CE1530(), returns movzx eax,al bool; embedded hash 0xE7EF47199C103381 at 0x143CD3B23. Source: VISE/docs/natives-verified-1.0.2.1.md:57 (commit 1aba18c). x64 ABI `i32->b`; evidence: Embedded hash 0xE7EF47199C103381 at 0x143CD3B23; unpacks [rax+0x0]:i32 -> impl 0x143CE1530, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:831 (commit 1aba18c).",
       "examples": [],
@@ -833,7 +833,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "cam",
           "type": "int",
           "description": "Camera handle"
         }
@@ -847,7 +847,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Checks whether the given script camera is actually rendering.",
       "return_description": "",
-      "notes": "Kerosene freecam uses IS_CAM_RENDERING (alongside checking the rendered camera position) to verify that a camera handle really renders. Source: Kerosene/src/freecam.cpp:3-7 (commit 3b33474).",
+      "notes": "Kerosene freecam uses IS_CAM_RENDERING (alongside checking the rendered camera position) to verify that a camera handle really renders. Source: Kerosene/src/freecam.cpp:3-7 (commit 3b33474). Source: VISE/docs/natives-verified-1.0.2.1.md:58 (commit 1aba18c).",
       "examples": [
         {
           "lang": "cpp",
@@ -2098,7 +2098,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "gta6master's set_camera_shake rejects non-finite amplitude or values outside [0.0, 5.0], then queues a call to this native with the float amplitude; 1 arg, float->void.",
       "return_description": "",
-      "notes": "x64 ABI `f32->`; evidence: Embedded hash 0x3B5BB7C7A8F1CA0A at 0x143CD74EB; unpacks [rax+0x0]:f32 -> impl 0x143CDDB90, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:884 (commit 1aba18c). Source: gta6master/src/game_features.cpp:1956-1962 (commit c003f0b). Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:884 (commit 1aba18c).",
+      "notes": "x64 ABI `f32->`; evidence: Embedded hash 0x3B5BB7C7A8F1CA0A at 0x143CD74EB; unpacks [rax+0x0]:f32 -> impl 0x143CDDB90, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:884 (commit 1aba18c). Source: gta6master/src/game_features.cpp:1956-1962 (commit c003f0b).",
       "examples": [],
       "tags": [
         "cam",

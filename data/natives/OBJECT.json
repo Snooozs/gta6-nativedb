@@ -32,9 +32,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "VISE ECS RE maps it to CObjectECS_C0B +0x28 QWORD RW shared with _FORCE_SHATTER_ENTITY, HIDE_PORTABLE_PICKUP_WHEN_DETACHED.",
       "return_description": "",
-      "notes": "Upstream flag: third-party name contradicts binary layout ordering. x64 ABI `h,b->`; evidence: BLOCK_PICKUP_FROM_PLAYER_COLLECTION Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:634 (commit 1aba18c).",
+      "notes": "Upstream flag: third-party name contradicts binary layout ordering. x64 ABI `h,b->`; evidence: BLOCK_PICKUP_FROM_PLAYER_COLLECTION Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:634 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:44994 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:45226-45245 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "object",
@@ -53,12 +53,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "pickupHash",
           "type": "uint",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "pos",
           "type": "Vector3",
           "description": ""
         },
@@ -290,9 +290,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "Upgrades Any p0 at +0x0 to a concrete 64-bit u64 (mov rcx, qword ptr [rax]); returns BOOL (impl 0x143CE3B40).",
+      "description": "Queries whether door-system physics are loaded, returning BOOL; takes a 64-bit u64 p0 (upgraded from the generic Any slot) and calls impl 0x143CE3B40.",
       "return_description": "",
-      "notes": "VISE signature `(Any p0) -> BOOL`; x64 ABI `u64->b`; evidence: p0 (p0)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:204 (commit 1aba18c). x64 ABI `u64->b`; evidence: DOOR_SYSTEM_GET_IS_PHYSICS_LOADED Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:636 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:12433-12445 (commit 1aba18c).",
+      "notes": "VISE signature `(Any p0) -> BOOL`; x64 ABI `u64->b`; evidence: p0 (p0)@+0x0: Any -> u64 (mov rcx, qword ptr [rax]). Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:204 (commit 1aba18c). x64 ABI `u64->b`; evidence: DOOR_SYSTEM_GET_IS_PHYSICS_LOADED Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:636 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:12433-12445 (commit 1aba18c). DESCRIPTION REPLACEMENT NOTE (2026-12-20): Behavior/readability summary grounded in the cited VISE/Vanta/sixexplorer/gta6master evidence.",
       "examples": [],
       "tags": [
         "object",
@@ -852,9 +852,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "Pure void NOOP stub in 1.0.2.1 (profiler lock/unlock only, no implementation call); ragetools identifies it as _REMOVE_LOCAL_PLAYER_CONTROL_OVERRIDE, called with GET_PLAYER_INDEX().",
+      "description": "Pure void NOOP stub in 1.0.2.1: only profiler enter/exit runs and no implementation is called. VISE/ragetools instead label the hash PLAYER::_REMOVE_LOCAL_PLAYER_CONTROL_OVERRIDE, called with GET_PLAYER_INDEX().",
       "return_description": "",
-      "notes": "VISE signature `(Player player) -> void`; x64 ABI `i32->`; evidence: [noop_stub] Pure NOOP stub in 1.0.2.1 (no implementation callee; profiler enter/exit only). Upstream vi-natives confidence: rage.tools exe-ghidra-consensus. Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:186 (commit 1aba18c). x64 ABI `i32->`; evidence: PLAYER::_REMOVE_LOCAL_PLAYER_CONTROL_OVERRIDE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:217 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:130489 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:130489-130514 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7).",
+      "notes": "VISE signature `(Player player) -> void`; x64 ABI `i32->`; evidence: [noop_stub] Pure NOOP stub in 1.0.2.1 (no implementation callee; profiler enter/exit only). Upstream vi-natives confidence: rage.tools exe-ghidra-consensus. Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:186 (commit 1aba18c). x64 ABI `i32->`; evidence: PLAYER::_REMOVE_LOCAL_PLAYER_CONTROL_OVERRIDE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:217 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:130489 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:130489-130514 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). DESCRIPTION REPLACEMENT NOTE (2026-12-20): Behavior/readability summary grounded in the cited VISE/Vanta/sixexplorer/gta6master evidence.",
       "examples": [],
       "tags": [
         "object",
@@ -924,9 +924,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "VISE ECS RE maps it to CObjectECS_C0A +0x304 DWORD RW shared with SET_OBJECT_TAKES_DAMAGE_FROM_COLLIDING_WITH_BUILDINGS, _HIDE_OBJECT_WHEN_DETACHED.",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: Embedded hash 0x106F150ABF9EC807 at 0x144C16A6B; unpacks [rax+0x0]:16B(h), [rax+0x10]:b -> impl 0x144C1A670, void. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:406 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b->`; evidence: Embedded hash 0x106F150ABF9EC807 at 0x144C16A6B; unpacks [rax+0x0]:16B(h), [rax+0x10]:b -> impl 0x144C1A670, void. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:406 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:44701 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:44929-44944 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "object",
@@ -1259,9 +1259,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "VISE ECS RE maps it to CObjectECS_C0A +0x304 DWORD RW shared with SET_ACTIVATE_OBJECT_PHYSICS_AS_SOON_AS_IT_IS_UNFROZEN, _HIDE_OBJECT_WHEN_DETACHED.",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: SET_OBJECT_TAKES_DAMAGE_FROM_COLLIDING_WITH_BUILDINGS Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:652 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b->`; evidence: SET_OBJECT_TAKES_DAMAGE_FROM_COLLIDING_WITH_BUILDINGS Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:652 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:44701 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:44929-44944 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "object",
@@ -1297,9 +1297,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "VISE ECS RE maps it to CPedECS_C33 (CPedPlayerControlComponent) +0x10C8->+0xFC0 DWORD R shared with _SET_ENTITY_TARGETTABLE, _IS_PED_TARGETTING_ANYTHING; +0x10B0 QWORD R shared with _SET_ENTITY_TARGETTABLE, _SET_OBJECT_TARGETTABLE_FOCUS.",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: SET_OBJECT_TARGETTABLE Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:653 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b->`; evidence: SET_OBJECT_TARGETTABLE Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:653 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:28639 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:28647 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:31482-31506 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:30153-30172 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "object",
@@ -1373,9 +1373,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "VISE ECS RE maps it to CObjectECS_C0B +0x30 BYTE RW fan-in 1.",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: SET_PICKUP_NOT_LOOTABLE Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:656 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b->`; evidence: SET_PICKUP_NOT_LOOTABLE Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:656 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:44994 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:45272-45283 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "object",
@@ -4019,9 +4019,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "VISE ECS RE maps it to CPedECS_C33 (CPedPlayerControlComponent) +0x10C8->+0x14F0 DWORD R shared with _SET_ENTITY_TARGETTABLE, _IS_PED_TARGETTING_ENTITY; +0x10B0 QWORD R shared with _SET_ENTITY_TARGETTABLE, SET_OBJECT_TARGETTABLE.",
       "return_description": "",
-      "notes": "x64 ABI `h,b,b->`; evidence: _SET_OBJECT_TARGETTABLE_FOCUS Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:772 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b,b->`; evidence: _SET_OBJECT_TARGETTABLE_FOCUS Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:772 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:28639 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:28647 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:31788-31810 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:30153-30172 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "object",

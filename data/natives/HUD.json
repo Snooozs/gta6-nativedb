@@ -21,7 +21,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "0-arg stub calls 0x1444F45D0() and returns BOOL via movzx eax,al; embedded hash at 0x1444C00AE.",
       "return_description": "",
       "notes": "x64 ABI `->b`; evidence: 0 args; calls 0x1444F45D0(), returns movzx eax,al bool; embedded hash 0x209EC5DE7DC4084E at 0x1444C00AE. Source: VISE/docs/natives-verified-1.0.2.1.md:72 (commit 1aba18c). x64 ABI `->b`; evidence: Embedded hash 0x209EC5DE7DC4084E at 0x1444C00AE; 0 args -> impl 0x1444F45D0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:316 (commit 1aba18c).",
       "examples": [],
@@ -48,7 +48,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "0-arg void stub calls 0x1444F8070(); embedded hash at 0x1444BCCEF.",
       "return_description": "",
       "notes": "x64 ABI `->`; evidence: 0 args, void return; calls 0x1444F8070(); embedded hash 0xF157B2F9A70BBE46 at 0x1444BCCEF. Source: VISE/docs/natives-verified-1.0.2.1.md:73 (commit 1aba18c). x64 ABI `->`; evidence: Embedded hash 0xF157B2F9A70BBE46 at 0x1444BCCEF; 0 args -> impl 0x1444F8070, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:289 (commit 1aba18c).",
       "examples": [],
@@ -370,9 +370,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "Quirk in 1.0.2.1: the handler truncates the second integer argument (player slot) to 8 bits before calling implementation 0x1444EF1C0.",
+      "description": "Sets a blip's name to a player name from (Blip p0, int p1); in 1.0.2.1 the handler truncates the player-slot p1 argument to 8 bits before calling implementation 0x1444EF1C0.",
       "return_description": "",
-      "notes": "VISE signature `(Blip p0, int p1) -> void`; x64 ABI `i32,i32->`; evidence: Stub truncates script integer cell to u8 at +0x8 (u8_trunc: mov dl, byte ptr [rax + 8]) before calling impl 0x1444EF1C0. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:147 (commit 1aba18c). x64 ABI `i32,i32->`; evidence: Embedded hash 0xE43D4BA6F6C22A5C at 0x1444C29AC; unpacks [rax+0x0]:i32, [rax+0x8]:u8 -> impl 0x1444EF1C0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:571 (commit 1aba18c). Source: VISE/docs/ragetools-diff-report.md:794 (commit 1aba18c).",
+      "notes": "VISE signature `(Blip p0, int p1) -> void`; x64 ABI `i32,i32->`; evidence: Stub truncates script integer cell to u8 at +0x8 (u8_trunc: mov dl, byte ptr [rax + 8]) before calling impl 0x1444EF1C0. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:147 (commit 1aba18c). x64 ABI `i32,i32->`; evidence: Embedded hash 0xE43D4BA6F6C22A5C at 0x1444C29AC; unpacks [rax+0x0]:i32, [rax+0x8]:u8 -> impl 0x1444EF1C0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:571 (commit 1aba18c). Source: VISE/docs/ragetools-diff-report.md:794 (commit 1aba18c). DESCRIPTION REPLACEMENT NOTE (2026-12-20): Behavior/readability summary grounded in the cited VISE/Vanta/sixexplorer/gta6master evidence.",
       "examples": [],
       "tags": [
         "hud",

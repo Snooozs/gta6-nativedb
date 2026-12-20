@@ -80,9 +80,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "VISE maps this BOOL query to CPedECS_C47 (Ped Vehicle Seating & Transport State); component flag bytes +0x10..+0x12 include bit 0x20; signature takes two entities and a bool.",
+      "description": "BOOL query mapped by VISE to CPedECS_C47 (Ped Vehicle Seating & Transport State), whose +0x10..+0x12 flag bytes include bit 0x20; takes two entities and a bool.",
       "return_description": "",
-      "notes": "Call site: \"| CPedECS_C47 | Ped Vehicle Seating & Transport State | 0x007DD600, 0x04302460 | 0x03F327A0 | 105 | +0x10 (BYTE/DWORD RW, bit 0x20), +0x11 (bit 0x08), +0x12 (bit 0x10) | AITRANSPORT::IS_PED_ENTERING_TRANSPORT, AITRANSPORT::SET_PED_OFF_TRANSPORT_SEAT, PLAYER::GET_PLAYERS_LAST_VEHICLE |\" Source: VISE/docs/architecture/gta6-scarlett-ecs-reference.md:274 (commit 1aba18c).",
+      "notes": "Call site: \"| CPedECS_C47 | Ped Vehicle Seating & Transport State | 0x007DD600, 0x04302460 | 0x03F327A0 | 105 | +0x10 (BYTE/DWORD RW, bit 0x20), +0x11 (bit 0x08), +0x12 (bit 0x10) | AITRANSPORT::IS_PED_ENTERING_TRANSPORT, AITRANSPORT::SET_PED_OFF_TRANSPORT_SEAT, PLAYER::GET_PLAYERS_LAST_VEHICLE |\" Source: VISE/docs/architecture/gta6-scarlett-ecs-reference.md:274 (commit 1aba18c). DESCRIPTION REPLACEMENT NOTE (2026-12-20): Behavior/readability summary grounded in the cited VISE/Vanta/sixexplorer/gta6master evidence.",
       "examples": [],
       "tags": [
         "aitransport",
@@ -118,9 +118,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "VISE ECS RE maps it to CPedECS_C47 +0x4E0 DWORD R shared with IS_PED_ENTERING_TRANSPORT, _SWAP_DRIVER_SEAT; +0x4E4 DWORD R shared with IS_PED_ENTERING_TRANSPORT, GET_VEHICLE_PED_IS_ENTERING.",
       "return_description": "",
-      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x04BF5B00, 224 script call sites, 4 arg cells, 1 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0x660639BC60157048 (IS_PED_EXITING_TRANSPORT). VISE ECS metadata lists this native under component CPedECS_C47, handler_rva None, impl_rva None. sixexplorer signature metadata supplies parameter names: p0=ped, p1=transportEntity. Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:40342 (commit 1aba18c143e96b9eda6b8170456d1e0fcbd5ec4c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:328-355 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x9FEA8FB799F9C643 (accessed 2026-12-19).",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x04BF5B00, 224 script call sites, 4 arg cells, 1 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted rdr3 hash 0x660639BC60157048 (IS_PED_EXITING_TRANSPORT). VISE ECS metadata lists this native under component CPedECS_C47, handler_rva None, impl_rva None. sixexplorer signature metadata supplies parameter names: p0=ped, p1=transportEntity. Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:40342 (commit 1aba18c143e96b9eda6b8170456d1e0fcbd5ec4c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:328-355 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x9FEA8FB799F9C643 (accessed 2026-12-19). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:40296 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:41434-41447 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:41448-41471 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "ecs-component"
@@ -154,9 +154,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "VISE maps this void setter to CPedECS_C47 (Ped Vehicle Seating & Transport State), whose +0x10..+0x12 flag bytes include bit 0x20; signature (Entity, int)->void.",
+      "description": "Void setter mapped by VISE to CPedECS_C47 (Ped Vehicle Seating & Transport State), whose +0x10..+0x12 flag bytes include bit 0x20; takes an entity and an int.",
       "return_description": "",
-      "notes": "Call site: \"| CPedECS_C47 | Ped Vehicle Seating & Transport State | 0x007DD600, 0x04302460 | 0x03F327A0 | 105 | +0x10 (BYTE/DWORD RW, bit 0x20), +0x11 (bit 0x08), +0x12 (bit 0x10) | AITRANSPORT::IS_PED_ENTERING_TRANSPORT, AITRANSPORT::SET_PED_OFF_TRANSPORT_SEAT, PLAYER::GET_PLAYERS_LAST_VEHICLE |\" Source: VISE/docs/architecture/gta6-scarlett-ecs-reference.md:274 (commit 1aba18c).",
+      "notes": "Call site: \"| CPedECS_C47 | Ped Vehicle Seating & Transport State | 0x007DD600, 0x04302460 | 0x03F327A0 | 105 | +0x10 (BYTE/DWORD RW, bit 0x20), +0x11 (bit 0x08), +0x12 (bit 0x10) | AITRANSPORT::IS_PED_ENTERING_TRANSPORT, AITRANSPORT::SET_PED_OFF_TRANSPORT_SEAT, PLAYER::GET_PLAYERS_LAST_VEHICLE |\" Source: VISE/docs/architecture/gta6-scarlett-ecs-reference.md:274 (commit 1aba18c). DESCRIPTION REPLACEMENT NOTE (2026-12-20): Behavior/readability summary grounded in the cited VISE/Vanta/sixexplorer/gta6master evidence.",
       "examples": [],
       "tags": [
         "aitransport",
@@ -266,9 +266,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "VISE maps this void native to CPedECS_C46 (Ped Task / Intelligence / Transport), a 216-byte component with DWORD +0x60 and pointer +0x190.",
+      "description": "Void transport/task native mapped by VISE to CPedECS_C46 (Ped Task / Intelligence / Transport), a 216-byte component with a DWORD at +0x60 and a pointer at +0x190.",
       "return_description": "",
-      "notes": "Call site: \"| CPedECS_C46 | Ped Task / Intelligence / Transport | 0x04DA10F0 | 0x03F32810 | 216 | +0x60 (DWORD RW), +0x190 (ptr), +0x350->+0x68, +0x3C3 (bit 0x20), +0x3C4 (bit 0x20), +0x668->+0x10 | AITRANSPORT::TASK_EXIT_TRANSPORT, PED::IS_PED_RESPONDING_TO_THREAT, PED::GET_JACK_TARGET, TASK::TASK_VEHICLE_DRIVE_TO_DESTINATION |\" Source: VISE/docs/architecture/gta6-scarlett-ecs-reference.md:272 (commit 1aba18c).",
+      "notes": "Call site: \"| CPedECS_C46 | Ped Task / Intelligence / Transport | 0x04DA10F0 | 0x03F32810 | 216 | +0x60 (DWORD RW), +0x190 (ptr), +0x350->+0x68, +0x3C3 (bit 0x20), +0x3C4 (bit 0x20), +0x668->+0x10 | AITRANSPORT::TASK_EXIT_TRANSPORT, PED::IS_PED_RESPONDING_TO_THREAT, PED::GET_JACK_TARGET, TASK::TASK_VEHICLE_DRIVE_TO_DESTINATION |\" Source: VISE/docs/architecture/gta6-scarlett-ecs-reference.md:272 (commit 1aba18c). DESCRIPTION REPLACEMENT NOTE (2026-12-20): Behavior/readability summary grounded in the cited VISE/Vanta/sixexplorer/gta6master evidence.",
       "examples": [],
       "tags": [
         "aitransport",
@@ -299,9 +299,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "VISE ECS RE maps it to CPedECS_C47 +0x4C0 QWORD RW shared with SET_VEHICLE_EXCLUSIVE_DRIVER; +0x4C0->+0x18 BYTE R fan-in 1.",
       "return_description": "",
-      "notes": "ragetools ABI/catalog metadata: confidence rage.tools listing-guess, handler RVA 0x04BF2890, 238 script call sites, 2 arg cells, 0 return cells. VISE ECS metadata lists this native under component CPedECS_C47, handler_rva None, impl_rva None. sixexplorer signature metadata supplies parameter names: p0=ped. Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:40358 (commit 1aba18c143e96b9eda6b8170456d1e0fcbd5ec4c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:238-259 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x6DD87725A9C60415 (accessed 2026-12-19).",
+      "notes": "ragetools ABI/catalog metadata: confidence rage.tools listing-guess, handler RVA 0x04BF2890, 238 script call sites, 2 arg cells, 0 return cells. VISE ECS metadata lists this native under component CPedECS_C47, handler_rva None, impl_rva None. sixexplorer signature metadata supplies parameter names: p0=ped. Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:40358 (commit 1aba18c143e96b9eda6b8170456d1e0fcbd5ec4c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:238-259 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x6DD87725A9C60415 (accessed 2026-12-19). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:40296 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:41421-41433 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:41909-41922 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "ecs-component"
@@ -335,9 +335,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "VISE ECS RE maps it to CVehicleECS_C22 +0x11 BIT R bit 0x1 shared with _IS_TRANSPORT_SEAT_OCCUPIED.",
       "return_description": "",
-      "notes": "ragetools ABI/catalog metadata: confidence rage.tools listing-guess, handler RVA 0x04BF46E0, 12 script call sites, 3 arg cells, 2 return cells. VISE ECS metadata lists this native under component GlobalECS_G3F (known component name CVehicleLockComponent), handler_rva 0x04BF46E0, impl_rva 0x04C07FC0. sixexplorer signature metadata supplies parameter names: p0=transportEntity, p1=seatIndex. Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:9111 (commit 1aba18c143e96b9eda6b8170456d1e0fcbd5ec4c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:505-531 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0xE5C12AEA0013B4F5 (accessed 2026-12-19).",
+      "notes": "ragetools ABI/catalog metadata: confidence rage.tools listing-guess, handler RVA 0x04BF46E0, 12 script call sites, 3 arg cells, 2 return cells. VISE ECS metadata lists this native under component GlobalECS_G3F (known component name CVehicleLockComponent), handler_rva 0x04BF46E0, impl_rva 0x04C07FC0. sixexplorer signature metadata supplies parameter names: p0=transportEntity, p1=seatIndex. Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:9111 (commit 1aba18c143e96b9eda6b8170456d1e0fcbd5ec4c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:505-531 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0xE5C12AEA0013B4F5 (accessed 2026-12-19). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:9084 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:9156-9169 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "ecs-component"
@@ -371,9 +371,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "VISE ECS RE maps it to CPedECS_C46 +0x3C0 BIT R bit 0x4 shared with TASK_EXIT_TRANSPORT, IS_PED_ON_FOOT; CPedECS_C47 +0x10 BIT R bit 0x20 shared with SET_PED_OFF_TRANSPORT_SEAT, _ANIMSCRIPT_IS_PED_IN_ANY_VEHICLE.",
       "return_description": "",
-      "notes": "ragetools ABI/catalog metadata: confidence rage.tools listing-guess, handler RVA 0x04BF6150, 1 script call sites, 4 arg cells, 1 return cells. VISE ECS metadata lists this native under component CPedECS_C47, handler_rva None, impl_rva None. sixexplorer signature metadata supplies parameter names: p0=ped, p1=transportEntity. Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:37667 (commit 1aba18c143e96b9eda6b8170456d1e0fcbd5ec4c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:134-160 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x1231FF17EA610A49 (accessed 2026-12-19).",
+      "notes": "ragetools ABI/catalog metadata: confidence rage.tools listing-guess, handler RVA 0x04BF6150, 1 script call sites, 4 arg cells, 1 return cells. VISE ECS metadata lists this native under component CPedECS_C47, handler_rva None, impl_rva None. sixexplorer signature metadata supplies parameter names: p0=ped, p1=transportEntity. Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:37667 (commit 1aba18c143e96b9eda6b8170456d1e0fcbd5ec4c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:134-160 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x1231FF17EA610A49 (accessed 2026-12-19). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:37613 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:39466-39483 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:40296 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:41175-41227 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "ecs-component"
@@ -407,9 +407,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "VISE ECS RE maps it to CVehicleECS_C22 +0x11 BIT R bit 0x1 shared with _GET_PED_IN_TRANSPORT_SEAT.",
       "return_description": "",
-      "notes": "ragetools ABI/catalog metadata: confidence rage.tools listing-guess, handler RVA 0x04BF6BF0, 2 script call sites, 3 arg cells, 1 return cells. VISE ECS metadata lists this native under component GlobalECS_G3F (known component name CVehicleLockComponent), handler_rva None, impl_rva None. sixexplorer signature metadata supplies parameter names: p0=transportEntity, p1=seatIndex. Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:9119 (commit 1aba18c143e96b9eda6b8170456d1e0fcbd5ec4c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:407-433 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0xC2F89CE1D1D1F9FD (accessed 2026-12-19).",
+      "notes": "ragetools ABI/catalog metadata: confidence rage.tools listing-guess, handler RVA 0x04BF6BF0, 2 script call sites, 3 arg cells, 1 return cells. VISE ECS metadata lists this native under component GlobalECS_G3F (known component name CVehicleLockComponent), handler_rva None, impl_rva None. sixexplorer signature metadata supplies parameter names: p0=transportEntity, p1=seatIndex. Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:9119 (commit 1aba18c143e96b9eda6b8170456d1e0fcbd5ec4c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:407-433 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0xC2F89CE1D1D1F9FD (accessed 2026-12-19). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:9084 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:9156-9169 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "ecs-component"

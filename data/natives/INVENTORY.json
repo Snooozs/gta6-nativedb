@@ -111,17 +111,17 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "inv",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "guid",
           "type": "Any",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "outRec128",
           "type": "Any",
           "description": ""
         },
@@ -140,7 +140,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "INVENTORY_GET_INVENTORY_ITEM(inv, guid, out, FALSE) (returns a copy).",
       "return_description": "",
-      "notes": "VISE signature `(int p0, Any* p1, Any* p2, BOOL p3) -> BOOL (corroborated)`; x64 ABI `i32,u64,u64,b->b`; evidence: unused_arg_slot: 1.0.2.1 stub never reads p3 (BOOL p3 @ +0x18) even though scripts pass 4 arg cells. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:30 (commit 1aba18c). x64 ABI `i32,u64,u64,b->b`; evidence: Embedded hash 0x3B546F7668FF1710 at 0x143E8A4FB (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32), +0x8 u64(q64), +0x10 u64(q64), +0x18 b(UNUSED) -> calls 0x143EA7E90, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:369 (commit 1aba18c). Upstream note: \"INVENTORY_GET_INVENTORY_ITEM(inv, guid, out, FALSE) (returns a copy).\" Source: Kerosene/research/cash/NOTES.md:12 (commit 3b33474). Upstream note: \"(Our INVENTORY_GET_INVENTORY_ITEM record is a copy with a different layout, quantity at +0x30; that is what Player > Cash reads.)\" Source: Kerosene/research/cash/NOTES.md:53-55 (commit 3b33474). Upstream note: \"Customization runs through the item database / inventory (ITEMDATABASE_* prices, slots, fill-outs; INVENTORY_GET_INVENTORY_ITEM / _CHILD / GET_CHILDREN_IN_SLOT_COUNT) plus the component getter 0x5F92 (36k calls in the livery phase).\" Source: Kerosene/research/paint/NOTES.md:32-37 (commit 3b33474). Upstream note: \"Trace in the car (count 10): the game polls the inventory (CREATE_ITEMSET / INVENTORY_GET_INVENTORY_ITEM ...).\" Source: Kerosene/research/vehicles/NOTES.md:165-167 (commit 3b33474).",
+      "notes": "VISE signature `(int p0, Any* p1, Any* p2, BOOL p3) -> BOOL (corroborated)`; x64 ABI `i32,u64,u64,b->b`; evidence: unused_arg_slot: 1.0.2.1 stub never reads p3 (BOOL p3 @ +0x18) even though scripts pass 4 arg cells. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:30 (commit 1aba18c). x64 ABI `i32,u64,u64,b->b`; evidence: Embedded hash 0x3B546F7668FF1710 at 0x143E8A4FB (cmp [rcx+10h],0 + js); unpacks +0x0 i32(d32), +0x8 u64(q64), +0x10 u64(q64), +0x18 b(UNUSED) -> calls 0x143EA7E90, returns movzx bool to [rsi+8]. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:369 (commit 1aba18c). Upstream note: \"INVENTORY_GET_INVENTORY_ITEM(inv, guid, out, FALSE) (returns a copy).\" Source: Kerosene/research/cash/NOTES.md:12 (commit 3b33474). Upstream note: \"(Our INVENTORY_GET_INVENTORY_ITEM record is a copy with a different layout, quantity at +0x30; that is what Player > Cash reads.)\" Source: Kerosene/research/cash/NOTES.md:53-55 (commit 3b33474). Upstream note: \"Customization runs through the item database / inventory (ITEMDATABASE_* prices, slots, fill-outs; INVENTORY_GET_INVENTORY_ITEM / _CHILD / GET_CHILDREN_IN_SLOT_COUNT) plus the component getter 0x5F92 (36k calls in the livery phase).\" Source: Kerosene/research/paint/NOTES.md:32-37 (commit 3b33474). Upstream note: \"Trace in the car (count 10): the game polls the inventory (CREATE_ITEMSET / INVENTORY_GET_INVENTORY_ITEM ...).\" Source: Kerosene/research/vehicles/NOTES.md:165-167 (commit 3b33474). Source: VISE/plugins/vise-menu/src/natives.hpp:415 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "inventory",
@@ -1032,9 +1032,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "Quirk in 1.0.2.1: p2 at +0x10 is loaded as a full 64-bit qword (u64 pointer/hash/i64), not a BOOL; callee 0x143EA4B90 saves the full 64-bit r8, so p2 is a pointer.",
+      "description": "Uses the mission inventory; signature (BOOL, u64, u64)->BOOL in 1.0.2.1. p2 at +0x10 is read as a full 64-bit pointer/qword, not the declared BOOL, and callee 0x143EA4B90 saves the full 64-bit r8.",
       "return_description": "",
-      "notes": "VISE signature `(BOOL p0, Any* p1, BOOL p2) -> BOOL (rage.tools listing-guess)`; x64 ABI `b,u64,u64->b`; evidence: param_width_64bit_mismatch: p2 (BOOL p2 @ +0x10) is loaded as 64-bit qword (u64 pointer/hash/i64) in 1.0.2.1, not 32-bit BOOL. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:32 (commit 1aba18c). x64 ABI `b,u64,u64->b`; evidence: Embedded hash 0x439300A7595560A9 at 0x143E8B89F (cmp [rcx+10h],0 + js); unpacks +0x0 b(setne), +0x8 u64(q64), +0x10 u64(q64) -> calls 0x143EA4B90, returns movzx bool to [rsi+8]. callee 0x143EA4B90 saves full 64-bit r8 in rsi (p2 is u64 ptr, not BOOL). Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:387 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:1711-1723 (commit 1aba18c). Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:387 (commit 1aba18c).",
+      "notes": "VISE signature `(BOOL p0, Any* p1, BOOL p2) -> BOOL (rage.tools listing-guess)`; x64 ABI `b,u64,u64->b`; evidence: param_width_64bit_mismatch: p2 (BOOL p2 @ +0x10) is loaded as 64-bit qword (u64 pointer/hash/i64) in 1.0.2.1, not 32-bit BOOL. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:32 (commit 1aba18c). x64 ABI `b,u64,u64->b`; evidence: Embedded hash 0x439300A7595560A9 at 0x143E8B89F (cmp [rcx+10h],0 + js); unpacks +0x0 b(setne), +0x8 u64(q64), +0x10 u64(q64) -> calls 0x143EA4B90, returns movzx bool to [rsi+8]. callee 0x143EA4B90 saves full 64-bit r8 in rsi (p2 is u64 ptr, not BOOL). Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:387 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:1711-1723 (commit 1aba18c). DESCRIPTION REPLACEMENT NOTE (2026-12-20): Behavior/readability summary grounded in the cited VISE/Vanta/sixexplorer/gta6master evidence.",
       "examples": [],
       "tags": [
         "inventory",

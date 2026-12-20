@@ -91,12 +91,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "statIdPtr",
           "type": "Any",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "outBoolPtr",
           "type": "Any",
           "description": ""
         }
@@ -173,12 +173,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "statIdPtr",
           "type": "Any",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "outFloatPtr",
           "type": "Any",
           "description": ""
         }
@@ -211,12 +211,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "statIdPtr",
           "type": "Any",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "outIntPtr",
           "type": "Any",
           "description": ""
         }
@@ -230,7 +230,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Kerosene checks STAT_ID_IS_VALID, calls STAT_ID_GET_INT with an aligned int64 out pointer, compares the value to the target level and then calls STAT_ID_SET_INT if different.",
       "return_description": "",
-      "notes": "x64 ABI `u64,u64->b`; evidence: Embedded hash 0x37FD10C1898043D5 at 0x144463E28; unpacks qword statIdPtr [rax] + qword outIntPtr [rax+8] -> calls impl 0x140CA3540, stores movzx bool at [rsi+8]. Source: VISE/docs/natives-verified-1.0.2.1.md:191 (commit 1aba18c). Source: Kerosene/src/training_data.cpp:146 (commit 3b33474).",
+      "notes": "x64 ABI `u64,u64->b`; evidence: Embedded hash 0x37FD10C1898043D5 at 0x144463E28; unpacks qword statIdPtr [rax] + qword outIntPtr [rax+8] -> calls impl 0x140CA3540, stores movzx bool at [rsi+8]. Source: VISE/docs/natives-verified-1.0.2.1.md:191 (commit 1aba18c). Source: Kerosene/src/training_data.cpp:146 (commit 3b33474). Source: discovery_next2/GTA6Trainer/src/natives.h:120 (commit 41256c4).",
       "examples": [],
       "tags": [
         "stats",
@@ -249,7 +249,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "statIdPtr",
           "type": "Any",
           "description": ""
         }
@@ -287,7 +287,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "value",
           "type": "bool",
           "description": ""
         }
@@ -320,12 +320,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "statIdPtr",
           "type": "Any",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "value",
           "type": "float",
           "description": ""
         }
@@ -358,12 +358,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "statIdPtr",
           "type": "Any",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "value",
           "type": "int",
           "description": ""
         }
@@ -498,12 +498,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "statIdPtr",
           "type": "Any",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "delta",
           "type": "float",
           "description": ""
         }
@@ -536,12 +536,12 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "statIdPtr",
           "type": "Any",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "delta",
           "type": "int",
           "description": ""
         }

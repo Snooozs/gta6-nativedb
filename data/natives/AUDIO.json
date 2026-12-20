@@ -68,9 +68,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "VISE candidate row for SET_PLAYER_ANGRY reports exclusive shared callee 0x04FB28C0 (fan-in 2, 63B) shared with ADD_ENTITY_TO_AUDIO_MIX_GROUP; ECS RE maps it to CPedECS_C09 +0xC/+0x10 DWORD R shared with PLAY_PAIN.",
       "return_description": "",
-      "notes": "Call site: \"| MEDIUM | 0x40EFC0472B82B810 | 0x04BF9010 | 0x04C02EF0 | AUDIO::SET_PLAYER_ANGRY | h,i32-> (3->0) | EXCLUSIVE_CALLEE | Exclusive shared callee 0x04FB28C0 (fan-in=2, sz=63B) shared with AUDIO::ADD_ENTITY_TO_AUDIO_MIX_GROUP |\" Source: VISE/docs/re-deep/discovered-unnamed-natives.md:483 (commit 1aba18c). Call site: \"| T3-MED | P1 | 0x40EFC0472B82B810 | 0x04BF9010 | AUDIO::SET_PLAYER_ANGRY | h,i32-> | - | EXCLUSIVE_CALLEE | Exclusive shared callee 0x04FB28C0 (fan-in=2, sz=63B) shared with AUDIO::ADD_ENTITY_TO_AUDIO_MIX_GROUP |\" Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:129 (commit 1aba18c).",
+      "notes": "Call site: \"| MEDIUM | 0x40EFC0472B82B810 | 0x04BF9010 | 0x04C02EF0 | AUDIO::SET_PLAYER_ANGRY | h,i32-> (3->0) | EXCLUSIVE_CALLEE | Exclusive shared callee 0x04FB28C0 (fan-in=2, sz=63B) shared with AUDIO::ADD_ENTITY_TO_AUDIO_MIX_GROUP |\" Source: VISE/docs/re-deep/discovered-unnamed-natives.md:483 (commit 1aba18c). Call site: \"| T3-MED | P1 | 0x40EFC0472B82B810 | 0x04BF9010 | AUDIO::SET_PLAYER_ANGRY | h,i32-> | - | EXCLUSIVE_CALLEE | Exclusive shared callee 0x04FB28C0 (fan-in=2, sz=63B) shared with AUDIO::ADD_ENTITY_TO_AUDIO_MIX_GROUP |\" Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:129 (commit 1aba18c). Source: VISE/docs/re-deep/discovered-unnamed-natives.md:483 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:15141 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:15184-15196 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:15197-15209 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "audio",
@@ -138,9 +138,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "VISE candidate row for IS_GAME_IN_CONTROL_OF_MUSIC reports exclusive terminal callee 0x005DBCF0 (fan-in 2, 93B) shared with AUDIO_IS_MUSIC_PLAYING (zero-arg BOOL).",
       "return_description": "",
-      "notes": "x64 ABI `->b`; evidence: Embedded hash 0xB01105C17BA003C5 at 0x144BF58BE; 0 args -> impl 0x144C07780, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1021 (commit 1aba18c).",
+      "notes": "x64 ABI `->b`; evidence: Embedded hash 0xB01105C17BA003C5 at 0x144BF58BE; 0 args -> impl 0x144C07780, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1021 (commit 1aba18c). Source: VISE/docs/re-deep/discovered-unnamed-natives.md:469 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "audio",
@@ -334,9 +334,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "Name is a possible RDR3 match: sixexplorer places the handler between ambient-speech handlers and says args/result fit; p0 is a Ped entity handle, p1 hash constants, returns BOOL; 10 script calls.",
+      "description": "Possible RDR3 AUDIO::DOES_CONTEXT_EXIST_FOR_THIS_PED match: sixexplorer notes the handler sits between ambient-speech handlers and matches its arguments/result; takes a Ped handle and hash constants, returns BOOL (10 calls).",
       "return_description": "",
-      "notes": "ragetools ABI/catalog metadata: confidence rage.tools layout+scripthook-vi, handler RVA 0x04BF3580, 10 script call sites, 4 arg cells, 1 return cells. sixexplorer signature notes: Possibly RDR3's AUDIO::DOES_CONTEXT_EXIST_FOR_THIS_PED (BOOL DOES_CONTEXT_EXIST_FOR_THIS_PED(Ped ped, char* speechName, BOOL unk)): the handler sits between those of _CREATE_NEW_SCRIPTED_PED_AMBIENT_SPEECH and _GET_LAST_PLAYED_SPEECH_FOR_PED, where RDR3 lists it, and fits its arguments and result exactly. Of names suggested this way for natives whose name is known, 93% were right. p0: the game uses it as an entity handle, and the scripts pass Ped values. p1: hash constants. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:4565-4596 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x686575CC36EAAA0C (accessed 2026-12-19). Source: RAGEngineer-GTAVI-Native-Database/natives.json:662-669 (commit 1dd0778). Source: https://sixexplorer.com/natives/0x686575CC36EAAA0C (accessed 2026-12-19). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:4565-4596 (commit 96ec79d).",
+      "notes": "ragetools ABI/catalog metadata: confidence rage.tools layout+scripthook-vi, handler RVA 0x04BF3580, 10 script call sites, 4 arg cells, 1 return cells. sixexplorer signature notes: Possibly RDR3's AUDIO::DOES_CONTEXT_EXIST_FOR_THIS_PED (BOOL DOES_CONTEXT_EXIST_FOR_THIS_PED(Ped ped, char* speechName, BOOL unk)): the handler sits between those of _CREATE_NEW_SCRIPTED_PED_AMBIENT_SPEECH and _GET_LAST_PLAYED_SPEECH_FOR_PED, where RDR3 lists it, and fits its arguments and result exactly. Of names suggested this way for natives whose name is known, 93% were right. p0: the game uses it as an entity handle, and the scripts pass Ped values. p1: hash constants. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:4565-4596 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x686575CC36EAAA0C (accessed 2026-12-19). Source: RAGEngineer-GTAVI-Native-Database/natives.json:662-669 (commit 1dd0778). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:4565-4596 (commit 96ec79d). DESCRIPTION REPLACEMENT NOTE (2026-12-20): Behavior/readability summary grounded in the cited VISE/Vanta/sixexplorer/gta6master evidence.",
       "examples": [],
       "tags": [
         "abi-metadata"
@@ -703,7 +703,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Returns whether any speech is playing for a ped/entity handle; Kerosene's restricted-area code checks muted peds before logging a cut line and queries the speech context.",
       "return_description": "",
-      "notes": "x64 ABI `h->b`; evidence: Embedded hash 0xA05C61368D6F8DCA at 0x144BF55E7; unpacks [rax+0x0]:16B(h) via CPed*(0x14526E340) -> impl 0x1421467B0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1018 (commit 1aba18c). Source: Kerosene/src/restricted.cpp:1183-1186 (commit 3b33474). Source: Kerosene/src/restricted.cpp:1194-1195 (commit 3b33474). Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1018 (commit 1aba18c).",
+      "notes": "x64 ABI `h->b`; evidence: Embedded hash 0xA05C61368D6F8DCA at 0x144BF55E7; unpacks [rax+0x0]:16B(h) via CPed*(0x14526E340) -> impl 0x1421467B0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:1018 (commit 1aba18c). Source: Kerosene/src/restricted.cpp:1183-1186 (commit 3b33474). Source: Kerosene/src/restricted.cpp:1194-1195 (commit 3b33474).",
       "examples": [],
       "tags": [
         "audio",
@@ -1101,12 +1101,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "request",
           "type": "Any",
           "description": ""
         }
@@ -1300,9 +1300,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "GTA VI signature differs from GTA V: p1 is a new 32-bit integer/hash-constant argument absent from GTA V, p0 stays first and p2 is the entity; 114 script calls, handler 0x04BF8990.",
+      "description": "GTA VI variation of GTA V's SET_ENTITY_FOR_NULL_CONV_PED: takes p0, a new 32-bit integer/hash-constant p1 absent from GTA V, and the entity at p2; handler RVA 0x04BF8990, 114 script calls.",
       "return_description": "",
-      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x04BF8990, 114 script call sites, 4 arg cells, 0 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted gta5 hash 0x892B6AB8F33606F5 (SET_ENTITY_FOR_NULL_CONV_PED). sixexplorer signature metadata supplies parameter names: p2=entity. sixexplorer signature notes: Names from GTA V; types from the game code, which differs from GTA V's signature: p1 is not in GTA V's signature; the game reads it as a 32-bit integer, and hash constants. This lines up with GTA V's signature in more than one way; it takes the one that keeps GTA V's arguments first and puts the new ones after them. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:1909-1941 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x0CC9F90A76D49547 (accessed 2026-12-19). Source: https://sixexplorer.com/natives/0x0CC9F90A76D49547 (accessed 2026-12-19). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:1909-1941 (commit 96ec79d).",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x04BF8990, 114 script call sites, 4 arg cells, 0 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted gta5 hash 0x892B6AB8F33606F5 (SET_ENTITY_FOR_NULL_CONV_PED). sixexplorer signature metadata supplies parameter names: p2=entity. sixexplorer signature notes: Names from GTA V; types from the game code, which differs from GTA V's signature: p1 is not in GTA V's signature; the game reads it as a 32-bit integer, and hash constants. This lines up with GTA V's signature in more than one way; it takes the one that keeps GTA V's arguments first and puts the new ones after them. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:1909-1941 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x0CC9F90A76D49547 (accessed 2026-12-19). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:1909-1941 (commit 96ec79d). DESCRIPTION REPLACEMENT NOTE (2026-12-20): Behavior/readability summary grounded in the cited VISE/Vanta/sixexplorer/gta6master evidence.",
       "examples": [],
       "tags": [
         "abi-metadata"
@@ -1415,9 +1415,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "GTA VI changes GTA V's signature: p0 is hash constants, p1 is a new 32-bit integer/hash arg, and GTA V's p1/p2/p3 coordinates are merged into one Vector3 p2; 104 calls.",
+      "description": "GTA VI variation of GTA V's SET_POSITION_FOR_NULL_CONV_PED: p0 is hash constants, p1 is a new 32-bit integer/hash argument, and GTA V's p1/p2/p3 coordinates become one Vector3 p2; 104 calls.",
       "return_description": "",
-      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x04BF9220, 104 script call sites, 4 arg cells, 0 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted gta5 hash 0x33E3C6C6F2F0B506 (SET_POSITION_FOR_NULL_CONV_PED). sixexplorer signature notes: Names from GTA V; types from the game code, which differs from GTA V's signature: p0: GTA V doesn't give a type; hash constants. p1 is not in GTA V's signature; the game reads it as a 32-bit integer, and hash constants. p1, p2 and p3 in GTA V are one Vector3 in GTA VI. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:1942-1974 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x0D0F4AF9CC1C3939 (accessed 2026-12-19). Source: https://sixexplorer.com/natives/0x0D0F4AF9CC1C3939 (accessed 2026-12-19). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:1942-1974 (commit 96ec79d).",
+      "notes": "ragetools ABI/catalog metadata: confidence corroborated, handler RVA 0x04BF9220, 104 script call sites, 4 arg cells, 0 return cells. ragetools research evidence: hash identity: GTA VI hash = swapped+inverted gta5 hash 0x33E3C6C6F2F0B506 (SET_POSITION_FOR_NULL_CONV_PED). sixexplorer signature notes: Names from GTA V; types from the game code, which differs from GTA V's signature: p0: GTA V doesn't give a type; hash constants. p1 is not in GTA V's signature; the game reads it as a 32-bit integer, and hash constants. p1, p2 and p3 in GTA V are one Vector3 in GTA VI. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:1942-1974 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). Source: https://sixexplorer.com/natives/0x0D0F4AF9CC1C3939 (accessed 2026-12-19). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:1942-1974 (commit 96ec79d). DESCRIPTION REPLACEMENT NOTE (2026-12-20): Behavior/readability summary grounded in the cited VISE/Vanta/sixexplorer/gta6master evidence.",
       "examples": [],
       "tags": [
         "abi-metadata"
@@ -1477,7 +1477,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         }
@@ -1491,7 +1491,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Listed by Kerosene among the siren natives still present in 1.0.2.1; their in-game trace found that none of them sets a siren on a normal vehicle, as sirens come from vehicle parts/engine code.",
       "return_description": "",
-      "notes": "Upstream note: \"siren natives left are IS_VEHICLE_SIREN_ON, IS_VEHICLE_SIREN_AUDIO_ON, SET_VEHICLE_ACT_AS_IF_HAS_SIREN_ON (did nothing for the siren), SET_SIREN_WITH_NO_DRIVER, SET_VEHICLE_HAS_MUTED_SIRENS, SET_SIREN_BYPASS_MP_DRIVER_CHECK.\" Source: Kerosene/research/vehicles/NOTES.md:213-214 (commit 3b33474). Source: Kerosene/research/vehicles/NOTES.md:211-214 (commit 3b33474).",
+      "notes": "Upstream note: \"siren natives left are IS_VEHICLE_SIREN_ON, IS_VEHICLE_SIREN_AUDIO_ON, SET_VEHICLE_ACT_AS_IF_HAS_SIREN_ON (did nothing for the siren), SET_SIREN_WITH_NO_DRIVER, SET_VEHICLE_HAS_MUTED_SIRENS, SET_SIREN_BYPASS_MP_DRIVER_CHECK.\" Source: Kerosene/research/vehicles/NOTES.md:213-214 (commit 3b33474). Source: Kerosene/research/vehicles/NOTES.md:211-214 (commit 3b33474). Source: discovery_next2/GTA6Trainer/src/natives.h:153 (commit 41256c4).",
       "examples": [],
       "tags": [
         "audio",
@@ -1721,7 +1721,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": ""
         },
@@ -2207,9 +2207,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Clears a vehicle's seat reservations; callers run it on cleanup after resetting transport seat preferences and before clearing vehicle tasks.",
       "return_description": "",
-      "notes": "x64 ABI `h->`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:439 (commit 1aba18c).",
+      "notes": "x64 ABI `h->`; evidence: rage.tools exe-ghidra-consensus-3 Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:439 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:174377 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "audio",
@@ -3671,7 +3671,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": ""
         }
@@ -3857,9 +3857,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Resolves an AI group handle, checks sectionIndex < 4, and returns the section record's completion byte (+0x27E); the twin native tests +0x27C.",
       "return_description": "",
-      "notes": "x64 ABI `h,i32->b`; evidence: PED::_IS_EXECUTING_AI_GROUP_SECTION Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:692 (commit 1aba18c).",
+      "notes": "x64 ABI `h,i32->b`; evidence: PED::_IS_EXECUTING_AI_GROUP_SECTION Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:692 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:102726 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "audio",
@@ -7937,7 +7937,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": ""
         }

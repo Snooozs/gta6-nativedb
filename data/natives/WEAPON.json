@@ -156,9 +156,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "VISE ECS RE maps it to CPedECS_C4B +0x1420 QWORD R shared with _IS_PED_USING_HAND_ITEM, SET_VEHICLE_SHOOT_AT_TARGET; +0x14C0 DWORD R shared with _IS_PED_USING_HAND_ITEM, SET_VEHICLE_SHOOT_AT_TARGET.",
       "return_description": "",
-      "notes": "x64 ABI `h,u64->b`; evidence: GET_CURRENT_PED_VEHICLE_WEAPON Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:799 (commit 1aba18c).",
+      "notes": "x64 ABI `h,u64->b`; evidence: GET_CURRENT_PED_VEHICLE_WEAPON Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:799 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:43122 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:43454-43467 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:43555-43568 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "weapon",
@@ -234,7 +234,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": ""
         },
@@ -251,9 +251,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Stub resolves CPed* via 0x14526E340, reads i32 attachPoint, calls 0x14213CE40, writes 16-byte entity handle via vmovups; ECS RE maps CPedECS_C19 +0x18 DWORD R shared with _IS_PED_HOLDING_WEAPON_AT_ATTACH_POINT.",
       "return_description": "",
-      "notes": "x64 ABI `h,i32->h`; evidence: Embedded hash 0x650F4A03C4C6F56C at 0x144A828CB; resolves CPed* via 0x14526E340 + i32 attachPoint [rax+10h] -> calls 0x14213CE40, writes 16-byte entity handle via vmovups xmm0 to [rsi+8]. Source: VISE/docs/natives-verified-1.0.2.1.md:307 (commit 1aba18c).",
+      "notes": "x64 ABI `h,i32->h`; evidence: Embedded hash 0x650F4A03C4C6F56C at 0x144A828CB; resolves CPed* via 0x14526E340 + i32 attachPoint [rax+10h] -> calls 0x14213CE40, writes 16-byte entity handle via vmovups xmm0 to [rsi+8]. Source: VISE/docs/natives-verified-1.0.2.1.md:307 (commit 1aba18c). Source: VISE/docs/natives-verified-1.0.2.1.md:307 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:19070 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:19387-19399 (commit 1aba18c). Source: discovery_next2/VI-MP/client/aimsync.h:21 (commit e00993b).",
       "examples": [],
       "tags": [
         "weapon",
@@ -536,9 +536,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "VISE ECS RE maps it to CObjectECS_C0F +0x54 DWORD R shared with _CLEAN_PED_WEAPON; +0x58 DWORD R shared with _CLEAN_PED_WEAPON.",
       "return_description": "",
-      "notes": "x64 ABI `h->h`; evidence: Embedded hash 0x4BFA2EE339598764 at 0x144A87BE3; unpacks 16-byte ped handle (CPed* via 0x14526E340) -> calls impl 0x144AA9990, stores 16-byte handle via vmovups at [rsi+8]. Source: VISE/docs/natives-verified-1.0.2.1.md:208 (commit 1aba18c).",
+      "notes": "x64 ABI `h->h`; evidence: Embedded hash 0x4BFA2EE339598764 at 0x144A87BE3; unpacks 16-byte ped handle (CPed* via 0x14526E340) -> calls impl 0x144AA9990, stores 16-byte handle via vmovups at [rsi+8]. Source: VISE/docs/natives-verified-1.0.2.1.md:208 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:45856 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:45908-45920 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:45921-45933 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "weapon",
@@ -708,7 +708,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "VISE tags it JOAAT32_CONST: cracked data reference 0xD809F78B at 0x01A8E5E0 resolves to string \"Suppressive\"; signature h,i32->, stub 0x04A88600 -> impl 0x04AA9090.",
       "return_description": "",
       "notes": "VISE signature `h,i32-> (3->0)`; evidence: Cracked JOAAT32: d1@0x01A8E5E0:0xD809F78B=\"Suppressive\" Source: VISE/docs/re-deep/discovered-unnamed-natives.md:228 (commit 1aba18c). x64 ABI `h,i32->`; evidence: Cracked JOAAT32: d1@0x01A8E5E0:0xD809F78B=\"Suppressive\" Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:954 (commit 1aba18c). Source: RAGEngineer-GTAVI-Native-Database/natives.json:35842-35848 (commit 1dd0778).",
       "examples": [],
@@ -821,9 +821,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "VISE ECS RE maps it to CPedECS_C40 +0x12 BIT R bit 0x8 shared with _SHOOT_TRIGGER_AT_COORDS, IS_FLASH_LIGHT_ON; +0x9E BIT R bit 0x8 shared with _SHOOT_TRIGGER_AT_COORDS, IS_FLASH_LIGHT_ON.",
       "return_description": "",
-      "notes": "x64 ABI `h->b`; evidence: IS_PED_WEAPON_READY_TO_SHOOT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:805 (commit 1aba18c).",
+      "notes": "x64 ABI `h->b`; evidence: IS_PED_WEAPON_READY_TO_SHOOT Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:805 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:34563 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:35322-35338 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:35773-35789 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "weapon",
@@ -1245,7 +1245,7 @@
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "ammo",
           "type": "int",
           "description": ""
         }
@@ -1259,7 +1259,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Attempts to set the ammo in the weapon's clip. On build 1.0.2.1 this faults (0xC0000005) and crashes/freezes the game: never call it.",
       "return_description": "",
-      "notes": "Kerosene ammo research (1.0.2.1, Vodka, 2026-12-12): calling SET_AMMO_IN_CLIP faults with 0xC0000005 and then the game freezes/crashes. Never call it on this build. Source: Kerosene/research/ammo/NOTES.md:1-7 (commit 3b33474). Source: Kerosene/src/ammo.cpp:6-8 (commit 3b33474). Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.json:2663-2671 (commit 1aba18c).",
+      "notes": "Kerosene ammo research (1.0.2.1, Vodka, 2026-12-12): calling SET_AMMO_IN_CLIP faults with 0xC0000005 and then the game freezes/crashes. Never call it on this build. Source: Kerosene/research/ammo/NOTES.md:1-7 (commit 3b33474). Source: Kerosene/src/ammo.cpp:6-8 (commit 3b33474). Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.json:2663-2671 (commit 1aba18c). Source: VISE/docs/re-deep/explosions-radio-weapons-1.0.2.1.md:417 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "weapon",
@@ -1578,9 +1578,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "VISE ECS RE maps it to CPedECS_C40 +0x10 DWORD RW shared with _SET_REMOVE_PED_NETWORKED, SET_PLAYER_FORCED_AIM; CPedECS_C19 +0x88->+0x18 DWORD R shared with _GET_DEGREE_OF_PED_FOCUS_ON_ENTITY, GET_WEAPON_OBJECT_FROM_PED.",
       "return_description": "",
-      "notes": "x64 ABI `h,b,b,b->`; evidence: SET_PED_CURRENT_WEAPON_VISIBLE Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:816 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b,b,b->`; evidence: SET_PED_CURRENT_WEAPON_VISIBLE Source: VISE/docs/re-shards/sweep-veh-obj-systems-1.0.2.1.md:816 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:34563 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:35294-35307 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:19070 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:19505-19522 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "weapon",
@@ -2650,7 +2650,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "outGuid",
           "type": "Any",
           "description": ""
         }
@@ -3317,7 +3317,7 @@
           "description": "Weapon collection/loadout hash"
         },
         {
-          "name": "p2",
+          "name": "addReasonHash",
           "type": "uint",
           "description": "Loadout name hash (joaat of a loadout name)"
         }
@@ -3331,7 +3331,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Gives a weapon collection/loadout to a ped. There is no plain give-weapon native; the collection must be a loadout name from common.rpf/data/ai/loadouts.meta.",
       "return_description": "",
-      "notes": "MONEY-LOOKS-MOVEMENT: _GIVE_WEAPON_COLLECTION_TO_PED(ped, collection, joaat(\"loadout\")) is synchronous, but the collection is a loadout name from loadouts.meta (760 loadouts; 54 weapons have their own, e.g. LO_MISSION_DEFAULT_PISTOL). The LOADOUT_CHEAT_* names ViceMenu used were found in no game file and may give nothing. Kerosene changelog adds: it gives an NPC nothing on 1.0.2.1. Source: vicehook/docs/MONEY-LOOKS-MOVEMENT.md:66-71 (commit 805f710). Source: Kerosene/CHANGELOG.md:124-126 (commit 3b33474). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:4658 (commit c003f0b).",
+      "notes": "MONEY-LOOKS-MOVEMENT: _GIVE_WEAPON_COLLECTION_TO_PED(ped, collection, joaat(\"loadout\")) is synchronous, but the collection is a loadout name from loadouts.meta (760 loadouts; 54 weapons have their own, e.g. LO_MISSION_DEFAULT_PISTOL). The LOADOUT_CHEAT_* names ViceMenu used were found in no game file and may give nothing. Kerosene changelog adds: it gives an NPC nothing on 1.0.2.1. Source: vicehook/docs/MONEY-LOOKS-MOVEMENT.md:66-71 (commit 805f710). Source: Kerosene/CHANGELOG.md:124-126 (commit 3b33474). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:4658 (commit c003f0b). Source: VISE/docs/natives-verified-1.0.2.1.md:321 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "weapon",
@@ -3899,9 +3899,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "VISE ECS RE maps it to CPedECS_C4B +0x1630 DWORD RW fan-in 1; +0x156C DWORD R fan-in 1.",
       "return_description": "",
-      "notes": "x64 ABI `h,i32,b->`; evidence: Embedded hash 0xA3F368F3981DE533 at 0x144A90CFD (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B->resolve(0x14526E340)), +0x10 i32(d32), +0x18 b(setne) -> calls 0x144AA0760, returns void. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:257 (commit 1aba18c).",
+      "notes": "x64 ABI `h,i32,b->`; evidence: Embedded hash 0xA3F368F3981DE533 at 0x144A90CFD (cmp [rcx+10h],0 + js); unpacks +0x0 h(16B->resolve(0x14526E340)), +0x10 i32(d32), +0x18 b(setne) -> calls 0x144AA0760, returns void. Source: VISE/docs/re-shards/combat-weapons-law-1.0.2.1.md:257 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:43122 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:43594-43605 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:43569-43580 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "weapon",

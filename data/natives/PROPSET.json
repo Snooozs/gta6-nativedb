@@ -75,9 +75,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "Quirk in 1.0.2.1: trailing BOOL p2 at +0x18 is completely unread/ignored by the stub; only the PropSet handle and BOOL p1 are consumed.",
+      "description": "Deletes a PropSet with a 16-byte PropSet handle and BOOL p1; in 1.0.2.1 the trailing BOOL p2 at +0x18 is completely unread/ignored by the stub while the PropSet handle and p1 are consumed.",
       "return_description": "",
-      "notes": "VISE signature `(+0x00..+0x0F PropSet_16B propset, +0x10 BOOL p1) -> void`; evidence: PROPSET::_DELETE_PROP_SET Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:312 (commit 1aba18c). x64 ABI `h,b,_->`; evidence: Trailing arg slot(s) completely unread/ignored by 1.0.2.1 stub: +0x18 (BOOL p2). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:235 (commit 1aba18c).",
+      "notes": "VISE signature `(+0x00..+0x0F PropSet_16B propset, +0x10 BOOL p1) -> void`; evidence: PROPSET::_DELETE_PROP_SET Source: VISE/docs/re-deep/interiors-props-timecycles-1.0.2.1.md:312 (commit 1aba18c). x64 ABI `h,b,_->`; evidence: Trailing arg slot(s) completely unread/ignored by 1.0.2.1 stub: +0x18 (BOOL p2). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:235 (commit 1aba18c). DESCRIPTION REPLACEMENT NOTE (2026-12-20): Behavior/readability summary grounded in the cited VISE/Vanta/sixexplorer/gta6master evidence.",
       "examples": [],
       "tags": [
         "propset",

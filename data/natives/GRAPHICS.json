@@ -32,9 +32,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "VISE candidate row for _ADD_TRAIL_DECAL_INFO reports exclusive terminal callee 0x039D2580 (fan-in 2, 653B) shared with ADD_PETROL_TRAIL_DECAL_INFO (v3,f32->).",
       "return_description": "",
-      "notes": "x64 ABI `v3,f32->`; evidence: Embedded hash 0x2FC2D1758CCAB049 at 0x143C049F9 (cmp [rcx+10h],0 + js); unpacks +0x0 v3(16B), +0x10 f32(vmovss) -> calls 0x143C37C30, returns void. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:231 (commit 1aba18c).",
+      "notes": "x64 ABI `v3,f32->`; evidence: Embedded hash 0x2FC2D1758CCAB049 at 0x143C049F9 (cmp [rcx+10h],0 + js); unpacks +0x0 v3(16B), +0x10 f32(vmovss) -> calls 0x143C37C30, returns void. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:231 (commit 1aba18c). Source: VISE/docs/re-deep/discovered-unnamed-natives.md:295 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "graphics",
@@ -199,9 +199,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "VISE ECS RE maps it to CPedECS_C0B +0x380 QWORD R shared with GET_PED_NEARBY_PEDS; +0x3E8 DWORD R shared with GET_PED_NEARBY_PEDS.",
       "return_description": "",
-      "notes": "x64 ABI `->b`; evidence: Embedded hash 0x5FE4CB1E5EA4003F at 0x143C05CFE; 0 args -> impl 0x143C368F0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:631 (commit 1aba18c).",
+      "notes": "x64 ABI `->b`; evidence: Embedded hash 0x5FE4CB1E5EA4003F at 0x143C05CFE; 0 args -> impl 0x143C368F0, ret b (movzx_al) -> [rsi+8]. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:631 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:15235 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:15570-15582 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:15583-15595 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "graphics",
@@ -457,9 +457,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "VISE groups it with UV-textured 2D sprites and Bink overlays: 10 args (render-target slot i32, five floats, four trailing ints), impl 0x143C34CC0, void.",
+      "description": "Draws a Bink movie overlay; signature (int, five floats, four ints)->void with impl 0x143C34CC0. VISE groups it with UV-textured 2D sprite and Bink overlay natives.",
       "return_description": "",
-      "notes": "x64 ABI `i32,f32,f32,f32,f32,f32,i32,i32,i32,i32->`; evidence: Embedded hash 0xC55C0C33D58CEC75 at 0x143C07A80; unpacks [rax+0x0]:i32, [rax+0x8]:f32, [rax+0x10]:f32, [rax+0x18]:f32, [rax+0x20]:f32, [rax+0x28]:f32, [rax+0x30]:i32, [rax+0x38]:i32, [rax+0x40]:i32, [rax+0x48]:i32 -> impl 0x143C34CC0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:639 (commit 1aba18c). Upstream note: \"UV-Textured 2D Sprites & Bink Overlays (GRAPHICS::, TU 0x03C0xxxx): GRAPHICS::DRAW_SPRITE_ARX_WITH_UV (0x7EA9CE4910A25596 @ 0x03C07C20, u64,u64,f32x5,i32x5,f32x4->, impl 0x143C34910), GRAPHICS::_DRAW_SPRITE_WITH_UV (0x8D4DB9B0A2CE7065 @ 0x03C07D40, u64,u64,f32x5,i32x4,f32x4->, impl 0x143C345D0), GRAPHICS::_DRAW_SCRIPT_SPRITE_WITH_UV (0x9F47B86CD5A28148 @ 0x03C07B10,...\" Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:18 (commit 1aba18c). Source: RAGEngineer-GTAVI-Native-Database/natives.json:36156-36170 (commit 1dd0778). Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:18 (commit 1aba18c). Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:639 (commit 1aba18c).",
+      "notes": "x64 ABI `i32,f32,f32,f32,f32,f32,i32,i32,i32,i32->`; evidence: Embedded hash 0xC55C0C33D58CEC75 at 0x143C07A80; unpacks [rax+0x0]:i32, [rax+0x8]:f32, [rax+0x10]:f32, [rax+0x18]:f32, [rax+0x20]:f32, [rax+0x28]:f32, [rax+0x30]:i32, [rax+0x38]:i32, [rax+0x40]:i32, [rax+0x48]:i32 -> impl 0x143C34CC0, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:639 (commit 1aba18c). Upstream note: \"UV-Textured 2D Sprites & Bink Overlays (GRAPHICS::, TU 0x03C0xxxx): GRAPHICS::DRAW_SPRITE_ARX_WITH_UV (0x7EA9CE4910A25596 @ 0x03C07C20, u64,u64,f32x5,i32x5,f32x4->, impl 0x143C34910), GRAPHICS::_DRAW_SPRITE_WITH_UV (0x8D4DB9B0A2CE7065 @ 0x03C07D40, u64,u64,f32x5,i32x4,f32x4->, impl 0x143C345D0), GRAPHICS::_DRAW_SCRIPT_SPRITE_WITH_UV (0x9F47B86CD5A28148 @ 0x03C07B10,...\" Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:18 (commit 1aba18c). Source: RAGEngineer-GTAVI-Native-Database/natives.json:36156-36170 (commit 1dd0778). DESCRIPTION REPLACEMENT NOTE (2026-12-20): Behavior/readability summary grounded in the cited VISE/Vanta/sixexplorer/gta6master evidence.",
       "examples": [],
       "tags": [
         "graphics",
@@ -498,12 +498,12 @@
           "description": ""
         },
         {
-          "name": "p4",
+          "name": "range",
           "type": "float",
           "description": ""
         },
         {
-          "name": "p5",
+          "name": "intensity",
           "type": "float",
           "description": ""
         }
@@ -517,7 +517,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "DRAW_LIGHT_WITH_RANGE, every frame: intensity 12 is invisible, about 100 dim, 250 good for the black hole's core, 1000 floods the area.",
       "return_description": "",
-      "notes": "x64 ABI `v3,i32,i32,i32,f32,f32->`; evidence: Embedded hash 0xF206D80B2D261FB3 at 0x143C07AF5; unpacks [rax+0x0]:16B(v3), [rax+0x10]:i32, [rax+0x18]:i32, [rax+0x20]:i32, [rax+0x28]:f32, [rax+0x30]:f32 -> impl 0x143C34B80, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:640 (commit 1aba18c). Upstream note: \"DRAW_LIGHT_WITH_RANGE, every frame: intensity 12 is invisible, about 100 dim, 250 good for the black hole's core, 1000 floods the area.\" Source: Kerosene/research/sandbox/NOTES.md:87-88 (commit 3b33474).",
+      "notes": "x64 ABI `v3,i32,i32,i32,f32,f32->`; evidence: Embedded hash 0xF206D80B2D261FB3 at 0x143C07AF5; unpacks [rax+0x0]:16B(v3), [rax+0x10]:i32, [rax+0x18]:i32, [rax+0x20]:i32, [rax+0x28]:f32, [rax+0x30]:f32 -> impl 0x143C34B80, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:640 (commit 1aba18c). Upstream note: \"DRAW_LIGHT_WITH_RANGE, every frame: intensity 12 is invisible, about 100 dim, 250 good for the black hole's core, 1000 floods the area.\" Source: Kerosene/research/sandbox/NOTES.md:87-88 (commit 3b33474). Source: VISE/plugins/vise-menu/src/natives.hpp:668 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "graphics",
@@ -602,7 +602,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "VISE GLOBAL_SINGLETON_TWIN: exclusive 1:1 .data global 0x092C7320 (fan-in 2) shared with GRAPHICS::_START_BLOOD_DECALS; zero-arg void handler 0x03C07F40 -> impl 0x0338C090.",
       "return_description": "",
       "notes": "VISE signature `-> (0->0)`; evidence: Exclusive 1:1 .data global 0x092C7320 (fan-in=2) shared with GRAPHICS::_START_BLOOD_DECALS Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:308 (commit 1aba18c). x64 ABI `->`; evidence: Exclusive 1:1 .data global 0x092C7320 (fan-in=2) shared with GRAPHICS::_START_BLOOD_DECALS Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:255 (commit 1aba18c).",
       "examples": [],
@@ -1271,9 +1271,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "Quirk in 1.0.2.1: p0 at +0x0 is loaded as a 64-bit qword (u64 pointer/64-bit hash/ID), not the declared 32-bit int; p1 is BOOL; calls impl 0x143C29660.",
+      "description": "Void native with signature (u64, BOOL)->void in 1.0.2.1: p0 is loaded as a 64-bit qword (pointer/64-bit hash/ID), not the declared 32-bit int; p1 is BOOL and it calls impl 0x143C29660.",
       "return_description": "",
-      "notes": "VISE signature `(int p0, BOOL p1) -> void (corroborated)`; x64 ABI `u64,b->`; evidence: param_width_64bit_mismatch: p0 (int p0 @ +0x0) is loaded as 64-bit qword (u64 pointer/64-bit hash/ID) in 1.0.2.1, not 32-bit int. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:18 (commit 1aba18c). x64 ABI `u64,b->`; evidence: Embedded hash 0xFC04985D630E7C93 at 0x143C116D1 (cmp [rcx+10h],0 + js); unpacks +0x0 u64(q64), +0x8 b(setne) -> calls 0x143C29660, returns void. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:188 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:1575-1587 (commit 1aba18c).",
+      "notes": "VISE signature `(int p0, BOOL p1) -> void (corroborated)`; x64 ABI `u64,b->`; evidence: param_width_64bit_mismatch: p0 (int p0 @ +0x0) is loaded as 64-bit qword (u64 pointer/64-bit hash/ID) in 1.0.2.1, not 32-bit int. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:18 (commit 1aba18c). x64 ABI `u64,b->`; evidence: Embedded hash 0xFC04985D630E7C93 at 0x143C116D1 (cmp [rcx+10h],0 + js); unpacks +0x0 u64(q64), +0x8 b(setne) -> calls 0x143C29660, returns void. Source: VISE/docs/re-shards/graphics-script-tasks-1.0.2.1.md:188 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:1575-1587 (commit 1aba18c). DESCRIPTION REPLACEMENT NOTE (2026-12-20): Behavior/readability summary grounded in the cited VISE/Vanta/sixexplorer/gta6master evidence.",
       "examples": [],
       "tags": [
         "graphics",
@@ -1611,17 +1611,17 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "handle",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "pos",
           "type": "Vector3",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "rot",
           "type": "Vector3",
           "description": ""
         }
@@ -1635,7 +1635,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Moves the offsets of a looped particle effect; moved every frame it leaves a trail of its particles (used for the tornado's spiral arms).",
       "return_description": "",
-      "notes": "x64 ABI `i32,v3,v3->`; evidence: Embedded hash 0x36B017C42C5B56A0 at 0x143C18296; unpacks [rax+0x0]:i32, [rax+0x8]:16B(v3), [rax+0x18]:16B(v3) -> impl 0x143C219A0, void. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:344 (commit 1aba18c). Upstream note: \"The SDK natives that go with them work as named: STOP_PARTICLE_FX_LOOPED, REMOVE_PARTICLE_FX, DOES_PARTICLE_FX_LOOPED_EXIST, SET_PARTICLE_FX_LOOPED_OFFSETS / _SCALE.\" Source: Kerosene/research/sandbox/NOTES.md:74-75 (commit 3b33474). Upstream note: \"strings in memory (a full memory scan for exp_, ent_, ptfx_ found 631, 2807 and 300). - SET_PARTICLE_FX_LOOPED_OFFSETS moves an effect started at a point; moved every frame it leaves a trail of its particles: that's how the tornado's spiral arms are drawn.\" Source: Kerosene/research/sandbox/NOTES.md:80-82 (commit 3b33474).",
+      "notes": "x64 ABI `i32,v3,v3->`; evidence: Embedded hash 0x36B017C42C5B56A0 at 0x143C18296; unpacks [rax+0x0]:i32, [rax+0x8]:16B(v3), [rax+0x18]:16B(v3) -> impl 0x143C219A0, void. Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:344 (commit 1aba18c). Upstream note: \"The SDK natives that go with them work as named: STOP_PARTICLE_FX_LOOPED, REMOVE_PARTICLE_FX, DOES_PARTICLE_FX_LOOPED_EXIST, SET_PARTICLE_FX_LOOPED_OFFSETS / _SCALE.\" Source: Kerosene/research/sandbox/NOTES.md:74-75 (commit 3b33474). Upstream note: \"strings in memory (a full memory scan for exp_, ent_, ptfx_ found 631, 2807 and 300). - SET_PARTICLE_FX_LOOPED_OFFSETS moves an effect started at a point; moved every frame it leaves a trail of its particles: that's how the tornado's spiral arms are drawn.\" Source: Kerosene/research/sandbox/NOTES.md:80-82 (commit 3b33474). Source: VISE/plugins/vise-menu/src/natives.hpp:664 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "graphics",
@@ -2057,7 +2057,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "handle",
           "type": "int",
           "description": ""
         },
@@ -2076,7 +2076,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Stops a looped particle FX; in 1.0.2.1 the trailing legacy boolean script cell is ignored (reads 1 of the script's 2 cells).",
       "return_description": "",
-      "notes": "VISE signature `(int p0, BOOL p1) -> void`; x64 ABI `i32->`; evidence: Stub ignores trailing cell(s) (reads 1/2 script cells) -> calls impl 0x143C22590. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:176 (commit 1aba18c). x64 ABI `i32->`; evidence: Embedded hash 0xF774ECC4DD68F0C5 at 0x143C17579; unpacks [rax+0x0]:i32 (ignores trailing 1 cell(s)) -> impl 0x143C22590, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:726 (commit 1aba18c). Upstream note: \"The SDK natives that go with them work as named: STOP_PARTICLE_FX_LOOPED, REMOVE_PARTICLE_FX, DOES_PARTICLE_FX_LOOPED_EXIST, SET_PARTICLE_FX_LOOPED_OFFSETS / _SCALE.\" Source: Kerosene/research/sandbox/NOTES.md:74-75 (commit 3b33474). Upstream note: \"Likewise, looped PTFX management natives (STOP_PARTICLE_FX_LOOPED, REMOVE_PARTICLE_FX, SET_PARTICLE_FX_LOOPED_COLOUR, SET_PARTICLE_FX_LOOPED_EVOLUTION, _SET_PARTICLE_FX_LOOPED_INSTANCE_DATA) all ignore their trailing legacy boolean slot.\" Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:31 (commit 1aba18c).",
+      "notes": "VISE signature `(int p0, BOOL p1) -> void`; x64 ABI `i32->`; evidence: Stub ignores trailing cell(s) (reads 1/2 script cells) -> calls impl 0x143C22590. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:176 (commit 1aba18c). x64 ABI `i32->`; evidence: Embedded hash 0xF774ECC4DD68F0C5 at 0x143C17579; unpacks [rax+0x0]:i32 (ignores trailing 1 cell(s)) -> impl 0x143C22590, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:726 (commit 1aba18c). Upstream note: \"The SDK natives that go with them work as named: STOP_PARTICLE_FX_LOOPED, REMOVE_PARTICLE_FX, DOES_PARTICLE_FX_LOOPED_EXIST, SET_PARTICLE_FX_LOOPED_OFFSETS / _SCALE.\" Source: Kerosene/research/sandbox/NOTES.md:74-75 (commit 3b33474). Upstream note: \"Likewise, looped PTFX management natives (STOP_PARTICLE_FX_LOOPED, REMOVE_PARTICLE_FX, SET_PARTICLE_FX_LOOPED_COLOUR, SET_PARTICLE_FX_LOOPED_EVOLUTION, _SET_PARTICLE_FX_LOOPED_INSTANCE_DATA) all ignore their trailing legacy boolean slot.\" Source: VISE/docs/re-shards/ped-camera-world-1.0.2.1.md:31 (commit 1aba18c). Source: VISE/plugins/vise-menu/src/natives.hpp:666 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "graphics",
@@ -3432,9 +3432,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Writes the active byte of a GPS slot record, the setter paired with the GPS slot query; scripts guard it with the slot-valid check and disable slot 1 while towing.",
       "return_description": "",
-      "notes": "x64 ABI `i32,b->`; evidence: Embedded hash 0x6EE1E720B7892B16 at 0x143C15DC0; unpacks [rax+0x0]:i32, [rax+0x8]:b -> impl 0x143C24050, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:544 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:92801 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
+      "notes": "x64 ABI `i32,b->`; evidence: Embedded hash 0x6EE1E720B7892B16 at 0x143C15DC0; unpacks [rax+0x0]:i32, [rax+0x8]:b -> impl 0x143C24050, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:544 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:92801 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:92826 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "graphics",
@@ -3948,9 +3948,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Builds a focus/target descriptor from a 64-byte target-data struct and writes or clears it on the interaction component. Shared scripts pass a local struct or reference.",
       "return_description": "",
-      "notes": "x64 ABI `h,u64->`; evidence: ENTITY::_SET_SCRIPT_ENTITY_INTERACTION_TARGET Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1291 (commit 1aba18c).",
+      "notes": "x64 ABI `h,u64->`; evidence: ENTITY::_SET_SCRIPT_ENTITY_INTERACTION_TARGET Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1291 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:23891-23921 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "graphics",
@@ -4391,9 +4391,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Removes the ped from its group's member list after looking up the group membership, then releases the key. Called right after REMOVE_PED_FROM_GROUP in a law aftermath script.",
       "return_description": "",
-      "notes": "x64 ABI `h->`; evidence: PED::_ENABLE_PED_GROUP_INDEPENDENCE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:565 (commit 1aba18c).",
+      "notes": "x64 ABI `h->`; evidence: PED::_ENABLE_PED_GROUP_INDEPENDENCE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:565 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:111138-111160 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "graphics",
@@ -5637,7 +5637,7 @@
           "description": ""
         },
         {
-          "name": "p3",
+          "name": "extraParams",
           "type": "Entity",
           "description": ""
         }
@@ -5990,7 +5990,7 @@
       "ret_cells": null,
       "params": [
         {
-          "name": "p0",
+          "name": "disable",
           "type": "bool",
           "description": ""
         }

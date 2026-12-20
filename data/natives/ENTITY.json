@@ -60,7 +60,7 @@
           "description": ""
         },
         {
-          "name": "p9",
+          "name": "clamp",
           "type": "bool",
           "description": ""
         }
@@ -74,7 +74,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Applies a force/impulse to an entity. Kerosene's Force Gun / Sandbox calls type 1 with mass scaling so the same strength moves a ped and a truck alike.",
       "return_description": "",
-      "notes": "Kerosene sandbox comment: every push is APPLY_FORCE_TO_ENTITY with the arguments the Force Gun uses (checked in game): an impulse scaled by the entity's mass, so the same number moves a ped and a truck alike; a one-frame push of K changes speed by K m/s. Super Jump research found SET_ENTITY_VELOCITY is ignored in flight, but APPLY_FORCE_TO_ENTITY with world directions still works, so Kerosene pushes each frame. Source: Kerosene/research/sandbox/NOTES.md:7-16 (commit 3b33474). Source: Kerosene/src/sandbox.cpp:28-30,67-68 (commit 3b33474). Source: Kerosene/src/player.cpp:742-752 (commit 3b33474). Source: VISE/docs/re-deep/law-peds-world-1.0.2.1.json:1044-1064 (commit 1aba18c).",
+      "notes": "Kerosene sandbox comment: every push is APPLY_FORCE_TO_ENTITY with the arguments the Force Gun uses (checked in game): an impulse scaled by the entity's mass, so the same number moves a ped and a truck alike; a one-frame push of K changes speed by K m/s. Super Jump research found SET_ENTITY_VELOCITY is ignored in flight, but APPLY_FORCE_TO_ENTITY with world directions still works, so Kerosene pushes each frame. Source: Kerosene/research/sandbox/NOTES.md:7-16 (commit 3b33474). Source: Kerosene/src/sandbox.cpp:28-30,67-68 (commit 3b33474). Source: Kerosene/src/player.cpp:742-752 (commit 3b33474). Source: VISE/docs/re-deep/law-peds-world-1.0.2.1.json:1044-1064 (commit 1aba18c). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:143 (commit c003f0b).",
       "examples": [
         {
           "lang": "cpp",
@@ -171,17 +171,17 @@
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "bone",
           "type": "int",
           "description": ""
         },
         {
-          "name": "p3",
+          "name": "pos",
           "type": "Vector3",
           "description": ""
         },
         {
-          "name": "p4",
+          "name": "rotRad",
           "type": "Vector3",
           "description": ""
         },
@@ -206,7 +206,7 @@
           "description": ""
         },
         {
-          "name": "p9",
+          "name": "rotOrder",
           "type": "int",
           "description": ""
         }
@@ -220,7 +220,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Attaches one entity to another at a bone, with position offset and rotation offset in RADIANS (not degrees); the following booleans enable soft-pin, collision and ped attachment flags.",
       "return_description": "",
-      "notes": "evidence: +0x00..+0x0F Entity_16B entity1, +0x10..+0x1F Entity_16B entity2, +0x20 i32 boneIndex, +0x28..+0x37 Vec3_16B posOffset, +0x38..+0x47 Vec3_16B rotOffsetRad, +0x48 BOOL bP5(flag 0x10/0x20), +0x50 BOOL bSoftPin(flag 0x40), +0x58 BOOL bCollision(flag 0x200), +0x60 BOOL bIsPed(flag 0x400), +0x68 i... Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:132 (commit 1aba18c). x64 ABI `h,h,i32,v3,v3,b,b,b,b,i32->`; evidence: Embedded hash 0x54F86920946442C7 at 0x143C05C51; unpacks [rax+0x0]:16B(h), [rax+0x10]:16B(h), [rax+0x20]:i32, [rax+0x28]:16B(v3), [rax+0x38]:16B(v3), [rax+0x48]:b, [rax+0x50]:b, [rax+0x58]:b, [rax+0x60]:b, [rax+0x68]:i32 -> impl 0x143C36900 (CPhysical* resolve (0x1407BA630)), void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:663 (commit 1aba18c). Upstream note: \"ENTITY::ATTACH_ENTITY_TO_ENTITY rotOffset (+0x38..+0x47) is in RADIANS — proven in 0x03C36A4C..0x03C36AF2 which multiplies directly by 0.5f (0x05FC6EDC) and 1/pi = 0.31830987f (0x06159B48) for half-angle quaternion trig with zero pi/180 conversion.\" Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:29 (commit 1aba18c). Upstream note: \"How the game reads the turn of ENTITY::ATTACH_ENTITY_TO_ENTITY is measured once (one test pin) and kept in the script's storage.\" Source: VISE/docs/custom-props.md:131-135 (commit 1aba18c).",
+      "notes": "evidence: +0x00..+0x0F Entity_16B entity1, +0x10..+0x1F Entity_16B entity2, +0x20 i32 boneIndex, +0x28..+0x37 Vec3_16B posOffset, +0x38..+0x47 Vec3_16B rotOffsetRad, +0x48 BOOL bP5(flag 0x10/0x20), +0x50 BOOL bSoftPin(flag 0x40), +0x58 BOOL bCollision(flag 0x200), +0x60 BOOL bIsPed(flag 0x400), +0x68 i... Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:132 (commit 1aba18c). x64 ABI `h,h,i32,v3,v3,b,b,b,b,i32->`; evidence: Embedded hash 0x54F86920946442C7 at 0x143C05C51; unpacks [rax+0x0]:16B(h), [rax+0x10]:16B(h), [rax+0x20]:i32, [rax+0x28]:16B(v3), [rax+0x38]:16B(v3), [rax+0x48]:b, [rax+0x50]:b, [rax+0x58]:b, [rax+0x60]:b, [rax+0x68]:i32 -> impl 0x143C36900 (CPhysical* resolve (0x1407BA630)), void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:663 (commit 1aba18c). Upstream note: \"ENTITY::ATTACH_ENTITY_TO_ENTITY rotOffset (+0x38..+0x47) is in RADIANS — proven in 0x03C36A4C..0x03C36AF2 which multiplies directly by 0.5f (0x05FC6EDC) and 1/pi = 0.31830987f (0x06159B48) for half-angle quaternion trig with zero pi/180 conversion.\" Source: VISE/docs/re-deep/wardrobe-ped-models-1.0.2.1.md:29 (commit 1aba18c). Upstream note: \"How the game reads the turn of ENTITY::ATTACH_ENTITY_TO_ENTITY is measured once (one test pin) and kept in the script's storage.\" Source: VISE/docs/custom-props.md:131-135 (commit 1aba18c). Source: VISE/plugins/vise-menu/src/natives.hpp:145 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "entity",
@@ -443,9 +443,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "p2 and p3 model hashes at +0x18/+0x20 are read as full 64-bit qwords (MurmurHash3_x64_128 model keys), not 32-bit Hash; signature (Vector3, float, hash, hash, BOOL).",
+      "description": "ENTITY::CREATE_MODEL_SWAP has signature (Vector3, float, hash, hash, BOOL)->void; p2 and p3 are read as full 64-bit MurmurHash3_x64_128 model keys, not 32-bit Hash values.",
       "return_description": "",
-      "notes": "VISE signature `(Vector3 p0, float p1, Hash p2, Hash p3, BOOL p4) -> void`; x64 ABI `v3,f32,u64,u64,b->`; evidence: [u64_hash_vs_32bit] p2@+0x18: vi-natives declares 32-bit Hash but stub reads full 64-bit q64 (mov r8, qword ptr [rax + 0x18]); p3@+0x20: vi-natives declares 32-bit Hash but stub reads full 64-bit q64 (mov r9, qwo... Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:118 (commit 1aba18c). x64 ABI `v3,f32,u64,u64,b->`; evidence: ENTITY::CREATE_MODEL_SWAP Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:223 (commit 1aba18c). Upstream note: \"Core model natives across all three namespaces read full 64-bit qword hashes (MurmurHash3_x64_128, impl 0x144F66DE0), NOT 32-bit JOAAT Hash: PLAYER::SET_PLAYER_MODEL (0x895CEAF912BFC7FF @ 0x044FCDC0, mov rdx, qword ptr [rax+8]), PED::IS_PED_MODEL (0xCA75A408362AA4E5 @ 0x04BD11A0, mov rdi, qword ptr [rax+10h]), ENTITY::CREATE_MODEL_HIDE,...\" Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:26 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:1394-1406 (commit 1aba18c). Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:118 (commit 1aba18c).",
+      "notes": "VISE signature `(Vector3 p0, float p1, Hash p2, Hash p3, BOOL p4) -> void`; x64 ABI `v3,f32,u64,u64,b->`; evidence: [u64_hash_vs_32bit] p2@+0x18: vi-natives declares 32-bit Hash but stub reads full 64-bit q64 (mov r8, qword ptr [rax + 0x18]); p3@+0x20: vi-natives declares 32-bit Hash but stub reads full 64-bit q64 (mov r9, qwo... Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:118 (commit 1aba18c). x64 ABI `v3,f32,u64,u64,b->`; evidence: ENTITY::CREATE_MODEL_SWAP Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:223 (commit 1aba18c). Upstream note: \"Core model natives across all three namespaces read full 64-bit qword hashes (MurmurHash3_x64_128, impl 0x144F66DE0), NOT 32-bit JOAAT Hash: PLAYER::SET_PLAYER_MODEL (0x895CEAF912BFC7FF @ 0x044FCDC0, mov rdx, qword ptr [rax+8]), PED::IS_PED_MODEL (0xCA75A408362AA4E5 @ 0x04BD11A0, mov rdi, qword ptr [rax+10h]), ENTITY::CREATE_MODEL_HIDE,...\" Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:26 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:1394-1406 (commit 1aba18c). DESCRIPTION REPLACEMENT NOTE (2026-12-20): Behavior/readability summary grounded in the cited VISE/Vanta/sixexplorer/gta6master evidence.",
       "examples": [],
       "tags": [
         "entity",
@@ -700,9 +700,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "VISE ECS RE maps it to CObjectECS_C18 +0x19 BIT W bit 0x1 fan-in 1; CObjectECS_C01 +0x211 BYTE RW fan-in 1.",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: Embedded hash 0xC2B0E577B36169B8 at 0x143C0889B; unpacks [rax+0x0]:16B(h), [rax+0x10]:b -> impl 0x143C32890 (CPhysical* resolve (0x1407BA630)), void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:399 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b->`; evidence: Embedded hash 0xC2B0E577B36169B8 at 0x143C0889B; unpacks [rax+0x0]:16B(h), [rax+0x10]:b -> impl 0x143C32890 (CPhysical* resolve (0x1407BA630)), void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:399 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:46466 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:46583-46595 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:43940 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:43975-43986 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "entity",
@@ -726,7 +726,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         }
@@ -740,7 +740,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Freezes or unfreezes an entity's position; used to hold entities/vehicles in place while moving them.",
       "return_description": "",
-      "notes": "Upstream note: \"local mover = vh.native(\"PED::GET_VEHICLE_PED_IS_USING\", me, false) or me local from = vh.native(\"ENTITY::GET_ENTITY_COORDS\", mover, true) vh.after(0, function() vh.native(\"ENTITY::FREEZE_ENTITY_POSITION\", mover, true) put(mover, to.x, to.y, 300.0) for _ = 1, 50 do -- up to 5 seconds for the ground to load if vh.native(\"ENTITY::HAS_COLLISION_LOADED_AROUND_ENTITY\", mover)...\" Source: vicehook/docs/cookbook.md:228-236 (commit 805f710). Upstream note: \"end local z = groundZ(to.x, to.y) if z then put(mover, to.x, to.y, z + 1.0) else put(mover, from.x, from.y, from.z) end vh.native(\"ENTITY::FREEZE_ENTITY_POSITION\", mover, false) if not z then vh.notify(\"No ground found there\") end end) end)\" Source: vicehook/docs/cookbook.md:236-242 (commit 805f710).",
+      "notes": "Upstream note: \"local mover = vh.native(\"PED::GET_VEHICLE_PED_IS_USING\", me, false) or me local from = vh.native(\"ENTITY::GET_ENTITY_COORDS\", mover, true) vh.after(0, function() vh.native(\"ENTITY::FREEZE_ENTITY_POSITION\", mover, true) put(mover, to.x, to.y, 300.0) for _ = 1, 50 do -- up to 5 seconds for the ground to load if vh.native(\"ENTITY::HAS_COLLISION_LOADED_AROUND_ENTITY\", mover)...\" Source: vicehook/docs/cookbook.md:228-236 (commit 805f710). Upstream note: \"end local z = groundZ(to.x, to.y) if z then put(mover, to.x, to.y, z + 1.0) else put(mover, from.x, from.y, from.z) end vh.native(\"ENTITY::FREEZE_ENTITY_POSITION\", mover, false) if not z then vh.notify(\"No ground found there\") end end) end)\" Source: vicehook/docs/cookbook.md:236-242 (commit 805f710). Source: discovery_next2/GTA6Trainer/src/natives.h:64 (commit 41256c4).",
       "examples": [],
       "tags": [
         "entity",
@@ -770,9 +770,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "VISE ECS RE maps it to CPedECS_C46 +0x3C3 BIT R bit 0x10 shared with MAKE_OBJECT_NOT_CARRIABLE; CPedECS_C20 +0x15 BIT R bit 0x20 fan-in 1.",
       "return_description": "",
-      "notes": "x64 ABI `h->u32`; evidence: ENTITY::GET_CARRIABLE_ENTITY_STATE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1028 (commit 1aba18c).",
+      "notes": "x64 ABI `h->u32`; evidence: ENTITY::GET_CARRIABLE_ENTITY_STATE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1028 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:37613 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:39565-39578 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:20759 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:21444-21456 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "entity",
@@ -803,7 +803,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Loads 16-byte entity handle h, calls 0x143C31120(&h), and writes the cdqe sign-extended result to [rsi+8]; embedded hash at 0x143C0982D.",
       "return_description": "",
       "notes": "x64 ABI `h->i32`; evidence: Loads 16-byte handle h; calls 0x143C31120(&h) and writes cdqe result to [rsi+8]; embedded hash 0xB050D415E44AFE9D at 0x143C0982D. Source: VISE/docs/natives-verified-1.0.2.1.md:99 (commit 1aba18c).",
       "examples": [],
@@ -900,12 +900,12 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "entity",
           "type": "Entity",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "boneName",
           "type": "int",
           "description": ""
         }
@@ -919,7 +919,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Resolves a bone name/hash to a bone index on the entity. Kerosene passes int(name) and feeds the result to GET_WORLD_POSITION_OF_ENTITY_BONE.",
       "return_description": "",
-      "notes": "x64 ABI `h,i32->i32`; evidence: Embedded hash 0x3893EDB145357016 at 0x143C09B50; unpacks [rax+0x0]:16B(h), [rax+0x10]:i32 -> impl 0x143C30BA0, ret i32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:667 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Resolves a bone name/hash to a bone index on the entity (h,i32->i32); Kerosene passes int(name) and feeds the result to GET_WORLD_POSITION_OF_ENTITY_BONE. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:667 (commit 1aba18c). Source: Kerosene/src/drivetrain_tuning.h:173 (commit 3b33474). DESCRIPTION REPLACEMENT NOTE (2026-12-20): The handler unpacks a 16-byte entity handle and a 32-bit bone name/hash and returns the i32 bone index.",
+      "notes": "x64 ABI `h,i32->i32`; evidence: Embedded hash 0x3893EDB145357016 at 0x143C09B50; unpacks [rax+0x0]:16B(h), [rax+0x10]:i32 -> impl 0x143C30BA0, ret i32 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:667 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Resolves a bone name/hash to a bone index on the entity (h,i32->i32); Kerosene passes int(name) and feeds the result to GET_WORLD_POSITION_OF_ENTITY_BONE. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:667 (commit 1aba18c). Source: Kerosene/src/drivetrain_tuning.h:173 (commit 3b33474). DESCRIPTION REPLACEMENT NOTE (2026-12-20): The handler unpacks a 16-byte entity handle and a 32-bit bone name/hash and returns the i32 bone index. Source: VISE/plugins/vise-menu/src/natives.hpp:142 (commit 1aba18c). Source: discovery_next2/VI-MP/client/aimsync.h:22 (commit e00993b).",
       "examples": [],
       "tags": [
         "entity",
@@ -1486,7 +1486,7 @@
       "ret_cells": 3,
       "params": [
         {
-          "name": "p0",
+          "name": "entity",
           "type": "Entity",
           "description": ""
         },
@@ -1505,7 +1505,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Returns an entity's rotation as a Vector3; the cookbook passes rotation order 2.",
       "return_description": "Vector3 rotation (order argument).",
-      "notes": "Cookbook (Flip my car): GET_ENTITY_ROTATION(car, 2) returns the rotation, then SET_ENTITY_ROTATION keeps z and zeroes x/y to put the car back on its wheels. Source: vicehook/docs/cookbook.md:355-365 (commit 805f710). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:334 (commit c003f0b).",
+      "notes": "Cookbook (Flip my car): GET_ENTITY_ROTATION(car, 2) returns the rotation, then SET_ENTITY_ROTATION keeps z and zeroes x/y to put the car back on its wheels. Source: vicehook/docs/cookbook.md:355-365 (commit 805f710). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:334 (commit c003f0b). Source: discovery_next2/VI-MP/client/carry.h:22 (commit e00993b).",
       "examples": [
         {
           "lang": "lua",
@@ -1710,7 +1710,7 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Loads 16-byte entity handle h, calls 0x145DAB0D0(&h), and zero-extends the 32-bit return via mov eax,eax into [rsi+8]; embedded hash at 0x143C0AA2D.",
       "return_description": "",
       "notes": "x64 ABI `h->u32`; evidence: Loads 16-byte handle h; calls 0x145DAB0D0(&h) and zero-extends 32-bit return via mov eax,eax to [rsi+8]; embedded hash 0x5B994B1F68096953 at 0x143C0AA2D. Source: VISE/docs/natives-verified-1.0.2.1.md:108 (commit 1aba18c). Upstream note: \"Scarlett 侧目前的 Native 表确认 GET_ENTITY_COORDS(0x6C660BB25792A0F9) 返回 Vector3，GET_ENTITY_TYPE(0x5B994B1F68096953) 仍为 likely，GET_PED_BONE_COORDS(0xBF1794B1E83F8039) 是 guess；相机 namespace 仅有两条 int -> Vector3 的 guess 项。当前没有已确认的 world-to-screen Native、渲染相机 view-projection 读回或 Ped/pickup/world-marker 枚举器。项目可用的 D3D11/ImGui overlay 只画固定位置的速度/发动机状态，没有实体投影或目标分类；目前已经验证的 Scarlett...\" Source: gta6master/analysis/pc-modifier-review.md:532 (commit c003f0b).",
       "examples": [],
@@ -1834,9 +1834,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "p4 at +0x20 is read as a full 64-bit qword (model hash), not the declared 32-bit Hash; signature (Volume, ItemSet, int, int, u64, const char*) -> int.",
+      "description": "ENTITY::GET_MATCHING_ENTITIES takes a Volume, ItemSet, two ints, a full 64-bit model-hash qword at p4 (not 32-bit Hash) and p5, returning int; signature i32,i32,i32,i32,u64,u64->i32.",
       "return_description": "",
-      "notes": "VISE signature `(Volume p0, ItemSet p1, int p2, int p3, Hash p4, const char* p5) -> int`; x64 ABI `i32,i32,i32,i32,u64,u64->i32`; evidence: [u64_hash_vs_32bit] p4@+0x20: vi-natives declares 32-bit Hash but stub reads full 64-bit q64 (mov r11, qword ptr [rax + 0x20]) Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:120 (commit 1aba18c). x64 ABI `i32,i32,i32,i32,u64,u64->i32`; evidence: ENTITY::GET_MATCHING_ENTITIES Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1043 (commit 1aba18c). Upstream note: \"Core model natives across all three namespaces read full 64-bit qword hashes (MurmurHash3_x64_128, impl 0x144F66DE0), NOT 32-bit JOAAT Hash: PLAYER::SET_PLAYER_MODEL (0x895CEAF912BFC7FF @ 0x044FCDC0, mov rdx, qword ptr [rax+8]), PED::IS_PED_MODEL (0xCA75A408362AA4E5 @ 0x04BD11A0, mov rdi, qword ptr [rax+10h]), ENTITY::CREATE_MODEL_HIDE,...\" Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:26 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:1409-1421 (commit 1aba18c). Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:120 (commit 1aba18c).",
+      "notes": "VISE signature `(Volume p0, ItemSet p1, int p2, int p3, Hash p4, const char* p5) -> int`; x64 ABI `i32,i32,i32,i32,u64,u64->i32`; evidence: [u64_hash_vs_32bit] p4@+0x20: vi-natives declares 32-bit Hash but stub reads full 64-bit q64 (mov r11, qword ptr [rax + 0x20]) Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:120 (commit 1aba18c). x64 ABI `i32,i32,i32,i32,u64,u64->i32`; evidence: ENTITY::GET_MATCHING_ENTITIES Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1043 (commit 1aba18c). Upstream note: \"Core model natives across all three namespaces read full 64-bit qword hashes (MurmurHash3_x64_128, impl 0x144F66DE0), NOT 32-bit JOAAT Hash: PLAYER::SET_PLAYER_MODEL (0x895CEAF912BFC7FF @ 0x044FCDC0, mov rdx, qword ptr [rax+8]), PED::IS_PED_MODEL (0xCA75A408362AA4E5 @ 0x04BD11A0, mov rdi, qword ptr [rax+10h]), ENTITY::CREATE_MODEL_HIDE,...\" Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:26 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:1409-1421 (commit 1aba18c). DESCRIPTION REPLACEMENT NOTE (2026-12-20): Behavior/readability summary grounded in the cited VISE/Vanta/sixexplorer/gta6master evidence.",
       "examples": [],
       "tags": [
         "entity",
@@ -1898,7 +1898,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "offset",
           "type": "Vector3",
           "description": ""
         }
@@ -1912,7 +1912,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Turns an offset relative to an entity into a world coordinate (e.g. 10 m in front of the player).",
       "return_description": "Vector3 world coordinate.",
-      "notes": "Cookbook: GET_OFFSET_FROM_ENTITY_IN_WORLD_COORDS turns \"10 m in front of me\" into a map position; garage uses it for 5 m in front of the player. Source: vicehook/docs/cookbook.md:194-203 (commit 805f710). Source: vicehook/docs/research/garage.md:17-22 (commit 805f710).",
+      "notes": "Cookbook: GET_OFFSET_FROM_ENTITY_IN_WORLD_COORDS turns \"10 m in front of me\" into a map position; garage uses it for 5 m in front of the player. Source: vicehook/docs/cookbook.md:194-203 (commit 805f710). Source: vicehook/docs/research/garage.md:17-22 (commit 805f710). Source: discovery_next2/GTA6Trainer/src/natives.h:71 (commit 41256c4).",
       "examples": [
         {
           "lang": "lua",
@@ -1935,12 +1935,12 @@
       "ret_cells": 3,
       "params": [
         {
-          "name": "p0",
+          "name": "entity",
           "type": "Entity",
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "bone",
           "type": "int",
           "description": ""
         }
@@ -1954,7 +1954,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Returns the world-space Vector3 position of a bone on the entity; callers resolve the bone index first (PED::GET_PED_BONE_INDEX or ENTITY::GET_ENTITY_BONE_INDEX_BY_NAME).",
       "return_description": "",
-      "notes": "x64 ABI `h,i32->v3`; evidence: Embedded hash 0xCB97E35A7D305AF1 at 0x143C0CD4E; unpacks [rax+0x0]:16B(h), [rax+0x10]:i32 -> impl 0x145DAAD60, ret v3 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:668 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Returns the world-space Vector3 position of a bone on the entity; callers resolve the bone index first (PED::GET_PED_BONE_INDEX or ENTITY::GET_ENTITY_BONE_INDEX_BY_NAME). Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:668 (commit 1aba18c). Source: vicehook/tests/vhtest.cpp:2649 (commit 805f710). Source: Kerosene/src/drivetrain_tuning.h:173 (commit 3b33474). Source: Kerosene/src/drivetrain_tuning.h:175 (commit 3b33474).",
+      "notes": "x64 ABI `h,i32->v3`; evidence: Embedded hash 0xCB97E35A7D305AF1 at 0x143C0CD4E; unpacks [rax+0x0]:16B(h), [rax+0x10]:i32 -> impl 0x145DAAD60, ret v3 -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:668 (commit 1aba18c). DESCRIPTION NOTE (2026-12-20): Returns the world-space Vector3 position of a bone on the entity; callers resolve the bone index first (PED::GET_PED_BONE_INDEX or ENTITY::GET_ENTITY_BONE_INDEX_BY_NAME). Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:668 (commit 1aba18c). Source: vicehook/tests/vhtest.cpp:2649 (commit 805f710). Source: Kerosene/src/drivetrain_tuning.h:173 (commit 3b33474). Source: Kerosene/src/drivetrain_tuning.h:175 (commit 3b33474). Source: VISE/plugins/vise-menu/src/natives.hpp:143 (commit 1aba18c). Source: discovery_next2/VI-MP/client/aimsync.h:23 (commit e00993b).",
       "examples": [],
       "tags": [
         "entity",
@@ -2063,7 +2063,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Checks collision readiness around a position; gta6master notes the real input is a Vector3 (the Entity annotation in the attachment is wrong) and uses it as collision_ready paired with collision_request.",
       "return_description": "",
-      "notes": "x64 ABI `v3->b`; evidence: Embedded hash 0xEC63BA54940423B9 at 0x143C0CF0E; unpacks [rax+0x0]:16B(v3) -> impl 0x143C2D940, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:408 (commit 1aba18c). Source: gta6master/analysis/ps5-feature-port.md:57 (commit c003f0b). Source: gta6master/src/trainer_features.cpp:667-669 (commit c003f0b). Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:408 (commit 1aba18c).",
+      "notes": "x64 ABI `v3->b`; evidence: Embedded hash 0xEC63BA54940423B9 at 0x143C0CF0E; unpacks [rax+0x0]:16B(v3) -> impl 0x143C2D940, ret b -> [rsi+8]. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:408 (commit 1aba18c). Source: gta6master/analysis/ps5-feature-port.md:57 (commit c003f0b). Source: gta6master/src/trainer_features.cpp:667-669 (commit c003f0b).",
       "examples": [],
       "tags": [
         "entity",
@@ -3000,7 +3000,7 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "p0",
+          "name": "ped",
           "type": "Entity",
           "description": ""
         },
@@ -3029,7 +3029,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Returns whether an entity is playing an animation; animDict and animClip are u32 JOAAT32 hashes and taskFlag bit 0 must be set or it returns false immediately.",
       "return_description": "",
-      "notes": "evidence: JOAAT32 hashes! Bit 0 of taskFlag MUST be set (test r9b, 1 @ 0x03C2C2E7) or returns false! Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:265 (commit 1aba18c). x64 ABI `h,i32,i32,i32->b`; evidence: ENTITY::IS_ENTITY_PLAYING_ANIM Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1067 (commit 1aba18c). Upstream note: \"ENTITY::IS_ENTITY_PLAYING_ANIM, GET_ENTITY_ANIM_CURRENT_TIME, STOP_ENTITY_ANIM, and TASK::STOP_ANIM_TASK ALL take u32 JOAAT32 hashes for animDict and animClip (and IS_ENTITY_PLAYING_ANIM requires taskFlag & 1 or returns false immediately).\" Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:34 (commit 1aba18c). Code comment: \"IS_ENTITY_PLAYING_ANIM\" Source: vicehook/tests/luatest.cpp:2040 (commit 805f710). Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.json:2989-3004 (commit 1aba18c).",
+      "notes": "evidence: JOAAT32 hashes! Bit 0 of taskFlag MUST be set (test r9b, 1 @ 0x03C2C2E7) or returns false! Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:265 (commit 1aba18c). x64 ABI `h,i32,i32,i32->b`; evidence: ENTITY::IS_ENTITY_PLAYING_ANIM Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1067 (commit 1aba18c). Upstream note: \"ENTITY::IS_ENTITY_PLAYING_ANIM, GET_ENTITY_ANIM_CURRENT_TIME, STOP_ENTITY_ANIM, and TASK::STOP_ANIM_TASK ALL take u32 JOAAT32 hashes for animDict and animClip (and IS_ENTITY_PLAYING_ANIM requires taskFlag & 1 or returns false immediately).\" Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.md:34 (commit 1aba18c). Code comment: \"IS_ENTITY_PLAYING_ANIM\" Source: vicehook/tests/luatest.cpp:2040 (commit 805f710). Source: VISE/docs/re-deep/ped-flags-anims-tasks-1.0.2.1.json:2989-3004 (commit 1aba18c). Source: discovery_next2/VI-MP/client/gear.h:280 (commit e00993b).",
       "examples": [],
       "tags": [
         "entity",
@@ -3138,7 +3138,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "p1 at +0x10 is read as a full 64-bit qword model hash, not the declared 32-bit Hash; takes 16-byte entity handle and returns BOOL.",
       "return_description": "",
-      "notes": "VISE signature `(Entity p0, Hash p1) -> BOOL`; x64 ABI `h,u64->b`; evidence: [u64_hash_vs_32bit] p1@+0x10: vi-natives declares 32-bit Hash but stub reads full 64-bit q64 (mov rdx, qword ptr [rax + 0x10]) Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:121 (commit 1aba18c). x64 ABI `h,u64->b`; evidence: ENTITY::IS_ENTITY_TOUCHING_MODEL Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1070 (commit 1aba18c). Upstream note: \"Core model natives across all three namespaces read full 64-bit qword hashes (MurmurHash3_x64_128, impl 0x144F66DE0), NOT 32-bit JOAAT Hash: PLAYER::SET_PLAYER_MODEL (0x895CEAF912BFC7FF @ 0x044FCDC0, mov rdx, qword ptr [rax+8]), PED::IS_PED_MODEL (0xCA75A408362AA4E5 @ 0x04BD11A0, mov rdi, qword ptr [rax+10h]), ENTITY::CREATE_MODEL_HIDE,...\" Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:26 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:1424-1436 (commit 1aba18c). Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:121 (commit 1aba18c).",
+      "notes": "VISE signature `(Entity p0, Hash p1) -> BOOL`; x64 ABI `h,u64->b`; evidence: [u64_hash_vs_32bit] p1@+0x10: vi-natives declares 32-bit Hash but stub reads full 64-bit q64 (mov rdx, qword ptr [rax + 0x10]) Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:121 (commit 1aba18c). x64 ABI `h,u64->b`; evidence: ENTITY::IS_ENTITY_TOUCHING_MODEL Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1070 (commit 1aba18c). Upstream note: \"Core model natives across all three namespaces read full 64-bit qword hashes (MurmurHash3_x64_128, impl 0x144F66DE0), NOT 32-bit JOAAT Hash: PLAYER::SET_PLAYER_MODEL (0x895CEAF912BFC7FF @ 0x044FCDC0, mov rdx, qword ptr [rax+8]), PED::IS_PED_MODEL (0xCA75A408362AA4E5 @ 0x04BD11A0, mov rdi, qword ptr [rax+10h]), ENTITY::CREATE_MODEL_HIDE,...\" Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:26 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:1424-1436 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "entity",
@@ -3385,7 +3385,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "p0 at +0x0 is read as a full 64-bit qword (model hash), not the declared 32-bit Hash; takes Vector3 and int, returns int.",
       "return_description": "",
-      "notes": "VISE signature `(Hash p0, Vector3 p1, int p2) -> int`; x64 ABI `u64,v3,i32->i32`; evidence: [u64_hash_vs_32bit] p0@+0x0: vi-natives declares 32-bit Hash but stub reads full 64-bit q64 (mov rcx, qword ptr [rax]) Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:122 (commit 1aba18c). x64 ABI `u64,v3,i32->i32`; evidence: ENTITY::PIN_CLOSEST_MAP_ENTITY Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1074 (commit 1aba18c). Upstream note: \"Core model natives across all three namespaces read full 64-bit qword hashes (MurmurHash3_x64_128, impl 0x144F66DE0), NOT 32-bit JOAAT Hash: PLAYER::SET_PLAYER_MODEL (0x895CEAF912BFC7FF @ 0x044FCDC0, mov rdx, qword ptr [rax+8]), PED::IS_PED_MODEL (0xCA75A408362AA4E5 @ 0x04BD11A0, mov rdi, qword ptr [rax+10h]), ENTITY::CREATE_MODEL_HIDE,...\" Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:26 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:1439-1451 (commit 1aba18c). Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:122 (commit 1aba18c).",
+      "notes": "VISE signature `(Hash p0, Vector3 p1, int p2) -> int`; x64 ABI `u64,v3,i32->i32`; evidence: [u64_hash_vs_32bit] p0@+0x0: vi-natives declares 32-bit Hash but stub reads full 64-bit q64 (mov rcx, qword ptr [rax]) Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:122 (commit 1aba18c). x64 ABI `u64,v3,i32->i32`; evidence: ENTITY::PIN_CLOSEST_MAP_ENTITY Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1074 (commit 1aba18c). Upstream note: \"Core model natives across all three namespaces read full 64-bit qword hashes (MurmurHash3_x64_128, impl 0x144F66DE0), NOT 32-bit JOAAT Hash: PLAYER::SET_PLAYER_MODEL (0x895CEAF912BFC7FF @ 0x044FCDC0, mov rdx, qword ptr [rax+8]), PED::IS_PED_MODEL (0xCA75A408362AA4E5 @ 0x04BD11A0, mov rdi, qword ptr [rax+10h]), ENTITY::CREATE_MODEL_HIDE,...\" Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:26 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:1439-1451 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "entity",
@@ -3522,9 +3522,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "p2 and p3 model hashes at +0x18/+0x20 are read as full 64-bit qwords (MurmurHash3_x64_128 model keys), not 32-bit Hash; signature (Vector3, float, hash, hash, BOOL).",
+      "description": "ENTITY::REMOVE_MODEL_SWAP has signature (Vector3, float, hash, hash, BOOL)->void; p2 and p3 are read as full 64-bit MurmurHash3_x64_128 model keys, not 32-bit Hash values.",
       "return_description": "",
-      "notes": "VISE signature `(Vector3 p0, float p1, Hash p2, Hash p3, BOOL p4) -> void`; x64 ABI `v3,f32,u64,u64,b->`; evidence: [u64_hash_vs_32bit] p2@+0x18: vi-natives declares 32-bit Hash but stub reads full 64-bit q64 (mov r8, qword ptr [rax + 0x18]); p3@+0x20: vi-natives declares 32-bit Hash but stub reads full 64-bit q64 (mov r9, qwo... Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:124 (commit 1aba18c). x64 ABI `v3,f32,u64,u64,b->`; evidence: ENTITY::REMOVE_MODEL_SWAP Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1077 (commit 1aba18c). Upstream note: \"Core model natives across all three namespaces read full 64-bit qword hashes (MurmurHash3_x64_128, impl 0x144F66DE0), NOT 32-bit JOAAT Hash: PLAYER::SET_PLAYER_MODEL (0x895CEAF912BFC7FF @ 0x044FCDC0, mov rdx, qword ptr [rax+8]), PED::IS_PED_MODEL (0xCA75A408362AA4E5 @ 0x04BD11A0, mov rdi, qword ptr [rax+10h]), ENTITY::CREATE_MODEL_HIDE,...\" Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:26 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:1469-1481 (commit 1aba18c). Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:124 (commit 1aba18c).",
+      "notes": "VISE signature `(Vector3 p0, float p1, Hash p2, Hash p3, BOOL p4) -> void`; x64 ABI `v3,f32,u64,u64,b->`; evidence: [u64_hash_vs_32bit] p2@+0x18: vi-natives declares 32-bit Hash but stub reads full 64-bit q64 (mov r8, qword ptr [rax + 0x18]); p3@+0x20: vi-natives declares 32-bit Hash but stub reads full 64-bit q64 (mov r9, qwo... Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:124 (commit 1aba18c). x64 ABI `v3,f32,u64,u64,b->`; evidence: ENTITY::REMOVE_MODEL_SWAP Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1077 (commit 1aba18c). Upstream note: \"Core model natives across all three namespaces read full 64-bit qword hashes (MurmurHash3_x64_128, impl 0x144F66DE0), NOT 32-bit JOAAT Hash: PLAYER::SET_PLAYER_MODEL (0x895CEAF912BFC7FF @ 0x044FCDC0, mov rdx, qword ptr [rax+8]), PED::IS_PED_MODEL (0xCA75A408362AA4E5 @ 0x04BD11A0, mov rdi, qword ptr [rax+10h]), ENTITY::CREATE_MODEL_HIDE,...\" Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:26 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:1469-1481 (commit 1aba18c). DESCRIPTION REPLACEMENT NOTE (2026-12-20): Behavior/readability summary grounded in the cited VISE/Vanta/sixexplorer/gta6master evidence.",
       "examples": [],
       "tags": [
         "entity",
@@ -3633,7 +3633,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Kerosene wraps it as entity::setCanAutoVault(handle,on): checks game::nativeOk for this hash, calls SET_CAN_AUTO_VAULT_ON_ENTITY(entity, bool), and returns false if unavailable or faulting.",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: ENTITY::SET_CAN_AUTO_VAULT_ON_ENTITY Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1079 (commit 1aba18c). Call site: \"SET_CAN_AUTO_VAULT_ON_ENTITY (fault-guarded)\" Source: Kerosene/src/engine.h:135 (commit 3b33474). Source: Kerosene/src/engine_vicehook.cpp:267-273 (commit 3b33474). Source: Kerosene/src/engine.h:135 (commit 3b33474).",
+      "notes": "x64 ABI `h,b->`; evidence: ENTITY::SET_CAN_AUTO_VAULT_ON_ENTITY Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1079 (commit 1aba18c). Call site: \"SET_CAN_AUTO_VAULT_ON_ENTITY (fault-guarded)\" Source: Kerosene/src/engine.h:135 (commit 3b33474). Source: Kerosene/src/engine_vicehook.cpp:267-273 (commit 3b33474).",
       "examples": [],
       "tags": [
         "entity",
@@ -3671,7 +3671,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Kerosene wraps it as entity::setCanClimb(handle,on): checks game::nativeOk for this hash, calls SET_CAN_CLIMB_ON_ENTITY(entity, bool), and returns false if unavailable or faulting.",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: ENTITY::SET_CAN_CLIMB_ON_ENTITY Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1080 (commit 1aba18c). Call site: \"SET_CAN_CLIMB_ON_ENTITY (fault-guarded)\" Source: Kerosene/src/engine.h:134 (commit 3b33474). Source: Kerosene/src/engine_vicehook.cpp:258-264 (commit 3b33474). Source: Kerosene/src/engine.h:134 (commit 3b33474).",
+      "notes": "x64 ABI `h,b->`; evidence: ENTITY::SET_CAN_CLIMB_ON_ENTITY Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1080 (commit 1aba18c). Call site: \"SET_CAN_CLIMB_ON_ENTITY (fault-guarded)\" Source: Kerosene/src/engine.h:134 (commit 3b33474). Source: Kerosene/src/engine_vicehook.cpp:258-264 (commit 3b33474).",
       "examples": [],
       "tags": [
         "entity",
@@ -3945,9 +3945,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "VISE ECS RE maps it to CPedECS_C40 +0x28 DWORD RW shared with SET_PED_CAN_RAGDOLL_FROM_PLAYER_IMPACT.",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: ENTITY::SET_ENTITY_CAN_BE_TARGETED_WITHOUT_LOS Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1083 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b->`; evidence: ENTITY::SET_ENTITY_CAN_BE_TARGETED_WITHOUT_LOS Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1083 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:34563 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:35476-35488 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "entity",
@@ -4009,12 +4009,12 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "keepPhysics",
           "type": "bool",
           "description": ""
         },
@@ -4033,7 +4033,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Enables or disables an entity's collision; 1.0.2.1 takes 5 cells and 3 booleans (toggle, keepPhysics, extra flag). gta6master's noclip acquires SET_ENTITY_COLLISION(false) once and releases it using the owning script thread.",
       "return_description": "",
-      "notes": "x64 ABI `h,b,b,b->`; evidence: GTA VI ABI (5 cells, 3 booleans): handle h ([rax]) + toggle ([rax+10h]!=0 -> dl) + keepPhysics ([rax+18h]!=0 -> r8b) + p3 ([rax+20h]!=0 -> r9b); calls 0x143C27BA0; embedded hash 0xF6BAC47309907DF6 at 0x143C1352B. Source: VISE/docs/natives-verified-1.0.2.1.md:115 (commit 1aba18c). x64 ABI `h,b,b,b->`; evidence: Embedded hash 0xF6BAC47309907DF6 at 0x143C1352B; unpacks [rax+0x0]:16B(h), [rax+0x10]:b, [rax+0x18]:b, [rax+0x20]:b -> impl 0x143C27BA0 (CPhysical* resolve (0x1407BA630)), void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:412 (commit 1aba18c). Upstream note: \"Eliminated per-script-thread Swiss-table freeze lockups (0x03C32630 / 0x01A33B30): on-foot Noclip no longer spams FREEZE_ENTITY_POSITION(ped, true) every tick, acquires SET_ENTITY_COLLISION(false) once, and releases on the exact owning SCRIPT::GET_ID_OF_THIS_THREAD thread ID.\" Source: VISE/docs/releases/v0.3.1.md:31 (commit 1aba18c). Upstream note: \"Replaced SET_ENTITY_COMPLETELY_DISABLE_COL with SET_ENTITY_COLLISION, added pre-exit roof/ground clearance lift via GET_GROUND_Z_AND_NORMAL, a 4-second landing invincibility grace period, Noclip &harr; Freecam mutual exclusion, and death-safety cleanup.\" Source: VISE/docs/releases/v0.3.1.md:32 (commit 1aba18c). Upstream note: \"Safe entity control (5-cell SET_ENTITY_COLLISION + 3-cell FREEZE_ENTITY_POSITION) if (const auto veh = player.current_vehicle(); veh.valid()) { veh.set_entity_collision(true, true, false); veh.freeze_entity_position(false); } }\" Source: VISE/docs/sdk-quickstart.md:227-232 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b,b,b->`; evidence: GTA VI ABI (5 cells, 3 booleans): handle h ([rax]) + toggle ([rax+10h]!=0 -> dl) + keepPhysics ([rax+18h]!=0 -> r8b) + p3 ([rax+20h]!=0 -> r9b); calls 0x143C27BA0; embedded hash 0xF6BAC47309907DF6 at 0x143C1352B. Source: VISE/docs/natives-verified-1.0.2.1.md:115 (commit 1aba18c). x64 ABI `h,b,b,b->`; evidence: Embedded hash 0xF6BAC47309907DF6 at 0x143C1352B; unpacks [rax+0x0]:16B(h), [rax+0x10]:b, [rax+0x18]:b, [rax+0x20]:b -> impl 0x143C27BA0 (CPhysical* resolve (0x1407BA630)), void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:412 (commit 1aba18c). Upstream note: \"Eliminated per-script-thread Swiss-table freeze lockups (0x03C32630 / 0x01A33B30): on-foot Noclip no longer spams FREEZE_ENTITY_POSITION(ped, true) every tick, acquires SET_ENTITY_COLLISION(false) once, and releases on the exact owning SCRIPT::GET_ID_OF_THIS_THREAD thread ID.\" Source: VISE/docs/releases/v0.3.1.md:31 (commit 1aba18c). Upstream note: \"Replaced SET_ENTITY_COMPLETELY_DISABLE_COL with SET_ENTITY_COLLISION, added pre-exit roof/ground clearance lift via GET_GROUND_Z_AND_NORMAL, a 4-second landing invincibility grace period, Noclip &harr; Freecam mutual exclusion, and death-safety cleanup.\" Source: VISE/docs/releases/v0.3.1.md:32 (commit 1aba18c). Upstream note: \"Safe entity control (5-cell SET_ENTITY_COLLISION + 3-cell FREEZE_ENTITY_POSITION) if (const auto veh = player.current_vehicle(); veh.valid()) { veh.set_entity_collision(true, true, false); veh.freeze_entity_position(false); } }\" Source: VISE/docs/sdk-quickstart.md:227-232 (commit 1aba18c). Source: discovery_next2/GTA6Trainer/src/natives.h:65 (commit 41256c4).",
       "examples": [],
       "tags": [
         "entity",
@@ -4100,32 +4100,32 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "pos",
           "type": "Vector3",
           "description": ""
         },
         {
-          "name": "p2",
+          "name": "xAxis",
           "type": "bool",
           "description": ""
         },
         {
-          "name": "p3",
+          "name": "yAxis",
           "type": "bool",
           "description": ""
         },
         {
-          "name": "p4",
+          "name": "zAxis",
           "type": "bool",
           "description": ""
         },
         {
-          "name": "p5",
+          "name": "clearArea",
           "type": "bool",
           "description": ""
         },
         {
-          "name": "p6",
+          "name": "heading",
           "type": "float",
           "description": ""
         }
@@ -4139,7 +4139,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Sets an entity's world coordinates (feet position for peds).",
       "return_description": "",
-      "notes": "Peds research (2026-12-13, VODKA/larp, 1.0.2.1): SET_ENTITY_COORDS on a ped takes the spot under its feet, while GET_ENTITY_COORDS of a ped gives a point ~1 m higher; a ped placed at another ped's GET_ENTITY_COORDS floats about 1 m above the ground, so subtract ~1 m from z when placing one ped where another stands (exact offset not measured). Source: vicehook/docs/research/peds-blips-mission-flag.md:10-12,25-29 (commit 805f710). Source: vicehook/docs/cookbook.md:194-203 (commit 805f710).",
+      "notes": "Peds research (2026-12-13, VODKA/larp, 1.0.2.1): SET_ENTITY_COORDS on a ped takes the spot under its feet, while GET_ENTITY_COORDS of a ped gives a point ~1 m higher; a ped placed at another ped's GET_ENTITY_COORDS floats about 1 m above the ground, so subtract ~1 m from z when placing one ped where another stands (exact offset not measured). Source: vicehook/docs/research/peds-blips-mission-flag.md:10-12,25-29 (commit 805f710). Source: vicehook/docs/cookbook.md:194-203 (commit 805f710). Source: discovery_next2/GTA6Trainer/src/natives.h:67 (commit 41256c4).",
       "examples": [
         {
           "lang": "lua",
@@ -4232,7 +4232,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         }
@@ -4417,7 +4417,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Sets or clears an entity's invincibility; the handler sets ped invincibility flag ID 1.",
       "return_description": "",
-      "notes": "VISE signature `PLAYER::SET_POLICE_IGNORE_PLAYER (h,b->; toggles CWanted+0x10 bit 11; real invincibility is ENTITY::SET_ENTITY_INVINCIBLE 0x3BD903475A3C78C9)`; evidence: PLAYER::SET_PLAYER_INVINCIBLE Source: VISE/docs/natives-verified-1.0.2.1.md:18 (commit 1aba18c). x64 ABI `h,b->`; evidence: Loads 16-byte handle h + bool toggle ([rax+10h]!=0 -> dl); calls 0x143C26990 setting ped invincibility flag ID 1 (2857 script calls); embedded hash 0x3BD903475A3C78C9 at 0x143C143BB. Source: VISE/docs/natives-verified-1.0.2.1.md:122 (commit 1aba18c). Upstream note: \"玩家无敌以参考 trainer 的 SET_ENTITY_INVINCIBLE 为主体，并按 PC 参考菜单 StepGod 的实际回调扩展为组合流程：保存 GET_ENTITY_PROOFS 与 GET_ENTITY_CAN_BE_DAMAGED，启用时设 proofs 为 0xFF、禁止受伤并设置实体无敌，关闭、切换角色和卸载时恢复保存状态。移除额外的 player-level Native。\" Source: gta6master/analysis/menu-feature-comparison.md:40 (commit c003f0b). Upstream note: \"启用前，0x1800FE840 检查 GET_PLAYER_PED、player-level invincibility、entity-level invincibility、座位查询及内部 handle builder 的版本签名和锁对象关系，任一不符就将 Partner protection route 标为 refused。0x1800FCF60 通过签名核验的 handle builder 解析候选实体，并再次取得当前玩家 Ped，拒绝把玩家自己当作伙伴。周期 worker 0x1800FCA00 只在 route proven 且候选角色记录有效时，对同一伙伴 Ped 分别调用 SET_PLAYER_INVINCIBLE(true) 与...\" Source: gta6master/analysis/pc-modifier-review.md:109 (commit c003f0b). Upstream note: \"0x180105640 每次开启或重应用会调用两次 0x180104920，参数行号分别为 0 和 1，目标都是当前 Ped GUID，bool 参数为 true。IDA 数据行第一项的字符串为 SET_PLAYER_INVINCIBLE，Native hash 为 0x3CDC5451252F7504；第二项为 SET_ENTITY_INVINCIBLE，hash 为 0x3BD903475A3C78C9。0x180107E70 在游戏记录表可用后，对两项分别传 false 并清除持有状态。\" Source: gta6master/analysis/pc-modifier-review.md:323 (commit c003f0b). Upstream note: \"PC ??? veh.god ? 0x18015CD00 ???? tick 0x180161FA0 ?????????????? invincible ???? sub_180168210 ????????????????????? SET_ENTITY_INVINCIBLE(vehicle, true)???????????????????????? 0x180161E80 ?????\" Source: gta6master/analysis/pc-modifier-review.md:347 (commit c003f0b). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:728 (commit c003f0b).",
+      "notes": "VISE signature `PLAYER::SET_POLICE_IGNORE_PLAYER (h,b->; toggles CWanted+0x10 bit 11; real invincibility is ENTITY::SET_ENTITY_INVINCIBLE 0x3BD903475A3C78C9)`; evidence: PLAYER::SET_PLAYER_INVINCIBLE Source: VISE/docs/natives-verified-1.0.2.1.md:18 (commit 1aba18c). x64 ABI `h,b->`; evidence: Loads 16-byte handle h + bool toggle ([rax+10h]!=0 -> dl); calls 0x143C26990 setting ped invincibility flag ID 1 (2857 script calls); embedded hash 0x3BD903475A3C78C9 at 0x143C143BB. Source: VISE/docs/natives-verified-1.0.2.1.md:122 (commit 1aba18c). Upstream note: \"玩家无敌以参考 trainer 的 SET_ENTITY_INVINCIBLE 为主体，并按 PC 参考菜单 StepGod 的实际回调扩展为组合流程：保存 GET_ENTITY_PROOFS 与 GET_ENTITY_CAN_BE_DAMAGED，启用时设 proofs 为 0xFF、禁止受伤并设置实体无敌，关闭、切换角色和卸载时恢复保存状态。移除额外的 player-level Native。\" Source: gta6master/analysis/menu-feature-comparison.md:40 (commit c003f0b). Upstream note: \"启用前，0x1800FE840 检查 GET_PLAYER_PED、player-level invincibility、entity-level invincibility、座位查询及内部 handle builder 的版本签名和锁对象关系，任一不符就将 Partner protection route 标为 refused。0x1800FCF60 通过签名核验的 handle builder 解析候选实体，并再次取得当前玩家 Ped，拒绝把玩家自己当作伙伴。周期 worker 0x1800FCA00 只在 route proven 且候选角色记录有效时，对同一伙伴 Ped 分别调用 SET_PLAYER_INVINCIBLE(true) 与...\" Source: gta6master/analysis/pc-modifier-review.md:109 (commit c003f0b). Upstream note: \"0x180105640 每次开启或重应用会调用两次 0x180104920，参数行号分别为 0 和 1，目标都是当前 Ped GUID，bool 参数为 true。IDA 数据行第一项的字符串为 SET_PLAYER_INVINCIBLE，Native hash 为 0x3CDC5451252F7504；第二项为 SET_ENTITY_INVINCIBLE，hash 为 0x3BD903475A3C78C9。0x180107E70 在游戏记录表可用后，对两项分别传 false 并清除持有状态。\" Source: gta6master/analysis/pc-modifier-review.md:323 (commit c003f0b). Upstream note: \"PC ??? veh.god ? 0x18015CD00 ???? tick 0x180161FA0 ?????????????? invincible ???? sub_180168210 ????????????????????? SET_ENTITY_INVINCIBLE(vehicle, true)???????????????????????? 0x180161E80 ?????\" Source: gta6master/analysis/pc-modifier-review.md:347 (commit c003f0b). Source: gta6master/analysis/native-handlers-scarlett-1.0.2.1.tsv:728 (commit c003f0b). AUDIT NOTE (2026-12-20): The final quoted gta6master passage above contains '?' transcription placeholders; the cited source line is UTF-8 Chinese text (not question-mark text) and describes the PC veh.god/SET_ENTITY_INVINCIBLE path. Source: gta6master/analysis/pc-modifier-review.md:347 (commit c003f0b).",
       "examples": [],
       "tags": [
         "entity",
@@ -4759,7 +4759,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Toggles whether an entity takes damage only from the player; gta6master's OnlyPlayerDamage toggle calls it with (entity, true) to enable and (entity, false) to restore.",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: ENTITY::SET_ENTITY_ONLY_DAMAGED_BY_PLAYER Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1089 (commit 1aba18c). Source: gta6master/src/trainer_features.cpp:922 (commit c003f0b). Source: gta6master/src/trainer_features.cpp:487 (commit c003f0b). Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1089 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b->`; evidence: ENTITY::SET_ENTITY_ONLY_DAMAGED_BY_PLAYER Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1089 (commit 1aba18c). Source: gta6master/src/trainer_features.cpp:922 (commit c003f0b). Source: gta6master/src/trainer_features.cpp:487 (commit c003f0b).",
       "examples": [],
       "tags": [
         "entity",
@@ -4831,7 +4831,7 @@
           "description": "The bit mask above."
         },
         {
-          "name": "p2",
+          "name": "toggle",
           "type": "bool",
           "description": "Unknown. Scripts pass false; one passes true with 98."
         }
@@ -4845,7 +4845,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Makes an entity immune to kinds of damage. `proofs` is a bit mask, one bit per kind. 0 removes all proofs.",
       "return_description": "",
-      "notes": "x64 ABI `h,u32,b->`; evidence: GTA VI/RDR2 bitmask ABI (4 cells, not 8 bools): handle h ([rax]) + u32 proofsBitmask ([rax+10h] -> edx) + bool specialFlag ([rax+18h]!=0 -> r8b); calls 0x145BF2B60; embedded hash 0x9076F4470511F663 at 0x143C14B0F. Source: VISE/docs/natives-verified-1.0.2.1.md:124 (commit 1aba18c). Upstream note: \"The Native handler at VA 0x143C14AC0 dispatches hash 0x9076F4470511F663.\" Source: gta6master/analysis/native-analysis-scarlett-1.0.2.1.md:199 (commit c003f0b). Upstream note: \"设置由 0x1801049D0 发出，Native hash 为 0x9076F4470511F663，调用 builder 的参数形状为当前实体、8-bit mask、一个从 engine flag bit 10 或旧记录读取的 8-bit 状态值。更新逻辑将 DLL 请求位、当前游戏位与上一次 DLL 位合并，避免删除游戏刚设置的抗性；停用/换角色时会恢复记住的 mask。\" Source: gta6master/analysis/pc-modifier-review.md:253 (commit c003f0b). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:24012 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-medium.",
+      "notes": "x64 ABI `h,u32,b->`; evidence: GTA VI/RDR2 bitmask ABI (4 cells, not 8 bools): handle h ([rax]) + u32 proofsBitmask ([rax+10h] -> edx) + bool specialFlag ([rax+18h]!=0 -> r8b); calls 0x145BF2B60; embedded hash 0x9076F4470511F663 at 0x143C14B0F. Source: VISE/docs/natives-verified-1.0.2.1.md:124 (commit 1aba18c). Upstream note: \"The Native handler at VA 0x143C14AC0 dispatches hash 0x9076F4470511F663.\" Source: gta6master/analysis/native-analysis-scarlett-1.0.2.1.md:199 (commit c003f0b). Upstream note: \"设置由 0x1801049D0 发出，Native hash 为 0x9076F4470511F663，调用 builder 的参数形状为当前实体、8-bit mask、一个从 engine flag bit 10 或旧记录读取的 8-bit 状态值。更新逻辑将 DLL 请求位、当前游戏位与上一次 DLL 位合并，避免删除游戏刚设置的抗性；停用/换角色时会恢复记住的 mask。\" Source: gta6master/analysis/pc-modifier-review.md:253 (commit c003f0b). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:24012 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: verified-medium. Source: discovery_next2/GTA6Trainer/src/natives.h:63 (commit 41256c4).",
       "examples": [],
       "tags": [
         "entity",
@@ -4934,9 +4934,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "VISE ECS RE maps it to CVehicleECS_C01 +0x220 DWORD RW shared with SET_CAN_ADJUST_GROUND_CLEARANCE, SET_FORCE_HD_VEHICLE.",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: Embedded hash 0x09FD360B8BF34B0C at 0x143C14DBB; unpacks [rax+0x0]:16B(h), [rax+0x10]:b -> impl 0x1420831B0 (CPhysical* resolve (0x1407BA630)), void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:419 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b->`; evidence: Embedded hash 0x09FD360B8BF34B0C at 0x143C14DBB; unpacks [rax+0x0]:16B(h), [rax+0x10]:b -> impl 0x1420831B0 (CPhysical* resolve (0x1407BA630)), void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:419 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:102 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:521-534 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "entity",
@@ -5037,7 +5037,7 @@
           "description": ""
         },
         {
-          "name": "p1",
+          "name": "toggle",
           "type": "bool",
           "description": ""
         }
@@ -5051,7 +5051,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Shows or hides an entity; in the 2026-12-13 test, calling it with true showed a hidden spawned ped at once.",
       "return_description": "",
-      "notes": "SPAWNING notes (1.0.2.1): a ped created by the async ped task exists but is not drawn (IS_ENTITY_VISIBLE false); SET_ENTITY_VISIBLE ped true shows it at once, seen in game 2026-12-13 under larp with a pedestrian model and player_story000_00. ViceHook's spawnPed calls SET_ENTITY_VISIBLE on the new ped because the hiding flag cell isn't known. Source: vicehook/docs/SPAWNING.md:145-153 (commit 805f710).",
+      "notes": "SPAWNING notes (1.0.2.1): a ped created by the async ped task exists but is not drawn (IS_ENTITY_VISIBLE false); SET_ENTITY_VISIBLE ped true shows it at once, seen in game 2026-12-13 under larp with a pedestrian model and player_story000_00. ViceHook's spawnPed calls SET_ENTITY_VISIBLE on the new ped because the hiding flag cell isn't known. Source: vicehook/docs/SPAWNING.md:145-153 (commit 805f710). Source: discovery_next2/GTA6Trainer/src/natives.h:62 (commit 41256c4).",
       "examples": [],
       "tags": [
         "entity",
@@ -6316,9 +6316,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Writes byte +0x70 of the entity's transport/attachment component. atmrobbery sets it to 1 before towing a prop, while vehicle scripts clear it to 0.",
       "return_description": "",
-      "notes": "x64 ABI `h,b->`; evidence: ENTITY::_SET_BEING_TOWED Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1226 (commit 1aba18c).",
+      "notes": "x64 ABI `h,b->`; evidence: ENTITY::_SET_BEING_TOWED Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1226 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:18615-18644 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "entity",
@@ -6499,9 +6499,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Reads an entity's interaction-point transform: for point types other than 8/9 it writes the vector and a NaN second vector, otherwise computes both, and returns whether the type is 8/9.",
       "return_description": "",
-      "notes": "VISE signature `h,u32,u64,u64,u64->b (6->1)`; evidence: Exclusive shared callee 0x047B2B90 (fan-in=2, sz=399B) shared with ENTITY::_GET_INTERACTION_POINT_TRANSFORM Source: VISE/docs/re-deep/discovered-unnamed-natives.md:248 (commit 1aba18c). x64 ABI `h,u32,u64,u64,u64->b`; evidence: Exclusive shared callee 0x047B2B90 (fan-in=2, sz=399B) shared with ENTITY::_GET_INTERACTION_POINT_TRANSFORM Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:200 (commit 1aba18c).",
+      "notes": "VISE signature `h,u32,u64,u64,u64->b (6->1)`; evidence: Exclusive shared callee 0x047B2B90 (fan-in=2, sz=399B) shared with ENTITY::_GET_INTERACTION_POINT_TRANSFORM Source: VISE/docs/re-deep/discovered-unnamed-natives.md:248 (commit 1aba18c). x64 ABI `h,u32,u64,u64,u64->b`; evidence: Exclusive shared callee 0x047B2B90 (fan-in=2, sz=399B) shared with ENTITY::_GET_INTERACTION_POINT_TRANSFORM Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:200 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:19102 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "entity",
@@ -6643,9 +6643,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Tests whether an entity's archetype component hash set contains the given hash key; the same set is written and pruned by engine helpers and holds script hashes and area ids.",
       "return_description": "",
-      "notes": "x64 ABI `h,i32->b`; evidence: rage.tools exe-behaviour-medium Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1180 (commit 1aba18c).",
+      "notes": "x64 ABI `h,i32->b`; evidence: rage.tools exe-behaviour-medium Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1180 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:19320 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "entity",
@@ -6709,9 +6709,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Resolves a dynamic entity and returns the entity reference stored at +0x3D0 of its record; one call site compares the player ped's result with a stored entity.",
       "return_description": "",
-      "notes": "x64 ABI `h->h`; evidence: ENTITY::_GET_ENTITY_INTERACTING_ENTITY Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1135 (commit 1aba18c).",
+      "notes": "x64 ABI `h->h`; evidence: ENTITY::_GET_ENTITY_INTERACTING_ENTITY Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1135 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:19468-19492 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "entity",
@@ -7217,9 +7217,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Maps the given Bink movie onto the entity's named render target. Scripts follow it with entity-movie audio and SET_BINK_MOVIE_VOLUME for the same movie.",
       "return_description": "",
-      "notes": "x64 ABI `i32,u64,u64,i32->`; evidence: Embedded hash 0x48A2E72C85A0662A at 0x143C05AAB; unpacks [rax+0x0]:i32, [rax+0x8]:u64, [rax+0x10]:u64, [rax+0x18]:i32 via CEntity*(0x140350170) -> impl 0x1415A0850, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:629 (commit 1aba18c).",
+      "notes": "x64 ABI `i32,u64,u64,i32->`; evidence: Embedded hash 0x48A2E72C85A0662A at 0x143C05AAB; unpacks [rax+0x0]:i32, [rax+0x8]:u64, [rax+0x10]:u64, [rax+0x18]:i32 via CEntity*(0x140350170) -> impl 0x1415A0850, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:629 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:32319-32351 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "entity",
@@ -7637,9 +7637,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Fills two output vectors with the entity's local bounding box min and max via entity virtual method +0x230; scripts compute abs(max-min) from the result.",
       "return_description": "",
-      "notes": "x64 ABI `h,u64,u64->`; evidence: ENTITY::_GET_ENTITY_LOCAL_BOUNDING_BOX Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1140 (commit 1aba18c).",
+      "notes": "x64 ABI `h,u64,u64->`; evidence: ENTITY::_GET_ENTITY_LOCAL_BOUNDING_BOX Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1140 (commit 1aba18c). x64 ABI `h,u64,u64->`; evidence: ENTITY::_GET_ENTITY_LOCAL_BOUNDING_BOX Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1140 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:21442 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "entity",
@@ -8013,9 +8013,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Resolves both entities and stores the second entity's handle at +0xFD0 of the first entity's carriable component. Used to link a carried object to a vehicle after setting carrying flags.",
       "return_description": "",
-      "notes": "x64 ABI `h,h->`; evidence: ENTITY::_SET_ENTITY_INTERACTION_ENTITY Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1254 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:22456 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus.",
+      "notes": "x64 ABI `h,h->`; evidence: ENTITY::_SET_ENTITY_INTERACTION_ENTITY Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1254 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:22456 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:22456-22483 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "entity",
@@ -8530,9 +8530,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Fills a GPS-route parameter struct from engine defaults (142a7cff0, shared with _START_SCRIPTED_GPS_ROUTE): +8=0, +0xC/+0xD, +0x10, +0x18, 0x333FC632 at +0x1C and flag bits +0x20; called on the outer struct whose f_28 holds 0x5163's struct.",
       "return_description": "",
-      "notes": "x64 ABI `u64->`; evidence: Embedded hash 0x899A7A8AEDA43CE7 at 0x143C0D58A; unpacks [rax+0x0]:u64 -> impl 0x143C2D290, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:522 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:92945 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-adjudicated.",
+      "notes": "x64 ABI `u64->`; evidence: Embedded hash 0x899A7A8AEDA43CE7 at 0x143C0D58A; unpacks [rax+0x0]:u64 -> impl 0x143C2D290, void. Source: VISE/docs/re-shards/streaming-physics-ai-1.0.2.1.md:522 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:92945 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-adjudicated. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:92945-92967 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "entity",
@@ -8764,9 +8764,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Checks the entity's position against a script volume's box on all three axes, after a class check for volBase and the same mode filter as the script-area containment native.",
       "return_description": "",
-      "notes": "x64 ABI `h,i32,i32->b`; evidence: ENTITY::_IS_ENTITY_INSIDE_VOLUME Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1186 (commit 1aba18c).",
+      "notes": "x64 ABI `h,i32,i32->b`; evidence: ENTITY::_IS_ENTITY_INSIDE_VOLUME Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1186 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:24235 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "entity",
@@ -9329,9 +9329,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Returns the int at +0x14 of the entity's carriable data (with ped fallbacks). Scripts compare the result with 1 and 3, and a following native filters attached carriables by this value.",
       "return_description": "",
-      "notes": "x64 ABI `h->i32`; evidence: ENTITY::_GET_CARRIABLE_ENTITY_CARRY_TYPE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1125 (commit 1aba18c).",
+      "notes": "x64 ABI `h->i32`; evidence: ENTITY::_GET_CARRIABLE_ENTITY_CARRY_TYPE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1125 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:25309-25331 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "entity",
@@ -9677,9 +9677,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "For slot < 4, writes the hash at +0x188 + slot*4 of the entity's interaction component (0 clears). It is the setter twin of the native that zeroes an interaction slot type.",
       "return_description": "",
-      "notes": "x64 ABI `h,i32,u32->`; evidence: ENTITY::_SET_ENTITY_INTERACTION_TYPE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1264 (commit 1aba18c).",
+      "notes": "x64 ABI `h,i32,u32->`; evidence: ENTITY::_SET_ENTITY_INTERACTION_TYPE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1264 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:26007-26039 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "entity",
@@ -9776,9 +9776,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sizes a script array for gallery flags (current character) and fills it with the sorted photo list. The sole caller runs it after the sorted-list operation status reaches 0.",
       "return_description": "",
-      "notes": "VISE signature `u64-> (1->0)`; evidence: 2-hop exclusive callee 0x028BDE10 via 0x028C0BC0 (2hop_fanin=4, sz=79B) shared with GRAPHICS::_GET_CURRENT_NUMBER_OF_LOCAL_PHOTOS, GRAPHICS::_GET_AVAILABLE_LOCAL_PHOTOS Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:310 (commit 1aba18c). x64 ABI `u64->`; evidence: 2-hop exclusive callee 0x028BDE10 via 0x028C0BC0 (2hop_fanin=4, sz=79B) shared with GRAPHICS::_GET_CURRENT_NUMBER_OF_LOCAL_PHOTOS, GRAPHICS::_GET_AVAILABLE_LOCAL_PHOTOS Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:257 (commit 1aba18c).",
+      "notes": "VISE signature `u64-> (1->0)`; evidence: 2-hop exclusive callee 0x028BDE10 via 0x028C0BC0 (2hop_fanin=4, sz=79B) shared with GRAPHICS::_GET_CURRENT_NUMBER_OF_LOCAL_PHOTOS, GRAPHICS::_GET_AVAILABLE_LOCAL_PHOTOS Source: VISE/docs/re-deep/discovered-unnamed-natives-pass3.md:310 (commit 1aba18c). x64 ABI `u64->`; evidence: 2-hop exclusive callee 0x028BDE10 via 0x028C0BC0 (2hop_fanin=4, sz=79B) shared with GRAPHICS::_GET_CURRENT_NUMBER_OF_LOCAL_PHOTOS, GRAPHICS::_GET_AVAILABLE_LOCAL_PHOTOS Source: VISE/docs/re-deep/promotion-candidates-v0.3.md:257 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:36134-36156 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "entity",
@@ -10149,9 +10149,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Stores the hash at +0xb64 of the entity's interaction component, alongside the neighbouring field at +0xb60. Call sites pass hashes such as rob_bank or a mission-set hash.",
       "return_description": "",
-      "notes": "x64 ABI `h,u32->`; evidence: ENTITY::_SET_ENTITY_INTERACTION_CONTEXT Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1251 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:27120 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3.",
+      "notes": "x64 ABI `h,u32->`; evidence: ENTITY::_SET_ENTITY_INTERACTION_CONTEXT Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1251 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:27120 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus-3. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:27120-27149 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "entity",
@@ -10756,9 +10756,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Sets a Bink movie's audio for an entity: resolves the movie slot and finds or creates the entity entry in the movie's emitter list, using the supplied volume and bool.",
       "return_description": "",
-      "notes": "x64 ABI `i32,u64,u64,f32,b->`; evidence: Embedded hash 0xF8D32A3691B174F6 at 0x143C13293; unpacks [rax+0x0]:i32, [rax+0x8]:u64, [rax+0x10]:u64, [rax+0x18]:f32, [rax+0x20]:b via CEntity*(0x140350170) -> impl 0x141745E00, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:704 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:37716 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus.",
+      "notes": "x64 ABI `i32,u64,u64,f32,b->`; evidence: Embedded hash 0xF8D32A3691B174F6 at 0x143C13293; unpacks [rax+0x0]:i32, [rax+0x8]:u64, [rax+0x10]:u64, [rax+0x18]:f32, [rax+0x20]:b via CEntity*(0x140350170) -> impl 0x141745E00, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:704 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:37716 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus. x64 ABI `i32,u64,u64,f32,b->`; evidence: Embedded hash 0xF8D32A3691B174F6 at 0x143C13293; unpacks [rax+0x0]:i32, [rax+0x8]:u64, [rax+0x10]:u64, [rax+0x18]:f32, [rax+0x20]:b via CEntity*(0x140350170) -> impl 0x141745E00, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:704 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:37716 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-consensus. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:37751 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "entity",
@@ -10871,9 +10871,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "Builds a script array sized by gallery flags (1) and fills it with gallery photo entries. Scripts take the last element of the returned array as a photo index.",
       "return_description": "",
-      "notes": "x64 ABI `u64->`; evidence: Embedded hash 0xFB43FED3F2BB8213 at 0x143C08CBA; unpacks [rax+0x0]:u64 -> impl 0x143C31860, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:648 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:37774 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-adjudicated.",
+      "notes": "x64 ABI `u64->`; evidence: Embedded hash 0xFB43FED3F2BB8213 at 0x143C08CBA; unpacks [rax+0x0]:u64 -> impl 0x143C31860, void. Source: VISE/docs/re-shards/hud-ui-camera-1.0.2.1.md:648 (commit 1aba18c). Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:37774 (commit 96ec79da846e5d998b2756c4adfb2469f3d01db7). MIT-licensed VantaGTA6/natives copy of ragetools/vi-natives a8b3491 data reused with permission; ragetools confidence: rage.tools exe-ghidra-adjudicated. Source: VantaGTA6/natives/data/ragetools-natives-a8b3491.json:37774-37798 (commit 96ec79d).",
       "examples": [],
       "tags": [
         "entity",
@@ -11027,9 +11027,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "VISE ECS RE maps it to CPedECS_C12 +0x2B BYTE R fan-in 1.",
       "return_description": "",
-      "notes": "x64 ABI `u64->`; evidence: ENTITY::_DELETE_CARRIABLE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1113 (commit 1aba18c).",
+      "notes": "x64 ABI `u64->`; evidence: ENTITY::_DELETE_CARRIABLE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1113 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:18003 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:18598-18609 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "entity",
@@ -11258,7 +11258,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "p1 at +0x10 is read as a 64-bit qword, not the declared 32-bit int flag; takes an entity handle and returns BOOL.",
       "return_description": "",
-      "notes": "VISE signature `(Entity p0, int p1) -> BOOL`; x64 ABI `h,u64->b`; evidence: [u64_hash_vs_32bit] p1@+0x10: vi-natives declares 32-bit int but stub reads 64-bit q64 (mov rdx, qword ptr [rax + 0x10]) Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:130 (commit 1aba18c). x64 ABI `h,u64->b`; evidence: ENTITY::_GET_ENTITY_CARRYING_FLAG Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1131 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:1500-1512 (commit 1aba18c). Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:130 (commit 1aba18c).",
+      "notes": "VISE signature `(Entity p0, int p1) -> BOOL`; x64 ABI `h,u64->b`; evidence: [u64_hash_vs_32bit] p1@+0x10: vi-natives declares 32-bit int but stub reads 64-bit q64 (mov rdx, qword ptr [rax + 0x10]) Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:130 (commit 1aba18c). x64 ABI `h,u64->b`; evidence: ENTITY::_GET_ENTITY_CARRYING_FLAG Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1131 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:1500-1512 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "entity",
@@ -11415,7 +11415,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Returns whether an entity is a bird; ViceHook's animalFly requires it to enable flight ('Only birds fly'), while Kerosene ORs it with model-name checks and excludes chicken, dodo, peafowl and turkey.",
       "return_description": "",
-      "notes": "x64 ABI `h->b`; evidence: rage.tools listing-guess Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1151 (commit 1aba18c). Source: Kerosene/src/animals.cpp:92-94 (commit 3b33474). Source: vicehook/menu/menu.cpp:874-878 (commit 805f710). Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1151 (commit 1aba18c).",
+      "notes": "x64 ABI `h->b`; evidence: rage.tools listing-guess Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1151 (commit 1aba18c). Source: Kerosene/src/animals.cpp:92-94 (commit 3b33474). Source: vicehook/menu/menu.cpp:874-878 (commit 805f710).",
       "examples": [],
       "tags": [
         "entity",
@@ -11766,7 +11766,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "p1 at +0x10 is read as a 64-bit qword, not the declared 32-bit int flag; takes entity handle, p1 and BOOL p2; returns void.",
       "return_description": "",
-      "notes": "VISE signature `(Entity p0, int p1, BOOL p2) -> void`; x64 ABI `h,u64,b->`; evidence: [u64_hash_vs_32bit] p1@+0x10: vi-natives declares 32-bit int but stub reads 64-bit q64 (mov rdx, qword ptr [rax + 0x10]) Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:144 (commit 1aba18c). x64 ABI `h,u64,b->`; evidence: ENTITY::_SET_ENTITY_CARRYING_FLAG Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1237 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:1530-1542 (commit 1aba18c). Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:144 (commit 1aba18c).",
+      "notes": "VISE signature `(Entity p0, int p1, BOOL p2) -> void`; x64 ABI `h,u64,b->`; evidence: [u64_hash_vs_32bit] p1@+0x10: vi-natives declares 32-bit int but stub reads 64-bit q64 (mov rdx, qword ptr [rax + 0x10]) Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:144 (commit 1aba18c). x64 ABI `h,u64,b->`; evidence: ENTITY::_SET_ENTITY_CARRYING_FLAG Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1237 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:1530-1542 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "entity",
@@ -11882,7 +11882,7 @@
       "source": "scripthook-vi-nativedb-cc-by-4.0",
       "description": "Sets an entity's coordinates and heading without offset; gta6master calls it with (entity, position, heading, false, 0, 0.0f) in teleport and noclip movement.",
       "return_description": "",
-      "notes": "x64 ABI `h,v3,f32,b,b,f32->`; evidence: ENTITY::_SET_ENTITY_COORDS_AND_HEADING_NO_OFFSET Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1239 (commit 1aba18c). Source: gta6master/src/trainer_features.cpp:669 (commit c003f0b). Source: gta6master/src/trainer_features.cpp:698 (commit c003f0b). Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1239 (commit 1aba18c).",
+      "notes": "x64 ABI `h,v3,f32,b,b,f32->`; evidence: ENTITY::_SET_ENTITY_COORDS_AND_HEADING_NO_OFFSET Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1239 (commit 1aba18c). Source: gta6master/src/trainer_features.cpp:669 (commit c003f0b). Source: gta6master/src/trainer_features.cpp:698 (commit c003f0b).",
       "examples": [],
       "tags": [
         "entity",
@@ -12114,9 +12114,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "VISE ECS RE maps it to CVehicleECS_C25 +0x6F4 DWORD RW shared with SET_ENTITY_ROTATION; +0x5E0 DWORD R shared with SET_ENTITY_ROTATION.",
       "return_description": "",
-      "notes": "x64 ABI `h,v3,v3,b->`; evidence: ENTITY::_SET_ENTITY_ROTATION_PARALLEL_TO_LINE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1271 (commit 1aba18c).",
+      "notes": "x64 ABI `h,v3,v3,b->`; evidence: ENTITY::_SET_ENTITY_ROTATION_PARALLEL_TO_LINE Source: VISE/docs/re-shards/sweep-ped-entity-player-1.0.2.1.md:1271 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:9443 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:9521-9533 (commit 1aba18c). Source: VISE/docs/re-deep/ecs-components-1.0.2.1.json:9495-9507 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "entity",

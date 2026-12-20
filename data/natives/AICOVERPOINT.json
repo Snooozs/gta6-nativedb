@@ -102,9 +102,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "Quirk in 1.0.2.1: the stub unpacks a 128-byte (16-cell) by-value struct via AVX2 vmovups ymm loads from +0x0..+0x80; takes 16 argument cells and returns void.",
+      "description": "Cover-task native taking a 128-byte (16-cell) by-value struct unpacked with AVX2 vmovups loads from +0x0..+0x80 and returning void; VISE records the handler as AICOVERPOINT::TASK_ENTER_COVER.",
       "return_description": "",
-      "notes": "VISE signature `(Any p0, Any p1, Any p2, Any p3, Any* p4, Any p5, Any p6, Any p7, Any* p8, Any p9, Any p10, Any p11, Any* p12, Any p13, Any p14, Any p15) -> void`; x64 ABI `s128B->`; evidence: avx2_struct_by_value: 1.0.2.1 stub unpacks by-value struct via AVX2 vmovups ymm: +0x0..+0x80 (128B / 16 cells). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:95 (commit 1aba18c). x64 ABI `s128B->`; evidence: AICOVERPOINT::TASK_ENTER_COVER Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:349 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:1302-1314 (commit 1aba18c).",
+      "notes": "VISE signature `(Any p0, Any p1, Any p2, Any p3, Any* p4, Any p5, Any p6, Any p7, Any* p8, Any p9, Any p10, Any p11, Any* p12, Any p13, Any p14, Any p15) -> void`; x64 ABI `s128B->`; evidence: avx2_struct_by_value: 1.0.2.1 stub unpacks by-value struct via AVX2 vmovups ymm: +0x0..+0x80 (128B / 16 cells). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:95 (commit 1aba18c). x64 ABI `s128B->`; evidence: AICOVERPOINT::TASK_ENTER_COVER Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:349 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:1302-1314 (commit 1aba18c). DESCRIPTION REPLACEMENT NOTE (2026-12-20): Behavior/readability summary grounded in the cited VISE/Vanta/sixexplorer/gta6master evidence.",
       "examples": [],
       "tags": [
         "aicoverpoint",

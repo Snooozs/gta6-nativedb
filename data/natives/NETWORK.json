@@ -407,9 +407,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "p1 at +0x8 is loaded as a full 64-bit qword (u64 pointer/hash/ID), not the declared 32-bit int; p0 is a string/handle pointer; calls impl 0x144C1DEF0.",
+      "description": "Creates a network handle from a member identifier: signature (const char* p0, u64 p1)->void in 1.0.2.1; p1 at +0x8 is read as a full 64-bit qword, not the declared 32-bit int.",
       "return_description": "",
-      "notes": "VISE signature `(const char* p0, int p1) -> void (corroborated)`; x64 ABI `u64,u64->`; evidence: param_width_64bit_mismatch: p1 (int p1 @ +0x8) is loaded as full 64-bit qword (u64 pointer/64-bit hash/ID), not 32-bit int. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:122 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:2119-2131 (commit 1aba18c).",
+      "notes": "VISE signature `(const char* p0, int p1) -> void (corroborated)`; x64 ABI `u64,u64->`; evidence: param_width_64bit_mismatch: p1 (int p1 @ +0x8) is loaded as full 64-bit qword (u64 pointer/64-bit hash/ID), not 32-bit int. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:122 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:2119-2131 (commit 1aba18c). DESCRIPTION REPLACEMENT NOTE (2026-12-20): Behavior/readability summary grounded in the cited VISE/Vanta/sixexplorer/gta6master evidence.",
       "examples": [],
       "tags": [
         "network",
@@ -483,9 +483,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "p1 at +0x8 is loaded as a full 64-bit qword (u64 pointer/hash/ID), not the declared 32-bit int; calls impl 0x144C1DE30.",
+      "description": "Creates a network handle from a user identifier: signature (const char* p0, u64 p1)->void in 1.0.2.1; p1 at +0x8 is read as a full 64-bit qword, not the declared 32-bit int.",
       "return_description": "",
-      "notes": "VISE signature `(const char* p0, int p1) -> void (corroborated)`; x64 ABI `u64,u64->`; evidence: param_width_64bit_mismatch: p1 (int p1 @ +0x8) is loaded as full 64-bit qword (u64 pointer/64-bit hash/ID), not 32-bit int. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:123 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:2134-2146 (commit 1aba18c).",
+      "notes": "VISE signature `(const char* p0, int p1) -> void (corroborated)`; x64 ABI `u64,u64->`; evidence: param_width_64bit_mismatch: p1 (int p1 @ +0x8) is loaded as full 64-bit qword (u64 pointer/64-bit hash/ID), not 32-bit int. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:123 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:2134-2146 (commit 1aba18c). DESCRIPTION REPLACEMENT NOTE (2026-12-20): Behavior/readability summary grounded in the cited VISE/Vanta/sixexplorer/gta6master evidence.",
       "examples": [],
       "tags": [
         "network",
@@ -663,9 +663,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "Quirk: loads only the low byte (u8) of p0 rather than the declared 32-bit int; returns BOOL (impl 0x1406382F0).",
+      "description": "Checks whether a player is active, returning BOOL; 1.0.2.1 loads only the low byte (u8) of p0 rather than the declared 32-bit int (impl 0x1406382F0).",
       "return_description": "",
-      "notes": "VISE signature `(int p0) -> BOOL`; x64 ABI `u8->b`; evidence: p0 (int p0 @ +0x0) is loaded as single low byte u8, not int. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:316 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:6674-6686 (commit 1aba18c).",
+      "notes": "VISE signature `(int p0) -> BOOL`; x64 ABI `u8->b`; evidence: p0 (int p0 @ +0x0) is loaded as single low byte u8, not int. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:316 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:6674-6686 (commit 1aba18c). DESCRIPTION REPLACEMENT NOTE (2026-12-20): Behavior/readability summary grounded in the cited VISE/Vanta/sixexplorer/gta6master evidence.",
       "examples": [],
       "tags": [
         "network",
@@ -696,9 +696,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "Quirk: loads only the low byte (u8) of p0 rather than the declared 32-bit int; returns BOOL (impl 0x144C1DD80).",
+      "description": "Checks whether a player is a participant, returning BOOL; 1.0.2.1 loads only the low byte (u8) of p0 rather than the declared 32-bit int (impl 0x144C1DD80).",
       "return_description": "",
-      "notes": "VISE signature `(int p0) -> BOOL`; x64 ABI `u8->b`; evidence: p0 (int p0 @ +0x0) is loaded as single low byte u8, not int. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:317 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:6689-6701 (commit 1aba18c).",
+      "notes": "VISE signature `(int p0) -> BOOL`; x64 ABI `u8->b`; evidence: p0 (int p0 @ +0x0) is loaded as single low byte u8, not int. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:317 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:6689-6701 (commit 1aba18c). DESCRIPTION REPLACEMENT NOTE (2026-12-20): Behavior/readability summary grounded in the cited VISE/Vanta/sixexplorer/gta6master evidence.",
       "examples": [],
       "tags": [
         "network",
@@ -729,9 +729,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "Quirk: loads only the low byte (u8) of p0 rather than the declared 32-bit int; returns BOOL (impl 0x144C1DD70).",
+      "description": "Checks whether a player index is valid, returning BOOL; 1.0.2.1 loads only the low byte (u8) of p0 rather than the declared 32-bit int (impl 0x144C1DD70).",
       "return_description": "",
-      "notes": "VISE signature `(int p0) -> BOOL`; x64 ABI `u8->b`; evidence: p0 (int p0 @ +0x0) is loaded as single low byte u8, not int. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:318 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:6704-6716 (commit 1aba18c).",
+      "notes": "VISE signature `(int p0) -> BOOL`; x64 ABI `u8->b`; evidence: p0 (int p0 @ +0x0) is loaded as single low byte u8, not int. Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:318 (commit 1aba18c). Source: VISE/docs/ragetools-pr-patches.json:6704-6716 (commit 1aba18c). DESCRIPTION REPLACEMENT NOTE (2026-12-20): Behavior/readability summary grounded in the cited VISE/Vanta/sixexplorer/gta6master evidence.",
       "examples": [],
       "tags": [
         "network",
@@ -820,9 +820,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "Quirk in 1.0.2.1: the stub completely ignores argument slot +0x20 (BOOL p3) while still reading later slots; p3 has no effect in this build.",
+      "description": "Resurrects the local player; signature (Vector3, float, int, BOOL, Entity, BOOL)->void. In 1.0.2.1 the stub completely ignores argument slot +0x20 (BOOL p3) while still reading later slots, so p3 has no effect.",
       "return_description": "",
-      "notes": "x64 ABI `v3,f32,i32,_,h,b->`; evidence: Internal arg slot(s) completely unread by 1.0.2.1 stub while later slots ARE read: +0x20 (BOOL p3). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:205 (commit 1aba18c).",
+      "notes": "x64 ABI `v3,f32,i32,_,h,b->`; evidence: Internal arg slot(s) completely unread by 1.0.2.1 stub while later slots ARE read: +0x20 (BOOL p3). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:205 (commit 1aba18c). DESCRIPTION REPLACEMENT NOTE (2026-12-20): Behavior/readability summary grounded in the cited VISE/Vanta/sixexplorer/gta6master evidence.",
       "examples": [],
       "tags": [
         "network",
@@ -2788,9 +2788,9 @@
         }
       },
       "source": "scripthook-vi-nativedb-cc-by-4.0",
-      "description": "",
+      "description": "VISE ragetools diff marks its 1.0.2.1 stub avx2_struct_by_value: unpacks a 96-byte/12-cell by-value struct with AVX2 vmovups ymm (+0x0..+0x60), versus the 12-Any signature; returns void.",
       "return_description": "",
-      "notes": "VISE signature `(Any p0, Any p1, Any p2, Any p3, Any* p4, Any p5, Any p6, Any p7, Any* p8, Any p9, Any p10, Any p11) -> void`; x64 ABI `s96B->`; evidence: avx2_struct_by_value: 1.0.2.1 stub unpacks by-value struct via AVX2 vmovups ymm: +0x0..+0x60 (96B / 12 cells). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:99 (commit 1aba18c). x64 ABI `s96B->`; evidence: NETWORK::_NETWORK_RESURRECT_LOCAL_PLAYER_2 Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:350 (commit 1aba18c).",
+      "notes": "VISE signature `(Any p0, Any p1, Any p2, Any p3, Any* p4, Any p5, Any p6, Any p7, Any* p8, Any p9, Any p10, Any p11) -> void`; x64 ABI `s96B->`; evidence: avx2_struct_by_value: 1.0.2.1 stub unpacks by-value struct via AVX2 vmovups ymm: +0x0..+0x60 (96B / 12 cells). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:99 (commit 1aba18c). x64 ABI `s96B->`; evidence: NETWORK::_NETWORK_RESURRECT_LOCAL_PLAYER_2 Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:350 (commit 1aba18c). Source: VISE/docs/re-shards/sweep-misc-remaining-1.0.2.1.md:99 (commit 1aba18c). Source: VISE/docs/ragetools-diff-report.md:512 (commit 1aba18c).",
       "examples": [],
       "tags": [
         "network",
