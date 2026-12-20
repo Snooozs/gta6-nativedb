@@ -5,17 +5,17 @@ Target build: **Xbox Series X|S 1.0.2.1** (`game_scarlett_master.exe`, PE timest
 - **Total natives:** `6,829` across `54` namespaces
 - **Named:** `2,053` (30.1%)
 - **Verified in-game:** `62`
-- **With full description:** `1,245`
+- **With full description:** `1,250`
 - **With cited evidence notes:** `6,829` (100.0%)
 
 > Generated automatically by `python scripts/build.py`. Do not edit by hand.
 
 | Namespace | Total | Verified | Corroborated | Inferred | Guide | Unnamed | Documented | With evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [`_UNNAMED`](../data/natives/_UNNAMED.json) | 2831 | 0 | 0 | 0 | 0 | 2831 | 81 | 2831 |
+| [`_UNNAMED`](../data/natives/_UNNAMED.json) | 2831 | 0 | 0 | 0 | 0 | 2831 | 85 | 2831 |
 | [`PED`](../data/natives/PED.json) | 720 | 5 | 221 | 29 | 128 | 337 | 155 | 720 |
 | [`PLAYER`](../data/natives/PLAYER.json) | 482 | 8 | 38 | 12 | 21 | 403 | 65 | 482 |
-| [`VEHICLE`](../data/natives/VEHICLE.json) | 444 | 0 | 117 | 77 | 16 | 234 | 115 | 444 |
+| [`VEHICLE`](../data/natives/VEHICLE.json) | 444 | 0 | 117 | 77 | 16 | 234 | 116 | 444 |
 | [`TASK`](../data/natives/TASK.json) | 407 | 0 | 189 | 10 | 49 | 159 | 90 | 407 |
 | [`ENTITY`](../data/natives/ENTITY.json) | 308 | 12 | 112 | 9 | 34 | 141 | 75 | 308 |
 | [`AUDIO`](../data/natives/AUDIO.json) | 225 | 0 | 34 | 8 | 22 | 161 | 79 | 225 |
