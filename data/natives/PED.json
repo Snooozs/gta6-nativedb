@@ -9629,64 +9629,69 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "model",
+          "name": "p0",
           "type": "Any",
-          "description": "Hash of the ped model to create; the model is expected to be loaded."
+          "description": ""
         },
         {
-          "name": "coords",
+          "name": "p1",
           "type": "Vector3",
-          "description": "World position of the new ped."
+          "description": ""
         },
         {
-          "name": "heading",
+          "name": "p2",
           "type": "float",
-          "description": "Heading of the new ped in degrees."
+          "description": ""
         },
         {
-          "name": "flag1",
+          "name": "p3",
           "type": "bool",
-          "description": "Boolean flag; the game's helper always passes true, other scripts pass false."
+          "description": ""
         },
         {
-          "name": "flag2",
+          "name": "p4",
           "type": "bool",
-          "description": "Boolean flag set from bit 2 of the helper's flags."
+          "description": ""
         },
         {
-          "name": "flag3",
+          "name": "p5",
           "type": "bool",
-          "description": "Boolean flag set when bit 4 of the helper's flags is not set."
+          "description": ""
         },
         {
-          "name": "flag4",
+          "name": "p6",
           "type": "Any",
-          "description": "Boolean flag set from bit 16 of the helper's flags."
+          "description": ""
         },
         {
-          "name": "outfit",
+          "name": "p7",
           "type": "Any",
-          "description": "Outfit appearance handle obtained from `_REQUEST_OUTFIT_FROM_MODEL`, 12 bytes; zero for none."
+          "description": ""
         },
         {
-          "name": "flag5",
+          "name": "p8",
           "type": "int",
-          "description": "Boolean flag set when bit 64 of the helper's flags is not set."
+          "description": ""
         },
         {
-          "name": "flag6",
+          "name": "p9",
           "type": "bool",
-          "description": "Boolean flag passed through from the caller; scripts pass false."
+          "description": ""
         },
         {
-          "name": "cancellationToken",
-          "type": "Entity",
-          "description": "Cancellation token of the waiting script; cancelling it stops the creation."
+          "name": "p10",
+          "type": "Any",
+          "description": ""
         },
         {
-          "name": "typeHandle",
+          "name": "p11",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "p12",
           "type": "int",
-          "description": "Type handle of the task's result type, filled in by the script runtime."
+          "description": ""
         }
       ],
       "builds": {
@@ -19791,39 +19796,39 @@
       "ret_cells": 1,
       "params": [
         {
-          "name": "model",
+          "name": "p0",
           "type": "Any",
-          "description": "Model hash of the ped to create. Scripts check it with IsModelAPed first."
+          "description": ""
         },
         {
-          "name": "coords",
+          "name": "p1",
           "type": "Vector3",
-          "description": "World position where the ped is created."
+          "description": ""
         },
         {
-          "name": "heading",
+          "name": "p2",
           "type": "float",
-          "description": "Heading of the new ped, in degrees."
+          "description": ""
         },
         {
-          "name": "flagA",
+          "name": "p3",
           "type": "bool",
-          "description": "Boolean taken from bit 2 of the helper's flag word. Its effect is not named in the scripts."
+          "description": ""
         },
         {
-          "name": "flagB",
+          "name": "p4",
           "type": "bool",
-          "description": "Boolean that is true when bit 4 of the helper's flag word is clear. Its effect is not named in the scripts."
+          "description": ""
         },
         {
-          "name": "flagC",
+          "name": "p5",
           "type": "Any",
-          "description": "Boolean taken from bit 16 of the helper's flag word. Its effect is not named in the scripts."
+          "description": ""
         },
         {
-          "name": "appearance",
+          "name": "p6",
           "type": "Any",
-          "description": "12-byte outfit appearance block, as returned in the result of the outfit request for the model (zero when the helper skips the request)."
+          "description": ""
         },
         {
           "name": "p7",
@@ -19831,19 +19836,24 @@
           "description": ""
         },
         {
-          "name": "outfit",
+          "name": "p8",
           "type": "bool",
-          "description": "Optional outfit pointer; scripts pass null in nearly every call."
+          "description": ""
         },
         {
-          "name": "cancelToken",
-          "type": "Entity",
-          "description": "Cancellation token of the calling task."
+          "name": "p9",
+          "type": "Any",
+          "description": ""
         },
         {
-          "name": "typeHandle",
+          "name": "p10",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "p11",
           "type": "int",
-          "description": "Type of the task returned by the native; scripts always pass the same type."
+          "description": ""
         }
       ],
       "builds": {
@@ -21843,7 +21853,7 @@
         },
         {
           "name": "p2",
-          "type": "int",
+          "type": "uint",
           "description": ""
         }
       ],
